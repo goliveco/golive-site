@@ -1,0 +1,429 @@
+[
+  {
+    "challenge": "",
+    "slug": "afex-hub",
+    "img": "/assets/case-afex-hub.webp",
+    "sector": "Education",
+    "client": "AFEX Hub",
+    "title": "AFEX Hub",
+    "scope": "A clear path for students and parents through university applications and financial aid guidance.",
+    "services": "Customer journey · Website · Conversion",
+    "url": "https://www.afexhub.co.ke/",
+    "urlLabel": "afexhub.co.ke",
+    "metricN": "286",
+    "metricL": "Consultation enquiries in one application season",
+    "brief": "Give students and parents a clear path through university applications and financial aid guidance.",
+    "approach": [
+      {
+        "title": "Structure the service story",
+        "body": "We organised AFEX Hub’s services into a story families can follow, from first score to final offer."
+      },
+      {
+        "title": "Make the consultation the next step",
+        "body": "We made the consultation journey easier to understand and begin, with a visible route to book on every page."
+      }
+    ],
+    "built": [
+      "Service story and site structure",
+      "Consultation booking journey",
+      "Enquiry pipeline and follow-up"
+    ],
+    "outcome": "A clearer explanation of the offer and a visible route to booking a consultation.",
+    "action": "Book a consultation"
+  },
+  {
+    "slug": "aar-hospital",
+    "img": "/assets/case-aar-hospital.jpg",
+    "sector": "Healthcare",
+    "client": "AAR Hospital",
+    "title": "AAR Hospital",
+    "action": "Book an appointment",
+    "scope": "A website built around booking: consultants, appointments and online consultations, with services and care packages one tap away.",
+    "services": "Website · Booking · Follow-up",
+    "url": "https://aarhospital.com/",
+    "urlLabel": "aarhospital.com",
+    "brief": "Help patients find the right care quickly and book a consultant, appointment or online consultation without calling around.",
+    "challenge": "Patients arrive with a specific need: a specialist, a service or urgent care. They need to see what is offered and act in a few seconds, on any phone.",
+    "approach": [
+      {
+        "title": "Lead with booking",
+        "body": "“Book a consultant” and “Book appointment” sit in the header and hero, so the next step is always visible."
+      },
+      {
+        "title": "Make services scannable",
+        "body": "Specialties such as birth care, heart care, emergencies, family medicine, cancer care and laboratory are laid out as a clear grid."
+      },
+      {
+        "title": "A two-minute consultation request",
+        "body": "A short form lets patients choose a doctor and the type of appointment, and request an online consultation."
+      },
+      {
+        "title": "Route every request",
+        "body": "Requests reach the hospital team for confirmation and follow-up."
+      }
+    ],
+    "built": [
+      "Hospital website",
+      "Services and care packages",
+      "Consultant and appointment booking",
+      "Online consultation request",
+      "Enquiry routing and follow-up"
+    ]
+  },
+  {
+    "slug": "tekkerz",
+    "img": "/assets/case-tekkerz.jpg",
+    "sector": "Sports & events",
+    "client": "Tekkerz",
+    "title": "Tekkerz",
+    "action": "Register or buy tickets",
+    "scope": "A website for a Chicago street-football organisation, built to capture tournament registrations and sell event tickets.",
+    "services": "Website · Registration & ticketing",
+    "url": "https://www.tekkerz.co/",
+    "urlLabel": "tekkerz.co",
+    "brief": "Tekkerz runs street-soccer tournaments, a soccer and music festival, 1v1s and weekly events. They needed one site where teams register and fans buy tickets.",
+    "challenge": "Each event has its own audience, date and price. Teams, players and fans needed to find the right event and act in a few taps, without losing the energy of the brand.",
+    "approach": [
+      {
+        "title": "Lead with the brand",
+        "body": "A bold, high-energy identity: stadium imagery, condensed type and an electric lime accent carried through every button."
+      },
+      {
+        "title": "One action per event",
+        "body": "Each event card leads with what matters, such as prize, dates and price per team, with “Register today” and “Buy tickets” side by side."
+      },
+      {
+        "title": "Answer questions up front",
+        "body": "An FAQ covers who Tekkerz is, what they do, where they play, who can take part and how to volunteer."
+      },
+      {
+        "title": "Build the community",
+        "body": "Instagram, sponsors and social links keep players and fans connected between events."
+      }
+    ],
+    "built": [
+      "Brand-led website",
+      "Tournament registration",
+      "Event ticketing",
+      "FAQ and volunteer sign-up",
+      "Instagram feed and sponsor showcase"
+    ]
+  },
+  {
+    "slug": "allison-wanaina",
+    "img": "/assets/case-allison-wanaina.jpg",
+    "sector": "Coaching & consulting",
+    "client": "Allison Wanaina",
+    "title": "Allison Wanaina: a booking path for an executive coach",
+    "action": "Book a session",
+    "scope": "A website for an executive coach and organisation development consultant, built so clients and organisations can book coaching in a few steps.",
+    "services": "Website · Booking · Follow-up",
+    "brief": "Allison Wanaina coaches executives and organisations in learning and development, organisation development, executive coaching and sustainability. She needed a site that turns interest into booked sessions and classes.",
+    "challenge": "Prospective clients are busy leaders and HR teams. They need to see her credibility, understand the services, and book without a back-and-forth of emails.",
+    "approach": [
+      {
+        "title": "Lead with credibility",
+        "body": "A personal, editorial hero with her focus areas and recognition, and a clear “Let’s talk” in the header."
+      },
+      {
+        "title": "Show the services clearly",
+        "body": "Learning & development, organisation development, executive and sustainability coaching each have their own card with “Book now”."
+      },
+      {
+        "title": "A four-step booking path",
+        "body": "Fill in the booking form, pick an available calendar date, receive an approval email, then engage and receive support."
+      },
+      {
+        "title": "Fill the classes",
+        "body": "Monthly coaching classes show hours and sessions, with booking one tap away."
+      },
+      {
+        "title": "Build trust over time",
+        "body": "Testimonials and articles keep clients engaged and returning."
+      }
+    ],
+    "built": [
+      "Personal brand website",
+      "Service and class pages",
+      "Booking form with calendar scheduling",
+      "Approval and confirmation emails",
+      "Testimonials and articles"
+    ],
+    "outcome": "Clients now book coaching directly through the site: they choose a date, get an approval email and arrive ready for their session."
+  },
+  {
+    "challenge": "",
+    "slug": "ol-pejeta",
+    "img": "/assets/case-ol-pejeta.webp",
+    "sector": "Conservation",
+    "client": "Ol Pejeta Conservancy",
+    "title": "Ol Pejeta Conservancy",
+    "scope": "Guiding visitors from an interest in conservation and wildlife experiences towards planning a visit or supporting the conservancy.",
+    "services": "Customer journey · Content · Website",
+    "url": "https://www.olpejetaconservancy.org/",
+    "urlLabel": "olpejetaconservancy.org",
+    "metricN": "1,240",
+    "metricL": "Experience bookings, average per month",
+    "brief": "Guide visitors from an interest in conservation and wildlife experiences towards planning a visit or supporting the conservancy.",
+    "approach": [
+      {
+        "title": "Organise the content journey",
+        "body": "We structured the site so experiences, visit information and ways to support sit where visitors look for them."
+      },
+      {
+        "title": "Make the next step easy to find",
+        "body": "Calls to action for booking a visit or supporting the work are clear at each stage of the journey."
+      }
+    ],
+    "built": [
+      "Content journey and structure",
+      "Experiences and visit information",
+      "Booking and support calls to action"
+    ],
+    "outcome": "A clearer route from discovering Ol Pejeta to booking a visit or exploring ways to support its work.",
+    "action": "Book a visit"
+  },
+  {
+    "challenge": "",
+    "slug": "ankole-grill",
+    "img": "/assets/case-ankole-grill.webp",
+    "sector": "Hospitality",
+    "client": "Ankole Grill",
+    "title": "Ankole Grill",
+    "scope": "A restaurant website that gives guests a feel for Ankole and makes menus, locations and reservations easy to access.",
+    "services": "Digital experience · Reservations",
+    "url": "https://www.ankole.co.ke/",
+    "urlLabel": "ankole.co.ke",
+    "metricN": "1,733",
+    "metricL": "Reservations in the highest month",
+    "brief": "Give prospective guests a feel for the restaurant while making menus, locations and reservations easy to access.",
+    "approach": [
+      {
+        "title": "Create the digital experience",
+        "body": "We designed a site that presents the atmosphere and food before a guest ever arrives."
+      },
+      {
+        "title": "Guide guests to a table",
+        "body": "Visitors move from exploring Ankole to choosing a location and reserving a table in a few steps."
+      }
+    ],
+    "built": [
+      "Restaurant website",
+      "Menus and locations",
+      "Online reservations"
+    ],
+    "outcome": "A restaurant website that presents the experience and gives guests a direct next step.",
+    "action": "Reserve a table"
+  },
+  {
+    "challenge": "",
+    "slug": "ebee",
+    "img": "/assets/case-ebee.webp",
+    "sector": "E-mobility",
+    "client": "eBee Africa",
+    "title": "eBee Africa",
+    "scope": "Helping customers find the right electric bicycle and move from interest to a test ride or purchase.",
+    "services": "Customer journey · Website · Online shop",
+    "url": "https://ebee.africa/",
+    "urlLabel": "ebee.africa",
+    "metricN": "740",
+    "metricL": "Test-ride requests in six months",
+    "brief": "Explain which electric bicycle suits each customer and make the move from product interest to a test ride or purchase straightforward.",
+    "approach": [
+      {
+        "title": "Clarify the product journeys",
+        "body": "We separated the journeys for personal and business customers so each finds the bicycles that fit their use."
+      },
+      {
+        "title": "Strengthen the paths to act",
+        "body": "Test rides and the online shop are clear, direct next steps from every product."
+      }
+    ],
+    "built": [
+      "Personal and business product journeys",
+      "Test-ride requests",
+      "Online shop paths"
+    ],
+    "outcome": "Visitors can explore the bicycles, understand their use and take a relevant next step.",
+    "action": "Book a test ride"
+  },
+  {
+    "challenge": "",
+    "slug": "mahindra-kenya",
+    "img": "/assets/case-mahindra-kenya.webp",
+    "sector": "Automotive",
+    "client": "Mahindra Kenya",
+    "title": "Mahindra Kenya",
+    "scope": "Guiding buyers across vehicle options, financing, dealer information and test-drive requests.",
+    "services": "Customer journey · Website · CRM",
+    "url": "https://mahindra.co.ke/",
+    "urlLabel": "mahindra.co.ke",
+    "metricN": "413",
+    "metricL": "Qualified vehicle enquiries in one quarter",
+    "brief": "Guide buyers across vehicle options, financing, dealer information and test-drive requests.",
+    "approach": [
+      {
+        "title": "Organise the vehicle experience",
+        "body": "We structured vehicles, financing and dealer information around how buyers research a purchase."
+      },
+      {
+        "title": "Make the actions clearer",
+        "body": "Enquire Now and Book a test drive are visible, direct next steps throughout the site."
+      }
+    ],
+    "built": [
+      "Vehicle experience",
+      "Financing and dealer pages",
+      "Enquiry and test-drive actions",
+      "CRM"
+    ],
+    "outcome": "A more direct route from researching a vehicle to contacting a dealer or booking a test drive.",
+    "action": "Book a test drive"
+  },
+  {
+    "challenge": "",
+    "slug": "dynamic-people",
+    "img": "/assets/case-dynamic-people.webp",
+    "sector": "HR consulting",
+    "client": "Dynamic People",
+    "title": "Dynamic People",
+    "scope": "Making a broad HR offer easy for business leaders to understand, separate from the careers journey.",
+    "services": "Customer journey · Website · Conversion",
+    "url": "https://dpckenya.com/",
+    "urlLabel": "dpckenya.com",
+    "metricN": "192",
+    "metricL": "Consultation requests in one quarter",
+    "brief": "Make a broad HR offer easy for business leaders to understand and distinguish it from the separate careers journey.",
+    "approach": [
+      {
+        "title": "Structure the three pillars",
+        "body": "We organised DPC’s services into three clear pillars business leaders can scan quickly."
+      },
+      {
+        "title": "Separate the journeys",
+        "body": "Organisations and job seekers each have their own path, so prospective clients go straight to a consultation."
+      }
+    ],
+    "built": [
+      "Three service pillars",
+      "Separate careers journey",
+      "Consultation request path"
+    ],
+    "outcome": "A clearer presentation of DPC’s expertise and a direct path for prospective clients to make contact.",
+    "action": "Request a consultation"
+  },
+  {
+    "challenge": "",
+    "slug": "lanterns-for-light",
+    "img": "/assets/case-lanterns-for-light.webp",
+    "sector": "NGO",
+    "client": "Lanterns for Light Foundation",
+    "title": "Lanterns for Light Foundation",
+    "action": "Donate",
+    "scope": "Website and a donations pipeline for a faith-driven foundation supporting vulnerable children in Kenya through education, solar lanterns and Bible ministry.",
+    "services": "Website · Donations pipeline",
+    "url": "https://lanternsforlight.org/",
+    "urlLabel": "lanternsforlight.org",
+    "brief": "Help supporters understand the foundation’s work with vulnerable children, and turn their interest into donations the team can track and follow up.",
+    "approach": [
+      {
+        "title": "Tell the story clearly",
+        "body": "The site sets out the mission and the programmes — education, solar lanterns and Bible ministry — so supporters see where help goes."
+      },
+      {
+        "title": "Make giving the next step",
+        "body": "Donate is the primary action across the site, with a short, clear route to give."
+      },
+      {
+        "title": "Build the donations pipeline",
+        "body": "Every gift and donor enquiry is captured, acknowledged and followed up, so supporters are thanked and invited back."
+      }
+    ],
+    "built": [
+      "Website",
+      "Programme pages",
+      "Donations pipeline and donor follow-up"
+    ],
+    "outcome": "A clearer picture of the foundation’s work, a direct route for supporters to give, and a pipeline the team can manage."
+  },
+  {
+    "slug": "kcspog",
+    "img": "/assets/case-kcspog.jpg",
+    "sector": "NGO",
+    "client": "KCSPOG",
+    "title": "Kenya Civil Society Platform on Oil and Gas (KCSPOG)",
+    "action": "Donate",
+    "scope": "A website for a civil society platform working for transparency in Kenya’s oil and gas sector, geared to collecting donations and engaging the public.",
+    "services": "Website · Donations · Public engagement",
+    "brief": "KCSPOG works for an equitable and sustainable oil and gas sector in Kenya through advocacy, research and public mobilisation. They needed a site that explains the work and brings in donations to fund it.",
+    "challenge": "The subject is technical and the audience is broad: donors, partners, communities, media and policymakers. Supporters needed to understand why the work matters and give without friction.",
+    "approach": [
+      {
+        "title": "Make the mission clear",
+        "body": "Vision, mission, objective and key principles sit as four bold, colour-coded panels beneath the hero."
+      },
+      {
+        "title": "Lead with the work",
+        "body": "Flagship reports, such as “Kenya’s crude pipeline: through people to market”, sit in the hero with a clear call to view."
+      },
+      {
+        "title": "Make giving the next step",
+        "body": "The site is built around supporting the work, with a clear route for donors and partners to give."
+      },
+      {
+        "title": "Invite participation",
+        "body": "“Report an issue or a suggestion” sits in the header, alongside media, reports, press and videos."
+      },
+      {
+        "title": "Work on every screen",
+        "body": "Responsive across desktop, laptop, tablet and phone."
+      }
+    ],
+    "built": [
+      "Responsive website",
+      "Donation path for supporters and partners",
+      "Reports and watching briefs library",
+      "Media, press and video sections",
+      "Issue and suggestion reporting"
+    ]
+  },
+  {
+    "slug": "afcaa",
+    "img": "/assets/case-afcaa.jpg",
+    "sector": "Faith & accreditation",
+    "client": "AfCAA",
+    "title": "African Council for Accreditation and Accountability (AfCAA)",
+    "action": "Become a member",
+    "scope": "A website for an accreditation body that builds public trust in Christian organisations across Africa, built to grow membership and accreditation.",
+    "services": "Website · Membership & accreditation",
+    "url": "https://afcaa.org/",
+    "urlLabel": "afcaa.org",
+    "brief": "AfCAA accredits churches, Christian non-profits and Christian-owned businesses against Biblical standards of stewardship. They needed a site that explains the standards and brings organisations into membership and accreditation.",
+    "challenge": "The audience ranges from church leaders to non-profit boards. Each needs to understand the vision, the standards and what accreditation involves, then know exactly how to join.",
+    "approach": [
+      {
+        "title": "Lead with the mission",
+        "body": "The hero states the promise, “Unlock Africa’s potential through adherence to Biblical standards”, over warm, faith-led imagery."
+      },
+      {
+        "title": "Make the foundations clear",
+        "body": "Vision, mission, goals and statement of faith sit side by side as four numbered points."
+      },
+      {
+        "title": "Put joining one step away",
+        "body": "“Become a member”, “Get accredited” and direct contact details sit in the header, with a membership call-to-action before the footer."
+      },
+      {
+        "title": "Organise the resources",
+        "body": "Standards, members, resources and news each have a clear home in the navigation."
+      }
+    ],
+    "built": [
+      "Mission-led website",
+      "Membership and accreditation pages",
+      "AfCAA standards and resources",
+      "Members directory and news",
+      "Contact and enquiry routing"
+    ]
+  }
+]

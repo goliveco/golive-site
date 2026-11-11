@@ -1,0 +1,83 @@
+{
+  "name": "Golive Interactive",
+  "tagline": "Turn interest into action.",
+  "founded": 2012,
+  "url": "https://golive.co.ke",
+  "email": "info@golive.co.ke",
+  "leadRecipients": {
+    "to": "info@golive.co.ke",
+    "cc": [
+      "patricia.warui@golive.co.ke",
+      "lincoln.kamwaro@golive.co.ke"
+    ]
+  },
+  "phones": [
+    "+254 720 975 909",
+    "+254 722 981 271"
+  ],
+  "whatsapp": "https://wa.me/254720975909",
+  "ga4": "G-9SDJQ1WHFQ",
+  "offices": [
+    {
+      "country": "Kenya",
+      "city": "Nairobi",
+      "lines": [
+        "Nairobi Garage, Waterpark Business Park, Karen",
+        "Indigo, Spring Valley, General Mathenge, Westlands"
+      ]
+    },
+    {
+      "country": "United States",
+      "city": "South Lake Tahoe",
+      "lines": [
+        "Cowork Tahoe, 3079 Harrison Ave.",
+        "South Lake Tahoe, CA 96150"
+      ]
+    },
+    {
+      "country": "United Kingdom",
+      "city": "Lancaster",
+      "lines": [
+        "Lancaster University, Lancaster",
+        "LA1 4YW, United Kingdom"
+      ]
+    },
+    {
+      "country": "India",
+      "city": "Bangalore",
+      "lines": [
+        "Outer Ring Road",
+        "Bangalore, Karnataka, India"
+      ]
+    }
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "name": "English",
+      "short": "EN"
+    },
+    {
+      "code": "es",
+      "name": "Español",
+      "short": "ES"
+    },
+    {
+      "code": "fr",
+      "name": "Français",
+      "short": "FR"
+    },
+    {
+      "code": "de",
+      "name": "Deutsch",
+      "short": "DE"
+    },
+    {
+      "code": "zh",
+      "name": "中文",
+      "short": "中文"
+    }
+  ],
+  "footerBlurb": "Golive Interactive is a digital growth and customer experience agency. We connect your marketing, website, live experiences and follow-up so the people who notice you enquire, book, apply, register or donate.",
+  "copyright": "© 2026 Golive Interactive. All rights reserved."
+}

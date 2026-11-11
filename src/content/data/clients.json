@@ -1,0 +1,113 @@
+{
+  "logos": [
+    {
+      "key": "aar-hospital",
+      "name": "AAR Hospital",
+      "file": "/assets/client-aar-hospital.png",
+      "width": 218,
+      "height": 70
+    },
+    {
+      "key": "helen-keller",
+      "name": "Helen Keller Intl",
+      "file": "/assets/client-helen-keller.png",
+      "width": 181,
+      "height": 91
+    },
+    {
+      "key": "aar-healthcare",
+      "name": "AAR Healthcare",
+      "file": "/assets/client-aar-healthcare.png",
+      "width": 208,
+      "height": 55
+    },
+    {
+      "key": "aspira",
+      "name": "Aspira",
+      "file": "/assets/client-aspira.png",
+      "width": 184,
+      "height": 54
+    },
+    {
+      "key": "ankole",
+      "name": "Ankole Grill",
+      "file": "/assets/client-ankole.png",
+      "width": 71,
+      "height": 110
+    },
+    {
+      "key": "afex-hub",
+      "name": "The AFEX Hub",
+      "file": "/assets/client-afex-hub.png",
+      "width": 159,
+      "height": 85
+    },
+    {
+      "key": "lions",
+      "name": "Lions SightFirst Eye Hospital",
+      "file": "/assets/client-lions.png",
+      "width": 156,
+      "height": 103
+    },
+    {
+      "key": "ol-pejeta",
+      "name": "Ol Pejeta Conservancy",
+      "file": "/assets/client-ol-pejeta.png",
+      "width": 112,
+      "height": 111
+    },
+    {
+      "key": "mahindra",
+      "name": "Mahindra",
+      "file": "/assets/client-mahindra.png",
+      "width": 173,
+      "height": 76
+    },
+    {
+      "key": "ebee",
+      "name": "eBee",
+      "file": "/assets/client-ebee.png",
+      "width": 174,
+      "height": 54
+    },
+    {
+      "key": "intra-africa",
+      "name": "Intra Africa Assurance",
+      "file": "/assets/client-intra-africa.png",
+      "width": 181,
+      "height": 93
+    }
+  ],
+  "goliveFamily": [
+    {
+      "key": "wink",
+      "name": "Wink",
+      "file": "/assets/family-wink.png",
+      "url": null
+    },
+    {
+      "key": "combo",
+      "name": "Combo",
+      "file": "/assets/family-combo.png",
+      "url": null
+    },
+    {
+      "key": "oppenhaus",
+      "name": "Oppenhaus",
+      "file": "/assets/family-oppenhaus.png",
+      "url": "https://oppenhaus.com/"
+    },
+    {
+      "key": "pronto",
+      "name": "Pronto",
+      "file": "/assets/family-pronto.png",
+      "url": null
+    },
+    {
+      "key": "briefcase",
+      "name": "Briefcase",
+      "file": "/assets/family-briefcase.png",
+      "url": null
+    }
+  ]
+}

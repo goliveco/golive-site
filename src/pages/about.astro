@@ -1,0 +1,71 @@
+---
+import { getSite, getProcess, getAbout } from '../content';
+import Base from '../layouts/Base.astro';
+import Logos from '../components/Logos.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { asset } from '../lib';
+const site = await getSite();
+const process = await getProcess();
+const about = await getAbout();
+const years = new Date().getFullYear() - site.founded;
+const directors = [
+  { name: 'Lincoln Kamwaro Wangai', role: 'Director, Creative & Technology' },
+  { name: 'Patricia Wanjira Warui', role: 'Director, Marketing, PR & Strategy' },
+];
+---
+<Base title="About | Golive Interactive" description={`A digital growth and customer experience agency, building the path from first click to completed action since ${site.founded}.`}>
+  <section class="section bg-white">
+    <div class="wrap grid items-center gap-12 md:grid-cols-2">
+      <div>
+        <p class="eyebrow">About Golive</p>
+        <h1 class="h2 text-[clamp(40px,5vw,64px)]">Online platforms that take institutions from first click to completed action.</h1>
+        <p class="lead">{site.footerBlurb} We have been doing it for {years} years, from Nairobi.</p>
+        <ul class="mt-8 flex flex-col gap-4">
+          {directors.map((d) => <li><strong class="block">{d.name}</strong><span class="text-sm text-muted">{d.role}</span></li>)}
+        </ul>
+      </div>
+      <img src={asset('about-people.webp')} alt="The Golive team" class="aspect-[4/3] w-full rounded-[28px] bg-mist object-cover" />
+    </div>
+  </section>
+  <section class="section bg-fog">
+    <div class="wrap">
+      <p class="eyebrow">How we think</p>
+      <h2 class="h2">Three things we hold to.</h2>
+      <div class="mt-10 grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-4">
+        {about.values.map((v) => <article class="card p-7"><h3 class="mb-2 text-xl font-semibold">{v.title}</h3><p class="leading-relaxed text-muted">{v.body}</p></article>)}
+      </div>
+    </div>
+  </section>
+  <section class="section bg-white">
+    <div class="wrap">
+      <p class="eyebrow">Before any project</p>
+      <h2 class="h2">Six questions we answer first.</h2>
+      <div class="mt-10 grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-4">
+        {process.sixQuestions.map((q) => (
+          <article class="rounded-[22px] bg-fog p-6"><p class="text-sm font-semibold text-violet">{q.w}</p><h3 class="mt-1 mb-2 text-lg font-semibold">{q.q}</h3><p class="text-[15px] text-muted">{q.body}</p></article>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="section bg-fog">
+    <div class="wrap">
+      <p class="eyebrow">Process</p>
+      <h2 class="h2">Four stages, one connected path.</h2>
+      <ol class="mt-10 grid grid-cols-[repeat(auto-fit,minmax(min(100%,260px),1fr))] gap-4">
+        {process.stages.map((s) => (
+          <li class="card flex flex-col gap-3 p-6"><span class="badge">{s.num}</span><h3 class="text-lg font-semibold">{s.title}</h3><p class="text-[15px] text-muted">{s.detail}</p><p class="mt-auto text-sm"><strong>You get</strong> {s.output}</p></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+  <section class="bg-white py-12"><div class="wrap"><Logos /></div></section>
+  <section class="section bg-white pt-0">
+    <div class="wrap">
+      <p class="eyebrow">Where we are</p>
+      <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,240px),1fr))] gap-4">
+        {site.offices.map((o) => <div class="rounded-[22px] bg-fog p-6"><p class="font-semibold">{o.city}, {o.country}</p>{o.lines.map((l) => <p class="text-sm text-muted">{l}</p>)}</div>)}
+      </div>
+    </div>
+  </section>
+  <CtaBand />
+</Base>

@@ -1,0 +1,28 @@
+---
+import { getSite, getHome, getServices } from '../content';
+import Base from '../layouts/Base.astro';
+import { WA } from '../lib';
+import ContactForm from '../components/react/ContactForm';
+const site = await getSite();
+const home = await getHome();
+const services = await getServices();
+---
+<Base title="Book a call | Golive Interactive" description="Thirty minutes with Golive: we map your path from first notice to action and tell you what we would fix first.">
+  <section class="section bg-white">
+    <div class="wrap grid items-start gap-12 md:grid-cols-2">
+      <div>
+        <p class="eyebrow">Book a call</p>
+        <h1 class="h2 text-[clamp(40px,5vw,60px)]">Tell us what is happening.</h1>
+        <p class="lead mb-8">It goes straight to our directors. We reply within one working day.</p>
+        <ol class="flex flex-col gap-3">
+          {home.callPoints.map((p) => <li class="grid grid-cols-[44px_1fr] items-center gap-4"><span class="badge">{p.n}</span><span>{p.t}</span></li>)}
+        </ol>
+        <div class="mt-10 flex flex-wrap gap-3">
+          <a href={WA} class="btn-dark" rel="noopener">WhatsApp us →</a>
+          <a href={`mailto:${site.email}`} class="btn border border-line text-ink hover:border-violet">{site.email}</a>
+        </div>
+      </div>
+      <ContactForm client:load email={site.email} cc={site.leadRecipients.cc} topics={services.map((s) => s.title)} />
+    </div>
+  </section>
+</Base>

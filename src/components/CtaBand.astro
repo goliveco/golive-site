@@ -1,0 +1,20 @@
+---
+import { WA } from '../lib';
+interface Props { title?: string; body?: string }
+const { title = 'Ready to make interest easier to act on?', body = 'Tell us what is happening with your enquiries, bookings, applications or donations, and we will tell you what we would fix first.' } = Astro.props;
+---
+<section class="py-[clamp(56px,7vw,96px)]">
+  <div class="wrap">
+    <div class="relative overflow-hidden rounded-[28px] bg-ink px-[clamp(28px,4.4vw,56px)] py-[clamp(36px,5vw,64px)] text-center text-white">
+      <div aria-hidden="true" class="absolute -top-1/2 -left-[15%] aspect-square w-3/5 rounded-full bg-[radial-gradient(closest-side,rgba(124,58,237,.45),transparent)]"></div>
+      <div class="relative flex flex-col items-center gap-5">
+        <h2 class="h2 m-0 max-w-[20ch] text-white">{title}</h2>
+        <p class="max-w-[34em] text-white/75">{body}</p>
+        <div class="flex flex-wrap justify-center gap-3">
+          <a href="/contact" class="btn-light">Book a call →</a>
+          <a href={WA} class="btn-line" rel="noopener">Ask on WhatsApp →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

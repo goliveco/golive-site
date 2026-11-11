@@ -1,0 +1,55 @@
+---
+import { getCases, type Case } from '../../content';
+import Base from '../../layouts/Base.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { asset } from '../../lib';
+export async function getStaticPaths() {
+  const cases = await getCases();
+  return cases.map((c) => ({ params: { slug: c.slug }, props: { c } }));
+}
+const { c } = Astro.props as { c: Case };
+---
+<Base title={`${c.client} | Work | Golive Interactive`} description={c.scope}>
+  <section class="bg-ink pt-20 pb-14 text-white">
+    <div class="wrap">
+      <a href="/work" class="text-sm text-lilac hover:text-white">← All work</a>
+      <p class="mt-8 text-sm font-semibold text-lilac">{c.sector} · {c.services}</p>
+      <h1 class="mt-2 max-w-[20ch] text-[clamp(38px,5vw,64px)] leading-[1.05] font-medium tracking-[-0.04em]">{c.title}</h1>
+      <p class="mt-5 max-w-[38em] text-[17px] leading-relaxed text-white/80">{c.scope}</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <span class="rounded-full bg-lilac px-4 py-2 text-sm font-semibold text-ink">Action: {c.action}</span>
+        {c.url && <a href={c.url} class="btn-line min-h-10 text-sm" rel="noopener">Visit {c.urlLabel} ↗</a>}
+      </div>
+    </div>
+  </section>
+  <div class="wrap -mb-8 pt-10"><img src={asset(c.img)} alt={`${c.client} website`} class="aspect-[16/8] w-full rounded-[28px] bg-mist object-cover" /></div>
+  <section class="section bg-white pt-24">
+    <div class="wrap grid gap-12 md:grid-cols-[1fr_1.4fr]">
+      <div class="flex flex-col gap-6">
+        {c.metricN && (
+          <div class="rounded-[22px] bg-ink p-7 text-white">
+            <p class="text-[clamp(40px,5vw,56px)] leading-none font-medium text-lilac">{c.metricN}</p>
+            <p class="mt-2 text-white/75">{c.metricL}</p>
+          </div>
+        )}
+        <div><p class="eyebrow">The brief</p><p class="text-lg leading-relaxed">{c.brief}</p></div>
+        {c.challenge && <div><p class="eyebrow">The challenge</p><p class="leading-relaxed text-muted">{c.challenge}</p></div>}
+      </div>
+      <div>
+        <p class="eyebrow">What we did</p>
+        <ol class="flex flex-col gap-3">
+          {c.approach.map((a, i) => (
+            <li class="grid grid-cols-[44px_1fr] gap-4 rounded-2xl border border-line p-5">
+              <span class="badge">{String(i + 1).padStart(2, '0')}</span>
+              <div><h2 class="mb-1 text-[17px] font-semibold">{a.title}</h2><p class="text-[15px] text-muted">{a.body}</p></div>
+            </li>
+          ))}
+        </ol>
+        <p class="mt-8 mb-3 font-semibold">What we built</p>
+        <ul class="flex flex-wrap gap-2">{c.built.map((b) => <li class="rounded-full bg-fog px-3 py-1.5 text-sm">{b}</li>)}</ul>
+        {c.outcome && <p class="mt-8 rounded-2xl bg-mist p-5 leading-relaxed"><strong>Outcome:</strong> {c.outcome}</p>}
+      </div>
+    </div>
+  </section>
+  <CtaBand />
+</Base>

@@ -1,0 +1,106 @@
+{
+  "sixQuestions": [
+    {
+      "w": "Who",
+      "q": "Who are we trying to reach?",
+      "body": "The people most likely to act, and what they need to hear to do it."
+    },
+    {
+      "w": "What",
+      "q": "What are we offering?",
+      "body": "The product, programme or cause, put in the words your audience uses."
+    },
+    {
+      "w": "Why",
+      "q": "Why should they choose you?",
+      "body": "What changes for them, and why you over the alternatives."
+    },
+    {
+      "w": "Where",
+      "q": "Where do they decide?",
+      "body": "The channels, places and moments where they make up their minds."
+    },
+    {
+      "w": "When",
+      "q": "When does it need to happen?",
+      "body": "Launch dates, intakes and seasons, and what has to be ready before each."
+    },
+    {
+      "w": "How",
+      "q": "How will they take action?",
+      "body": "The page, booking, form or conversation, and the follow-up after it."
+    }
+  ],
+  "stages": [
+    {
+      "num": "01",
+      "title": "Map the path",
+      "body": "Trace what a person does from first notice to the action you need.",
+      "detail": "We audit your campaigns, site, events and follow-up as one journey, using your analytics, your team's experience and real attempts to enquire, book or apply.",
+      "output": "a path map showing every step, hand-off and drop-off, ranked by what is costing you most."
+    },
+    {
+      "num": "02",
+      "title": "Fix the leaks",
+      "body": "Repair the hand-offs before spending more on reach.",
+      "detail": "The quickest wins are usually unglamorous: a page that doesn't say what to do next, a form that routes to nobody, an event with no capture. We fix those first.",
+      "output": "a prioritised fix list, delivered in sprints, with the measurement in place to see the difference."
+    },
+    {
+      "num": "03",
+      "title": "Launch connected",
+      "body": "Build and promote with the whole path designed together.",
+      "detail": "Campaign, landing experience, live moment and follow-up are briefed, designed and built as one piece of work by one team.",
+      "output": "a launch where every channel points at the same next step, and the team behind it is ready to respond."
+    },
+    {
+      "num": "04",
+      "title": "Measure and follow up",
+      "body": "Report on actions taken, not impressions served.",
+      "detail": "We report against the number that matters to you — enquiries answered, bookings kept, applications completed, donations received — and keep tuning the path.",
+      "output": "a monthly path report and the next round of improvements."
+    }
+  ],
+  "wheelStages": [
+    {
+      "num": "01",
+      "title": "Marketing",
+      "body": "Campaigns, social, search and partnerships that create interest — briefed together with the page they send people to.",
+      "mockLabel": "Sponsored · Instagram",
+      "mockTitle": "Open Day, Saturday 9am",
+      "mockLine": "Meet faculty, tour the campus and start your application on the day.",
+      "mockCta": "Reserve a spot",
+      "bg": "radial-gradient(120% 90% at 20% 0%,#e3d5fa 0%,#cdb8f6 45%,#a78bfa 100%)"
+    },
+    {
+      "num": "02",
+      "title": "Website",
+      "body": "The place interest arrives. Fast, clear, and built around one obvious next step — with every form wired to a person.",
+      "mockLabel": "youruniversity.ac.ke/open-day",
+      "mockTitle": "Reserve your Open Day spot",
+      "mockLine": "Name · Phone · Programme of interest",
+      "mockCta": "Reserve",
+      "bg": "radial-gradient(120% 90% at 80% 0%,#ede4fd 0%,#c4b5fd 50%,#8b5cf6 100%)"
+    },
+    {
+      "num": "03",
+      "title": "Live experiences",
+      "body": "Launches, events and activations where people meet you in person — with registration and capture designed in.",
+      "mockLabel": "Check-in · Main hall",
+      "mockTitle": "Welcome, Achieng",
+      "mockLine": "Your programme advisor is at Table 4.",
+      "mockCta": "Start application",
+      "bg": "radial-gradient(120% 90% at 30% 100%,#c4b5fd 0%,#7c3aed 55%,#14075a 100%)"
+    },
+    {
+      "num": "04",
+      "title": "Follow-up",
+      "body": "The timely, human response that turns intent into action — and the CRM that shows you where everyone is.",
+      "mockLabel": "WhatsApp · next morning",
+      "mockTitle": "Thanks for coming yesterday",
+      "mockLine": "Your application is saved. Finish it in about five minutes?",
+      "mockCta": "Continue",
+      "bg": "radial-gradient(120% 90% at 70% 100%,#8b5cf6 0%,#3b1aa8 50%,#04021a 100%)"
+    }
+  ]
+}

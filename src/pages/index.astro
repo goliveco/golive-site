@@ -1,0 +1,135 @@
+---
+import { getHome, getProcess, getServices, getCases } from '../content';
+import Base from '../layouts/Base.astro';
+import Logos from '../components/Logos.astro';
+import CaseCard from '../components/CaseCard.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Faq from '../components/Faq.astro';
+import LeadLeakCalculator from '../components/react/LeadLeakCalculator';
+import { asset, WA } from '../lib';
+const home = await getHome();
+const process = await getProcess();
+const services = await getServices();
+const cases = await getCases();
+const featured = cases.filter((c) => c.metricN).slice(0, 6);
+---
+<Base title="Golive Interactive | Turn interest into action" description="We connect your marketing, website, live experiences and follow-up so the people who notice you enquire, book, apply, register or donate.">
+  <section class="relative overflow-hidden bg-[radial-gradient(80%_70%_at_50%_0%,#2a1290_0%,#14075a_38%,#04021a_80%)] pt-[clamp(56px,7vw,96px)] pb-[clamp(72px,9vw,120px)] text-white">
+    <div class="wrap rise flex flex-col items-center text-center">
+      <span class="mb-6 rounded-full border border-lilac/40 bg-white/5 px-3.5 py-1.5 text-[13px]">{home.hero.eyebrow}</span>
+      <h1 class="mb-5 max-w-[15ch] text-[clamp(44px,6.4vw,84px)] leading-[1.02] font-medium tracking-[-0.04em]">{home.hero.h1}</h1>
+      <p class="mb-8 max-w-[36em] text-[17px] leading-relaxed text-white/80">{home.hero.lead}</p>
+      <div class="flex flex-wrap justify-center gap-3">
+        <a href="/contact" class="btn-light">Book a call →</a>
+        <a href="/work" class="btn-line">See selected work →</a>
+      </div>
+      <ul class="mt-8 flex flex-wrap justify-center gap-2 text-sm" aria-label="Actions we design for">
+        {home.actions.map((a) => <li class="rounded-full bg-white/10 px-3 py-1 text-white/85">{a}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="bg-white py-12"><div class="wrap"><Logos /></div></section>
+
+  <section class="section bg-fog">
+    <div class="wrap">
+      <p class="eyebrow">One path, four stages</p>
+      <h2 class="h2 max-w-[18ch]">We own the path between noticing you and acting.</h2>
+      <div class="mt-12 grid grid-cols-[repeat(auto-fit,minmax(min(100%,250px),1fr))] gap-4">
+        {process.wheelStages.map((s) => (
+          <article class="card flex flex-col gap-3 p-6">
+            <span class="badge">{s.num}</span>
+            <h3 class="mt-1 text-lg font-semibold">{s.title}</h3>
+            <p class="text-[15px] leading-relaxed text-muted">{s.body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-white">
+    <div class="wrap">
+      <p class="eyebrow">Where we usually start</p>
+      <h2 class="h2">Sound familiar?</h2>
+      <div class="mt-10 grid grid-cols-[repeat(auto-fit,minmax(min(100%,340px),1fr))] gap-4">
+        {home.triggers.map((t) => (
+          <article class="flex flex-col gap-2 rounded-[22px] bg-fog p-6">
+            <h3 class="text-lg font-semibold">{t.title}</h3>
+            <p class="text-[15px] leading-relaxed text-muted">{t.body}</p>
+            <p class="mt-2 text-[15px]"><strong class="text-violet">{t.start}</strong> {t.how}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-ink text-white">
+    <div class="wrap">
+      <p class="eyebrow text-lilac">What we do</p>
+      <h2 class="h2 text-white">Five disciplines, one team.</h2>
+      <div class="mt-10 grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-4">
+        {services.map((s) => (
+          <a href={`/services/${s.slug}`} class="group flex flex-col gap-3 rounded-[22px] bg-white/[.06] p-6 text-white transition hover:bg-white/[.1] hover:text-white">
+            <span class="text-sm font-semibold text-lilac">{s.num}</span>
+            <h3 class="text-xl font-semibold">{s.title}</h3>
+            <p class="flex-1 text-[15px] leading-relaxed text-white/75">{s.summary}</p>
+            <span class="text-sm font-semibold text-lilac">Learn more <span aria-hidden="true" class="inline-block transition group-hover:translate-x-1">→</span></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-white">
+    <div class="wrap">
+      <div class="mb-10 flex flex-wrap items-end justify-between gap-4">
+        <div><p class="eyebrow">Selected work</p><h2 class="h2 m-0">From interest to action.</h2></div>
+        <a href="/work" class="btn-dark">All work →</a>
+      </div>
+      <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,340px),1fr))] gap-5">
+        {featured.map((c) => <CaseCard c={c} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-fog">
+    <div class="wrap grid items-start gap-12 md:grid-cols-2">
+      <div>
+        <p class="eyebrow">What changes</p>
+        <h2 class="h2">More of the people who notice you, acting.</h2>
+        <div class="mt-8 flex flex-col gap-6">
+          {home.benefits.map((b) => (
+            <div class="grid grid-cols-[44px_1fr] gap-4">
+              <span class="badge">{b.num}</span>
+              <div><h3 class="mb-1 text-[17px] font-semibold">{b.title}</h3><p class="text-[15px] leading-relaxed text-muted">{b.body}</p></div>
+            </div>
+          ))}
+        </div>
+      </div>
+      <img src={asset('about-people.webp')} alt="The Golive team at work" loading="lazy" class="aspect-[4/5] w-full rounded-[28px] bg-mist object-cover" />
+    </div>
+  </section>
+
+  <section class="section bg-mist" aria-labelledby="calc-title">
+    <div class="wrap">
+      <p class="eyebrow">Try it</p>
+      <h2 id="calc-title" class="h2 max-w-[20ch]">What are slow replies costing you?</h2>
+      <p class="lead mb-10">Move the sliders to match your month. Most organisations are surprised by the answer.</p>
+      <LeadLeakCalculator client:visible />
+    </div>
+  </section>
+
+  <section class="section bg-white">
+    <div class="wrap grid gap-12 md:grid-cols-[1fr_1.4fr]">
+      <div>
+        <p class="eyebrow">Here to help</p>
+        <h2 class="h2">Common questions</h2>
+        <p class="lead mb-6">Fair questions, straight answers.</p>
+        <a href={WA} class="btn-light" rel="noopener">Ask on WhatsApp →</a>
+      </div>
+      <Faq items={home.faq} />
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>

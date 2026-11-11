@@ -1,0 +1,19 @@
+---
+import { getCases } from '../../content';
+import Base from '../../layouts/Base.astro';
+import WorkGrid from '../../components/react/WorkGrid';
+import { asset } from '../../lib';
+import CtaBand from '../../components/CtaBand.astro';
+const cases = await getCases();
+---
+<Base title="Work | Golive Interactive" description="Websites, booking journeys and donation pipelines we have built for hospitals, schools, NGOs, conservancies and brands.">
+  <section class="section bg-white">
+    <div class="wrap">
+      <p class="eyebrow">Selected work</p>
+      <h1 class="h2 max-w-[18ch] text-[clamp(40px,5vw,64px)]">Every project is scoped to one action.</h1>
+      <p class="lead mb-12">Enquire, book, apply, register or donate. Here is how that played out for the organisations we work with.</p>
+      <WorkGrid client:load items={cases.map((c) => ({ slug: c.slug, img: asset(c.img), sector: c.sector, client: c.client, scope: c.scope, metricN: c.metricN, metricL: c.metricL }))} />
+    </div>
+  </section>
+  <CtaBand />
+</Base>

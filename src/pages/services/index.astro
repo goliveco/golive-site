@@ -1,0 +1,26 @@
+---
+import { getServices } from '../../content';
+import Base from '../../layouts/Base.astro';
+import CtaBand from '../../components/CtaBand.astro';
+const services = await getServices();
+---
+<Base title="Services | Golive Interactive" description="Strategy, websites, campaigns, live experiences and follow-up, planned as one path to the action you need.">
+  <section class="section bg-white">
+    <div class="wrap">
+      <p class="eyebrow">Services</p>
+      <h1 class="h2 max-w-[18ch] text-[clamp(40px,5vw,64px)]">Take one discipline, or the whole path.</h1>
+      <p class="lead">Every engagement is scoped against the action you need people to take, not a list of deliverables.</p>
+      <div class="mt-12 flex flex-col gap-4">
+        {services.map((s) => (
+          <a href={`/services/${s.slug}`} class="group grid gap-4 rounded-[22px] bg-fog p-7 text-ink transition hover:bg-mist hover:text-ink md:grid-cols-[80px_1fr_1.3fr_auto] md:items-center">
+            <span class="badge">{s.num}</span>
+            <h2 class="text-2xl font-semibold tracking-tight">{s.title}</h2>
+            <p class="text-[15px] leading-relaxed text-muted">{s.summary}</p>
+            <span aria-hidden="true" class="text-xl text-violet transition group-hover:translate-x-1">→</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+  <CtaBand />
+</Base>

@@ -1,0 +1,42 @@
+{
+  "values": [
+    {
+      "title": "The action is the brief",
+      "body": "We scope every project against what people must do at the end of it, and we report against that number."
+    },
+    {
+      "title": "Hand-offs are design work",
+      "body": "The moment between a campaign and a page, or an event and an email, gets as much attention as the pieces either side."
+    },
+    {
+      "title": "Fast and plain",
+      "body": "Fast websites, plain language, clear next steps. Cleverness that slows someone down is not clever."
+    }
+  ],
+  "team_hidden_until_ready": [
+    {
+      "slot": "team-1",
+      "name": "Name",
+      "role": "Founder & strategy lead",
+      "placeholder": "Drop a portrait"
+    },
+    {
+      "slot": "team-2",
+      "name": "Name",
+      "role": "Design director",
+      "placeholder": "Drop a portrait"
+    },
+    {
+      "slot": "team-3",
+      "name": "Name",
+      "role": "Head of development",
+      "placeholder": "Drop a portrait"
+    },
+    {
+      "slot": "team-4",
+      "name": "Name",
+      "role": "Experience & events producer",
+      "placeholder": "Drop a portrait"
+    }
+  ]
+}

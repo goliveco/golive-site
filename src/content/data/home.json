@@ -1,0 +1,157 @@
+{
+  "hero": {
+    "eyebrow": "From first click to the next step",
+    "h1": "Turn interest into action.",
+    "lead": "We connect your marketing, website, live experiences and follow-up into one path — so the people who notice you enquire, book, apply, register or donate.",
+    "ctas": [
+      {
+        "label": "Book a call",
+        "href": "/contact"
+      },
+      {
+        "label": "See selected work",
+        "href": "/work"
+      }
+    ]
+  },
+  "path": [
+    {
+      "num": "Stage 01",
+      "title": "Marketing",
+      "body": "Campaigns, social, search and partnerships that create interest.",
+      "dot": "#c4b5fd"
+    },
+    {
+      "num": "Stage 02",
+      "title": "Website",
+      "body": "The place interest arrives — and either finds a next step or leaves.",
+      "dot": "#8b5cf6"
+    },
+    {
+      "num": "Stage 03",
+      "title": "Live experiences",
+      "body": "Launches, events and activations where people meet you in person.",
+      "dot": "#6d2ae8"
+    },
+    {
+      "num": "Stage 04",
+      "title": "Follow-up",
+      "body": "The response, reminder and conversation that turn intent into action.",
+      "dot": "#14075a"
+    }
+  ],
+  "triggers": [
+    {
+      "title": "You’re opening something new",
+      "body": "A programme, branch, campus, service or product that needs people to notice it and act.",
+      "start": "Plan the opening around one action.",
+      "how": "We pick the action that matters, build the page and booking behind it, then brief the campaign and launch moment to send people there."
+    },
+    {
+      "title": "You’re reaching a new audience",
+      "body": "New students, donors, patients or customers who don’t know you yet.",
+      "start": "Learn the audience before we spend.",
+      "how": "We find out who they are, where they decide and what matters to them, then test the message on a focused page before scaling the campaign."
+    },
+    {
+      "title": "An intake, appeal or event is coming",
+      "body": "A fixed date, and a number of applications, donations or registrations to hit.",
+      "start": "Work back from the date.",
+      "how": "We map what must be live and when: pages, forms, reminders and follow-up, so nothing is left to the final week."
+    },
+    {
+      "title": "Enquiries come in, but few book",
+      "body": "People get in touch, then go quiet before the call, visit or application.",
+      "start": "Fix the first hour after an enquiry.",
+      "how": "We give every enquiry an owner, an instant reply and timely reminders on WhatsApp or email, tracked in a CRM."
+    },
+    {
+      "title": "Your website explains, but doesn’t convert",
+      "body": "Visitors read about you, then leave without a clear next step.",
+      "start": "Give every page one clear next step.",
+      "how": "We rebuild key pages around the action you need, with fast load times, plain language and forms wired to a person."
+    },
+    {
+      "title": "Marketing, events and sales work apart",
+      "body": "Each team does good work, but nobody owns the path between them.",
+      "start": "Map the path as one journey.",
+      "how": "We trace what a person does from first notice to action, find the hand-offs that leak, and fix them first."
+    }
+  ],
+  "benefits": [
+    {
+      "num": "01",
+      "title": "Fewer enquiries go cold",
+      "body": "Every form, booking and sign-up is routed to a person with a response routine, so interest gets an answer while it is still warm."
+    },
+    {
+      "num": "02",
+      "title": "Budget stops leaking into dead ends",
+      "body": "Campaigns only go live once the page, event and follow-up behind them are ready to convert the people they send."
+    },
+    {
+      "num": "03",
+      "title": "One team accountable for the result",
+      "body": "Strategy, design, build, events and follow-up sit with one team — no hand-offs between agencies to fall through."
+    },
+    {
+      "num": "04",
+      "title": "You can see where everyone is",
+      "body": "Reporting tracks the action you care about, so leadership sees enquiries, bookings, applications and donations — not just reach."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Who do you work with?",
+      "a": "Corporates, NGOs and institutions across East Africa — organisations that need people to enquire, book, apply, register or donate."
+    },
+    {
+      "q": "What happens on the call?",
+      "a": "We map your current path from first notice to action, point out the most likely leaks, and tell you what we would fix first and roughly what that involves."
+    },
+    {
+      "q": "Do we have to hire you for everything?",
+      "a": "No. Take one discipline or the full set. Every engagement is scoped against the action you need people to take, not a list of deliverables."
+    },
+    {
+      "q": "Where do you start?",
+      "a": "With the path, not the campaign. We fix the hand-offs that lose people before spending more on reach."
+    },
+    {
+      "q": "How do you measure success?",
+      "a": "Against the action that matters to you — enquiries answered, bookings kept, applications completed, donations received."
+    }
+  ],
+  "callPoints": [
+    {
+      "n": "01",
+      "t": "We map your path from first notice to action."
+    },
+    {
+      "n": "02",
+      "t": "We point out where people most likely drop out."
+    },
+    {
+      "n": "03",
+      "t": "We tell you what we would fix first."
+    },
+    {
+      "n": "04",
+      "t": "We share results from similar projects."
+    }
+  ],
+  "actions": [
+    "Enquire",
+    "Book",
+    "Apply",
+    "Register",
+    "Donate"
+  ],
+  "heroLogos": [
+    "aar-healthcare",
+    "helen-keller",
+    "ol-pejeta",
+    "mahindra",
+    "aspira"
+  ]
+}

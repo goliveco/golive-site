@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #04021a;
+  --color-night: #14075a;
+  --color-deep: #2a1290;
+  --color-violet: #6d2ae8;
+  --color-lilac: #c4b5fd;
+  --color-mist: #efe9fd;
+  --color-paper: #f7f6fb;
+  --color-fog: #f1f0f5;
+  --color-line: #e6e3f0;
+  --color-muted: #5a5577;
+  --font-sans: "General Sans", system-ui, sans-serif;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-paper text-ink font-sans antialiased; text-rendering: optimizeLegibility; }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  a { @apply text-violet hover:text-night; }
+  :focus-visible { outline: 2px solid var(--color-violet); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+}
+
+@utility wrap { @apply mx-auto w-full max-w-[1200px] px-[clamp(20px,5vw,48px)]; }
+@utility section { @apply py-[clamp(72px,9vw,120px)]; }
+@utility eyebrow { @apply mb-4 text-sm font-semibold text-violet underline decoration-[1.5px] underline-offset-[5px]; }
+@utility h2 { @apply mb-4 text-[clamp(32px,4.2vw,52px)] leading-[1.06] font-medium tracking-[-0.035em]; }
+@utility lead { @apply max-w-[36em] text-[17px] leading-relaxed text-muted; }
+@utility btn { @apply inline-flex min-h-12 items-center gap-2 rounded-full px-6 text-[15px] font-semibold whitespace-nowrap transition hover:-translate-y-0.5; }
+@utility btn-light { @apply btn bg-lilac text-ink hover:bg-white hover:text-ink; }
+@utility btn-dark { @apply btn bg-violet text-white hover:bg-night hover:text-white; }
+@utility btn-line { @apply btn border border-lilac/50 text-white hover:border-white hover:text-white; }
+@utility card { @apply rounded-[22px] bg-white; }
+@utility badge { @apply grid size-11 flex-none place-items-center rounded-full bg-lilac text-sm font-semibold text-night shadow-[inset_0_0_0_5px_var(--color-mist)]; }
+@utility rise { animation: rise .7s cubic-bezier(.2,.7,.2,1) both; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }

@@ -1,0 +1,81 @@
+---
+import { getSite, contentSource } from '../content';
+import '../styles/global.css';
+import { asset, WA } from '../lib';
+const site = await getSite();
+interface Props { title: string; description: string; }
+const { title, description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const nav = [
+  { href: '/services', label: 'Services' },
+  { href: '/work', label: 'Work' },
+  { href: '/about', label: 'About' },
+];
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:image" content={new URL(asset('share.png'), Astro.site)} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="content-source" content={contentSource} />
+  <link rel="icon" href={asset('logo-icon-color-sm.png')} />
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" />
+</head>
+<body>
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded focus:bg-white focus:px-4 focus:py-2">Skip to content</a>
+  <header class="sticky top-0 z-40 bg-ink/95 text-white backdrop-blur-md">
+    <div class="wrap flex items-center justify-between gap-4 py-3">
+      <a href="/" aria-label="Golive Interactive home" class="flex items-center gap-2.5 text-white hover:text-white">
+        <img src={asset('logo-icon-dark.png')} alt="" width="34" height="34" class="size-[34px] object-contain" />
+        <span class="text-[17px] font-semibold tracking-tight">Golive Interactive</span>
+      </a>
+      <nav aria-label="Main" class="flex items-center gap-[clamp(12px,2.4vw,28px)]">
+        <ul class="hidden gap-6 text-[15px] font-medium md:flex">
+          {nav.map((n) => (
+            <li><a href={n.href} aria-current={path === n.href ? 'page' : undefined} class:list={['hover:text-white', path === n.href ? 'text-white' : 'text-white/80']}>{n.label}</a></li>
+          ))}
+        </ul>
+        <a href="/contact" class="btn-light min-h-[42px] px-[18px]">Book a call</a>
+      </nav>
+    </div>
+    <ul class="wrap flex gap-6 border-t border-white/10 py-2.5 text-sm font-medium md:hidden" aria-label="Main (mobile)">
+      {nav.map((n) => <li><a href={n.href} class="text-white/85 hover:text-white">{n.label}</a></li>)}
+    </ul>
+  </header>
+
+  <main id="main"><slot /></main>
+
+  <footer class="bg-ink pt-16 pb-10 text-white/75">
+    <div class="wrap grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
+      <div>
+        <p class="mb-3 text-lg font-semibold text-white">Golive Interactive</p>
+        <p class="max-w-[34em] text-sm leading-relaxed">{site.footerBlurb}</p>
+      </div>
+      <div class="text-sm">
+        <p class="mb-3 font-semibold text-white">Explore</p>
+        <ul class="space-y-2">
+          {[...nav, { href: '/contact', label: 'Contact' }].map((n) => <li><a href={n.href} class="text-white/75 hover:text-white">{n.label}</a></li>)}
+        </ul>
+      </div>
+      <div class="text-sm">
+        <p class="mb-3 font-semibold text-white">Talk to us</p>
+        <ul class="space-y-2">
+          <li><a href={`mailto:${site.email}`} class="text-white/75 hover:text-white">{site.email}</a></li>
+          {site.phones.map((p) => <li><a href={`tel:${p.replace(/\s/g, '')}`} class="text-white/75 hover:text-white">{p}</a></li>)}
+          <li><a href={WA} class="text-white/75 hover:text-white" rel="noopener">WhatsApp</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap mt-12 border-t border-white/10 pt-6 text-xs text-white/60">{site.copyright}</div>
+  </footer>
+</body>
+</html>
