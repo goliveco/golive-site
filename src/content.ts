@@ -30,10 +30,13 @@ const projectId = import.meta.env.SANITY_PROJECT_ID as string | undefined;
 const dataset = (import.meta.env.SANITY_DATASET as string | undefined) ?? 'production';
 
 const client: SanityClient | null = projectId
-  ? createClient({ projectId, dataset, apiVersion: '2026-10-01', useCdn: false, perspective: 'published' })
+  ? createClient({ projectId, dataset, apiVersion: '2026-10-01', useCdn: false, perspective: 'published', timeout: 15000, maxRetries: 1 })
   : null;
 
-export const contentSource = client ? `sanity:${projectId}/${dataset}` : 'local-json';
+let sanityHits = 0;
+/** Where this build's content came from, shown in each page's <meta name="content-source">. */
+export const contentSource = () =>
+  !client ? 'local-json' : sanityHits > 0 ? `sanity:${projectId}/${dataset}` : 'local-json (sanity unreachable)';
 
 async function fromSanity<T>(query: string, fallback: T): Promise<T> {
   if (!client) return fallback;
@@ -41,6 +44,7 @@ async function fromSanity<T>(query: string, fallback: T): Promise<T> {
     const result = await client.fetch<T | null>(query);
     const empty = result == null || (Array.isArray(result) && result.length === 0);
     if (empty) console.warn(`[content] Sanity returned nothing for: ${query.slice(0, 60)}… using bundled JSON`);
+    if (!empty) sanityHits++;
     return empty ? fallback : (result as T);
   } catch (e) {
     console.warn(`[content] Sanity fetch failed (${(e as Error).message}); using bundled JSON`);

@@ -25,7 +25,7 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
   <meta property="og:description" content={description} />
   <meta property="og:image" content={new URL(asset('share.png'), Astro.site)} />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="content-source" content={contentSource} />
+  <meta name="content-source" content={contentSource()} />
   <link rel="icon" href={asset('logo-icon-color-sm.png')} />
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
   <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" />
