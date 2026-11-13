@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "@fontsource/instrument-serif/latin-400-italic.css";
 
 @theme {
   --color-ink: #04021a;
@@ -12,6 +13,7 @@
   --color-line: #e6e3f0;
   --color-muted: #5a5577;
   --font-sans: "General Sans", system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
 }
 
 @layer base {
@@ -37,4 +39,11 @@
 @utility badge { @apply grid size-11 flex-none place-items-center rounded-full bg-lilac text-sm font-semibold text-night shadow-[inset_0_0_0_5px_var(--color-mist)]; }
 @utility rise { animation: rise .7s cubic-bezier(.2,.7,.2,1) both; }
 
+@utility accent { @apply font-serif font-normal italic tracking-[-0.01em]; }
+@utility dots { background-image: radial-gradient(#d9d3ee 1px, transparent 1px); background-size: 18px 18px; }
+@utility marquee { animation: marquee var(--speed, 60s) linear infinite; }
+@utility marquee-rev { animation: marquee var(--speed, 60s) linear infinite reverse; }
+@utility chip { @apply inline-flex items-center gap-2 rounded-full bg-fog px-3 py-1.5 text-sm text-ink before:size-2.5 before:rounded-full before:bg-violet before:content-['']; }
+
+@keyframes marquee { to { transform: translateX(-50%); } }
 @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
