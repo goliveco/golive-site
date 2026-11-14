@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import privacy from '../content/data/privacy.json';
+---
+<Base title="Privacy and cookies | Golive Interactive" description="How Golive Interactive handles the details you send us and the cookies this site uses.">
+  <section class="py-[clamp(56px,7vw,96px)]">
+    <div class="wrap max-w-[760px]">
+      <h1 class="h2">Privacy and cookies</h1>
+      {privacy.sections.map((s) => (
+        <section class="mt-8">
+          <h2 class="mb-2 text-xl font-semibold">{s.heading}</h2>
+          <p class="leading-relaxed text-muted">{s.body}</p>
+        </section>
+      ))}
+      <h2 class="mt-10 mb-3 text-xl font-semibold">Services that may set cookies</h2>
+      <ul class="divide-y divide-line rounded-2xl border border-line bg-white">
+        {privacy.cookieServices.map((c) => (
+          <li class="flex flex-wrap justify-between gap-2 px-5 py-4"><span><strong>{c.name}</strong> · {c.purpose}</span><span class="text-sm text-muted">{c.cat}</span></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>

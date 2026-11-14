@@ -29,3 +29,39 @@ Images uploaded in Sanity take priority over these files.
 
 ## Commands
 `npm run dev` · `npm run build` · `npm run preview`
+
+## Homepage (discovery-call version)
+
+Branch `homepage-discovery`. Run locally:
+
+```bash
+npm install
+npm run dev          # http://localhost:4321  (fetches /assets from golive.co.ke first time via npm run fetch-assets)
+npm run build && npm run preview
+```
+
+The site sets `<meta name="robots" content="noindex, nofollow">` on every page unless the build has
+`PUBLIC_ALLOW_INDEX=true`. Set that only on the production cutover.
+
+### Booking path and events
+
+1. Every "Book a website discovery call" / "Book a discovery call" link goes to `#book` on the homepage.
+2. `#book` holds `DiscoveryForm` (React). It validates in the browser (required name, organisation,
+   work email, organisation type; accessible inline errors, focus moves to the first error), then posts
+   to FormSubmit (`info@golive.co.ke`, cc the directors). **This is a call request, not a calendar booking**:
+   the confirmation says the team will reply with times within one working day.
+3. Hidden fields sent with each request: `lead_ref` (first-party reference, e.g. `GL-…`), `utm_source`,
+   `utm_medium`, `utm_campaign`, `landing_page`, `referrer`. No personal data goes to analytics.
+
+`public/analytics.js` pushes these to `window.dataLayer` (for GA4/GTM once consent allows):
+
+| Event | When | Recorded by the site? |
+| --- | --- | --- |
+| `cta_click` `{cta}` | Any element with `data-cta` is clicked | Yes |
+| `form_start` `{form, lead_ref}` | First focus in the discovery form | Yes |
+| `enquiry_submitted` `{form, lead_ref, utm_*}` | FormSubmit accepted the request (2xx); once per `lead_ref` | Yes |
+| Booking confirmed | Call time agreed | **No** — happens by email/calendar; record in CRM against `lead_ref` |
+| Qualified | Team marks the lead as qualified | **No** — CRM; qualification definition still to agree |
+
+Business measure: qualified discovery calls booked per 100 eligible homepage sessions. Report the
+underlying counts (sessions, enquiries, confirmed bookings, qualified bookings, attended calls) separately.

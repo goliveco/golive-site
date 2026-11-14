@@ -1,0 +1,74 @@
+{
+  "sections": [
+    {
+      "heading": "Who we are",
+      "body": "Golive Interactive is a digital growth and customer experience agency with offices in Nairobi, South Lake Tahoe, Lancaster and Bangalore. For any privacy question, email info@golive.co.ke or call +254 720 975 909."
+    },
+    {
+      "heading": "What we collect",
+      "body": "When you request a call we receive the details you enter: your name, organisation, work email, the action you need people to take, and any notes. If you choose to, analytics cookies also tell us which pages are visited and how the site is used."
+    },
+    {
+      "heading": "How we use it",
+      "body": "We use your request details only to reply to you, arrange the call and prepare for it. We use analytics to improve the site. We do not sell your data."
+    },
+    {
+      "heading": "Cookies we use",
+      "body": "Strictly necessary cookies keep the site working and remember your cookie choice; they are always on. Analytics cookies help us understand how the site is used. Marketing cookies let us measure our campaigns on other platforms. Analytics and marketing cookies load only after you allow them."
+    },
+    {
+      "heading": "Your choices",
+      "body": "You can accept all cookies, keep essential cookies only, or choose by category. Change your mind at any time with the Golive button in the bottom-left corner or the Cookie settings link in the footer."
+    },
+    {
+      "heading": "Your rights",
+      "body": "Under the Kenya Data Protection Act, 2019 you can ask to access, correct or delete the personal data we hold about you, or object to how it is used. Email info@golive.co.ke and we will respond."
+    }
+  ],
+  "cookieCategories": [
+    {
+      "k": "mk",
+      "title": "Marketing",
+      "desc": "Used to measure our campaigns and show you relevant Golive ads on other platforms.",
+      "svc": "Meta Pixel"
+    },
+    {
+      "k": "an",
+      "title": "Functional",
+      "desc": "Help us understand how the site is used, so we can measure and improve performance.",
+      "svc": "Google Analytics"
+    },
+    {
+      "k": "es",
+      "title": "Essential",
+      "desc": "Required for the core functions of this site, such as remembering your privacy choice.",
+      "svc": "Golive consent cookie, booking form"
+    }
+  ],
+  "cookieServices": [
+    {
+      "name": "Google Analytics",
+      "purpose": "Which pages are visited and where people drop off.",
+      "cat": "Functional",
+      "k": "an"
+    },
+    {
+      "name": "Meta Pixel",
+      "purpose": "Measures campaigns on Facebook and Instagram.",
+      "cat": "Marketing",
+      "k": "mk"
+    },
+    {
+      "name": "Golive consent cookie",
+      "purpose": "Remembers the choice you make here.",
+      "cat": "Essential",
+      "k": "es"
+    },
+    {
+      "name": "Booking form",
+      "purpose": "Sends your call request to our team.",
+      "cat": "Essential",
+      "k": "es"
+    }
+  ]
+}
