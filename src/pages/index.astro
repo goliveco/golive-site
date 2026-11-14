@@ -3,6 +3,7 @@ import { getSite, getCases, getClientLogos } from '../content';
 import Base from '../layouts/Base.astro';
 import Walkthrough from '../components/react/Walkthrough';
 import DiscoveryForm from '../components/react/DiscoveryForm';
+import TechStack from '../components/TechStack.astro';
 import { asset, WA } from '../lib';
 
 const site = await getSite();
@@ -302,4 +303,7 @@ const teamImg = img('team-measure', 600, 1200);
       </div>
     </div>
   </section>
+
+  <!-- TECH STACK -->
+  <TechStack />
 </Base>

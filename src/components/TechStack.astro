@@ -1,0 +1,44 @@
+---
+/**
+ * "The tools we build the path with" — three rows of tool logos scrolling in alternate directions.
+ * Icons come from simple-icons (CC0); brand marks remain their owners' trademarks.
+ */
+import * as si from 'simple-icons';
+
+type Icon = { title: string; slug: string; hex: string; path: string };
+const bySlug = new Map<string, Icon>((Object.values(si) as Icon[]).filter((i) => i?.slug).map((i) => [i.slug, i]));
+
+const rows: string[][] = [
+  ['astro', 'react', 'tailwindcss', 'sanity', 'nextdotjs', 'vercel', 'cloudflare', 'github', 'figma', 'framer', 'wordpress', 'elementor', 'woocommerce', 'shopify', 'wix', 'webflow', 'stripe', 'paypal'],
+  ['hubspot', 'zoho', 'zendesk', 'whatsapp', 'mailchimp', 'brevo', 'n8n', 'zapier', 'make', 'calendly', 'notion', 'trello', 'semrush', 'googleanalytics', 'googleads', 'meta', 'tiktok'],
+  ['yoast', 'pinterest', 'youtube', 'instagram', 'facebook', 'x', 'matomo', 'mixpanel', 'typeform', 'telegram', 'intercom', 'zoom', 'vimeo', 'miro', 'squarespace', 'netlify'],
+];
+const icons = rows.map((r) => r.map((s) => bySlug.get(s)).filter((i): i is Icon => !!i));
+const speeds = ['70s', '80s', '75s'];
+---
+<section class="overflow-hidden bg-white py-[clamp(64px,8vw,112px)]" aria-labelledby="tech-title">
+  <div class="wrap mb-12 grid gap-6 lg:grid-cols-[1.1fr_1fr] lg:items-end">
+    <div>
+      <p class="mb-4 text-xs font-semibold tracking-[.25em] text-violet uppercase">Technologies</p>
+      <h2 id="tech-title" class="h2 m-0 max-w-[16ch]">The tools we build the path with.</h2>
+    </div>
+    <p class="lead">We work in the platforms your team already uses, or set up the right ones, so the website, campaigns, CRM and follow-up talk to each other.</p>
+  </div>
+
+  <div class="flex flex-col gap-4 [mask-image:linear-gradient(90deg,transparent,#000_6%,#000_94%,transparent)] motion-reduce:overflow-x-auto">
+    {icons.map((row, r) => (
+      <ul class:list={['flex w-max hover:[animation-play-state:paused]', r % 2 ? 'marquee-rev' : 'marquee']} style={`--speed:${speeds[r]}`}
+        aria-label={['Build and hosting', 'CRM, automation and campaigns', 'Content, social and engagement'][r]}>
+        {[...row, ...row].map((ic, i) => (
+          <li class="flex-none px-2" aria-hidden={i >= row.length ? 'true' : undefined}>
+            <div class="grid h-[clamp(72px,7vw,96px)] w-[clamp(88px,8.5vw,116px)] place-items-center rounded-[20px] border border-line bg-white" title={ic.title}>
+              <svg role="img" viewBox="0 0 24 24" width="40" height="40" fill={`#${ic.hex}`} class="size-[clamp(30px,2.8vw,40px)]">
+                <title>{ic.title}</title><path d={ic.path} />
+              </svg>
+            </div>
+          </li>
+        ))}
+      </ul>
+    ))}
+  </div>
+</section>
