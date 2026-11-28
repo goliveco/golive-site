@@ -1,5 +1,5 @@
 ---
-import { getSite, getCases, getClientLogos } from '../content';
+import { getSite, getCases, getClientLogos, getServices } from '../content';
 import Base from '../layouts/Base.astro';
 import Walkthrough from '../components/react/Walkthrough';
 import BookingSection from '../components/BookingSection.astro';
@@ -9,6 +9,8 @@ import { asset, WA } from '../lib';
 const site = await getSite();
 const cases = await getCases();
 const logos = await getClientLogos();
+const services = await getServices();
+const moreWork = cases.filter((c) => c.metricN && c.slug !== 'mahindra-kenya' && c.img).slice(0, 4);
 const aar = cases.find((c) => c.slug === 'aar-hospital')!;
 const mahindra = cases.find((c) => c.slug === 'mahindra-kenya')!;
 const CTA = 'Book a website discovery call';
@@ -28,11 +30,12 @@ const previewCards: { label: string; title: string; rows: [string, string, Tone?
 
 
 const nav = [
+  { href: '#services', label: 'Services' },
+  { href: '#work', label: 'Work' },
+  { href: '#clients', label: 'Clients' },
   { href: '#how', label: 'How it works' },
-  { href: '/ngo', label: 'NGOs' },
-  { href: '/education', label: 'Education' },
-  { href: '/financial-institutions', label: 'Financial institutions' },
-  { href: '/business', label: 'Business' },
+  { href: '#engage', label: 'Pricing' },
+  { href: '#faq', label: 'FAQs' },
 ];
 
 const includes = [
@@ -103,22 +106,31 @@ const teamImg = img('team-measure', 600, 1200);
 ---
 <Base header={false} title="Golive Interactive | Websites that turn interest into action" description="We design and build websites that help more people take the next step, and show which campaigns bring in enquiries, who follows up and what happens next.">
 
+  <!-- STICKY HEADER: every link goes to a section on this page -->
+  <header class="sticky top-0 z-50 border-b border-line/70 bg-paper/85 backdrop-blur-md">
+    <div class="mx-auto flex max-w-[1240px] items-center justify-between gap-4 px-[clamp(16px,3vw,32px)] py-3">
+      <a href="#top" aria-label="Golive Interactive, back to top"><img src="/brand/golive-logo.svg" alt="Golive Interactive" width="120" height="32" class="h-8 w-auto" /></a>
+      <nav aria-label="Main" class="hidden lg:block">
+        <ul class="flex gap-1 rounded-full bg-white p-1 text-sm font-medium shadow-sm ring-1 ring-line">
+          {nav.map((n) => <li><a href={n.href} class="block rounded-full px-4 py-2 text-ink hover:bg-mist hover:text-ink">{n.label}</a></li>)}
+        </ul>
+      </nav>
+      <a href="#book" data-cta="header" class="btn-dark min-h-11 px-5 text-sm"><span class="sm:hidden">Book a call</span><span class="hidden sm:inline">Book a discovery call</span></a>
+    </div>
+    <nav aria-label="Main (mobile)" class="border-t border-line/70 lg:hidden">
+      <ul class="mx-auto flex max-w-[1240px] gap-5 overflow-x-auto px-[clamp(16px,3vw,32px)] py-2.5 text-sm font-medium whitespace-nowrap">
+        {nav.map((n) => <li><a href={n.href} class="text-ink/80 hover:text-ink">{n.label}</a></li>)}
+      </ul>
+    </nav>
+  </header>
+
   <!-- 1 · HERO -->
-  <section class="p-2 sm:p-3">
+  <section id="top" class="scroll-mt-28 p-2 sm:p-3">
     <div class="relative overflow-hidden rounded-[22px] bg-[#cfe3f5] sm:rounded-[30px]">
       <img src={hero.src} srcset={hero.srcset} sizes="100vw" alt="" width="1671" height="941" fetchpriority="high"
         class="absolute inset-0 size-full object-cover object-[50%_85%]" />
       <div aria-hidden="true" class="absolute inset-0 bg-[linear-gradient(180deg,rgba(247,246,251,.94)_0%,rgba(247,246,251,.86)_38%,rgba(247,246,251,.35)_66%,rgba(247,246,251,0)_85%)]"></div>
 
-      <header class="relative z-10 mx-auto flex max-w-[1240px] items-center justify-between gap-4 px-[clamp(16px,3vw,32px)] py-4">
-        <a href="/"><img src="/brand/golive-logo.svg" alt="Golive Interactive" width="120" height="32" class="h-8 w-auto" /></a>
-        <nav aria-label="Main" class="hidden lg:block">
-          <ul class="flex gap-1 rounded-full bg-white/80 p-1 text-sm font-medium shadow-sm backdrop-blur">
-            {nav.map((n) => <li><a href={n.href} class="block rounded-full px-4 py-2 text-ink hover:bg-mist hover:text-ink">{n.label}</a></li>)}
-          </ul>
-        </nav>
-        <a href="#book" data-cta="header" class="btn-dark min-h-11 px-5 text-sm">Book a discovery call</a>
-      </header>
 
       <div class="relative z-10 mx-auto flex max-w-[1240px] flex-col items-center px-[clamp(16px,4vw,48px)] pt-[clamp(28px,6vw,72px)] pb-[clamp(20px,4vw,48px)] text-center">
         <p class="mb-5 rounded-full bg-white/80 px-3.5 py-1.5 text-sm text-muted backdrop-blur">Website strategy, design and development</p>
@@ -126,7 +138,7 @@ const teamImg = img('team-measure', 600, 1200);
         <p class="mt-5 max-w-[36em] text-[clamp(16px,1.6vw,18px)] leading-relaxed text-[#2f2a4a]">We design and build websites that help more people take the next step. See which campaigns bring in enquiries, who follows up and what happens next.</p>
         <div class="mt-7 flex flex-col items-center gap-4 sm:flex-row">
           <a href="#book" data-cta="hero" class="btn-dark">{CTA}</a>
-          <a href="#how" data-cta="hero_how" class="font-semibold text-night underline decoration-violet/40 underline-offset-4 hover:decoration-violet">See how it works</a>
+          <a href="#work" data-cta="hero_work" class="font-semibold text-night underline decoration-violet/40 underline-offset-4 hover:decoration-violet">See our work</a>
         </div>
 
         <!-- Enquiry preview: fictional enquiries moving through the journey, scrolling continuously -->
@@ -155,11 +167,52 @@ const teamImg = img('team-measure', 600, 1200);
     </div>
   </section>
 
+  <!-- CLIENTS -->
+  <section id="clients" class="scroll-mt-28 py-[clamp(56px,7vw,96px)]">
+    <div class="wrap grid gap-6 lg:grid-cols-[1fr_1fr] lg:items-end">
+      <h2 class="h2 m-0 max-w-[16ch]">Trusted by organisations across East Africa since 2012.</h2>
+      <p class="lead">Golive Interactive is a digital growth and customer experience agency in Nairobi, led by directors Lincoln Kamwaro Wangai and Patricia Wanjira Warui. Hospitals, NGOs, schools, financial firms and growing businesses work with us on their websites, campaigns and follow-up.</p>
+    </div>
+    <div class="mt-12 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)]">
+      <ul class="marquee flex w-max items-center [--speed:40s] hover:[animation-play-state:paused]" aria-label="Organisations we have worked with">
+        {[...logos, ...logos].map((l, i) => (
+          <li class="flex-none px-6 sm:px-9" aria-hidden={i >= logos.length ? 'true' : undefined}>
+            <img src={asset(l.file)} alt={i >= logos.length ? '' : l.name} width={l.width} height={l.height} decoding="async"
+              class="h-8 w-auto max-w-[120px] object-contain opacity-60 grayscale transition hover:opacity-100 hover:grayscale-0" />
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="scroll-mt-28 bg-white py-[clamp(64px,8vw,112px)]">
+    <div class="wrap">
+      <div class="mb-10 grid gap-4 lg:grid-cols-[1fr_1fr] lg:items-end">
+        <h2 class="h2 m-0 max-w-[14ch]">What we do</h2>
+        <p class="lead">Five services that work as one team, from the first impression to the follow-up that turns interest into action.</p>
+      </div>
+      <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,280px),1fr))] gap-4">
+        {services.map((s) => (
+          <article class="flex flex-col rounded-[22px] bg-paper p-6 ring-1 ring-line">
+            <p class="text-sm font-semibold text-violet">{s.num}</p>
+            <h3 class="mt-1 text-xl font-medium tracking-[-0.02em]">{s.title}</h3>
+            <p class="mt-2 text-[15px] leading-relaxed text-muted">{s.summary}</p>
+            <ul class="mt-4 space-y-1.5 border-t border-line pt-4 text-sm">
+              {s.deliverables.slice(0, 3).map((d) => <li class="flex gap-2"><span aria-hidden="true" class="text-violet">✓</span>{d}</li>)}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
   <!-- 2 · SELECTED WORK -->
-  <section id="work" class="scroll-mt-6 py-[clamp(56px,7vw,96px)]">
+  <section id="work" class="scroll-mt-28 py-[clamp(56px,7vw,96px)]">
     <div class="wrap">
       <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
         <h2 class="h2 m-0 max-w-[16ch]">Selected work</h2>
+        <p class="lead m-0">Results we can show, from hospitals and conservancies to car dealers and restaurants.</p>
       </div>
 
       <article class="grid overflow-hidden rounded-[28px] bg-white shadow-[0_30px_80px_-50px_rgba(20,7,90,.45)] lg:grid-cols-[1.35fr_1fr]">
@@ -190,15 +243,19 @@ const teamImg = img('team-measure', 600, 1200);
           class="h-full max-h-[340px] w-full rounded-[24px] object-cover" />
       </div>
 
-      <div class="mt-10 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)]">
-        <ul class="marquee flex w-max items-center [--speed:40s] hover:[animation-play-state:paused]" aria-label="Organisations we have worked with">
-          {[...logos, ...logos].map((l, i) => (
-            <li class="flex-none px-6 sm:px-9" aria-hidden={i >= logos.length ? 'true' : undefined}>
-              <img src={asset(l.file)} alt={i >= logos.length ? '' : l.name} width={l.width} height={l.height} decoding="async"
-                class="h-8 w-auto max-w-[120px] object-contain opacity-60 grayscale transition hover:opacity-100 hover:grayscale-0" />
-            </li>
-          ))}
-        </ul>
+
+      <div class="mt-4 grid grid-cols-[repeat(auto-fit,minmax(min(100%,230px),1fr))] gap-4">
+        {moreWork.map((c) => (
+          <article class="overflow-hidden rounded-[22px] bg-white ring-1 ring-line">
+            <img src={asset(c.img)} alt="" loading="lazy" width="600" height="400" class="aspect-[3/2] w-full object-cover" />
+            <div class="p-5">
+              <p class="text-xs font-semibold text-violet">{c.sector}</p>
+              <h3 class="mt-0.5 font-semibold">{c.client}</h3>
+              <p class="mt-3 text-3xl font-medium tracking-[-0.03em] text-night">{c.metricN}</p>
+              <p class="text-sm text-muted">{c.metricL}</p>
+            </div>
+          </article>
+        ))}
       </div>
     </div>
   </section>
@@ -222,7 +279,7 @@ const teamImg = img('team-measure', 600, 1200);
   </section>
 
   <!-- 3 · WALKTHROUGH -->
-  <section id="how" class="scroll-mt-6 bg-white py-[clamp(64px,8vw,112px)]">
+  <section id="how" class="scroll-mt-28 bg-white py-[clamp(64px,8vw,112px)]">
     <div class="wrap">
       <div class="mx-auto mb-10 flex max-w-[760px] flex-col items-center gap-4 text-center">
         <h2 class="h2 m-0 max-w-[18ch]">See what happens after someone enquires.</h2>
@@ -232,33 +289,8 @@ const teamImg = img('team-measure', 600, 1200);
     </div>
   </section>
 
-  <!-- 4 · WHAT YOUR WEBSITE INCLUDES -->
-  <section id="includes" class="scroll-mt-6 py-[clamp(64px,8vw,112px)]">
-    <div class="wrap grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
-      <div class="lg:sticky lg:top-10 lg:self-start">
-        <h2 class="h2 max-w-[12ch]">What your website includes</h2>
-        <p class="lead">Three connected parts, delivered as one website service. CRM and reporting are part of the build, not an add-on.</p>
-        <a href="#book" data-cta="includes" class="btn-dark mt-7">{CTA}</a>
-      </div>
-      <ol class="divide-y divide-line border-y border-line">
-        {includes.map((p, i) => (
-          <li class="grid gap-4 py-8 sm:grid-cols-[56px_1fr]">
-            <span class="text-[15px] font-semibold text-violet">0{i + 1}</span>
-            <div>
-              <h3 class="text-[clamp(22px,2.2vw,26px)] font-medium tracking-[-0.02em]">{p.title}</h3>
-              <p class="mt-2 max-w-[38em] text-[15px] leading-relaxed text-muted">{p.body}</p>
-              <ul class="mt-4 flex flex-wrap gap-2 text-sm">
-                {p.points.map((pt) => <li class="rounded-lg bg-white px-3 py-1.5 ring-1 ring-line">{pt}</li>)}
-              </ul>
-            </div>
-          </li>
-        ))}
-      </ol>
-    </div>
-  </section>
-
   <!-- WAYS TO WORK -->
-  <section id="engage" class="scroll-mt-6 bg-white py-[clamp(64px,8vw,112px)]">
+  <section id="engage" class="scroll-mt-28 bg-white py-[clamp(64px,8vw,112px)]">
     <div class="wrap">
       <div class="mx-auto mb-10 max-w-[720px] text-center">
         <h2 class="h2">Two ways to work with us</h2>
@@ -333,7 +365,7 @@ const teamImg = img('team-measure', 600, 1200);
   </section>
 
   <!-- 7 · FAQS -->
-  <section id="faq" class="scroll-mt-6 bg-white py-[clamp(64px,8vw,112px)]">
+  <section id="faq" class="scroll-mt-28 bg-white py-[clamp(64px,8vw,112px)]">
     <div class="wrap grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
       <div>
         <h2 class="h2">Questions buyers ask</h2>

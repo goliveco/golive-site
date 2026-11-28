@@ -163,13 +163,13 @@
   "steps": [
    {
     "n": "1",
-    "time": "2 minutes",
-    "t": "Request your audit",
-    "d": "Tell us your organisation and website, and where giving feels hardest."
+    "time": "1 minute",
+    "t": "Book your call",
+    "d": "Pick a 30-minute slot in our calendar and share your website. Choose a time at least a week ahead."
    },
    {
     "n": "2",
-    "time": "5 working days",
+    "time": "Before the call",
     "t": "We review and record",
     "d": "We go through your appeals, donate page and follow-up as a supporter would, and record what we find."
    },
@@ -177,7 +177,7 @@
     "n": "3",
     "time": "30 minutes",
     "t": "Walk through the plan",
-    "d": "We share the walkthrough and fix list on a call. Act on it yourselves or with us."
+    "d": "On the call we share the walkthrough and ranked fix list. Act on it yourselves or with us."
    }
   ],
   "cases": [
@@ -409,13 +409,13 @@
   "steps": [
    {
     "n": "1",
-    "time": "2 minutes",
-    "t": "Request your audit",
-    "d": "Tell us your institution and website, and where applications feel hardest."
+    "time": "1 minute",
+    "t": "Book your call",
+    "d": "Pick a 30-minute slot in our calendar and share your website. Choose a time at least a week ahead."
    },
    {
     "n": "2",
-    "time": "5 working days",
+    "time": "Before the call",
     "t": "We review and record",
     "d": "We go through your ads, programme pages and application as a student would, and record what we find."
    },
@@ -655,13 +655,13 @@
   "steps": [
    {
     "n": "1",
-    "time": "2 minutes",
-    "t": "Request your audit",
-    "d": "Tell us your institution and website, and where applications feel hardest."
+    "time": "1 minute",
+    "t": "Book your call",
+    "d": "Pick a 30-minute slot in our calendar and share your website. Choose a time at least a week ahead."
    },
    {
     "n": "2",
-    "time": "5 working days",
+    "time": "Before the call",
     "t": "We review and record",
     "d": "We go through your campaigns, product pages, application and follow-up as a customer would, and record what we find."
    },
@@ -901,13 +901,13 @@
   "steps": [
    {
     "n": "1",
-    "time": "2 minutes",
-    "t": "Request your audit",
-    "d": "Tell us your business and website, and where enquiries feel hardest."
+    "time": "1 minute",
+    "t": "Book your call",
+    "d": "Pick a 30-minute slot in our calendar and share your website. Choose a time at least a week ahead."
    },
    {
     "n": "2",
-    "time": "5 working days",
+    "time": "Before the call",
     "t": "We review and record",
     "d": "We go through your ads, website, enquiry form and follow-up as a buyer would, and record what we find."
    },

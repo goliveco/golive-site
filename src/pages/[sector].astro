@@ -18,10 +18,10 @@ const key = Astro.params.sector as keyof typeof meta;
 const m = meta[key];
 const d = data[key as keyof typeof data];
 const img = (s: string) => asset(s.replace(/^\.\/assets\//, ''));
-const cta = `Get my free ${m.audit}`;
+const cta = 'Book my free audit call';
 const label = 'mb-3 text-xs font-semibold tracking-[.2em] text-violet uppercase';
 ---
-<Base title={m.title} description={m.description}>
+<Base title={m.title} description={m.description} minimal ctaHref="#book" ctaLabel="Book a free audit call">
 
   <!-- HERO -->
   <section class="p-2 sm:p-3">
@@ -35,7 +35,7 @@ const label = 'mb-3 text-xs font-semibold tracking-[.2em] text-violet uppercase'
             <a href="#book" data-cta={`${key}_hero`} class="btn-light">{cta}</a>
             <a href={WA} rel="noopener" class="font-semibold text-white underline decoration-lilac/50 underline-offset-4 hover:text-white">Ask on WhatsApp</a>
           </div>
-          <p class="mt-4 text-sm text-white/60">Free · No obligation · Delivered in 5 working days</p>
+          <p class="mt-4 text-sm text-white/60">Free · 30 minutes · Pick a time that suits you</p>
         </div>
         <img src={asset(m.heroImg)} alt="" width="1200" height="800" fetchpriority="high"
           class="aspect-[4/3] w-full rounded-[24px] object-cover shadow-[0_40px_80px_-40px_rgba(0,0,0,.6)]" />
@@ -44,11 +44,12 @@ const label = 'mb-3 text-xs font-semibold tracking-[.2em] text-violet uppercase'
   </section>
 
   <!-- AUDIT OFFER -->
-  <section id="audit" class="scroll-mt-6 py-[clamp(64px,8vw,112px)]">
+  <section id="audit" class="scroll-mt-24 py-[clamp(64px,8vw,112px)]">
     <div class="wrap">
       <div class="mx-auto mb-10 max-w-[720px] text-center">
         <h2 class="h2">A free audit that shows exactly what to fix first.</h2>
         <p class="lead mx-auto">Act on the plan yourselves, with another partner, or with us. No pitch, no strings.</p>
+        <a href="#book" data-cta={`${key}_audit`} class="btn-dark mt-6">{cta}</a>
       </div>
       <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,240px),1fr))] gap-4">
         {d.audit.map((a, i) => (
@@ -80,86 +81,8 @@ const label = 'mb-3 text-xs font-semibold tracking-[.2em] text-violet uppercase'
     </div>
   </section>
 
-  <!-- STRATEGY -->
-  <section class="bg-white py-[clamp(64px,8vw,112px)]">
-    <div class="wrap grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
-      <div>
-        <p class={label}>Our approach</p>
-        <h2 class="h2 max-w-[14ch]">{m.strategy}</h2>
-        <a href="#book" data-cta={`${key}_strategy`} class="btn-dark mt-6">Start with the audit</a>
-      </div>
-      <ol class="grid gap-3 sm:grid-cols-2">
-        {d.pillars.map((p) => (
-          <li class="rounded-[20px] bg-paper p-6 ring-1 ring-line">
-            <p class="mb-3 grid size-9 place-items-center rounded-full bg-violet text-sm font-semibold text-white">{p.n}</p>
-            <h3 class="mb-1.5 text-lg font-semibold">{p.t}</h3>
-            <p class="text-[15px] leading-relaxed text-muted">{p.d}</p>
-          </li>
-        ))}
-      </ol>
-    </div>
-  </section>
-
-  <!-- PATH -->
-  <section id="how" class="scroll-mt-6 py-[clamp(64px,8vw,112px)]">
-    <div class="wrap">
-      <div class="mx-auto mb-10 max-w-[760px] text-center">
-        <p class={label}>{m.path}</p>
-        <h2 class="h2">{m.pathH}</h2>
-      </div>
-      <ol class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,250px),1fr))] gap-4">
-        {d.stages.map((s) => (
-          <li class="flex flex-col rounded-[22px] bg-white p-6 ring-1 ring-line">
-            <p class="text-sm font-semibold text-violet">{s.n}</p>
-            <h3 class="mt-1 text-xl font-medium tracking-[-0.02em]">{s.t}</h3>
-            <p class="mt-2 text-[15px] leading-relaxed text-muted">{s.s}</p>
-            <ul class="mt-4 space-y-2 border-t border-line pt-4 text-sm">
-              {s.items.map((it) => <li class="flex gap-2"><span aria-hidden="true" class="text-violet">✓</span>{it}</li>)}
-            </ul>
-          </li>
-        ))}
-      </ol>
-    </div>
-  </section>
-
-  <!-- INCLUDES -->
-  <section class="bg-white py-[clamp(64px,8vw,112px)]">
-    <div class="wrap">
-      <h2 class="h2 max-w-[16ch]">What your website includes.</h2>
-      <p class="lead mb-10">{m.includesLead} Scoped to your budget, built to grow.</p>
-      <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,280px),1fr))] gap-4">
-        {d.includes.map((g) => (
-          <article class="rounded-[22px] bg-paper p-6 ring-1 ring-line">
-            <p class="text-sm font-semibold text-violet">{g.n}</p>
-            <h3 class="mt-1 mb-4 text-xl font-medium">{g.t}</h3>
-            <ul class="space-y-2.5 text-[15px]">
-              {g.items.map((it) => <li class="flex gap-2"><span aria-hidden="true" class="text-violet">✓</span>{it}</li>)}
-            </ul>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- BENEFITS -->
-  <section class="py-[clamp(64px,8vw,112px)]">
-    <div class="wrap">
-      <p class={label}>What changes</p>
-      <h2 class="h2 mb-10 max-w-[20ch]">{m.benefits}</h2>
-      <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-4">
-        {d.benefits.map((b) => (
-          <article class="rounded-[20px] bg-white p-6 ring-1 ring-line">
-            <p class="mb-3 grid size-9 place-items-center rounded-full bg-mist text-sm font-semibold text-night">{b.n}</p>
-            <h3 class="mb-1.5 text-lg font-semibold">{b.t}</h3>
-            <p class="text-[15px] leading-relaxed text-muted">{b.d}</p>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
   <!-- WORK -->
-  <section id="work" class="scroll-mt-6 bg-white py-[clamp(64px,8vw,112px)]">
+  <section id="work" class="scroll-mt-24 bg-white py-[clamp(64px,8vw,112px)]">
     <div class="wrap">
       <h2 class="h2 mb-10">{m.work}</h2>
       <div class="grid gap-4 md:grid-cols-2">
@@ -182,8 +105,8 @@ const label = 'mb-3 text-xs font-semibold tracking-[.2em] text-violet uppercase'
   <section class="py-[clamp(64px,8vw,112px)]">
     <div class="wrap">
       <div class="mx-auto mb-10 max-w-[720px] text-center">
-        <h2 class="h2">How the audit works</h2>
-        <p class="lead mx-auto">Three steps. About an hour of your time.</p>
+        <h2 class="h2">How it works</h2>
+        <p class="lead mx-auto">Book a time. We do the work. You get the plan.</p>
       </div>
       <ol class="grid gap-4 md:grid-cols-3">
         {d.steps.map((s) => (
@@ -201,7 +124,7 @@ const label = 'mb-3 text-xs font-semibold tracking-[.2em] text-violet uppercase'
   </section>
 
   <!-- FAQ -->
-  <section id="faq" class="scroll-mt-6 bg-white py-[clamp(64px,8vw,112px)]">
+  <section id="faq" class="scroll-mt-24 bg-white py-[clamp(64px,8vw,112px)]">
     <div class="wrap grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
       <div>
         <h2 class="h2">Common questions</h2>
@@ -222,9 +145,9 @@ const label = 'mb-3 text-xs font-semibold tracking-[.2em] text-violet uppercase'
   </section>
 
   <BookingSection
-    title={`Request your free ${m.audit}`}
-    intro="Book the 30-minute walkthrough call, or send your details and we’ll arrange it. You get:"
-    covers={['A recorded walkthrough of your current path', 'A ranked list of what to fix first', 'A 30-minute call to go through it', 'Free, in 5 working days']}
+    title="Book your free audit call"
+    intro="A free 30-minute call on Google Meet with Lincoln or Patricia. We review your path before we speak. You get:"
+    covers={['A recorded walkthrough of your current path', 'A ranked list of what to fix first', 'A 30-minute call to go through it', 'Free, no obligation']}
     subject={`${m.audit} request — golive.co.ke/${key}`}
     button={cta}
   />
