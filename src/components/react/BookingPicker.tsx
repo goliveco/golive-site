@@ -311,13 +311,13 @@ export default function BookingPicker({ email, cc, subject, sector = '', host = 
           </p>
           <div className="flex gap-3">
             {step === 'details' && (
-              <button type="button" onClick={() => setStep('pick')} className="btn min-h-12 cursor-pointer border border-line bg-white px-6 text-ink hover:border-ink">Back</button>
+              <button key="back" type="button" onClick={() => { setErrors({}); setStep('pick'); }} className="btn min-h-12 cursor-pointer border border-line bg-white px-6 text-ink hover:border-ink">Back</button>
             )}
             {step === 'pick' ? (
-              <button type="button" disabled={slot === null} data-cta="booking_time_chosen"
+              <button key="continue" type="button" disabled={slot === null} data-cta="booking_time_chosen"
                 onClick={() => setStep('details')} className="btn-dark min-h-12 cursor-pointer px-7 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-y-0">Continue</button>
             ) : (
-              <button type="submit" form="bp-form" disabled={sending} data-cta="booking_submit"
+              <button key="submit" type="submit" form="bp-form" disabled={sending} data-cta="booking_submit"
                 className="btn-dark min-h-12 cursor-pointer px-7 disabled:opacity-60">{sending ? 'Sending…' : 'Request this time'}</button>
             )}
           </div>
