@@ -1,0 +1,63 @@
+---
+/** Booking section: Google Calendar appointment schedule (PUBLIC_BOOKING_URL) with the request form as fallback. */
+import { getSite } from '../content';
+import DiscoveryForm from './react/DiscoveryForm';
+import { WA } from '../lib';
+interface Props { covers: string[]; title?: string; intro?: string; subject?: string; button?: string }
+const {
+  covers,
+  title = 'Book a website discovery call',
+  intro = 'A 30-minute call with Lincoln or Patricia, Golive’s directors. No obligation. On the call we cover:',
+  subject,
+  button,
+} = Astro.props;
+const site = await getSite();
+// Google Calendar appointment schedule (booking page) link. "pending" shows a labelled placeholder.
+const bookingUrl = (import.meta.env.PUBLIC_BOOKING_URL as string | undefined)?.trim() || '';
+const bookingReady = /^https:\/\//.test(bookingUrl);
+const bookingEmbed = bookingReady ? bookingUrl + (bookingUrl.includes('?') ? '&' : '?') + 'gv=true' : '';
+---
+<section id="book" class="scroll-mt-4 p-2 sm:p-3">
+    <div class="relative overflow-hidden rounded-[22px] bg-ink px-[clamp(16px,4vw,48px)] py-[clamp(48px,7vw,96px)] text-white sm:rounded-[30px]">
+      <div aria-hidden="true" class="absolute -top-1/3 left-1/4 aspect-square w-[70%] rounded-full bg-[radial-gradient(closest-side,rgba(111,42,232,.55),transparent)]"></div>
+      <div class="relative mx-auto grid max-w-[1140px] grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[0.9fr_1.1fr]">
+        <div>
+          <h2 class="text-[clamp(34px,4.6vw,56px)] leading-[1.04] font-medium tracking-[-0.04em]">{title}</h2>
+          <p class="mt-4 max-w-[30em] text-white/80">{bookingUrl ? 'Pick a time that suits you. ' : ''}{intro}</p>
+          <ul class="mt-6 space-y-3">
+            {covers.map((c) => (
+              <li class="flex gap-3"><span aria-hidden="true" class="mt-1 grid size-5 flex-none place-items-center rounded-full bg-lilac text-[11px] text-night">✓</span>{c}</li>
+            ))}
+          </ul>
+          <p class="mt-8 text-sm text-white/70">Prefer to talk now? <a href={WA} rel="noopener" class="text-lilac hover:text-white">WhatsApp {site.phones[0]}</a></p>
+        </div>
+        <div class="flex min-w-0 flex-col gap-4">
+          {bookingReady && (
+            <div class="overflow-hidden rounded-[24px] bg-white">
+              <iframe src={bookingEmbed} title="Choose a time for your website discovery call" loading="lazy" class="block h-[640px] w-full border-0"></iframe>
+              <p class="border-t border-line px-5 py-3 text-sm text-muted">Calendar not loading? <a href={bookingUrl} target="_blank" rel="noopener" data-cta="booking_open">Open the booking page</a></p>
+            </div>
+          )}
+          {!bookingReady && bookingUrl === 'pending' && (
+            <div class="grid min-h-[300px] place-items-center rounded-[24px] border-2 border-dashed border-white/30 p-8 text-center">
+              <div>
+                <p class="text-lg font-semibold">Google Calendar booking</p>
+                <p class="mt-2 max-w-[28em] text-sm text-white/70">Preview only. Once the booking link is added, visitors choose an available time here and the call lands in Golive’s Google Calendar.</p>
+              </div>
+            </div>
+          )}
+          {bookingUrl ? (
+            <details class="group rounded-[24px] bg-white/[.06] ring-1 ring-white/10 open:bg-transparent open:ring-0">
+              <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-5 font-medium [&::-webkit-details-marker]:hidden">
+                No suitable time? Send your details and we’ll arrange one.
+                <span aria-hidden="true" class="text-lg transition group-open:rotate-45">+</span>
+              </summary>
+              <DiscoveryForm client:visible email={site.email} cc={site.leadRecipients?.cc ?? []} subject={subject} button={button} />
+            </details>
+          ) : (
+            <DiscoveryForm client:visible email={site.email} cc={site.leadRecipients?.cc ?? []} subject={subject} button={button} />
+          )}
+        </div>
+      </div>
+    </div>
+  </section>

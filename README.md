@@ -82,3 +82,11 @@ which slot was booked, so record confirmed bookings in the CRM.
 
 Business measure: qualified discovery calls booked per 100 eligible homepage sessions. Report the
 underlying counts (sessions, enquiries, confirmed bookings, qualified bookings, attended calls) separately.
+
+### Pages (November 2026)
+
+The site has five pages: `/` (home), `/ngo`, `/education`, `/financial-institutions` and `/business`, plus
+`/privacy` and the 404 page. The sector pages are one template (`src/pages/[sector].astro`) fed by
+`src/content/data/sectors.json` (headings) and `sectors-extracted.json` (generated from the Claude Design landing pages).
+The old About, Contact, Services and Work pages are archived in `src/_archive/pages` (not built); move them back
+into `src/pages` to restore them.

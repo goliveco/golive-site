@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 
-type Props = { email: string; cc: string[] };
+type Props = { email: string; cc: string[]; subject?: string; button?: string };
 type Status = 'idle' | 'sending' | 'sent' | 'error';
 type Errors = Partial<Record<string, string>>;
 
@@ -18,7 +18,7 @@ const ORG_TYPES = ['NGO', 'Financial institution', 'Startup', 'Medical instituti
  * cc the directors) and the team replies with times. Swap the endpoint for the HubSpot form or a
  * booking provider when one is approved.
  */
-export default function DiscoveryForm({ email, cc }: Props) {
+export default function DiscoveryForm({ email, cc, subject = 'Website discovery call request — golive.co.ke', button = 'Book a website discovery call' }: Props) {
   const [status, setStatus] = useState<Status>('idle');
   const [errors, setErrors] = useState<Errors>({});
   const [attr, setAttr] = useState<Record<string, string>>({});
@@ -88,7 +88,7 @@ export default function DiscoveryForm({ email, cc }: Props) {
   return (
     <form action={action} method="POST" onSubmit={onSubmit} onFocus={onStart} noValidate
       className="flex flex-col gap-4 rounded-[24px] bg-white p-[clamp(20px,3vw,32px)] text-ink">
-      <input type="hidden" name="_subject" value="Website discovery call request — golive.co.ke" />
+      <input type="hidden" name="_subject" value={subject} />
       <input type="hidden" name="_cc" value={cc.join(',')} />
       <input type="hidden" name="_template" value="table" />
       <input type="text" name="_honey" className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
@@ -131,7 +131,7 @@ export default function DiscoveryForm({ email, cc }: Props) {
           className="w-full rounded-xl border border-line bg-white px-3.5 py-3 text-[15px]" />
       </div>
       <button type="submit" data-cta="form_submit" disabled={status === 'sending'} className="btn-dark justify-center disabled:opacity-60">
-        {status === 'sending' ? 'Sending…' : 'Book a website discovery call'}
+        {status === 'sending' ? 'Sending…' : button}
       </button>
       <p className="text-xs text-muted">
         We use these details only to arrange and prepare for the call. <a href="/privacy">Privacy notice</a>.
