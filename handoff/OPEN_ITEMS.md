@@ -13,7 +13,6 @@
 - Prices in FAQs and "Two ways to work".
 - Client logo permissions; AAR Hospital page copy quoted in Selected work.
 - Mahindra "413 qualified vehicle enquiries in one quarter" and other case figures.
-- Photography: Nairobi illustration in the hero; stock-style photos (driver, desk, workshop) need licence checks.
 - Positioning line "A global digital growth agency based in Nairobi, Kenya." and the "30-minute call with Lincoln or Patricia".
 - Privacy page lists offices in four countries; confirm before launch.
 
@@ -26,7 +25,16 @@
   match them after the theme is set.
 - New theme / design system from Claude Design, applied to all five pages.
 
+## Done 28 November 2026
+- Code pushed to GitHub (`main`, `homepage-discovery`); Vercel project linked; previews on every push.
+- Google Calendar booking page "Website planning call" (info@golive.co.ke, 30 min, Meet, Mon–Fri 9–5 EAT, 24 h notice); `PUBLIC_BOOKING_URL` set.
+- Offer changed from free audit to free website planning call on all pages.
+- Footer, floating WhatsApp / back-to-top / cookie buttons, cookie banner and Privacy settings panel matching the previous site; GA4 loads only after consent.
+- "Illustrative example" labels removed (Golive confirmed content is real); photos confirmed purchased.
+- Domain: registrar and DNS are HostAfrica (ns1/ns2.host-ww.net), not Cloudflare.
+
 ## Later
+- Instant booking: connect BookingPicker to the info@ calendar (free/busy + create event with Meet) via a Google service account.
 - Move homepage copy into Sanity and add the publish → rebuild webhook (Vercel deploy hook).
 - HubSpot CRM connection for forms and bookings.
 - Self-host General Sans.

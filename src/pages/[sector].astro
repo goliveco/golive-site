@@ -154,7 +154,7 @@ const label = 'mb-3 text-xs font-semibold tracking-[.2em] text-violet uppercase'
     title="Book your website planning call"
     intro="A free 30-minute call on Google Meet with Lincoln. We look at your current website before we speak. You get:"
     covers={['A look at your current website', 'A recommended scope for your new site', 'A budget range to plan with', 'Free, no obligation']}
-    subject={`Website planning call request — golive.co.ke/${key}`}
-    button={cta}
+    subject={`Website planning call request (golive.co.ke/${key})`}
+    sector={({ ngo: 'NGO or charity', education: 'Education', 'financial-institutions': 'Bank, SACCO or insurer', business: 'Business' } as Record<string, string>)[key] ?? ''}
   />
 </Base>

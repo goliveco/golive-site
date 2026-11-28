@@ -37,6 +37,8 @@
   function track(event, data, onceKey) {
     if (onceKey) { if (sent[onceKey]) return; sent[onceKey] = true; }
     w.dataLayer.push(Object.assign({ event: event }, data || {}));
+    // Also send to GA4 via gtag. Nothing leaves the page until analytics consent loads gtag.js.
+    if (typeof w.gtag === 'function') w.gtag('event', event, data || {});
   }
 
   w.golive = { attribution: function () { return Object.assign({}, attr); }, track: track };

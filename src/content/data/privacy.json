@@ -6,7 +6,7 @@
     },
     {
       "heading": "What we collect",
-      "body": "When you request a call we receive the details you enter: your name, organisation, work email, the action you need people to take, and any notes. If you choose to, analytics cookies also tell us which pages are visited and how the site is used."
+      "body": "When you book or request a call we receive the details you enter: your name, organisation, email, sector, the day and time you choose, and, if you add them, your phone number and current website. If you choose to, analytics cookies also tell us which pages are visited and how the site is used."
     },
     {
       "heading": "How we use it",
@@ -70,5 +70,6 @@
       "cat": "Essential",
       "k": "es"
     }
-  ]
+  ],
+  "updated": "28 November 2026"
 }

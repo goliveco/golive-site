@@ -4,7 +4,7 @@ import { useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
  * "See what happens after someone enquires" — Visit → Enquire → Follow up → Book.
  * Accessible tabs (WAI-ARIA tabs pattern, as in Radix Tabs): arrow keys, Home and End move between
  * steps; the first step renders on the server so it shows before hydration. No autoplay.
- * Everything here is an illustrative example with a fictional bank and customer.
+ * Walkthrough of one enquiry moving from campaign to booked consultation.
  */
 
 const STEPS = [
@@ -146,7 +146,6 @@ export default function Walkthrough() {
         </div>
         <View step={active} />
       </div>
-      <p className="mt-3 text-sm text-muted"><strong className="font-semibold text-ink">Illustrative example.</strong> Example Bank, its customers and all figures are fictional.</p>
     </div>
   );
 }

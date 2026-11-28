@@ -15,7 +15,8 @@ versions published at least two weeks ago.
 ## Content
 - British English. Short, plain sentences. No invented figures, clients, quotes or testimonials.
 - Results only from `content/cases.json` (`metricN`/`metricL`); keep the timeframe with the number.
-- Fictional examples (walkthrough, hero cards, dashboards) must stay labelled "Illustrative example".
+- Golive confirmed (28 Nov 2026) that all content on the site is real; do not add "Illustrative example" labels.
+- All photography is purchased and licensed by Golive Interactive.
 - Prices: Audit/review KES 350,000–500,000; Build KES 1.5–4 million; Retainer KES 100,000–250,000 a month.
   Awaiting final approval (OPEN_ITEMS.md). No timelines are promised.
 - Client logos only from `content/clients.json`; permission still to confirm.
@@ -26,8 +27,9 @@ versions published at least two weeks ago.
 - A new theme is coming from Claude Design. Apply it through the tokens in `src/styles/global.css`, not per page.
 
 ## Booking and tracking
-- Primary action: Google Calendar appointment schedule via `PUBLIC_BOOKING_URL`. Fallback: `DiscoveryForm`
-  (FormSubmit to info@golive.co.ke, cc the directors). Never send personal data to analytics.
+- Primary action: the free 30-minute **website planning call**. Booking card `BookingPicker` (Mon–Fri 9:00–17:00 EAT,
+  24 h notice) sends a request via FormSubmit to info@golive.co.ke, cc the directors; Google Calendar booking page
+  (`PUBLIC_BOOKING_URL`, "Website planning call") is linked as an alternative. Never send personal data to analytics.
 - Events (`public/analytics.js`): `cta_click`, `form_start`, `enquiry_submitted`, plus `booking_open` on the
   Claude Design pages. Keep `lead_ref` and UTM fields on every form.
 - Calendar bookings and qualification are recorded outside the site (Google Calendar / CRM).

@@ -1,11 +1,13 @@
 ---
 import { getSite, contentSource } from '../content';
 import '../styles/global.css';
-import { asset, WA } from '../lib';
+import { asset } from '../lib';
+import SiteFooter from '../components/SiteFooter.astro';
+import FloatingUI from '../components/FloatingUI.astro';
 const site = await getSite();
 interface Props { title: string; description: string; header?: boolean; minimal?: boolean; ctaHref?: string; ctaLabel?: string }
 // minimal: ad landing pages. Logo and one call to action, no site navigation to leak traffic.
-const { title, description, header = true, minimal = false, ctaHref = '/#book', ctaLabel = 'Book a discovery call' } = Astro.props;
+const { title, description, header = true, minimal = false, ctaHref = '/#book', ctaLabel = 'Book a planning call' } = Astro.props;
 // Previews stay out of search until the production cutover sets PUBLIC_ALLOW_INDEX=true.
 const allowIndex = import.meta.env.PUBLIC_ALLOW_INDEX === 'true';
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -34,7 +36,22 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
   <link rel="icon" href={asset('logo-icon-color-sm.png')} />
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
   <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" />
+  <script is:inline>
+    // Consent Mode v2: everything denied until the visitor chooses (see FloatingUI.astro).
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', wait_for_update: 500 });
+  </script>
   <script is:inline src="/analytics.js"></script>
+  <script is:inline>
+    // Old single-page links (golive.co.ke/#privacy etc.) open the matching page on the new site.
+    (function () {
+      var map = { '#privacy': '/privacy', '#contact': '/#book', '#ngo': '/ngo', '#education': '/education', '#book-call': '/#book' };
+      var to = map[location.hash];
+      if (to && location.pathname === '/' && to.charAt(1) !== '#') location.replace(to);
+      else if (to && location.pathname === '/') history.replaceState(null, '', to);
+    })();
+  </script>
 </head>
 <body>
   <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded focus:bg-white focus:px-4 focus:py-2">Skip to content</a>
@@ -52,7 +69,7 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
         </ul>}
         {minimal
           ? <a href={ctaHref} data-cta="header" class="btn-light min-h-[42px] px-[18px]">{ctaLabel}</a>
-          : <a href="/#book" data-cta="header" class="btn-light min-h-[42px] px-[18px]"><span class="sm:hidden">Book a call</span><span class="hidden sm:inline">Book a discovery call</span></a>}
+          : <a href="/#book" data-cta="header" class="btn-light min-h-[42px] px-[18px]"><span class="sm:hidden">Plan your website</span><span class="hidden sm:inline">Book a planning call</span></a>}
       </nav>
     </div>
     {!minimal && <ul class="wrap flex gap-5 overflow-x-auto border-t border-white/10 py-2.5 text-sm font-medium whitespace-nowrap md:hidden" aria-label="Main (mobile)">
@@ -63,32 +80,7 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 
   <main id="main"><slot /></main>
 
-  <footer class="bg-ink pt-14 pb-8 text-white/75">
-    <div class="wrap grid gap-10 md:grid-cols-[1.5fr_1fr_1fr]">
-      <div>
-        <img src="/brand/golive-logo-white.svg" alt="Golive Interactive" width="134" height="36" class="mb-4 h-9 w-auto" />
-        <p class="text-lg font-medium text-white">{site.tagline}</p>
-        <p class="mt-1 max-w-[30em] text-sm leading-relaxed">A global digital growth agency based in Nairobi, Kenya.</p>
-      </div>
-      {!minimal && (<div class="text-sm">
-        <p class="mb-3 font-semibold text-white">Explore</p>
-        <ul class="space-y-2">
-          {[{ href: '/', label: 'Home' }, ...nav].map((n) => <li><a href={n.href} class="text-white/75 hover:text-white">{n.label}</a></li>)}
-        </ul>
-      </div>)}
-      <div class="text-sm">
-        <p class="mb-3 font-semibold text-white">Talk to us</p>
-        <ul class="space-y-2">
-          <li><a href={`mailto:${site.email}`} class="text-white/75 hover:text-white">{site.email}</a></li>
-          {site.phones.map((p) => <li><a href={`tel:${p.replace(/\s/g, '')}`} class="text-white/75 hover:text-white">{p}</a></li>)}
-          <li><a href={WA} class="text-white/75 hover:text-white" rel="noopener">WhatsApp</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="wrap mt-10 flex flex-wrap justify-between gap-3 border-t border-white/10 pt-6 text-xs text-white/60">
-      <span>{site.copyright}</span>
-      <a href="/privacy" class="text-white/70 hover:text-white">Privacy and cookies</a>
-    </div>
-  </footer>
+  <SiteFooter minimal={minimal} bookHref={minimal ? ctaHref : '/#book'} />
+  <FloatingUI />
 </body>
 </html>

@@ -13,8 +13,8 @@ const services = await getServices();
 const moreWork = cases.filter((c) => c.metricN && c.slug !== 'mahindra-kenya' && c.img).slice(0, 4);
 const aar = cases.find((c) => c.slug === 'aar-hospital')!;
 const mahindra = cases.find((c) => c.slug === 'mahindra-kenya')!;
-const CTA = 'Book a website discovery call';
-// Hero preview cards (fictional). The first three follow the walkthrough's Example Bank enquiry.
+const CTA = 'Book a website planning call';
+// Hero preview cards. The first three follow the walkthrough's Example Bank enquiry.
 type Tone = 'mist' | 'amber' | 'green';
 const tones: Record<Tone, string> = { mist: 'bg-mist text-night', amber: 'bg-[#fdf1d8] text-[#7a4b00]', green: 'bg-[#e3f5ea] text-[#17643a]' };
 const previewCards: { label: string; title: string; rows: [string, string, Tone?][]; cta?: string }[] = [
@@ -83,8 +83,8 @@ const steps = [
 const faqs = [
   { q: 'Can you redesign our existing website?', a: 'Yes. We start with the pages and paths that matter most, keep what works and rebuild what gets in the way. Before launch we map existing URLs and set redirects so you keep the search traffic you have.' },
   { q: 'Can you connect the CRM we already use?', a: 'Where it is suitable, yes. Forms and bookings can send each enquiry to your CRM with its source and an assigned owner. If you do not have a CRM, we will talk through simple options on the call.' },
-  { q: 'What does it cost?', a: 'A website build is typically KES 1.5–4 million, depending on scope. A standalone review of your current site and enquiry paths is KES 350,000–500,000. Ongoing support and improvement is KES 100,000–250,000 a month. We confirm a fixed quote after the discovery call.' },
-  { q: 'How long does it take?', a: 'It depends on the number of pages, integrations and approvals involved. We agree a timeline with you after the discovery call, once we have seen your current site and know who signs off.' },
+  { q: 'What does it cost?', a: 'A website build is typically KES 1.5–4 million, depending on scope. A standalone review of your current site and enquiry paths is KES 350,000–500,000. Ongoing support and improvement is KES 100,000–250,000 a month. We confirm a fixed quote after the planning call.' },
+  { q: 'How long does it take?', a: 'It depends on the number of pages, integrations and approvals involved. We agree a timeline with you after the planning call, once we have seen your current site and know who signs off.' },
   { q: 'What happens after launch?', a: 'You can take optional post-launch support: we watch sources, response times and outcomes, and keep improving the pages and steps where people drop off. You can also run the site yourselves; we hand over everything you need.' },
 ];
 
@@ -115,7 +115,7 @@ const teamImg = img('team-measure', 600, 1200);
           {nav.map((n) => <li><a href={n.href} class="block rounded-full px-4 py-2 text-ink hover:bg-mist hover:text-ink">{n.label}</a></li>)}
         </ul>
       </nav>
-      <a href="#book" data-cta="header" class="btn-dark min-h-11 px-5 text-sm"><span class="sm:hidden">Book a call</span><span class="hidden sm:inline">Book a discovery call</span></a>
+      <a href="#book" data-cta="header" class="btn-dark min-h-11 px-5 text-sm"><span class="sm:hidden">Plan your website</span><span class="hidden sm:inline">Book a planning call</span></a>
     </div>
     <nav aria-label="Main (mobile)" class="border-t border-line/70 lg:hidden">
       <ul class="mx-auto flex max-w-[1240px] gap-5 overflow-x-auto px-[clamp(16px,3vw,32px)] py-2.5 text-sm font-medium whitespace-nowrap">
@@ -141,7 +141,7 @@ const teamImg = img('team-measure', 600, 1200);
           <a href="#work" data-cta="hero_work" class="font-semibold text-night underline decoration-violet/40 underline-offset-4 hover:decoration-violet">See our work</a>
         </div>
 
-        <!-- Enquiry preview: fictional enquiries moving through the journey, scrolling continuously -->
+        <!-- Enquiry preview: enquiries moving through the journey, scrolling continuously -->
         <figure class="relative left-1/2 mt-[clamp(32px,6vw,64px)] w-screen -translate-x-1/2">
           <div class="overflow-hidden py-6 [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)] motion-reduce:overflow-x-auto">
             <ul class="marquee flex w-max items-stretch text-left [--speed:60s] hover:[animation-play-state:paused]" aria-label="Example enquiries, from campaign to confirmed booking">
@@ -161,7 +161,6 @@ const teamImg = img('team-measure', 600, 1200);
               ))}
             </ul>
           </div>
-          <figcaption class="mt-1 inline-block rounded-full bg-white/85 px-3 py-1 text-xs text-muted backdrop-blur">Illustrative examples · fictional organisations and customers</figcaption>
         </figure>
       </div>
     </div>
@@ -316,7 +315,7 @@ const teamImg = img('team-measure', 600, 1200);
           </article>
         ))}
       </div>
-      <p class="mt-4 text-center text-sm text-muted">We confirm a fixed quote after the discovery call.</p>
+      <p class="mt-4 text-center text-sm text-muted">We confirm a fixed quote after the planning call.</p>
     </div>
   </section>
 
