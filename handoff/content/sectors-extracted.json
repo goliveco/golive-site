@@ -1,0 +1,986 @@
+{
+ "ngo": {
+  "pillars": [
+   {
+    "n": "1",
+    "t": "Lead with impact",
+    "d": "Your mission, programmes and the change you create come first, told through real people and clear numbers."
+   },
+   {
+    "n": "2",
+    "t": "Built for giving",
+    "d": "A donate button on every page and a form that takes seconds, by M-Pesa, card or international options."
+   },
+   {
+    "n": "3",
+    "t": "Trust at every step",
+    "d": "Show where money goes: governance, registration, partners, reports and stories from the field."
+   },
+   {
+    "n": "4",
+    "t": "Connected to grow",
+    "d": "Donations, volunteers, events and email feed one CRM, so every supporter is thanked and invited back."
+   }
+  ],
+  "includes": [
+   {
+    "n": "01",
+    "t": "Pages supporters see",
+    "items": [
+     "Home page with your live appeal",
+     "About, governance & team",
+     "Programme and project pages",
+     "Impact stories & annual reports",
+     "Volunteer and partner pages",
+     "News, events & contact with WhatsApp"
+    ]
+   },
+   {
+    "n": "02",
+    "t": "Giving & follow-up",
+    "items": [
+     "One-time and monthly donations",
+     "M-Pesa, card & international payments",
+     "Appeal and campaign landing pages",
+     "Instant thank-you by email or WhatsApp",
+     "Donor CRM with gift history",
+     "Event registration & pledges"
+    ]
+   },
+   {
+    "n": "03",
+    "t": "Behind the scenes",
+    "items": [
+     "Fast, mobile-first build",
+     "SEO and Google Ad Grants ready",
+     "Donation and conversion tracking",
+     "Accessible and multilingual-ready",
+     "Secure hosting & backups",
+     "Training and handover for your team"
+    ]
+   }
+  ],
+  "pains": [
+   {
+    "n": "01",
+    "t": "Appeals send people to your homepage",
+    "d": "Supporters arrive moved by a story, then have to hunt for how to help. Many give up."
+   },
+   {
+    "n": "02",
+    "t": "The donate page asks too much",
+    "d": "Long forms, no M-Pesa or no international option, and a page that struggles on mobile data."
+   },
+   {
+    "n": "03",
+    "t": "A receipt instead of a relationship",
+    "d": "First-time donors get an automated email and never hear from you again until the next appeal."
+   },
+   {
+    "n": "04",
+    "t": "Reports show reach, not gifts",
+    "d": "Your board and funders want donations and returning donors. Your reports show impressions."
+   }
+  ],
+  "stages": [
+   {
+    "n": "01",
+    "t": "Attract",
+    "s": "Appeals, ads, email and events that send people somewhere ready for them.",
+    "promise": "Every appeal lands on a page written for that appeal, not your homepage.",
+    "items": [
+     "Appeal and campaign landing pages",
+     "Google Ad Grants, Meta and email appeals",
+     "Event and field moments with on-the-spot sign-up"
+    ]
+   },
+   {
+    "n": "02",
+    "t": "Give",
+    "s": "A donate page that takes seconds, on any phone.",
+    "promise": "Give in a few taps, by M-Pesa, card or international options.",
+    "items": [
+     "Short, mobile-first donation form",
+     "Suggested amounts tied to real impact",
+     "Monthly giving offered at the right moment"
+    ]
+   },
+   {
+    "n": "03",
+    "t": "Thank",
+    "s": "A personal thank-you within the hour, not just a receipt.",
+    "promise": "Every donor hears from you the same day, by email or WhatsApp.",
+    "items": [
+     "Instant, personal thank-you messages",
+     "Impact update a few weeks later",
+     "Every donor recorded in one CRM"
+    ]
+   },
+   {
+    "n": "04",
+    "t": "Return",
+    "s": "Turn first gifts into supporters who give again.",
+    "promise": "One-time donors become monthly supporters and advocates.",
+    "items": [
+     "Donor journeys by gift type and interest",
+     "Year-end and campaign re-engagement",
+     "Board-ready report on gifts, not clicks"
+    ]
+   }
+  ],
+  "benefits": [
+   {
+    "n": "1",
+    "t": "More visitors become donors",
+    "d": "A focused path from appeal to gift means fewer people lost along the way."
+   },
+   {
+    "n": "2",
+    "t": "First gifts turn into monthly giving",
+    "d": "Timely thank-yous and updates make the second gift the natural next step."
+   },
+   {
+    "n": "3",
+    "t": "Less admin for a small team",
+    "d": "Gifts, thank-yous and follow-ups run from one CRM instead of spreadsheets."
+   },
+   {
+    "n": "4",
+    "t": "Credibility with funders",
+    "d": "A professional giving experience and clear reporting support grant and partner conversations."
+   },
+   {
+    "n": "5",
+    "t": "Every channel pulls the same way",
+    "d": "Website, appeals, events and email share one message and one action."
+   },
+   {
+    "n": "6",
+    "t": "Reports your board will read",
+    "d": "Four numbers each month: interest, gifts, response time and cost per gift."
+   }
+  ],
+  "steps": [
+   {
+    "n": "1",
+    "time": "1 minute",
+    "t": "Book your call",
+    "d": "Pick a 30-minute slot in our calendar and share your website. Choose a time at least a week ahead."
+   },
+   {
+    "n": "2",
+    "time": "Before the call",
+    "t": "We review and record",
+    "d": "We go through your appeals, donate page and follow-up as a supporter would, and record what we find."
+   },
+   {
+    "n": "3",
+    "time": "30 minutes",
+    "t": "Walk through the plan",
+    "d": "On the call we share the walkthrough and ranked fix list. Act on it yourselves or with us."
+   }
+  ],
+  "cases": [
+   {
+    "img": "./assets/case-lanterns-for-light.webp",
+    "alt": "Lanterns for Light Foundation website",
+    "tag": "Foundation · Website & donations pipeline",
+    "title": "Lanterns for Light Foundation",
+    "problem": "Supporters needed a clear picture of the work with vulnerable children, and a simple way to give.",
+    "did": "Built a website around the mission and programmes, with donating as the main action and a pipeline that captures, thanks and follows up every gift.",
+    "href": "https://golive.co.ke/#work/lanterns-for-light"
+   },
+   {
+    "img": "./assets/case-ol-pejeta.webp",
+    "alt": "Ol Pejeta Conservancy",
+    "tag": "Conservation · Visitor & supporter path",
+    "title": "Ol Pejeta Conservancy",
+    "problem": "Interest in wildlife and conservation needed a clear route to visiting or supporting the conservancy.",
+    "did": "Shaped the journey from first interest to planning a visit or giving support, with a clear next step at each stage.",
+    "href": "https://golive.co.ke/#work/ol-pejeta"
+   }
+  ],
+  "faqs": [
+   {
+    "q": "Is the audit really free?",
+    "a": "Yes. We do it because it’s the clearest way to show how we think. You keep the walkthrough and fix list whether or not you work with us."
+   },
+   {
+    "q": "We’re a small team. How much time does this take?",
+    "a": "About an hour in total: two minutes for the form, a short email to confirm what we review, and the 30-minute call. We do the rest."
+   },
+   {
+    "q": "We already have a website or an agency.",
+    "a": "That’s fine. The audit looks at the whole path, not just the site. Many fixes are things your current team can make, and we’ll say so."
+   },
+   {
+    "q": "Can you work with our donation platform?",
+    "a": "Usually, yes. We work with M-Pesa, card gateways and common international donation tools, and connect them to a CRM so every gift is followed up."
+   },
+   {
+    "q": "Do you work with international NGOs?",
+    "a": "Yes. We have offices in Kenya, the US, the UK and India, and work across time zones with local teams and global headquarters."
+   },
+   {
+    "q": "What does it cost after the audit?",
+    "a": "Only what you choose. We quote a fixed scope for a single piece, the full Giving Path, or ongoing support, sized to your budget and funding cycle."
+   }
+  ],
+  "audit": [
+   {
+    "t": "Recorded walkthrough",
+    "d": "A video of us giving to you on desktop and mobile, flagging every point where a supporter could drop off."
+   },
+   {
+    "t": "Giving Path score",
+    "d": "How you rate across Attract, Give, Thank and Return, with notes on each."
+   },
+   {
+    "t": "Ranked fix list",
+    "d": "What to change first, ordered by effort and likely impact before year-end."
+   },
+   {
+    "t": "30-minute strategy call",
+    "d": "We walk you through it and answer questions. No sales pitch."
+   }
+  ]
+ },
+ "education": {
+  "pillars": [
+   {
+    "n": "1",
+    "t": "Lead with outcomes",
+    "d": "Careers, results and student life come first, through real students and clear facts."
+   },
+   {
+    "n": "2",
+    "t": "Built for applying",
+    "d": "An apply button on every programme page and a form that works on any phone."
+   },
+   {
+    "n": "3",
+    "t": "Trust for parents too",
+    "d": "Accreditation, fees, rankings and student stories answer the questions families ask."
+   },
+   {
+    "n": "4",
+    "t": "Connected to grow",
+    "d": "Enquiries, applications and open days feed one CRM, so every applicant is followed up."
+   }
+  ],
+  "includes": [
+   {
+    "n": "01",
+    "t": "Pages students see",
+    "items": [
+     "Home page with the current intake",
+     "Programme and course pages",
+     "Fees, scholarships and funding",
+     "Campus life and student stories",
+     "Accreditation and rankings",
+     "Contact with WhatsApp"
+    ]
+   },
+   {
+    "n": "02",
+    "t": "Applying & follow-up",
+    "items": [
+     "Online applications with documents",
+     "Fees by M-Pesa and card",
+     "Intake and programme landing pages",
+     "Reminders by email and WhatsApp",
+     "Admissions CRM with applicant history",
+     "Open day registration"
+    ]
+   },
+   {
+    "n": "03",
+    "t": "Behind the scenes",
+    "items": [
+     "Fast, mobile-first build",
+     "SEO for every programme",
+     "Application and conversion tracking",
+     "Accessible and multilingual-ready",
+     "Secure hosting and backups",
+     "Training and handover for your team"
+    ]
+   }
+  ],
+  "pains": [
+   {
+    "n": "01",
+    "t": "Ads send people to your homepage",
+    "d": "Students click on a programme ad, then have to search for the course, the fees and how to apply."
+   },
+   {
+    "n": "02",
+    "t": "The application is long and desktop-only",
+    "d": "Most applicants use a phone. Long forms that don’t save progress lose them halfway."
+   },
+   {
+    "n": "03",
+    "t": "Enquiries wait for a reply",
+    "d": "Admissions is busy at peak times, and applicants go to the institution that answered first."
+   },
+   {
+    "n": "04",
+    "t": "Reports show clicks, not enrolments",
+    "d": "Leadership wants applications and enrolled students. Your reports show impressions."
+   }
+  ],
+  "stages": [
+   {
+    "n": "01",
+    "t": "Attract",
+    "s": "Intake campaigns, search and open days that send people somewhere ready for them.",
+    "promise": "Every campaign lands on the right programme page, not your homepage.",
+    "items": [
+     "Programme and intake landing pages",
+     "Google, Meta and TikTok intake ads",
+     "Open days and school visits with on-the-spot sign-up"
+    ]
+   },
+   {
+    "n": "02",
+    "t": "Apply",
+    "s": "An application that works on any phone.",
+    "promise": "Start, save and finish an application in minutes, with fees by M-Pesa or card.",
+    "items": [
+     "Short, mobile-first application flow",
+     "Save and continue later",
+     "Application fees by M-Pesa or card"
+    ]
+   },
+   {
+    "n": "03",
+    "t": "Enrol",
+    "s": "Follow-up that turns applicants into students.",
+    "promise": "Every applicant hears from admissions the same day, by email or WhatsApp.",
+    "items": [
+     "Reminders for incomplete applications",
+     "Offer, acceptance and fee-deadline nudges",
+     "Every applicant tracked in one CRM"
+    ]
+   },
+   {
+    "n": "04",
+    "t": "Stay",
+    "s": "Keep students engaged and turn alumni into referrals.",
+    "promise": "Students stay, progress and recommend you to others.",
+    "items": [
+     "Onboarding for new students",
+     "Alumni and referral programmes",
+     "Intake report on enrolments, not clicks"
+    ]
+   }
+  ],
+  "benefits": [
+   {
+    "n": "1",
+    "t": "More completed applications",
+    "d": "A focused path from ad to application means fewer people lost halfway."
+   },
+   {
+    "n": "2",
+    "t": "More offers accepted",
+    "d": "Timely follow-up turns applicants into enrolled students."
+   },
+   {
+    "n": "3",
+    "t": "Less admin for admissions",
+    "d": "Applications, reminders and follow-ups run from one CRM, not spreadsheets."
+   },
+   {
+    "n": "4",
+    "t": "Confidence for parents",
+    "d": "Clear fees, accreditation and outcomes answer the questions that hold families back."
+   },
+   {
+    "n": "5",
+    "t": "Every channel pulls the same way",
+    "d": "Website, intake ads, open days and email share one message and one action."
+   },
+   {
+    "n": "6",
+    "t": "Reports leadership will read",
+    "d": "Four numbers each intake: enquiries, applications, response time and cost per enrolment."
+   }
+  ],
+  "steps": [
+   {
+    "n": "1",
+    "time": "1 minute",
+    "t": "Book your call",
+    "d": "Pick a 30-minute slot in our calendar and share your website. Choose a time at least a week ahead."
+   },
+   {
+    "n": "2",
+    "time": "Before the call",
+    "t": "We review and record",
+    "d": "We go through your ads, programme pages and application as a student would, and record what we find."
+   },
+   {
+    "n": "3",
+    "time": "30 minutes",
+    "t": "Walk through the plan",
+    "d": "We share the walkthrough and fix list on a call. Act on it yourselves or with us."
+   }
+  ],
+  "cases": [
+   {
+    "img": "./assets/case-afex-hub.webp",
+    "alt": "AFEX Hub",
+    "tag": "Education · Website & sales pipeline",
+    "title": "AFEX Hub",
+    "problem": "Give students and parents a clear path through university applications and financial aid guidance.",
+    "did": "A clear path for students and parents through university applications and financial aid guidance. Built: Service story and site structure, Consultation booking journey, Enquiry pipeline and follow-up.",
+    "href": "https://golive.co.ke/#work/afex-hub"
+   },
+   {
+    "img": "./assets/case-dynamic-people.webp",
+    "alt": "Dynamic People",
+    "tag": "Talent · Candidate path",
+    "title": "Dynamic People",
+    "problem": "Make a broad HR offer easy for business leaders to understand and distinguish it from the separate careers journey.",
+    "did": "Making a broad HR offer easy for business leaders to understand, separate from the careers journey. Built: Three service pillars, Separate careers journey, Consultation request path.",
+    "href": "https://golive.co.ke/#work/dynamic-people"
+   }
+  ],
+  "faqs": [
+   {
+    "q": "Is the audit really free?",
+    "a": "Yes. We do it because it’s the clearest way to show how we think. You keep the walkthrough and fix list whether or not you work with us."
+   },
+   {
+    "q": "Admissions is busy. How much time does this take?",
+    "a": "About an hour in total: two minutes for the form, a short email to confirm what we review, and the 30-minute call. We do the rest."
+   },
+   {
+    "q": "We already have a student system.",
+    "a": "That’s fine. The audit looks at the whole path, and we connect to existing student and admissions systems rather than replacing them."
+   },
+   {
+    "q": "Can you handle application fees and documents?",
+    "a": "Yes. We set up application flows with document upload and fees by M-Pesa or card, connected to a CRM."
+   },
+   {
+    "q": "Do you work with international students?",
+    "a": "Yes. We have offices in Kenya, the US, the UK and India, and build journeys for local and international applicants."
+   },
+   {
+    "q": "What does it cost after the audit?",
+    "a": "Only what you choose. We quote a fixed scope for a single piece, the full Enrolment Path, or ongoing support, sized to your intake calendar."
+   }
+  ],
+  "audit": [
+   {
+    "t": "Recorded walkthrough",
+    "d": "A video of us applying to you on desktop and mobile, flagging every point where an applicant could drop off."
+   },
+   {
+    "t": "Enrolment Path score",
+    "d": "How you rate across Attract, Apply, Enrol and Stay, with notes on each."
+   },
+   {
+    "t": "Ranked fix list",
+    "d": "What to change first, ordered by effort and likely impact before the next intake."
+   },
+   {
+    "t": "30-minute strategy call",
+    "d": "We walk you through it and answer questions. No sales pitch."
+   }
+  ]
+ },
+ "financial-institutions": {
+  "pillars": [
+   {
+    "n": "1",
+    "t": "Lead with the customer",
+    "d": "Products explained in plain language, around the decisions people are actually making."
+   },
+   {
+    "n": "2",
+    "t": "Built for applying",
+    "d": "An apply or book-a-call button on every product page, and forms that take minutes on a phone."
+   },
+   {
+    "n": "3",
+    "t": "Trust at every step",
+    "d": "Regulation, security, fees and real customer outcomes shown clearly, where people need them."
+   },
+   {
+    "n": "4",
+    "t": "Connected to grow",
+    "d": "Applications, bookings and campaigns feed one CRM, so every enquiry is followed up and measured."
+   }
+  ],
+  "includes": [
+   {
+    "n": "01",
+    "t": "Pages customers see",
+    "items": [
+     "Home page with your current campaign",
+     "Product and rates pages",
+     "Business and personal banking sections",
+     "Branch and agent locator",
+     "Calculators and FAQs",
+     "News, careers & contact with WhatsApp"
+    ]
+   },
+   {
+    "n": "02",
+    "t": "Applications & follow-up",
+    "items": [
+     "Account, loan and cover enquiry forms",
+     "Book a call with a relationship manager",
+     "Campaign landing pages",
+     "Instant acknowledgement by email or WhatsApp",
+     "CRM with lead owner and status",
+     "Event and roadshow registration"
+    ]
+   },
+   {
+    "n": "03",
+    "t": "Behind the scenes",
+    "items": [
+     "Fast, mobile-first build",
+     "SEO and campaign tracking ready",
+     "Application and conversion tracking",
+     "Accessible and multilingual-ready",
+     "Secure hosting & backups",
+     "Training and handover for your team"
+    ]
+   }
+  ],
+  "pains": [
+   {
+    "n": "01",
+    "t": "Campaigns send people to your homepage",
+    "d": "Prospects click on a product ad, then have to hunt for how to apply. Many give up."
+   },
+   {
+    "n": "02",
+    "t": "The application asks too much, too soon",
+    "d": "Long forms, unclear document lists and pages that struggle on mobile data."
+   },
+   {
+    "n": "03",
+    "t": "Enquiries wait in a shared inbox",
+    "d": "Nobody owns the follow-up, so interested customers sign with whoever answered first."
+   },
+   {
+    "n": "04",
+    "t": "Reports show clicks, not accounts",
+    "d": "Leadership wants applications and accounts opened. Your reports show impressions."
+   }
+  ],
+  "stages": [
+   {
+    "n": "01",
+    "t": "Attract",
+    "s": "Campaigns that send people to a page made for that product.",
+    "promise": "Every campaign lands on a page for that product, not your homepage.",
+    "items": [
+     "Product and campaign landing pages",
+     "Search, Meta, LinkedIn and email campaigns",
+     "Branch, event and roadshow sign-ups"
+    ]
+   },
+   {
+    "n": "02",
+    "t": "Apply",
+    "s": "An application or consultation request that takes minutes, on any phone.",
+    "promise": "Start an application or book a consultation in a few taps.",
+    "items": [
+     "Short, mobile-first application forms",
+     "Document checklists before people start",
+     "Book a call with a relationship manager"
+    ]
+   },
+   {
+    "n": "03",
+    "t": "Respond",
+    "s": "A named person replies within the hour, not days later.",
+    "promise": "Every enquiry is assigned to an owner and answered the same day.",
+    "items": [
+     "Instant acknowledgement by email or WhatsApp",
+     "Lead assignment and reminders",
+     "Every enquiry recorded in one CRM"
+    ]
+   },
+   {
+    "n": "04",
+    "t": "Grow",
+    "s": "Turn first accounts into long-term relationships.",
+    "promise": "New customers are onboarded, cross-sold and kept informed.",
+    "items": [
+     "Onboarding journeys by product",
+     "Cross-sell and renewal campaigns",
+     "Board-ready report on accounts opened, not clicks"
+    ]
+   }
+  ],
+  "benefits": [
+   {
+    "n": "1",
+    "t": "More visitors start an application",
+    "d": "A focused path from campaign to application means fewer people lost along the way."
+   },
+   {
+    "n": "2",
+    "t": "Faster response to every enquiry",
+    "d": "Each lead has an owner, an acknowledgement and a reminder, so nothing goes cold."
+   },
+   {
+    "n": "3",
+    "t": "Less manual work for your teams",
+    "d": "Leads, bookings and follow-ups run from one CRM instead of spreadsheets and inboxes."
+   },
+   {
+    "n": "4",
+    "t": "Clear numbers for leadership",
+    "d": "Applications and accounts opened by campaign, not just reach and clicks."
+   },
+   {
+    "n": "5",
+    "t": "Every channel pulls the same way",
+    "d": "Website, campaigns, branches and email share one message and one action."
+   },
+   {
+    "n": "6",
+    "t": "Reports your board will read",
+    "d": "Four numbers each month: interest, applications, response time and cost per account."
+   }
+  ],
+  "steps": [
+   {
+    "n": "1",
+    "time": "1 minute",
+    "t": "Book your call",
+    "d": "Pick a 30-minute slot in our calendar and share your website. Choose a time at least a week ahead."
+   },
+   {
+    "n": "2",
+    "time": "Before the call",
+    "t": "We review and record",
+    "d": "We go through your campaigns, product pages, application and follow-up as a customer would, and record what we find."
+   },
+   {
+    "n": "3",
+    "time": "30 minutes",
+    "t": "Walk through the plan",
+    "d": "We share the walkthrough and fix list on a call. Act on it yourselves or with us."
+   }
+  ],
+  "cases": [
+   {
+    "img": "./assets/case-mahindra-kenya.webp",
+    "alt": "Mahindra Kenya website",
+    "tag": "Automotive · Financing & enquiry path",
+    "title": "Mahindra Kenya",
+    "problem": "Buyers needed to compare vehicles, understand financing and reach a dealer without getting lost.",
+    "did": "Organised vehicles, financing and dealer information around how buyers decide, with Enquire and Book a test drive as clear next steps.",
+    "href": "https://golive.co.ke/#work/mahindra-kenya"
+   },
+   {
+    "img": "./assets/case-dynamic-people.webp",
+    "alt": "Dynamic People website",
+    "tag": "Professional services · Consultation path",
+    "title": "Dynamic People",
+    "problem": "Prospective clients needed a clear route from reading about services to requesting a consultation.",
+    "did": "Rebuilt key pages around one action, with consultation requests routed to a named person and tracked.",
+    "href": "https://golive.co.ke/#work/dynamic-people"
+   }
+  ],
+  "faqs": [
+   {
+    "q": "Is the audit really free?",
+    "a": "Yes. We do it because it’s the clearest way to show how we think. You keep the walkthrough and fix list whether or not you work with us."
+   },
+   {
+    "q": "How much of our team’s time does this take?",
+    "a": "About an hour in total: two minutes for the form, a short email to confirm what we review, and the 30-minute call. We do the rest."
+   },
+   {
+    "q": "We have compliance and brand rules to follow.",
+    "a": "That’s expected. We work within your compliance, data protection and brand guidelines, and flag anything that needs sign-off before it goes live."
+   },
+   {
+    "q": "Can you work with our core banking or CRM system?",
+    "a": "Usually, yes. We connect forms and bookings to the CRM or lead system you already use, so every enquiry has an owner and a status."
+   },
+   {
+    "q": "Do you work with regional and international institutions?",
+    "a": "Yes. We have offices in Kenya, the US, the UK and India, and work across time zones with local teams and head offices."
+   },
+   {
+    "q": "What does it cost after the audit?",
+    "a": "Only what you choose. We quote a fixed scope for a single piece, the full path, or ongoing support."
+   }
+  ],
+  "audit": [
+   {
+    "t": "Recorded walkthrough",
+    "d": "A video of us applying and enquiring on desktop and mobile, flagging every point where a customer could drop off."
+   },
+   {
+    "t": "Customer path score",
+    "d": "How you rate across Attract, Apply, Respond and Grow, with notes on each."
+   },
+   {
+    "t": "Ranked fix list",
+    "d": "What to change first, ordered by effort and likely impact on applications."
+   },
+   {
+    "t": "30-minute strategy call",
+    "d": "We walk you through it and answer questions. No sales pitch."
+   }
+  ]
+ },
+ "business": {
+  "pillars": [
+   {
+    "n": "1",
+    "t": "Lead with the offer",
+    "d": "What you sell, who it is for and why it is better, said plainly in the buyer’s words."
+   },
+   {
+    "n": "2",
+    "t": "Built for enquiring",
+    "d": "A quote, demo or call button on every page, and a form that takes seconds on a phone."
+   },
+   {
+    "n": "3",
+    "t": "Proof at every step",
+    "d": "Clients, results, reviews and pricing guidance shown where buyers are deciding."
+   },
+   {
+    "n": "4",
+    "t": "Connected to grow",
+    "d": "Enquiries, bookings and campaigns feed one CRM, so every lead is followed up and measured."
+   }
+  ],
+  "includes": [
+   {
+    "n": "01",
+    "t": "Pages buyers see",
+    "items": [
+     "Home page with your main offer",
+     "Products or services pages",
+     "Case studies and client results",
+     "Pricing or packages guidance",
+     "About, team and careers",
+     "Contact with WhatsApp and click-to-call"
+    ]
+   },
+   {
+    "n": "02",
+    "t": "Enquiries & follow-up",
+    "items": [
+     "Quote, demo and call-back forms",
+     "Online booking",
+     "Campaign landing pages",
+     "Instant acknowledgement by email or WhatsApp",
+     "CRM with lead owner and pipeline",
+     "Event and showroom lead capture"
+    ]
+   },
+   {
+    "n": "03",
+    "t": "Behind the scenes",
+    "items": [
+     "Fast, mobile-first build",
+     "SEO and ads ready",
+     "Enquiry and conversion tracking",
+     "Accessible and multilingual-ready",
+     "Secure hosting & backups",
+     "Training and handover for your team"
+    ]
+   }
+  ],
+  "pains": [
+   {
+    "n": "01",
+    "t": "Ads send people to your homepage",
+    "d": "Buyers click on an offer, then have to hunt for the price or how to enquire. Many give up."
+   },
+   {
+    "n": "02",
+    "t": "The enquiry form asks too much",
+    "d": "Long forms, no WhatsApp and pages that struggle on mobile data put people off."
+   },
+   {
+    "n": "03",
+    "t": "Enquiries wait in a shared inbox",
+    "d": "Nobody owns the follow-up, so buyers go with whoever answered first."
+   },
+   {
+    "n": "04",
+    "t": "Reports show reach, not sales",
+    "d": "You can see clicks and likes, but not which campaigns brought in paying customers."
+   }
+  ],
+  "stages": [
+   {
+    "n": "01",
+    "t": "Attract",
+    "s": "Ads, search, social and email that send people somewhere ready for them.",
+    "promise": "Every campaign lands on a page for that offer, not your homepage.",
+    "items": [
+     "Offer and campaign landing pages",
+     "Google, Meta, LinkedIn and email campaigns",
+     "Events, showrooms and walk-ins captured"
+    ]
+   },
+   {
+    "n": "02",
+    "t": "Enquire",
+    "s": "An enquiry, quote request or demo booking that takes seconds.",
+    "promise": "Request a quote, a demo or a call in a few taps, on any phone.",
+    "items": [
+     "Short, mobile-first enquiry forms",
+     "Book a call or demo from any page",
+     "WhatsApp and click-to-call where buyers want them"
+    ]
+   },
+   {
+    "n": "03",
+    "t": "Follow up",
+    "s": "A named person replies within the hour, not days later.",
+    "promise": "Every enquiry is assigned to an owner and answered the same day.",
+    "items": [
+     "Instant acknowledgement by email or WhatsApp",
+     "Lead assignment, reminders and pipeline stages",
+     "Every enquiry recorded in one CRM"
+    ]
+   },
+   {
+    "n": "04",
+    "t": "Return",
+    "s": "Turn first sales into repeat customers and referrals.",
+    "promise": "Customers come back, buy again and recommend you.",
+    "items": [
+     "Onboarding and after-sale journeys",
+     "Repeat purchase and referral campaigns",
+     "Monthly report on sales from enquiries, not clicks"
+    ]
+   }
+  ],
+  "benefits": [
+   {
+    "n": "1",
+    "t": "More visitors become enquiries",
+    "d": "A focused path from ad to enquiry means fewer buyers lost along the way."
+   },
+   {
+    "n": "2",
+    "t": "Enquiries turn into sales",
+    "d": "Fast replies and timely reminders make the next step the natural one."
+   },
+   {
+    "n": "3",
+    "t": "Less admin for a busy team",
+    "d": "Leads, bookings and follow-ups run from one CRM instead of WhatsApp chats and spreadsheets."
+   },
+   {
+    "n": "4",
+    "t": "Know what your marketing earns",
+    "d": "See enquiries and sales by campaign, so budget goes where it works."
+   },
+   {
+    "n": "5",
+    "t": "Every channel pulls the same way",
+    "d": "Website, ads, events and email share one message and one action."
+   },
+   {
+    "n": "6",
+    "t": "Reports you will actually read",
+    "d": "Four numbers each month: interest, enquiries, response time and cost per sale."
+   }
+  ],
+  "steps": [
+   {
+    "n": "1",
+    "time": "1 minute",
+    "t": "Book your call",
+    "d": "Pick a 30-minute slot in our calendar and share your website. Choose a time at least a week ahead."
+   },
+   {
+    "n": "2",
+    "time": "Before the call",
+    "t": "We review and record",
+    "d": "We go through your ads, website, enquiry form and follow-up as a buyer would, and record what we find."
+   },
+   {
+    "n": "3",
+    "time": "30 minutes",
+    "t": "Walk through the plan",
+    "d": "We share the walkthrough and fix list on a call. Act on it yourselves or with us."
+   }
+  ],
+  "cases": [
+   {
+    "img": "./assets/case-mahindra-kenya.webp",
+    "alt": "Mahindra Kenya website",
+    "tag": "Automotive · Enquiry & test-drive path",
+    "title": "Mahindra Kenya",
+    "problem": "Buyers needed to compare vehicles, understand financing and reach a dealer without getting lost.",
+    "did": "Organised vehicles, financing and dealer information around how buyers decide, with Enquire and Book a test drive as clear next steps. 413 qualified vehicle enquiries in one quarter.",
+    "href": "https://golive.co.ke/#work/mahindra-kenya"
+   },
+   {
+    "img": "./assets/case-ankole-grill.webp",
+    "alt": "Ankole Grill website",
+    "tag": "Hospitality · Reservations path",
+    "title": "Ankole Grill",
+    "problem": "Diners needed a quick way to see the menu and book a table.",
+    "did": "Built the site around reservations, with booking one tap away. 1,733 reservations in the highest month.",
+    "href": "https://golive.co.ke/#work/ankole-grill"
+   }
+  ],
+  "faqs": [
+   {
+    "q": "Is the audit really free?",
+    "a": "Yes. We do it because it’s the clearest way to show how we think. You keep the walkthrough and fix list whether or not you work with us."
+   },
+   {
+    "q": "We’re a small team. How much time does this take?",
+    "a": "About an hour in total: two minutes for the form, a short email to confirm what we review, and the 30-minute call. We do the rest."
+   },
+   {
+    "q": "We already have a website or an agency.",
+    "a": "That’s fine. The audit looks at the whole path, not just the site. Many fixes are things your current team can make, and we’ll say so."
+   },
+   {
+    "q": "Can you work with our CRM or sales tools?",
+    "a": "Usually, yes. We connect forms, bookings and WhatsApp to the CRM you already use, or set up a simple one, so every enquiry has an owner."
+   },
+   {
+    "q": "Do you work with businesses outside Kenya?",
+    "a": "Yes. We have offices in Kenya, the US, the UK and India, and work across time zones."
+   },
+   {
+    "q": "What does it cost after the audit?",
+    "a": "Only what you choose. We quote a fixed scope for a single piece, the full path, or ongoing support."
+   }
+  ],
+  "audit": [
+   {
+    "t": "Recorded walkthrough",
+    "d": "A video of us enquiring on desktop and mobile, flagging every point where a buyer could drop off."
+   },
+   {
+    "t": "Enquiry path score",
+    "d": "How you rate across Attract, Enquire, Follow up and Return, with notes on each."
+   },
+   {
+    "t": "Ranked fix list",
+    "d": "What to change first, ordered by effort and likely impact on enquiries and sales."
+   },
+   {
+    "t": "30-minute strategy call",
+    "d": "We walk you through it and answer questions. No sales pitch."
+   }
+  ]
+ }
+}

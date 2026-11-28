@@ -1,0 +1,187 @@
+[
+  {
+    "slug": "strategy",
+    "num": "01",
+    "title": "Strategy & branding",
+    "summary": "Positioning, messaging and identity built around the action you need people to take.",
+    "detail": "We define who you are for, what you want them to do, and why they should. Then we give that a visual and verbal identity that holds up across campaign, web, event and email.",
+    "problem": "Your audience can’t tell, in a few seconds, who you are for and why they should act now.",
+    "rightFor": [
+      "New programmes, branches or products",
+      "Organisations repositioning or merging",
+      "Brands entering a new audience"
+    ],
+    "approach": [
+      {
+        "title": "Listen",
+        "body": "Interviews with your team and the people you want to reach, plus a review of competitors."
+      },
+      {
+        "title": "Define",
+        "body": "One audience, one action and one reason to act, agreed with leadership."
+      },
+      {
+        "title": "Express",
+        "body": "Messaging, identity and guidelines that every team and partner can use."
+      },
+      {
+        "title": "Roll out",
+        "body": "A launch plan for the website, campaign and live moments."
+      }
+    ],
+    "deliverables": [
+      "Audience and action mapping",
+      "Positioning and messaging platform",
+      "Brand identity and guidelines",
+      "Launch and rollout plan"
+    ]
+  },
+  {
+    "slug": "web",
+    "num": "02",
+    "title": "Website design & development",
+    "summary": "Fast, accessible sites designed as the step between noticing you and acting.",
+    "detail": "Your website is where most interest either becomes action or quietly dies. We design and build sites that load fast, read clearly on any device and make the next step obvious — with the forms, bookings and payments wired to your team.",
+    "problem": "People visit, read and leave, because the next step is hard to find or doesn’t work.",
+    "rightFor": [
+      "Sites that explain but don’t convert",
+      "Booking, application or donation journeys",
+      "Organisations moving to a new platform"
+    ],
+    "approach": [
+      {
+        "title": "Audit",
+        "body": "Analytics, user paths and broken flows on your current site."
+      },
+      {
+        "title": "Structure",
+        "body": "Pages and content mapped to the questions people ask before they act."
+      },
+      {
+        "title": "Design & build",
+        "body": "Fast, accessible pages on a stack your team can maintain."
+      },
+      {
+        "title": "Wire up",
+        "body": "Forms, bookings and payments connected to a person and a CRM."
+      }
+    ],
+    "deliverables": [
+      "UX, content structure and design",
+      "Development on a maintainable stack",
+      "Forms, booking, application and donation flows",
+      "Performance, accessibility and analytics setup"
+    ]
+  },
+  {
+    "slug": "campaigns",
+    "num": "03",
+    "title": "Campaigns & digital marketing",
+    "summary": "Paid, social, search and email that send people somewhere ready for them.",
+    "detail": "We plan and run campaigns with the landing page, follow-up and reporting designed at the same time — so budget is spent sending people down a path that works, not into a dead end.",
+    "problem": "Spend creates clicks, but the clicks land somewhere that can’t turn them into action.",
+    "rightFor": [
+      "Intakes, appeals and launches",
+      "Always-on lead generation",
+      "Teams that need reporting leadership will read"
+    ],
+    "approach": [
+      {
+        "title": "Plan",
+        "body": "Audience, message and budget set against the action and the date."
+      },
+      {
+        "title": "Prepare the landing",
+        "body": "Landing pages and follow-up built before any spend."
+      },
+      {
+        "title": "Run",
+        "body": "Paid social, search, email and messaging, optimised weekly."
+      },
+      {
+        "title": "Report",
+        "body": "Interest, actions, response time and cost per action."
+      }
+    ],
+    "deliverables": [
+      "Campaign strategy and creative",
+      "Paid social and search management",
+      "Email and messaging programmes",
+      "Weekly reporting against the action, not the click"
+    ]
+  },
+  {
+    "slug": "live",
+    "num": "04",
+    "title": "Live & event experiences",
+    "summary": "Launches, activations and events with the capture and follow-up designed in.",
+    "detail": "A room full of interested people is the most expensive audience you will ever gather. We design the experience, the registration and the on-site capture so every attendee can take the next step — and your team can follow up the morning after.",
+    "problem": "The event goes well, then interest fades because nobody planned what happens next.",
+    "rightFor": [
+      "Launches and activations",
+      "Conferences and open days",
+      "Exhibitions and roadshows"
+    ],
+    "approach": [
+      {
+        "title": "Concept",
+        "body": "The experience designed around one next step for attendees."
+      },
+      {
+        "title": "Register",
+        "body": "Invitations, registration and reminders."
+      },
+      {
+        "title": "Capture",
+        "body": "QR, forms and team tools to record interest on site."
+      },
+      {
+        "title": "Follow up",
+        "body": "Messages written in advance and sent within a day."
+      }
+    ],
+    "deliverables": [
+      "Event concept and experience design",
+      "Registration and attendee journeys",
+      "On-site capture and content",
+      "Post-event follow-up sequences"
+    ]
+  },
+  {
+    "slug": "crm",
+    "num": "05",
+    "title": "Customer follow-up & CRM",
+    "summary": "Response processes and tools so no enquiry, booking or application goes cold.",
+    "detail": "Interest has a shelf life. We set up the CRM, automations and team routines that make sure every enquiry gets a timely, human response — and that you can see where people are in the path at any time.",
+    "problem": "Enquiries arrive, wait in an inbox and go cold before anyone replies.",
+    "rightFor": [
+      "Sales, admissions and donor teams",
+      "Organisations with no CRM, or one nobody uses",
+      "Multi-location teams"
+    ],
+    "approach": [
+      {
+        "title": "Map",
+        "body": "Where enquiries come from, who owns them and where they stall."
+      },
+      {
+        "title": "Set up",
+        "body": "CRM, routing and response targets that fit your team."
+      },
+      {
+        "title": "Automate",
+        "body": "Confirmations, reminders and nurture on WhatsApp, SMS and email."
+      },
+      {
+        "title": "See",
+        "body": "Dashboards that show the path from enquiry to action."
+      }
+    ],
+    "deliverables": [
+      "CRM selection, setup and integration",
+      "Lead routing and response SLAs",
+      "Automated nurture and reminders",
+      "Pipeline dashboards for leadership"
+    ]
+  }
+]

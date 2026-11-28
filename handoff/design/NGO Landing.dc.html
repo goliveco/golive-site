@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+
+<helmet>
+<title>Free Donor Journey Audit for NGOs & Charities | Golive Interactive</title>
+<meta name="description" content="Find out where supporters drop off before they give. A free Donor Journey Audit for NGOs and charities: recorded walkthrough, ranked fix list and a 30-minute call, in 5 working days.">
+<meta property="og:title" content="Free Donor Journey Audit for NGOs & Charities">
+<meta property="og:description" content="See where supporters drop off before they give, and what to fix first. Free, no obligation.">
+<meta property="og:image" content="https://golive.co.ke/assets/share.png?v=2">
+<meta property="og:url" content="https://golive.co.ke/ngo/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://golive.co.ke/ngo/">
+<link rel="icon" href="./assets/logo-icon-color-sm.png">
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin="">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400&display=swap">
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}window.gtag=gtag;(function(){var p={};try{p=JSON.parse(localStorage.getItem('golive-cookie-prefs')||'{}')||{}}catch(e){}var ad=(p.mk&&!p.dns)?'granted':'denied';gtag('consent','default',{analytics_storage:p.an?'granted':'denied',ad_storage:ad,ad_user_data:ad,ad_personalization:ad,wait_for_update:500});gtag('js',new Date());gtag('config','G-9SDJQ1WHFQ',{anonymize_ip:true});var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-9SDJQ1WHFQ';document.head.appendChild(s)})()</script>
+<style>
+html{scroll-behavior:smooth}
+body{margin:0;background:#f7f6fb;color:#04021a;font-family:"General Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:#6d2ae8;text-decoration:none}
+a:hover{color:#14075a}
+*{box-sizing:border-box}
+input,button,select,textarea{font:inherit}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes logoScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes blobSpin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes pulseDot{0%,100%{box-shadow:0 0 0 0 rgba(109,42,232,.45)}50%{box-shadow:0 0 0 8px rgba(109,42,232,0)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+<script src="./image-slot.js"></script>
+</helmet>
+
+<header style="position:sticky;top:0;z-index:40;background:rgba(4,2,26,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#fff">
+  <sc-if value="{{ showUrgency }}" hint-placeholder-val="{{ true }}">
+    <div style="background:#6d2ae8"><div style="max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,48px);padding-top:8px;padding-bottom:8px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 12px;font-size:14px;text-align:center"><span style="padding:2px 8px;border-radius:999px;background:#c4b5fd;color:#04021a;font-size:12px;font-weight:600">Year-end</span><span>Book by <strong>15 November</strong> to have your fix list before December appeals.</span></div></div>
+  </sc-if>
+  <div style="max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,48px);padding-top:12px;padding-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:16px">
+    <a href="https://golive.co.ke/" aria-label="Golive Interactive home" style="display:flex;align-items:center;gap:10px;color:#fff"><img src="./assets/logo-icon-dark.png" alt="" width="36" height="36" style="display:block;width:36px;height:36px;object-fit:contain"><span style="font-weight:600;font-size:17px;letter-spacing:-.01em">Golive Interactive</span></a>
+    <nav aria-label="Page" style="display:flex;align-items:center;gap:clamp(12px,2.4vw,28px)">
+      <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}"><div style="display:flex;gap:24px;font-size:15px;font-weight:500"><a href="#how" style="color:rgba(255,255,255,.85)" style-hover="color:#fff">How it works</a><a href="#work" style="color:rgba(255,255,255,.85)" style-hover="color:#fff">Work</a><a href="#faq" style="color:rgba(255,255,255,.85)" style-hover="color:#fff">FAQ</a></div></sc-if>
+      <a href="#audit" onClick="{{ ctaNav }}" style="display:inline-flex;align-items:center;min-height:42px;padding:0 18px;border-radius:999px;background:#c4b5fd;color:#04021a;font-size:15px;font-weight:600;white-space:nowrap" style-hover="background:#fff;color:#04021a">Book a free audit call</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section data-screen-label="Hero" style="position:relative;overflow:hidden;background:radial-gradient(80% 70% at 50% 0%,#2a1290 0%,#14075a 38%,#04021a 80%);color:#fff;padding:clamp(56px,7vw,96px) 0 0">
+    <div style="max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,48px);text-align:center;display:flex;flex-direction:column;align-items:center;animation:rise .7s cubic-bezier(.2,.7,.2,1) both">
+      <a href="#audit" onClick="{{ ctaHero }}" style="display:inline-flex;align-items:center;gap:8px;padding:5px 12px 5px 5px;border-radius:999px;border:1px solid rgba(196,181,253,.4);background:rgba(255,255,255,.05);color:#fff;font-size:13px;margin-bottom:24px" style-hover="border-color:#c4b5fd;color:#fff"><span style="padding:3px 9px;border-radius:999px;background:#c4b5fd;color:#04021a;font-weight:600">Free</span>For NGOs, charities &amp; foundations <span aria-hidden="true">→</span></a>
+      <h1 style="margin:0 0 20px;font-weight:500;font-size:clamp(42px,6vw,80px);line-height:1.02;letter-spacing:-.04em;max-width:15ch;text-wrap:balance">People care about your cause. <span style="color:#c4b5fd">Let’s make it easy to give.</span></h1>
+      <p style="margin:0;font-size:17px;line-height:1.6;color:rgba(255,255,255,.78);max-width:34em;margin:0 auto 32px;text-align:center">We find where supporters drop off between hearing about you and giving, then fix the whole path: appeal, donate page, thank-you and the follow-up that brings them back.</p>
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px"><a href="#audit" onClick="{{ ctaHero }}" style="display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 24px;border-radius:999px;background:#c4b5fd;color:#04021a;font-size:16px;font-weight:600;white-space:nowrap;transition:background .2s,transform .2s;" style-hover="background:#fff;color:#04021a;transform:translateY(-2px)">Book my free audit call <span aria-hidden="true">→</span></a><a href="{{ waHref }}" onClick="{{ trackWA }}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 22px;border-radius:999px;border:1px solid rgba(196,181,253,.5);color:#fff;font-size:16px;font-weight:600" style-hover="border-color:#fff;color:#fff">Ask on WhatsApp <span aria-hidden="true">→</span></a></div>
+      <p style="margin:16px 0 0;font-size:14px;color:rgba(255,255,255,.6)">Free · 30 minutes · Pick a time that suits you</p>
+    </div>
+    <div style="max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,48px);position:relative;margin-top:clamp(40px,5vw,64px)">
+      <div style="position:relative;max-width:980px;margin:0 auto;animation:rise .9s .15s cubic-bezier(.2,.7,.2,1) both">
+        <div style="background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 50px 100px -40px rgba(4,2,26,.55),0 0 0 1px rgba(4,2,26,.08);">
+  <div style="display:flex;align-items:center;gap:12px;padding:10px 14px;background:#f1f0f5;border-bottom:1px solid #e6e3f0"><span aria-hidden="true" style="display:flex;gap:6px"><span style="width:10px;height:10px;border-radius:50%;background:#ff5f57"></span><span style="width:10px;height:10px;border-radius:50%;background:#febc2e"></span><span style="width:10px;height:10px;border-radius:50%;background:#28c840"></span></span><span style="flex:1;max-width:420px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:6px;height:28px;border-radius:8px;background:#fff;font-size:12px;color:#5a5577"><span aria-hidden="true">🔒</span>yourfoundation.org</span><span style="width:46px"></span></div>
+  <div style="display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);min-height:clamp(260px,34vw,400px)">
+          <div style="padding:clamp(18px,3vw,36px);display:flex;flex-direction:column;justify-content:center;gap:14px;color:#04021a;text-align:left">
+            <span style="align-self:flex-start;font-size:11px;font-weight:600;padding:4px 10px;border-radius:999px;background:#efe9fd;color:#6d2ae8">Year-End Appeal</span>
+            <span style="font-weight:500;font-size:clamp(20px,2.6vw,34px);line-height:1.08;letter-spacing:-.03em">Light a child’s way to school this December.</span>
+            <span style="height:8px;border-radius:8px;background:#efedf6;overflow:hidden"><span style="display:block;height:100%;width:{{ heroBar }};background:#6d2ae8;border-radius:8px;transition:width 1.6s cubic-bezier(.2,.7,.2,1)"></span></span>
+            <span style="font-size:12px;color:#5a5577">83% of goal · 21 days left</span>
+            <span style="display:flex;gap:8px"><span style="padding:9px 16px;border-radius:999px;background:#6d2ae8;color:#fff;font-size:13px;font-weight:600">Donate now</span><span style="padding:9px 16px;border-radius:999px;border:1px solid #d6d1e6;font-size:13px;font-weight:600">Our programmes</span></span>
+          </div>
+          <div style="position:relative;background:#e3d5fa"><image-slot id="ngo-hero" shape="rect" src="./assets/case-lanterns-for-light.webp" placeholder="Drop a photo of a community or programme in action"></image-slot></div>
+        </div></div>
+        <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}">
+          <div aria-hidden="true" style="position:absolute;right:-28px;bottom:-24px;width:200px;border-radius:30px;background:#04021a;padding:8px;box-shadow:0 40px 80px -30px rgba(4,2,26,.7);animation:rise 1s .35s both">
+            <div style="background:#fff;border-radius:24px;padding:16px 14px;display:flex;flex-direction:column;gap:10px;color:#04021a;text-align:left">
+              <span style="align-self:center;width:56px;height:5px;border-radius:5px;background:#04021a;margin-bottom:4px"></span>
+              <span style="font-size:14px;font-weight:600">Give monthly</span>
+              <span style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px"><span style="padding:8px 0;text-align:center;border-radius:10px;border:1px solid #e6e3f0;font-size:11px">500</span><span style="padding:8px 0;text-align:center;border-radius:10px;background:#6d2ae8;color:#fff;font-size:11px;font-weight:600">1,000</span><span style="padding:8px 0;text-align:center;border-radius:10px;border:1px solid #e6e3f0;font-size:11px">2,500</span></span>
+              <span style="display:flex;justify-content:space-between;padding:9px 10px;border-radius:10px;background:#f1f0f5;font-size:11px"><span>M-Pesa</span><span style="color:#6d2ae8;font-weight:600">Selected</span></span>
+              <span style="padding:10px 0;text-align:center;border-radius:999px;background:#c4b5fd;font-size:12px;font-weight:600">Give KES 1,000</span>
+            </div>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+    <div style="position:relative;margin-top:-56px;height:56px;background:#fff;border-radius:32px 32px 0 0"></div>
+  </section>
+
+  <section data-screen-label="Logos & offer" style="background:#fff;padding:clamp(24px,3vw,40px) 0 clamp(72px,9vw,120px)">
+    <div style="max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,48px)">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px;margin-bottom:clamp(56px,7vw,88px)">
+        <span style="flex:none;font-size:14px;color:#5a5577">Trusted by:</span>
+        <div style="flex:1;min-width:260px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)">
+          <div style="display:flex;align-items:center;gap:clamp(40px,5vw,64px);width:max-content;animation:logoScroll 45s linear infinite" style-hover="animation-play-state:paused">
+            <sc-for list="{{ logos }}" as="l" hint-placeholder-count="11"><img src="{{ l.src }}" alt="{{ l.alt }}" aria-hidden="{{ l.dup }}" loading="lazy" decoding="async" style="display:block;flex:none;height:{{ l.h }};width:auto;max-width:150px;object-fit:contain;filter:grayscale(1);opacity:.7;transition:filter .3s,opacity .3s" style-hover="filter:none;opacity:1"></sc-for>
+          </div>
+        </div>
+      </div>
+      <div style="text-align:center;margin-bottom:clamp(32px,4vw,48px)"><h2 style="margin:0 0 16px;font-weight:500;font-size:clamp(34px,4.2vw,54px);line-height:1.06;letter-spacing:-.035em;color:#04021a;text-wrap:balance;margin-left:auto;margin-right:auto">A free audit that shows exactly <br>what to fix first.</h2></div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px">
+        <article style="background:#04021a;color:#fff;border-radius:26px;padding:clamp(24px,3.4vw,40px);position:relative;overflow:hidden">
+          <div aria-hidden="true" style="position:absolute;right:-20%;top:-40%;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(124,58,237,.5),rgba(4,2,26,0))"></div>
+          <div style="position:relative;text-align:center;margin-bottom:24px"><h3 style="margin:0 0 8px;font-size:26px;font-weight:500;letter-spacing:-.02em;color:#c4b5fd">Donor Journey Audit</h3><p style="margin:0 auto 18px;font-size:15px;line-height:1.55;color:rgba(255,255,255,.75);max-width:30em">Everything you need to see where supporters slip away, delivered in 5 working days.</p><a href="#audit" onClick="{{ ctaHero }}" style="display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 24px;border-radius:999px;background:#c4b5fd;color:#04021a;font-size:16px;font-weight:600;white-space:nowrap;transition:background .2s,transform .2s;min-height:40px;padding:0 18px;font-size:14px" style-hover="background:#fff;color:#04021a;transform:translateY(-2px)">Request audit <span aria-hidden="true">→</span></a></div>
+          <ul style="position:relative;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px">
+            <sc-for list="{{ auditItems }}" as="it" hint-placeholder-count="4"><li style="background:#fff;color:#04021a;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:4px"><span style="display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600"><span aria-hidden="true" style="flex:none;width:22px;height:22px;border-radius:50%;background:#6d2ae8;color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700">✓</span>{{ it.t }}</span><span style="font-size:13px;line-height:1.5;color:#5a5577">{{ it.d }}</span></li></sc-for>
+          </ul>
+        </article>
+        <article style="background:#14075a;color:#fff;border-radius:26px;padding:clamp(24px,3.4vw,40px);display:flex;flex-direction:column;gap:20px;position:relative;overflow:hidden">
+          <div style="text-align:center"><h3 style="margin:0 0 8px;font-size:26px;font-weight:500;letter-spacing:-.02em;color:#c4b5fd">Yours to keep</h3><p style="margin:0 auto 18px;font-size:15px;line-height:1.55;color:rgba(255,255,255,.75);max-width:30em">Act on the plan yourselves, with another partner, or with us. No pitch, no strings.</p><a href="{{ waHref }}" onClick="{{ trackWA }}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 18px;border-radius:999px;background:#c4b5fd;color:#04021a;font-size:14px;font-weight:600" style-hover="background:#fff;color:#04021a">Ask a question <span aria-hidden="true">→</span></a></div>
+          <div style="margin-top:auto;border-radius:18px;overflow:hidden;aspect-ratio:16/9;background:#2a1290"><image-slot id="ngo-band-1" shape="rect" src="./assets/ins-events.webp" placeholder="Drop a photo: fundraising event or field visit"></image-slot></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section data-screen-label="Problem" style="padding:clamp(72px,9vw,120px) 0;background:#f1f0f5">
+    <div style="max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,48px)">
+      <p style="margin:0 0 16px;font-size:14px;font-weight:600;color:#6d2ae8;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px">The real problem</p><h2 style="margin:0 0 16px;font-weight:500;font-size:clamp(34px,4.2vw,54px);line-height:1.06;letter-spacing:-.035em;color:#04021a;text-wrap:balance;">Attention isn’t the problem. <br>The path to giving is.</h2><p style="margin:0;font-size:17px;line-height:1.6;color:#5a5577;max-width:34em;">Your story moves people. Then small gaps between the appeal and the thank-you quietly lose them.</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:32px 28px;margin-top:clamp(40px,5vw,56px)">
+        <sc-for list="{{ pains }}" as="p" hint-placeholder-count="4"><div style="display:flex;flex-direction:column;gap:12px"><span aria-hidden="true" style="flex:none;width:52px;height:52px;border-radius:50%;background:#c4b5fd;box-shadow:inset 0 0 0 6px #efe9fd;color:#14075a;display:grid;place-items:center;font-weight:600;font-size:17px;">{{ p.n }}</span><h3 style="margin:6px 0 0;font-size:18px;font-weight:600;letter-spacing:-.01em;line-height:1.3">{{ p.t }}</h3><p style="margin:0;font-size:15px;line-height:1.55;color:#5a5577">{{ p.d }}</p></div></sc-for>
+      </div>
+    </div>
+  </section>
+<sc-if value="{{ showLong }}" hint-placeholder-val="{{ false }}">
+  <section data-screen-label="Strategy" aria-label="Our NGO website strategy" style="padding:clamp(72px,9vw,120px) 0;background:#fff">
+    <div style="max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,48px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:40px 64px;align-items:center">
+      <div>
+        <p style="margin:0 0 16px;font-size:14px;font-weight:600;color:#6d2ae8;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px">Our NGO website strategy</p><h2 style="margin:0 0 16px;font-weight:500;font-size:clamp(34px,4.2vw,54px);line-height:1.06;letter-spacing:-.035em;color:#04021a;text-wrap:balance;">Built around the people you serve.</h2><p style="margin:0;font-size:17px;line-height:1.6;color:#5a5577;max-width:34em;margin-bottom:24px">Every NGO site we build follows four principles. Together they turn a website from a brochure into the place where supporters give, volunteer and come back.</p>
+        <ul style="list-style:none;margin:0 0 28px;padding:0;display:flex;flex-direction:column;gap:12px;font-size:15px"><li style="display:flex;gap:10px;align-items:center"><span aria-hidden="true" style="flex:none;width:22px;height:22px;border-radius:50%;background:#6d2ae8;color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700">✓</span>Designed for mobile data and every screen</li><li style="display:flex;gap:10px;align-items:center"><span aria-hidden="true" style="flex:none;width:22px;height:22px;border-radius:50%;background:#6d2ae8;color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700">✓</span>Donate within one tap of every page</li><li style="display:flex;gap:10px;align-items:center"><span aria-hidden="true" style="flex:none;width:22px;height:22px;border-radius:50%;background:#6d2ae8;color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700">✓</span>Connected to your CRM from day one</li></ul>
+        <a href="#audit" onClick="{{ ctaHow }}" style="display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 24px;border-radius:999px;background:#6d2ae8;color:#fff;font-size:16px;font-weight:600;white-space:nowrap;transition:background .2s,transform .2s;min-height:44px;padding:0 20px;font-size:15px" style-hover="background:#14075a;color:#fff;transform:translateY(-2px)">Book my audit call <span aria-hidden="true">→</span></a>
+        <div style="margin-top:32px;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#e3d5fa"><image-slot id="ngo-strategy" shape="rect" src="./assets/about-people.webp" placeholder="Drop a photo of a community or volunteers"></image-slot></div>
+      </div>
+      <div style="background:#f1f0f5;border-radius:28px;padding:clamp(16px,2.4vw,28px);display:flex;flex-direction:column;gap:12px">
+        <sc-for list="{{ pillars }}" as="pl" hint-placeholder-count="4"><article style="background:#fff;border-radius:18px;padding:20px;display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;align-items:start;box-shadow:0 1px 0 rgba(4,2,26,.04);transition:transform .3s" style-hover="transform:translateX(6px)"><span aria-hidden="true" style="flex:none;width:52px;height:52px;border-radius:50%;background:#c4b5fd;box-shadow:inset 0 0 0 6px #efe9fd;color:#14075a;display:grid;place-items:center;font-weight:600;font-size:17px;">{{ pl.n }}</span><div><h3 style="margin:0 0 6px;font-size:18px;font-weight:600;letter-spacing:-.01em">{{ pl.t }}</h3><p style="margin:0;font-size:15px;line-height:1.55;color:#5a5577">{{ pl.d }}</p></div></article></sc-for>
+      </div>
+    </div>
+  </section></sc-if>
+<sc-if value="{{ showLong }}" hint-placeholder-val="{{ false }}">
+  <section data-screen-label="Solution" style="background:#04021a;color:#fff;padding:clamp(72px,9vw,120px) 0;position:relative;overflow:hidden">
+    <div aria-hidden="true" style="position:absolute;left:-15%;top:-30%;width:60%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(124,58,237,.4),rgba(4,2,26,0))"></div>
+    <div style="position:relative;max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,48px)">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:24px 64px;align-items:end;margin-bottom:clamp(36px,5vw,52px)">
+        <div><p style="margin:0 0 16px;font-size:14px;font-weight:600;color:#c4b5fd;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px">The Giving Path</p><h2 style="margin:0 0 16px;font-weight:500;font-size:clamp(34px,4.2vw,54px);line-height:1.06;letter-spacing:-.035em;color:#fff;text-wrap:balance;margin:0">One team for every step between “I care” and “I give again.”</h2></div>
+        <p style="margin:0;font-size:17px;line-height:1.6;color:rgba(255,255,255,.75);max-width:34em;">Most NGOs hire one agency for the website, another for ads and run follow-up on spreadsheets. We plan and run all four stages as one path, so nothing falls between teams.</p>
+      </div>
+      <div role="tablist" aria-label="Giving Path stages" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-bottom:16px">
+        <sc-for list="{{ stages }}" as="st" hint-placeholder-count="4">
+          <button type="button" role="tab" aria-selected="{{ st.sel }}" onClick="{{ st.pick }}" onMouseEnter="{{ st.pick }}" style="text-align:left;cursor:pointer;border-radius:20px;padding:20px;border:1px solid {{ st.border }};background:{{ st.bg }};color:#fff;display:flex;flex-direction:column;gap:8px;transition:background .3s,border-color .3s">
+            <span style="display:flex;justify-content:space-between;align-items:center"><span style="width:30px;height:30px;border-radius:50%;background:#c4b5fd;color:#04021a;display:grid;place-items:center;font-size:12px;font-weight:600">{{ st.n }}</span><span aria-hidden="true" style="color:#c4b5fd">→</span></span>
+            <span style="font-size:24px;font-weight:500;letter-spacing:-.02em">{{ st.t }}</span>
+            <span style="font-size:14px;line-height:1.5;color:rgba(255,255,255,.72)">{{ st.s }}</span>
+          </button>
+        </sc-for>
+      </div>
+      <div key="{{ stage.key }}" style="background:#fff;color:#04021a;border-radius:24px;padding:clamp(24px,3.4vw,36px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px 48px;animation:rise .45s cubic-bezier(.2,.7,.2,1) both">
+        <div><p style="margin:0 0 10px;font-size:13px;font-weight:600;color:#6d2ae8">{{ stage.n }} · {{ stage.t }}</p><p style="margin:0;font-size:clamp(22px,2.2vw,28px);font-weight:500;letter-spacing:-.02em;line-height:1.2">{{ stage.promise }}</p></div>
+        <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px"><sc-for list="{{ stage.items }}" as="i" hint-placeholder-count="3"><li style="display:flex;gap:10px;align-items:center;font-size:15px"><span aria-hidden="true" style="flex:none;width:22px;height:22px;border-radius:50%;background:#6d2ae8;color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700">✓</span><span>{{ i }}</span></li></sc-for></ul>
+      </div>
+    </div>
+  </section></sc-if>
+<sc-if value="{{ showLong }}" hint-placeholder-val="{{ false }}">
+  <section data-screen-label="Website includes" aria-label="What your NGO website includes" style="padding:clamp(72px,9vw,120px) 0;background:#f1f0f5">
+    <div style="max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,48px)">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:20px 64px;align-items:end;margin-bottom:clamp(32px,4vw,48px)"><div><p style="margin:0 0 16px;font-size:14px;font-weight:600;color:#6d2ae8;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px">What’s included</p><h2 style="margin:0 0 16px;font-weight:500;font-size:clamp(34px,4.2vw,54px);line-height:1.06;letter-spacing:-.035em;color:#04021a;text-wrap:balance;margin:0">What your website includes.</h2></div><p style="margin:0;font-size:17px;line-height:1.6;color:#5a5577;max-width:34em;">Everything supporters need to understand you and give, plus the tools your team needs behind the scenes. Scoped to your budget, built to grow.</p></div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px">
+        <sc-for list="{{ includes }}" as="g" hint-placeholder-count="3"><div style="background:#fff;border-radius:22px;padding:clamp(22px,2.6vw,28px)"><div style="display:flex;align-items:center;gap:12px;margin-bottom:14px"><span aria-hidden="true" style="flex:none;width:52px;height:52px;border-radius:50%;background:#c4b5fd;box-shadow:inset 0 0 0 6px #efe9fd;color:#14075a;display:grid;place-items:center;font-weight:600;font-size:17px;width:44px;height:44px;font-size:14px">{{ g.n }}</span><h3 style="margin:0;font-size:19px;font-weight:600;letter-spacing:-.01em">{{ g.t }}</h3></div><ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column"><sc-for list="{{ g.items }}" as="it" hint-placeholder-count="6"><li style="display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid #efedf6;font-size:15px;line-height:1.4"><span aria-hidden="true" style="flex:none;width:22px;height:22px;border-radius:50%;background:#efe9fd;color:#6d2ae8;display:grid;place-items:center;font-size:12px;font-weight:700">✓</span>{{ it }}</li></sc-for></ul></div></sc-for>
+      </div>
+    </div>
+  </section></sc-if>
+<sc-if value="{{ showLong }}" hint-placeholder-val="{{ false }}">
+  <section data-screen-label="Donor dashboard" aria-label="Your donor dashboard" style="padding:clamp(72px,9vw,120px) 0;background:#fff">
+    <div style="max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,48px)">
+      <div style="text-align:center;max-width:760px;margin:0 auto clamp(32px,4vw,48px)"><p style="margin:0 0 16px;font-size:14px;font-weight:600;color:#6d2ae8;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px">Behind the website</p><h2 style="margin:0 0 16px;font-weight:500;font-size:clamp(34px,4.2vw,54px);line-height:1.06;letter-spacing:-.035em;color:#04021a;text-wrap:balance;">See every appeal, every donor, in one place.</h2><p style="margin:0;font-size:17px;line-height:1.6;color:#5a5577;max-width:34em;margin:0 auto">Your site connects to a donor CRM, so your team can track each campaign against its goal, see who gave, and follow up without spreadsheets.</p></div>
+      <div style="background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 50px 100px -40px rgba(4,2,26,.55),0 0 0 1px rgba(4,2,26,.08);">
+  <div style="display:flex;align-items:center;gap:12px;padding:10px 14px;background:#f1f0f5;border-bottom:1px solid #e6e3f0"><span aria-hidden="true" style="display:flex;gap:6px"><span style="width:10px;height:10px;border-radius:50%;background:#ff5f57"></span><span style="width:10px;height:10px;border-radius:50%;background:#febc2e"></span><span style="width:10px;height:10px;border-radius:50%;background:#28c840"></span></span><span style="flex:1;max-width:420px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:6px;height:28px;border-radius:8px;background:#fff;font-size:12px;color:#5a5577"><span aria-hidden="true">🔒</span>crm.yourfoundation.org/campaigns</span><span style="width:46px"></span></div>
+  <div style="display:grid;grid-template-columns:{{ dashCols }};min-height:420px">
+        <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}"><aside style="border-right:1px solid #efedf6;padding:18px 14px;display:flex;flex-direction:column;gap:4px;font-size:13px">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px"><span aria-hidden="true" style="width:32px;height:32px;border-radius:9px;background:#6d2ae8;color:#fff;display:grid;place-items:center;font-weight:600">Y</span><span style="display:flex;flex-direction:column"><span style="font-weight:600">Your Foundation</span><span style="font-size:11px;color:#5a5577">Donor CRM</span></span></div>
+          <sc-for list="{{ dashNav }}" as="dn" hint-placeholder-count="8"><span style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:9px;background:{{ dn.bg }};color:{{ dn.c }};font-weight:{{ dn.w }}"><span>{{ dn.l }}</span><span style="font-size:10px;padding:2px 7px;border-radius:999px;background:{{ dn.tagBg }};color:{{ dn.tagC }}">{{ dn.tag }}</span></span></sc-for>
+        </aside></sc-if>
+        <div style="padding:clamp(14px,2vw,24px);display:flex;flex-direction:column;gap:16px;background:#f7f6fb;min-width:0">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px"><span style="display:flex;flex-direction:column"><span style="font-size:11px;color:#5a5577">Workspace › Campaigns</span><span style="font-size:22px;font-weight:600;letter-spacing:-.02em">Campaigns</span></span><span style="display:flex;gap:8px;align-items:center"><span style="font-size:11px;font-weight:600;padding:4px 10px;border-radius:999px;background:#efe9fd;color:#14075a">Sample data</span><span style="padding:8px 14px;border-radius:10px;background:#6d2ae8;color:#fff;font-size:13px;font-weight:600">+ New campaign</span></span></div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px"><sc-for list="{{ kpis }}" as="k" hint-placeholder-count="4"><div style="background:#fff;border:1px solid #efedf6;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;font-weight:600;color:#2b2747">{{ k.l }}</span><span style="font-size:clamp(22px,2.4vw,28px);font-weight:600;letter-spacing:-.02em;line-height:1">{{ k.v }}</span><span style="align-self:flex-start;font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px;background:{{ k.chipBg }};color:{{ k.chipC }}">{{ k.chip }}</span></div></sc-for></div>
+          <div role="tablist" aria-label="Filter campaigns" style="display:inline-flex;align-self:flex-start;gap:4px;padding:4px;border:1px solid #e6e3f0;border-radius:12px;background:#fff"><sc-for list="{{ dashTabs }}" as="dt" hint-placeholder-count="3"><button type="button" role="tab" aria-selected="{{ dt.on }}" onClick="{{ dt.pick }}" style="min-height:34px;padding:0 14px;border:0;border-radius:9px;background:{{ dt.bg }};color:#04021a;font-size:13px;font-weight:{{ dt.w }};cursor:pointer;box-shadow:{{ dt.sh }}">{{ dt.label }}</button></sc-for></div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px"><sc-for list="{{ camps }}" as="c" hint-placeholder-count="3"><article style="background:#fff;border:1px solid #efedf6;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px;animation:rise .4s both">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span style="display:flex;align-items:center;gap:6px;font-size:11px;font-weight:600;letter-spacing:.08em;color:#2b2747"><span style="width:8px;height:8px;border-radius:2px;background:{{ c.color }}"></span>{{ c.type }}</span><span style="font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px;background:{{ c.stBg }};color:{{ c.stC }}">● {{ c.status }}</span></div>
+            <div><h3 style="margin:0 0 2px;font-size:16px;font-weight:600">{{ c.name }}</h3><p style="margin:0;font-size:12px;color:#5a5577">{{ c.sub }}</p></div>
+            <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><span><span style="font-size:19px;font-weight:600;letter-spacing:-.02em">{{ c.raised }}</span> <span style="font-size:12px;color:#5a5577">/ {{ c.goal }}</span></span><span style="font-size:12px;font-weight:600;padding:3px 8px;border-radius:8px;background:{{ c.pctBg }};color:{{ c.color }}">{{ c.pct }}</span></div>
+            <div style="height:7px;border-radius:7px;background:#efedf6;overflow:hidden"><div style="height:100%;width:{{ c.bar }};background:{{ c.color }};border-radius:7px;transition:width 1.4s cubic-bezier(.2,.7,.2,1)"></div></div>
+            <div style="display:flex;justify-content:space-between;font-size:12px;color:#5a5577"><span>{{ c.left }}</span><span>{{ c.days }}</span></div>
+            <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#f7f6fb;border-radius:10px;padding:8px 2px"><sc-for list="{{ c.stats }}" as="st" hint-placeholder-count="3"><div style="padding:0 8px;display:flex;flex-direction:column;gap:2px"><span style="font-size:9px;letter-spacing:.08em;color:#5a5577">{{ st.l }}</span><span style="font-size:13px;font-weight:600">{{ st.v }}</span></div></sc-for></div>
+          </article></sc-for></div>
+        </div>
+      </div></div>
+      <p style="margin:14px 0 0;font-size:13px;color:#5a5577;text-align:center">Illustrative example. Your dashboard is set up around your own campaigns, currency and CRM.</p>
+    </div>
+  </section></sc-if>
+<sc-if value="{{ showLong }}" hint-placeholder-val="{{ false }}">
+  <section data-screen-label="Benefits" style="padding:clamp(72px,9vw,120px) 0;background:#f1f0f5">
+    <div style="max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,48px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:40px 64px;align-items:start">
+      <div>
+        <p style="margin:0 0 16px;font-size:14px;font-weight:600;color:#6d2ae8;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px">What changes</p><h2 style="margin:0 0 16px;font-weight:500;font-size:clamp(34px,4.2vw,54px);line-height:1.06;letter-spacing:-.035em;color:#04021a;text-wrap:balance;">More of the people who care, giving and staying.</h2>
+        <div style="display:flex;flex-direction:column;gap:18px;margin-top:28px"><sc-for list="{{ benefits }}" as="b" hint-placeholder-count="6"><div style="display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start"><span aria-hidden="true" style="flex:none;width:52px;height:52px;border-radius:50%;background:#c4b5fd;box-shadow:inset 0 0 0 6px #efe9fd;color:#14075a;display:grid;place-items:center;font-weight:600;font-size:17px;width:44px;height:44px;font-size:14px">{{ b.n }}</span><div><h3 style="margin:0 0 4px;font-size:17px;font-weight:600;letter-spacing:-.01em">{{ b.t }}</h3><p style="margin:0;font-size:15px;line-height:1.55;color:#5a5577">{{ b.d }}</p></div></div></sc-for></div>
+      </div>
+      <div style="position:{{ benefitPos }};top:140px;display:flex;flex-direction:column;gap:12px">
+        <div style="aspect-ratio:{{ benefitAr }};border-radius:28px;overflow:hidden;background:#e3d5fa"><image-slot id="ngo-benefits" shape="rect" src="./assets/case-ol-pejeta.webp" placeholder="Drop a photo that shows your impact"></image-slot></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div style="aspect-ratio:4/3;border-radius:20px;overflow:hidden;background:#e3d5fa"><image-slot id="ngo-band-2" shape="rect" src="./assets/ins-first-hour.webp" placeholder="Drop a photo: someone giving on their phone"></image-slot></div><div style="aspect-ratio:4/3;border-radius:20px;overflow:hidden;background:#e3d5fa"><image-slot id="ngo-band-3" shape="rect" src="./assets/about-people.webp" placeholder="Drop a photo: beneficiaries or programme team"></image-slot></div></div>
+      </div>
+    </div>
+  </section></sc-if>
+
+  <section id="work" data-screen-label="Use cases" style="padding:clamp(72px,9vw,120px) 0;background:#fff;scroll-margin-top:{{ anchorPad }}">
+    <div style="max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,48px)">
+      <p style="margin:0 0 16px;font-size:14px;font-weight:600;color:#6d2ae8;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px">Work with purpose-led organisations</p><h2 style="margin:0 0 16px;font-weight:500;font-size:clamp(34px,4.2vw,54px);line-height:1.06;letter-spacing:-.035em;color:#04021a;text-wrap:balance;margin-bottom:clamp(28px,4vw,44px)">From interest to support.</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:20px">
+        <sc-for list="{{ cases }}" as="c" hint-placeholder-count="2"><article style="background:#f1f0f5;border-radius:24px;overflow:hidden;display:flex;flex-direction:column">
+          <div style="aspect-ratio:16/9;background:#c4b5fd;overflow:hidden;margin:10px 10px 0;border-radius:18px"><img src="{{ c.img }}" alt="{{ c.alt }}" loading="lazy" decoding="async" style="display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s" style-hover="transform:scale(1.04)"></div>
+          <div style="padding:clamp(20px,2.4vw,28px);display:flex;flex-direction:column;gap:12px;flex:1">
+            <p style="margin:0;font-size:12px;font-weight:600;color:#6d2ae8">{{ c.tag }}</p>
+            <h3 style="margin:0;font-size:22px;font-weight:600;letter-spacing:-.015em">{{ c.title }}</h3>
+            <p style="margin:0;font-size:15px;line-height:1.55;color:#2b2747"><strong>Challenge:</strong> {{ c.problem }}</p>
+            <p style="margin:0;font-size:15px;line-height:1.55;color:#2b2747"><strong>What we did:</strong> {{ c.did }}</p>
+            <a href="#audit" onClick="{{ ctaHow }}" style="margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 16px;border-radius:999px;background:#c4b5fd;color:#04021a;font-size:14px;font-weight:600" style-hover="background:#6d2ae8;color:#fff">Book a call like this <span aria-hidden="true">→</span></a>
+          </div>
+        </article></sc-for>
+      </div>
+    </div>
+  </section>
+<sc-if value="{{ showLong }}" hint-placeholder-val="{{ false }}">
+  <section data-screen-label="Our approach" aria-label="Our approach" style="padding:clamp(72px,9vw,120px) 0">
+    <div style="max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,48px)">
+      <dc-import name="PathWheel" cta-href="#audit" cta-label="Book your free audit" hint-size="100%,720px"></dc-import>
+    </div>
+  </section></sc-if>
+  <section id="how" data-screen-label="How it works" style="padding:clamp(72px,9vw,120px) 0;background:#f1f0f5;scroll-margin-top:{{ anchorPad }}">
+    <div style="max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,48px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:40px 64px;align-items:center">
+      <div style="background:#e6e3f0;border-radius:28px;padding:clamp(20px,3vw,36px)">
+        <div style="background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 50px 100px -40px rgba(4,2,26,.55),0 0 0 1px rgba(4,2,26,.08);max-width:420px;margin:0 auto">
+  <div style="display:flex;align-items:center;gap:12px;padding:10px 14px;background:#f1f0f5;border-bottom:1px solid #e6e3f0"><span aria-hidden="true" style="display:flex;gap:6px"><span style="width:10px;height:10px;border-radius:50%;background:#ff5f57"></span><span style="width:10px;height:10px;border-radius:50%;background:#febc2e"></span><span style="width:10px;height:10px;border-radius:50%;background:#28c840"></span></span><span style="flex:1;max-width:420px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:6px;height:28px;border-radius:8px;background:#fff;font-size:12px;color:#5a5577"><span aria-hidden="true">🔒</span>golive.co.ke/ngo</span><span style="width:46px"></span></div>
+  <div style="padding:22px;display:flex;flex-direction:column;gap:10px;color:#04021a"><span style="font-size:16px;font-weight:600;text-align:center">Book your audit call</span><span style="font-size:11px;color:#5a5577;text-align:center;margin-bottom:6px">Pick a 30-minute slot</span><span style="font-size:11px;font-weight:600">Organisation</span><span style="height:34px;border-radius:9px;border:1px solid #e6e3f0;padding:0 10px;display:flex;align-items:center;font-size:12px;color:#5a5577">Lanterns for Light Foundation</span><span style="font-size:11px;font-weight:600">Website</span><span style="height:34px;border-radius:9px;border:1px solid #e6e3f0;padding:0 10px;display:flex;align-items:center;font-size:12px;color:#5a5577">yourcharity.org</span><span style="display:flex;flex-wrap:wrap;gap:6px"><span style="padding:5px 10px;border-radius:999px;background:#6d2ae8;color:#fff;font-size:11px">Donate page</span><span style="padding:5px 10px;border-radius:999px;border:1px solid #e6e3f0;font-size:11px">Follow-up</span></span><span style="height:38px;border-radius:999px;background:#c4b5fd;display:grid;place-items:center;font-size:13px;font-weight:600;margin-top:4px">Book this time</span></div></div>
+      </div>
+      <div>
+        <p style="margin:0 0 16px;font-size:14px;font-weight:600;color:#6d2ae8;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px">How the audit works</p><h2 style="margin:0 0 16px;font-weight:500;font-size:clamp(34px,4.2vw,54px);line-height:1.06;letter-spacing:-.035em;color:#04021a;text-wrap:balance;">Book a time. We do the work. You get the plan.</h2>
+        <ol style="list-style:none;margin:24px 0 28px;padding:0;display:flex;flex-direction:column;gap:10px">
+          <sc-for list="{{ steps }}" as="s" hint-placeholder-count="3"><li style="background:#fff;border-radius:16px;padding:18px;display:grid;grid-template-columns:32px minmax(0,1fr);gap:14px"><span style="width:30px;height:30px;border-radius:50%;background:#c4b5fd;color:#04021a;display:grid;place-items:center;font-size:13px;font-weight:600">{{ s.n }}</span><div><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px;margin-bottom:4px"><h3 style="margin:0;font-size:17px;font-weight:600">{{ s.t }}</h3><span style="font-size:12px;color:#6d2ae8;font-weight:600">{{ s.time }}</span></div><p style="margin:0;font-size:14px;line-height:1.55;color:#5a5577">{{ s.d }}</p></div></li></sc-for>
+        </ol>
+        <a href="#audit" onClick="{{ ctaHow }}" style="display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 24px;border-radius:999px;background:#6d2ae8;color:#fff;font-size:16px;font-weight:600;white-space:nowrap;transition:background .2s,transform .2s;" style-hover="background:#14075a;color:#fff;transform:translateY(-2px)">Book my audit call <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <sc-if value="{{ showUrgency }}" hint-placeholder-val="{{ true }}">
+    <section data-screen-label="Promotion" style="background:#fff;padding:clamp(56px,7vw,96px) 0">
+      <div style="max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,48px)"><div style="position:relative;overflow:hidden;background:#04021a;color:#fff;border-radius:28px;padding:clamp(28px,4vw,52px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px;align-items:center">
+        <div><p style="margin:0 0 16px;font-size:14px;font-weight:600;color:#c4b5fd;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px">Year-end giving</p><h2 style="margin:0 0 12px;font-weight:500;font-size:clamp(30px,3.6vw,46px);line-height:1.08;letter-spacing:-.03em">Get your audit <span style="color:#c4b5fd">free</span> before December appeals</h2><p style="margin:0 0 22px;font-size:15px;line-height:1.55;color:rgba(255,255,255,.75);max-width:30em">December is the biggest giving month of the year. Book by 15 November and you’ll have your fix list in time to act.</p><a href="#audit" onClick="{{ ctaHow }}" style="display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 24px;border-radius:999px;background:#c4b5fd;color:#04021a;font-size:16px;font-weight:600;white-space:nowrap;transition:background .2s,transform .2s;min-height:44px;padding:0 20px;font-size:15px" style-hover="background:#fff;color:#04021a;transform:translateY(-2px)">Book my audit call <span aria-hidden="true">→</span></a></div>
+        <div aria-hidden="true" style="justify-self:center;font-weight:600;font-size:clamp(110px,16vw,200px);line-height:.85;letter-spacing:-.06em;color:#c4b5fd;text-shadow:0 30px 60px rgba(109,42,232,.6)">KES&nbsp;0</div>
+      </div></div>
+    </section>
+  </sc-if>
+
+  <sc-if value="{{ showComparison }}" hint-placeholder-val="{{ true }}">
+    <section data-screen-label="Comparison" style="padding:clamp(72px,9vw,120px) 0;background:#f1f0f5">
+      <div style="max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,48px)">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:20px 64px;align-items:end;margin-bottom:clamp(28px,4vw,40px)"><div><p style="margin:0 0 16px;font-size:14px;font-weight:600;color:#6d2ae8;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px">Why Golive</p><h2 style="margin:0 0 16px;font-weight:500;font-size:clamp(34px,4.2vw,54px);line-height:1.06;letter-spacing:-.035em;color:#04021a;text-wrap:balance;margin:0">Most partners own one piece. We own the path.</h2></div><p style="margin:0;font-size:17px;line-height:1.6;color:#5a5577;max-width:34em;">When the website, the appeal and the follow-up are run by different people, every hand-off is a place donors get lost.</p></div>
+        <div style="overflow-x:auto;border-radius:22px;background:#fff">
+          <table style="width:100%;min-width:640px;border-collapse:collapse;font-size:15px">
+            <thead><tr><th scope="col" style="text-align:left;padding:18px 22px;border-bottom:1px solid #e6e3f0"></th><th scope="col" style="padding:18px 16px;font-weight:600;color:#5a5577;border-bottom:1px solid #e6e3f0">Web agency</th><th scope="col" style="padding:18px 16px;font-weight:600;color:#5a5577;border-bottom:1px solid #e6e3f0">Marketing agency</th><th scope="col" style="padding:18px 16px;font-weight:600;color:#fff;background:#04021a">Golive</th></tr></thead>
+            <tbody><sc-for list="{{ compare }}" as="r" hint-placeholder-count="6"><tr><th scope="row" style="text-align:left;padding:16px 22px;font-weight:500;border-bottom:1px solid #efedf6">{{ r.t }}</th><td style="text-align:center;padding:16px;border-bottom:1px solid #efedf6;color:{{ r.aC }};font-weight:600">{{ r.a }}</td><td style="text-align:center;padding:16px;border-bottom:1px solid #efedf6;color:{{ r.bC }};font-weight:600">{{ r.b }}</td><td style="text-align:center;padding:12px 16px;border-bottom:1px solid #1d1250;background:#04021a"><span style="display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#c4b5fd;color:#04021a;font-weight:700;font-size:13px">✓</span></td></tr></sc-for></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </sc-if>
+
+  <section id="faq" data-screen-label="FAQ" style="padding:clamp(72px,9vw,120px) 0;background:#fff;scroll-margin-top:{{ anchorPad }}">
+    <div style="max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,48px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:32px 64px;align-items:start">
+      <div><p style="margin:0 0 16px;font-size:14px;font-weight:600;color:#6d2ae8;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px">Here to help</p><h2 style="margin:0 0 16px;font-weight:500;font-size:clamp(34px,4.2vw,54px);line-height:1.06;letter-spacing:-.035em;color:#04021a;text-wrap:balance;">Common questions</h2><p style="margin:0;font-size:17px;line-height:1.6;color:#5a5577;max-width:34em;margin-bottom:24px">Fair questions, straight answers.</p><p style="margin:0 0 12px;font-size:14px;color:#5a5577">Need further support?</p><a href="{{ waHref }}" onClick="{{ trackWA }}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;background:#c4b5fd;color:#04021a;font-size:15px;font-weight:600" style-hover="background:#6d2ae8;color:#fff">Ask on WhatsApp <span aria-hidden="true">→</span></a></div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <sc-for list="{{ faqs }}" as="q" hint-placeholder-count="6"><div style="border:1px solid #e6e3f0;border-radius:16px;background:#fff;transition:border-color .2s">
+          <button type="button" onClick="{{ q.toggle }}" aria-expanded="{{ q.open }}" style="width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 20px;background:none;border:0;cursor:pointer;text-align:left;color:#04021a"><span style="font-size:16px;font-weight:600;line-height:1.35">{{ q.q }}</span><span aria-hidden="true" style="flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#c4b5fd;color:#04021a;font-size:12px;transform:rotate({{ q.rot }});transition:transform .3s">▼</span></button>
+          <sc-if value="{{ q.isOpen }}" hint-placeholder-val="{{ false }}"><p style="margin:0;padding:0 56px 18px 20px;font-size:15px;line-height:1.6;color:#5a5577;animation:rise .35s both">{{ q.a }}</p></sc-if>
+        </div></sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section id="audit" data-screen-label="Final CTA" style="background:#04021a;color:#fff;padding:clamp(72px,9vw,120px) 0;scroll-margin-top:{{ anchorPad }};position:relative;overflow:hidden">
+    <div aria-hidden="true" style="position:absolute;left:50%;top:-40%;width:80%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(124,58,237,.45),rgba(4,2,26,0))"></div>
+    <div style="position:relative;max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,48px);display:flex;flex-direction:column;align-items:center;text-align:center">
+      <p style="margin:0 0 16px;font-size:14px;font-weight:600;color:#c4b5fd;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px">Book your free audit call</p>
+      <h2 style="margin:0 0 18px;font-weight:500;font-size:clamp(36px,4.8vw,60px);line-height:1.05;letter-spacing:-.035em;max-width:18ch;text-wrap:balance">Pick a time. <span style="color:#c4b5fd">We’ll show you where supporters slip away.</span></h2>
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-bottom:36px;font-size:15px;color:rgba(255,255,255,.85)"><span style="display:flex;gap:8px;align-items:center"><span aria-hidden="true" style="flex:none;width:22px;height:22px;border-radius:50%;background:#c4b5fd;color:#04021a;display:grid;place-items:center;font-size:12px;font-weight:700">✓</span>Recorded walkthrough</span><span style="display:flex;gap:8px;align-items:center"><span aria-hidden="true" style="flex:none;width:22px;height:22px;border-radius:50%;background:#c4b5fd;color:#04021a;display:grid;place-items:center;font-size:12px;font-weight:700">✓</span>Ranked fix list</span><span style="display:flex;gap:8px;align-items:center"><span aria-hidden="true" style="flex:none;width:22px;height:22px;border-radius:50%;background:#c4b5fd;color:#04021a;display:grid;place-items:center;font-size:12px;font-weight:700">✓</span>30-minute call</span><span style="display:flex;gap:8px;align-items:center"><span aria-hidden="true" style="flex:none;width:22px;height:22px;border-radius:50%;background:#c4b5fd;color:#04021a;display:grid;place-items:center;font-size:12px;font-weight:700">✓</span>Free, no obligation</span></div>
+      <div style="width:100%;max-width:820px;display:flex;flex-direction:column;gap:14px"><div style="background:#fff;color:#04021a;border-radius:24px;padding:clamp(24px,3.4vw,40px);text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px"><span aria-hidden="true" style="width:56px;height:56px;border-radius:16px;background:#efe9fd;color:#6d2ae8;display:grid;place-items:center;font-size:26px">📅</span><h3 style="margin:0;font-size:clamp(22px,2.4vw,28px);font-weight:600;letter-spacing:-.02em">Choose a 30-minute slot</h3><p style="margin:0;max-width:34em;font-size:15px;line-height:1.6;color:#5a5577">The call is free and on Google Meet with Lincoln or Patricia. We review your appeal, donate page and follow-up before we speak, and you keep the walkthrough and fix list.</p><sc-if value="{{ hasBooking }}" hint-placeholder-val="{{ false }}"><a href="{{ bookingUrl }}" target="_blank" rel="noopener" onClick="{{ trackBooking }}" style="display:inline-flex;align-items:center;gap:8px;min-height:56px;padding:0 28px;border-radius:999px;background:#6d2ae8;color:#fff;font-size:17px;font-weight:600" style-hover="background:#14075a;color:#fff">See available times <span aria-hidden="true">→</span></a><span style="font-size:13px;color:#5a5577">Opens our Google Calendar booking page. You get a confirmation and reminder by email.</span></sc-if><sc-if value="{{ noBooking }}" hint-placeholder-val="{{ true }}"><span style="display:block;width:100%;max-width:460px;padding:18px;border:2px dashed #c9c3df;border-radius:16px;font-size:14px;color:#5a5577">Google Calendar booking button appears here once the booking link is added (Tweaks › Booking).</span></sc-if></div><details style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:20px;color:#fff;text-align:left"><summary style="cursor:pointer;list-style:none;padding:18px 22px;font-size:15px;font-weight:600">No time that suits you? Send your details and we’ll arrange one. <span aria-hidden="true" style="float:right">+</span></summary><div style="margin:0 12px 12px;background:#fff;color:#04021a;border-radius:18px;padding:clamp(18px,2.6vw,28px)">
+        <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+          <form onSubmit="{{ submit }}" style="display:flex;flex-direction:column;gap:14px">
+            <h3 style="margin:0;font-size:20px;font-weight:600;letter-spacing:-.015em;text-align:center">We’ll find a time with you</h3>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,max(170px,calc((100% - 40px)/3))),1fr));gap:14px">
+              <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600">Your name<input name="name" required="" autocomplete="name" style="min-height:48px;padding:0 14px;border:1px solid #d6d1e6;border-radius:12px;font-size:16px;background:#fff;color:#04021a;outline-color:#6d2ae8"></label>
+              <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600">Organisation<input name="org" required="" autocomplete="organization" style="min-height:48px;padding:0 14px;border:1px solid #d6d1e6;border-radius:12px;font-size:16px;background:#fff;color:#04021a;outline-color:#6d2ae8"></label>
+              <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600">Work email<input name="email" type="email" required="" autocomplete="email" style="min-height:48px;padding:0 14px;border:1px solid #d6d1e6;border-radius:12px;font-size:16px;background:#fff;color:#04021a;outline-color:#6d2ae8"></label>
+              <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600">Tel / mobile<input name="phone" type="tel" required="" autocomplete="tel" inputmode="tel" placeholder="+254 7XX XXX XXX" style="min-height:48px;padding:0 14px;border:1px solid #d6d1e6;border-radius:12px;font-size:16px;background:#fff;color:#04021a;outline-color:#6d2ae8"></label>
+              <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600">Website<input name="site" type="text" inputmode="url" placeholder="yourcharity.org" style="min-height:48px;padding:0 14px;border:1px solid #d6d1e6;border-radius:12px;font-size:16px;background:#fff;color:#04021a;outline-color:#6d2ae8"></label>
+            </div>
+            <fieldset style="border:0;margin:0;padding:0"><legend style="font-size:13px;font-weight:600;margin-bottom:8px;padding:0">Where does it hurt most? <span style="font-weight:400;color:#5a5577">(optional)</span></legend><div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{ focus }}" as="fc" hint-placeholder-count="6"><button type="button" onClick="{{ fc.toggle }}" aria-pressed="{{ fc.on }}" style="min-height:38px;padding:0 14px;border-radius:999px;border:1px solid {{ fc.border }};background:{{ fc.bg }};color:{{ fc.c }};font-size:14px;font-weight:500;cursor:pointer;transition:background .2s,border-color .2s">{{ fc.label }}</button></sc-for></div></fieldset>
+            <button type="submit" disabled="{{ sending }}" style="min-height:54px;border:0;border-radius:999px;background:#6d2ae8;color:#fff;font-size:17px;font-weight:600;cursor:pointer;transition:background .2s" style-hover="background:#14075a">{{ submitLabel }}</button>
+            <p style="margin:0;font-size:12px;line-height:1.5;color:#5a5577;text-align:center">We only use your details to deliver the audit. <a href="https://golive.co.ke/#privacy" style="color:#5a5577;text-decoration:underline">Privacy</a></p>
+          </form>
+        </sc-if>
+        <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+          <div role="status" style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;animation:rise .5s both"><span aria-hidden="true" style="width:56px;height:56px;border-radius:50%;background:#c4b5fd;color:#04021a;display:grid;place-items:center;font-size:24px">✓</span><h3 style="margin:0;font-size:24px;font-weight:600">Thank you, {{ sentName }}.</h3><p style="margin:0;font-size:15px;line-height:1.6;color:#5a5577;max-width:30em">Your details are in. We’ll email you within one working day with times for your 30-minute audit call.</p><a href="{{ waHref }}" onClick="{{ trackWA }}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;border:1px solid #c9c3df;color:#04021a;font-weight:600" style-hover="border-color:#04021a;color:#04021a">Message us on WhatsApp</a></div>
+        </sc-if>
+      </div></details></div>
+    </div>
+  </section>
+</main>
+
+<footer style="background:#f1f0f5;padding:clamp(40px,5vw,64px) 0 calc(28px + {{ barPad }})">
+  <div style="max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,48px)">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:28px;padding-bottom:32px;border-bottom:1px solid #dcd8ea">
+      <div style="display:flex;flex-direction:column;gap:12px"><span style="display:flex;align-items:center;gap:10px"><img src="./assets/logo-icon-color-sm.png" alt="" width="30" height="30" style="display:block;width:30px;height:30px;object-fit:contain"><span style="font-weight:600">Golive Interactive</span></span><span style="font-size:14px;line-height:1.5;color:#5a5577">Turn interest into action. Since 2012.</span></div>
+      <div style="display:flex;flex-direction:column;gap:10px;font-size:14px"><span style="font-weight:600">This page</span><a href="#how" style="color:#5a5577" style-hover="color:#6d2ae8">How it works</a><a href="#work" style="color:#5a5577" style-hover="color:#6d2ae8">Work</a><a href="#faq" style="color:#5a5577" style-hover="color:#6d2ae8">FAQ</a></div>
+      <div style="display:flex;flex-direction:column;gap:10px;font-size:14px"><span style="font-weight:600">Golive</span><a href="https://golive.co.ke/privacy" style="color:#5a5577" style-hover="color:#6d2ae8">Privacy</a></div>
+      <div style="display:flex;flex-direction:column;gap:10px;font-size:14px"><span style="font-weight:600">Contact</span><a href="mailto:info@golive.co.ke" style="color:#5a5577" style-hover="color:#6d2ae8">info@golive.co.ke</a><a href="{{ waHref }}" onClick="{{ trackWA }}" target="_blank" rel="noopener" style="color:#5a5577" style-hover="color:#6d2ae8">WhatsApp</a><span style="color:#5a5577">Kenya · US · UK · India</span></div>
+    </div>
+    <p style="margin:20px 0 0;font-size:13px;color:#5a5577">© 2026 Golive Interactive</p>
+  </div>
+</footer>
+
+<sc-if value="{{ showBar }}" hint-placeholder-val="{{ false }}">
+  <div style="position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(4,2,26,.96);display:flex;gap:10px">
+    <a href="#audit" onClick="{{ ctaBar }}" style="flex:1;display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:999px;background:#c4b5fd;color:#04021a;font-size:16px;font-weight:600" style-hover="color:#04021a">Book a free audit call</a>
+    <a href="{{ waHref }}" onClick="{{ trackWA }}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" style="flex:none;width:50px;height:50px;border-radius:50%;background:#25d366;display:grid;place-items:center;color:#fff;font-weight:700">WA</a>
+  </div>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;bookingUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Booking&quot;},&quot;showLong&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Page&quot;},&quot;showUrgency&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Campaign&quot;},&quot;showComparison&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Campaign&quot;}}">
+class Component extends DCLogic {
+  state = { dashTab: 'all', barsIn: false, twoCol: true, stage: 0, openFaq: 0, picked: [], sent: false, sending: false, wide: true, mobile: false, scrolled: false };
+  componentDidMount() {
+    const q = new URLSearchParams(location.search);
+    this.utm = {}; ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','gclid'].forEach(k => { const v = q.get(k); if (v) this.utm[k] = v; });
+    this.onResize = () => this.setState({ wide: window.innerWidth >= 860, mobile: window.innerWidth < 720, twoCol: window.innerWidth >= 1000 });
+    this.onScroll = () => { const s = window.scrollY > 520; if (s !== this.state.scrolled) this.setState({ scrolled: s }); };
+    this.onResize(); this.onScroll();
+    this._barT = setTimeout(() => this.setState({ barsIn: true }), 600);
+    window.addEventListener('resize', this.onResize); window.addEventListener('scroll', this.onScroll, { passive: true });
+    this.track('view_ngo_landing', this.utm);
+  }
+  componentWillUnmount() { clearTimeout(this._barT); window.removeEventListener('resize', this.onResize); window.removeEventListener('scroll', this.onScroll); }
+  track(name, params) { try { if (window.gtag) window.gtag('event', name, { page: 'ngo', ...(params || {}) }); } catch (e) {} }
+  cta(where) { return () => this.track('cta_click', { where }); }
+  renderVals() {
+    const s = this.state;
+    const stagesData = [
+      { t:'Attract', s:'Appeals, ads, email and events that send people somewhere ready for them.', promise:'Every appeal lands on a page written for that appeal, not your homepage.', items:['Appeal and campaign landing pages','Google Ad Grants, Meta and email appeals','Event and field moments with on-the-spot sign-up'] },
+      { t:'Give', s:'A donate page that takes seconds, on any phone.', promise:'Give in a few taps, by M-Pesa, card or international options.', items:['Short, mobile-first donation form','Suggested amounts tied to real impact','Monthly giving offered at the right moment'] },
+      { t:'Thank', s:'A personal thank-you within the hour, not just a receipt.', promise:'Every donor hears from you the same day, by email or WhatsApp.', items:['Instant, personal thank-you messages','Impact update a few weeks later','Every donor recorded in one CRM'] },
+      { t:'Return', s:'Turn first gifts into supporters who give again.', promise:'One-time donors become monthly supporters and advocates.', items:['Donor journeys by gift type and interest','Year-end and campaign re-engagement','Board-ready report on gifts, not clicks'] },
+    ];
+    const stages = stagesData.map((st, i) => { const on = i === s.stage; return { ...st, n: String(i + 1).padStart(2, '0'), sel: on ? 'true' : 'false', bg: on ? 'rgba(124,58,237,.35)' : 'rgba(255,255,255,.04)', border: on ? '#8b5cf6' : 'rgba(255,255,255,.14)', pick: () => { if (s.stage !== i) this.setState({ stage: i }); } }; });
+    const stage = { ...stages[s.stage], key: 'stage' + s.stage };
+    const faqData = [
+      ['Is the audit really free?', 'Yes. We do it because it’s the clearest way to show how we think. You keep the walkthrough and fix list whether or not you work with us.'],
+      ['We’re a small team. How much time does this take?', 'About an hour in total: two minutes for the form, a short email to confirm what we review, and the 30-minute call. We do the rest.'],
+      ['We already have a website or an agency.', 'That’s fine. The audit looks at the whole path, not just the site. Many fixes are things your current team can make, and we’ll say so.'],
+      ['Can you work with our donation platform?', 'Usually, yes. We work with M-Pesa, card gateways and common international donation tools, and connect them to a CRM so every gift is followed up.'],
+      ['Do you work with international NGOs?', 'Yes. We have offices in Kenya, the US, the UK and India, and work across time zones with local teams and global headquarters.'],
+      ['What does it cost after the audit?', 'Only what you choose. We quote a fixed scope for a single piece, the full Giving Path, or ongoing support, sized to your budget and funding cycle.'],
+    ];
+    const faqs = faqData.map(([q, a], i) => { const open = s.openFaq === i; return { q, a, isOpen: open, open: open ? 'true' : 'false', rot: open ? '45deg' : '0deg', chipBg: open ? '#6d2ae8' : '#efe9fd', chipC: open ? '#fff' : '#6d2ae8', toggle: () => this.setState({ openFaq: open ? -1 : i }) }; });
+    const cmp = [['Builds a fast, mobile donate page','✓','—'],['Runs appeals, ads and email','—','✓'],['Captures supporters at events','—','Partly'],['Thanks and follows up every donor','—','—'],['Reports gifts and returning donors','—','Partly'],['One team accountable for the result','—','—']];
+    const col = v => v === '✓' ? '#14075a' : (v === 'Partly' ? '#8a6d00' : '#a39fbb');
+    const compare = cmp.map(([t, a, b]) => ({ t, a, b, aC: col(a), bC: col(b) }));
+    const focusOpts = ['Donate page','Appeals & ads','Thank-you & follow-up','Monthly giving','Events','Reporting'];
+    const focus = focusOpts.map(label => { const on = s.picked.includes(label); return { label, on: on ? 'true' : 'false', bg: on ? '#6d2ae8' : '#fff', c: on ? '#fff' : '#04021a', border: on ? '#6d2ae8' : '#d6d1e6', toggle: () => this.setState(st => ({ picked: on ? st.picked.filter(x => x !== label) : [...st.picked, label] })) }; });
+    const lg = [['helen-keller','Helen Keller Intl',181,91],['ol-pejeta','Ol Pejeta Conservancy',112,111],['lions','Lions SightFirst Eye Hospital',156,103],['aar-hospital','AAR Hospital',218,70],['aar-healthcare','AAR Healthcare',208,55],['aspira','Aspira',184,54],['afex-hub','The AFEX Hub',159,85],['intra-africa','Intra Africa Assurance',181,93],['mahindra','Mahindra',173,76],['ankole','Ankole Grill',71,110],['ebee','eBee',174,54]];
+    const logos = [0, 1].flatMap(d => lg.map(([k, alt, w, h]) => ({ src: './assets/client-' + k + '.png', alt: d ? '' : alt, dup: d ? 'true' : 'false', h: Math.round(Math.min(56, Math.sqrt(2300 * h / w))) + 'px' })));
+    const submit = (e) => {
+      e.preventDefault(); if (s.sending) return;
+      const fd = new FormData(e.currentTarget); const g = k => String(fd.get(k) || '').trim();
+      this.setState({ sending: true });
+      const payload = { _cc: 'patricia.warui@golive.co.ke,lincoln.kamwaro@golive.co.ke', _subject: 'NGO audit request: ' + g('org'), _replyto: g('email'), _template: 'table', _captcha: 'false', Offer: 'Donor Journey Audit', Name: g('name'), Organisation: g('org'), Phone: g('phone'), Email: g('email'), Website: g('site'), Focus: s.picked.join(', ') || 'Not specified', Source: Object.entries(this.utm || {}).map(([k, v]) => k + '=' + v).join(' ') || 'direct' };
+      const done = () => { this.setState({ sending: false, sent: true, sentName: g('name').split(' ')[0] || 'there' }); this.track('generate_lead', { method: 'ngo_audit', focus: s.picked.join(','), ...(this.utm || {}) }); };
+      fetch('https://formsubmit.co/ajax/info@golive.co.ke', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload) }).then(done, done);
+    };
+    const campData = [
+      { type:'SEASONAL', name:'Year-End Appeal', sub:'National · Email, ads & WhatsApp', raised:'KES 1.24M', goal:'KES 1.5M', p:83, color:'#6d2ae8', status:'Active', left:'KES 260K to go', days:'21 days left', stats:[['DONORS','1,042'],['AVG GIFT','KES 1,190'],['FORECAST','104%']] },
+      { type:'PROGRAMME', name:'Solar Lanterns for Schools', sub:'Restricted · Major gifts', raised:'KES 420K', goal:'KES 1M', p:42, color:'#8b5cf6', status:'Active', left:'KES 580K to go', days:'60 days left', stats:[['DONORS','212'],['AVG GIFT','KES 1,980'],['FORECAST','78%']] },
+      { type:'RECURRING', name:'Monthly Givers', sub:'Sponsorship · M-Pesa & card', raised:'KES 310K', goal:'KES 300K', p:100, color:'#14075a', status:'Active', left:'Goal exceeded', days:'Ongoing', stats:[['DONORS','318'],['AVG GIFT','KES 975'],['RETAINED','91%']] },
+      { type:'EVENT', name:'Charity Fun Run 2026', sub:'Registrations & pledges', raised:'KES 680K', goal:'KES 650K', p:100, color:'#a78bfa', status:'Completed', left:'Goal exceeded', days:'Ended', stats:[['DONORS','540'],['AVG GIFT','KES 1,260'],['GOAL','105%']] },
+    ];
+    const dt = s.dashTab;
+    const camps = campData.filter(c => dt === 'all' || (dt === 'active' ? c.status === 'Active' : c.status === 'Completed')).map(c => ({ ...c, pct: c.p + '%', bar: s.barsIn ? Math.min(100, c.p) + '%' : '0%', pctBg: c.color + '14', stBg: c.status === 'Active' ? '#efe9fd' : '#f1f0f5', stC: c.status === 'Active' ? '#6d2ae8' : '#5a5577', stats: c.stats.map(([l, v]) => ({ l, v })) }));
+    return {
+      pillars: [
+        { n:'1', t:'Lead with impact', d:'Your mission, programmes and the change you create come first, told through real people and clear numbers.', bg:'#ffb36b', ink:'#c24e00', rot:'-1.5deg' },
+        { n:'2', t:'Built for giving', d:'A donate button on every page and a form that takes seconds, by M-Pesa, card or international options.', bg:'#bfe3ff', ink:'#2f4bff', rot:'1deg' },
+        { n:'3', t:'Trust at every step', d:'Show where money goes: governance, registration, partners, reports and stories from the field.', bg:'#ffc7dd', ink:'#c2185b', rot:'-1deg' },
+        { n:'4', t:'Connected to grow', d:'Donations, volunteers, events and email feed one CRM, so every supporter is thanked and invited back.', bg:'#e3d5fa', ink:'#6d2ae8', rot:'1.5deg' },
+      ],
+      includes: [
+        { n:'01', t:'Pages supporters see', items:['Home page with your live appeal','About, governance & team','Programme and project pages','Impact stories & annual reports','Volunteer and partner pages','News, events & contact with WhatsApp'] },
+        { n:'02', t:'Giving & follow-up', items:['One-time and monthly donations','M-Pesa, card & international payments','Appeal and campaign landing pages','Instant thank-you by email or WhatsApp','Donor CRM with gift history','Event registration & pledges'] },
+        { n:'03', t:'Behind the scenes', items:['Fast, mobile-first build','SEO and Google Ad Grants ready','Donation and conversion tracking','Accessible and multilingual-ready','Secure hosting & backups','Training and handover for your team'] },
+      ],
+      kpis: [
+        { l:'Active campaigns', v:'03', chip:'2 on track', chipBg:'#efe9fd', chipC:'#14075a' },
+        { l:'Raised this quarter', v:'KES 2.65M', chip:'↑ vs last quarter', chipBg:'#efe9fd', chipC:'#14075a' },
+        { l:'Avg completion', v:'75%', chip:'1 needs a push', chipBg:'#f1f0f5', chipC:'#2b2747' },
+        { l:'Donors reached', v:'2,112', chip:'318 monthly', chipBg:'#efe9fd', chipC:'#6d2ae8' },
+      ],
+      dashTabs: [['all','All'],['active','Active'],['completed','Completed']].map(([k, label]) => { const on = dt === k; return { label, on: on ? 'true' : 'false', bg: on ? '#f1f2ef' : 'transparent', w: on ? 600 : 500, sh: on ? 'inset 0 0 0 1px #e4e6e1' : 'none', pick: () => this.setState({ dashTab: k }) }; }),
+      camps,
+      heroBar: s.barsIn ? '83%' : '8%', dashCols: s.wide ? '200px minmax(0,1fr)' : 'minmax(0,1fr)',
+      dashNav: [['Dashboard',''],['Donors','2,112'],['Donations',''],['Campaigns','LIVE'],['Recurring','318'],['Volunteers',''],['Events',''],['Reports','']].map(([l, tag]) => { const on = l === 'Campaigns'; return { l, tag, bg: on ? '#efe9fd' : 'transparent', c: on ? '#6d2ae8' : '#2b2747', w: on ? 600 : 500, tagBg: tag ? (on ? '#6d2ae8' : '#f1f0f5') : 'transparent', tagC: on ? '#fff' : '#5a5577' }; }),
+      anchorPad: (this.props.showUrgency ?? false) ? (s.mobile ? '150px' : '120px') : '80px',
+      benefitPos: s.twoCol ? 'sticky' : 'static', benefitAr: s.twoCol ? '4/5' : '16/9',
+      bookingUrl: (this.props.bookingUrl || '').trim(), hasBooking: /^https:\/\//.test((this.props.bookingUrl || '').trim()), noBooking: !/^https:\/\//.test((this.props.bookingUrl || '').trim()),
+      trackBooking: () => this.track('booking_open', { page: 'ngo', ...(this.utm || {}) }), showLong: this.props.showLong ?? false,
+      wide: s.wide, showUrgency: this.props.showUrgency ?? false, showComparison: this.props.showComparison ?? false,
+      waHref: 'https://wa.me/254720975909?text=' + encodeURIComponent('Hi Golive, I’d like a free Donor Journey Audit for our organisation.'),
+      trackWA: () => this.track('whatsapp_click', { page: 'ngo' }), trackStory: () => this.track('case_click', {}),
+      ctaNav: this.cta('nav'), ctaHero: this.cta('hero'), ctaHow: this.cta('how'), ctaBar: this.cta('mobile_bar'),
+      auditItems: [
+        { t:'Recorded walkthrough', d:'A video of us giving to you on desktop and mobile, flagging every point where a supporter could drop off.' },
+        { t:'Giving Path score', d:'How you rate across Attract, Give, Thank and Return, with notes on each.' },
+        { t:'Ranked fix list', d:'What to change first, ordered by effort and likely impact before year-end.' },
+        { t:'30-minute strategy call', d:'We walk you through it and answer questions. No sales pitch.' },
+      ],
+      logos,
+      pains: [
+        { n:'01', t:'Appeals send people to your homepage', d:'Supporters arrive moved by a story, then have to hunt for how to help. Many give up.' },
+        { n:'02', t:'The donate page asks too much', d:'Long forms, no M-Pesa or no international option, and a page that struggles on mobile data.' },
+        { n:'03', t:'A receipt instead of a relationship', d:'First-time donors get an automated email and never hear from you again until the next appeal.' },
+        { n:'04', t:'Reports show reach, not gifts', d:'Your board and funders want donations and returning donors. Your reports show impressions.' },
+      ],
+      stages, stage,
+      benefits: [
+        { n:'1', t:'More visitors become donors', d:'A focused path from appeal to gift means fewer people lost along the way.' },
+        { n:'2', t:'First gifts turn into monthly giving', d:'Timely thank-yous and updates make the second gift the natural next step.' },
+        { n:'3', t:'Less admin for a small team', d:'Gifts, thank-yous and follow-ups run from one CRM instead of spreadsheets.' },
+        { n:'4', t:'Credibility with funders', d:'A professional giving experience and clear reporting support grant and partner conversations.' },
+        { n:'5', t:'Every channel pulls the same way', d:'Website, appeals, events and email share one message and one action.' },
+        { n:'6', t:'Reports your board will read', d:'Four numbers each month: interest, gifts, response time and cost per gift.' },
+      ],
+      steps: [
+        { n:'1', time:'1 minute', t:'Book your call', d:'Pick a 30-minute slot in our calendar and share your website. Choose a time at least a week ahead.' },
+        { n:'2', time:'Before the call', t:'We review and record', d:'We go through your appeals, donate page and follow-up as a supporter would, and record what we find.' },
+        { n:'3', time:'30 minutes', t:'Walk through the plan', d:'On the call we share the walkthrough and ranked fix list. Act on it yourselves or with us.' },
+      ],
+      cases: [
+        { img:'./assets/case-lanterns-for-light.webp', alt:'Lanterns for Light Foundation website', tag:'Foundation · Website & donations pipeline', title:'Lanterns for Light Foundation', problem:'Supporters needed a clear picture of the work with vulnerable children, and a simple way to give.', did:'Built a website around the mission and programmes, with donating as the main action and a pipeline that captures, thanks and follows up every gift.', href:'https://golive.co.ke/#work/lanterns-for-light' },
+        { img:'./assets/case-ol-pejeta.webp', alt:'Ol Pejeta Conservancy', tag:'Conservation · Visitor & supporter path', title:'Ol Pejeta Conservancy', problem:'Interest in wildlife and conservation needed a clear route to visiting or supporting the conservancy.', did:'Shaped the journey from first interest to planning a visit or giving support, with a clear next step at each stage.', href:'https://golive.co.ke/#work/ol-pejeta' },
+      ],
+      compare, faqs, focus, submit,
+      notSent: !s.sent, sent: s.sent, sentName: s.sentName || 'there', sending: s.sending, submitLabel: s.sending ? 'Sending…' : 'Send my details →',
+      showBar: s.mobile && s.scrolled && !s.sent, barPad: s.mobile ? '72px' : '0px',
+    };
+  }
+}
+</script>
+</body>
+</html>
