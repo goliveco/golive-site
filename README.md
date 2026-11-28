@@ -43,6 +43,23 @@ npm run build && npm run preview
 The site sets `<meta name="robots" content="noindex, nofollow">` on every page unless the build has
 `PUBLIC_ALLOW_INDEX=true`. Set that only on the production cutover.
 
+### Google Calendar booking
+
+Discovery calls are booked through a Google Calendar **appointment schedule** (booking page).
+
+1. In Google Calendar: Create → Appointment schedule. Name it "Website discovery call", 30 minutes,
+   set availability, buffers and the booking form questions, and turn on Google Meet if wanted.
+2. Open the schedule → Share → copy the booking page link (https://calendar.app.google/… or
+   https://calendar.google.com/calendar/appointments/schedules/…).
+3. Set `PUBLIC_BOOKING_URL` to that link in Vercel (and `.env` locally) and rebuild.
+
+With the link set, `#book` shows the booking calendar (embedded, plus an "Open the booking page" link)
+and the request form moves into a "No suitable time?" fallback. Without it, only the request form shows.
+`PUBLIC_BOOKING_URL=pending` shows a labelled placeholder for previews.
+
+Bookings land in the Golive calendar; Google sends the confirmation and reminder emails. The site cannot see
+which slot was booked, so record confirmed bookings in the CRM.
+
 ### Booking path and events
 
 1. Every "Book a website discovery call" / "Book a discovery call" link goes to `#book` on the homepage.

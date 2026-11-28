@@ -50,6 +50,30 @@ const sectors = [
   { org: 'Medical institutions and hospitals', action: 'A patient requests an appointment from a service or location page.', measure: 'Confirmed appointments by service or location, where available.' },
 ];
 
+
+// Google Calendar appointment schedule (booking page) link. "pending" shows a labelled placeholder.
+const bookingUrl = (import.meta.env.PUBLIC_BOOKING_URL as string | undefined)?.trim() || '';
+const bookingReady = /^https:\/\//.test(bookingUrl);
+const bookingEmbed = bookingReady ? bookingUrl + (bookingUrl.includes('?') ? '&' : '?') + 'gv=true' : '';
+
+const problems = [
+  { title: 'Campaigns send people to pages that ask for nothing', body: 'Visitors arrive interested, read about you, and leave because there is no clear next step for them to take.' },
+  { title: 'Enquiries land in a shared inbox and nobody owns them', body: 'Replies come late or not at all, and interested people book with someone who answered first.' },
+  { title: 'Reports show clicks, not bookings', body: 'Without knowing which campaigns produce real enquiries, budget keeps going to the ones that only produce traffic.' },
+];
+
+const engagements = [
+  { name: 'Start with a project', lead: 'A defined piece of work with a clear start, scope and end.',
+    options: [
+      { name: 'Website and enquiry review', price: 'KES 350,000–500,000', body: 'We review your priority pages and enquiry paths and give you a ranked list of fixes.' },
+      { name: 'Website build', price: 'KES 1.5–4 million', body: 'Website, lead capture, follow-up and reporting, built and launched.' },
+    ] },
+  { name: 'Stay on a retainer', lead: 'Ongoing support once the website is live.',
+    options: [
+      { name: 'Growth retainer', price: 'KES 100,000–250,000 a month', body: 'Campaign pages, CRM and follow-up routines, monthly reporting and continuous improvement.' },
+    ] },
+];
+
 const steps = [
   { title: 'Find the drop-off', body: 'We review your priority pages and conversion paths, test the enquiry route ourselves and show where interested people leave.' },
   { title: 'Build the journey', body: 'We design and build the website and the follow-up behind it: forms or bookings, lead routing, owners and reminders.' },
@@ -183,6 +207,24 @@ const teamImg = img('team-measure', 600, 1200);
     </div>
   </section>
 
+  <!-- PROBLEM -->
+  <section class="bg-night py-[clamp(64px,8vw,112px)] text-white">
+    <div class="wrap grid gap-10 lg:grid-cols-[0.9fr_1.1fr]">
+      <div>
+        <h2 class="h2 max-w-[14ch] text-white">Most organisations lose enquiries after the click.</h2>
+        <p class="mt-4 max-w-[32em] text-white/75">Golive has spent more than 13 years building websites, campaigns and follow-up for organisations across East Africa. These are the three gaps we see most often.</p>
+      </div>
+      <ol class="grid gap-3">
+        {problems.map((p, i) => (
+          <li class="grid grid-cols-[40px_1fr] gap-4 rounded-[20px] bg-white/[.06] p-5 ring-1 ring-white/10">
+            <span class="grid size-10 place-items-center rounded-full bg-lilac text-sm font-semibold text-night">{i + 1}</span>
+            <div><h3 class="text-lg font-medium">{p.title}</h3><p class="mt-1 text-[15px] leading-relaxed text-white/70">{p.body}</p></div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
   <!-- 3 · WALKTHROUGH -->
   <section id="how" class="scroll-mt-6 bg-white py-[clamp(64px,8vw,112px)]">
     <div class="wrap">
@@ -216,6 +258,37 @@ const teamImg = img('team-measure', 600, 1200);
           </li>
         ))}
       </ol>
+    </div>
+  </section>
+
+  <!-- WAYS TO WORK -->
+  <section id="engage" class="scroll-mt-6 bg-white py-[clamp(64px,8vw,112px)]">
+    <div class="wrap">
+      <div class="mx-auto mb-10 max-w-[720px] text-center">
+        <h2 class="h2">Two ways to work with us</h2>
+        <p class="lead mx-auto">Not sure which fits? Start with a project. You can move to a retainer once the website is live.</p>
+      </div>
+      <div class="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-2">
+        {engagements.map((e, k) => (
+          <article class:list={['flex flex-col rounded-[28px] p-[clamp(22px,3vw,36px)]', k === 0 ? 'bg-paper ring-1 ring-line' : 'bg-ink text-white']}>
+            <h3 class="text-[clamp(24px,2.4vw,30px)] font-medium tracking-[-0.02em]">{e.name}</h3>
+            <p class:list={['mt-1 mb-6', k === 0 ? 'text-muted' : 'text-white/70']}>{e.lead}</p>
+            <ul class="flex flex-1 flex-col gap-3">
+              {e.options.map((o) => (
+                <li class:list={['rounded-[18px] p-5', k === 0 ? 'bg-white ring-1 ring-line' : 'bg-white/[.07] ring-1 ring-white/10']}>
+                  <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                    <p class="font-semibold">{o.name}</p>
+                    <p class:list={['text-sm font-semibold tabular-nums', k === 0 ? 'text-violet' : 'text-lilac']}>{o.price}</p>
+                  </div>
+                  <p class:list={['mt-1.5 text-[15px] leading-relaxed', k === 0 ? 'text-muted' : 'text-white/70']}>{o.body}</p>
+                </li>
+              ))}
+            </ul>
+            <a href="#book" data-cta={k === 0 ? 'engage_project' : 'engage_retainer'} class:list={['mt-6 self-start whitespace-normal text-center', k === 0 ? 'btn-dark' : 'btn-light']}>{CTA}</a>
+          </article>
+        ))}
+      </div>
+      <p class="mt-4 text-center text-sm text-muted">We confirm a fixed quote after the discovery call.</p>
     </div>
   </section>
 
@@ -291,7 +364,7 @@ const teamImg = img('team-measure', 600, 1200);
       <div class="relative mx-auto grid max-w-[1140px] grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[0.9fr_1.1fr]">
         <div>
           <h2 class="text-[clamp(34px,4.6vw,56px)] leading-[1.04] font-medium tracking-[-0.04em]">Book a website discovery call</h2>
-          <p class="mt-4 max-w-[30em] text-white/80">A 30-minute call with Lincoln or Patricia, Golive’s directors. No obligation. On the call we cover:</p>
+          <p class="mt-4 max-w-[30em] text-white/80">{bookingUrl ? 'Pick a time that suits you. ' : ''}A 30-minute call with Lincoln or Patricia, Golive’s directors. No obligation. On the call we cover:</p>
           <ul class="mt-6 space-y-3">
             {callCovers.map((c) => (
               <li class="flex gap-3"><span aria-hidden="true" class="mt-1 grid size-5 flex-none place-items-center rounded-full bg-lilac text-[11px] text-night">✓</span>{c}</li>
@@ -299,7 +372,33 @@ const teamImg = img('team-measure', 600, 1200);
           </ul>
           <p class="mt-8 text-sm text-white/70">Prefer to talk now? <a href={WA} rel="noopener" class="text-lilac hover:text-white">WhatsApp {site.phones[0]}</a></p>
         </div>
-        <DiscoveryForm client:visible email={site.email} cc={site.leadRecipients?.cc ?? []} />
+        <div class="flex min-w-0 flex-col gap-4">
+          {bookingReady && (
+            <div class="overflow-hidden rounded-[24px] bg-white">
+              <iframe src={bookingEmbed} title="Choose a time for your website discovery call" loading="lazy" class="block h-[640px] w-full border-0"></iframe>
+              <p class="border-t border-line px-5 py-3 text-sm text-muted">Calendar not loading? <a href={bookingUrl} target="_blank" rel="noopener" data-cta="booking_open">Open the booking page</a></p>
+            </div>
+          )}
+          {!bookingReady && bookingUrl === 'pending' && (
+            <div class="grid min-h-[300px] place-items-center rounded-[24px] border-2 border-dashed border-white/30 p-8 text-center">
+              <div>
+                <p class="text-lg font-semibold">Google Calendar booking</p>
+                <p class="mt-2 max-w-[28em] text-sm text-white/70">Preview only. Once the booking link is added, visitors choose an available time here and the call lands in Golive’s Google Calendar.</p>
+              </div>
+            </div>
+          )}
+          {bookingUrl ? (
+            <details class="group rounded-[24px] bg-white/[.06] ring-1 ring-white/10 open:bg-transparent open:ring-0">
+              <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-5 font-medium [&::-webkit-details-marker]:hidden">
+                No suitable time? Send your details and we’ll arrange one.
+                <span aria-hidden="true" class="text-lg transition group-open:rotate-45">+</span>
+              </summary>
+              <DiscoveryForm client:visible email={site.email} cc={site.leadRecipients?.cc ?? []} />
+            </details>
+          ) : (
+            <DiscoveryForm client:visible email={site.email} cc={site.leadRecipients?.cc ?? []} />
+          )}
+        </div>
       </div>
     </div>
   </section>
