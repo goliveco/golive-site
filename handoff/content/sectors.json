@@ -1,14 +1,21 @@
 {
   "ngo": {
     "label": "NGOs",
-    "title": "Free Donor Journey Audit for NGOs & Charities | Golive Interactive",
-    "description": "Find out where supporters drop off before they give. A free Donor Journey Audit for NGOs and charities: recorded walkthrough, ranked fix list and a 30-minute call, in 5 working days.",
+    "title": "Website Design for NGOs & Charities | Golive Interactive",
+    "description": "A new website that makes it easy to give. Book a free 30-minute website planning call and leave with a recommended scope and budget range.",
     "eyebrow": "For NGOs, charities & foundations",
-    "h1": ["People care about your cause.", "Let’s make it easy to give."],
-    "lead": "We find where supporters drop off between hearing about you and giving, then fix the whole path: appeal, donate page, thank-you and the follow-up that brings them back.",
-    "audit": "Donor Journey Audit",
+    "h1": [
+      "People care about your cause.",
+      "Let’s make it easy to give."
+    ],
+    "lead": "We design and build websites that take supporters from hearing about you to giving: appeal pages, a simple donate flow, the thank-you and the follow-up that brings them back.",
+    "persona": "supporter",
+    "pathParts": "appeal pages, donate flow and follow-up",
     "heroImg": "case-lanterns-for-light.webp",
-    "problem": ["Attention isn’t the problem.", "The path to giving is."],
+    "problem": [
+      "Attention isn’t the problem.",
+      "The path to giving is."
+    ],
     "problemLead": "Your story moves people. Then small gaps between the appeal and the thank-you quietly lose them.",
     "strategy": "Built around the people you serve.",
     "path": "The Giving Path",
@@ -20,14 +27,21 @@
   },
   "education": {
     "label": "Education",
-    "title": "Free Enrolment Journey Audit for Universities, Colleges & Schools | Golive Interactive",
-    "description": "Find out where prospective students drop off before they apply. A free Enrolment Journey Audit: recorded walkthrough, ranked fix list and a 30-minute call, in 5 working days.",
+    "title": "Website Design for Universities, Colleges & Schools | Golive Interactive",
+    "description": "A new website that makes it easy to apply. Book a free 30-minute website planning call and leave with a recommended scope and budget range.",
     "eyebrow": "For universities, colleges & schools",
-    "h1": ["Students are interested.", "Let’s make it easy to apply."],
-    "lead": "We find where prospective students drop off between first interest and enrolling, then fix the whole path: campaign, programme pages, application and the follow-up that gets them to class.",
-    "audit": "Enrolment Journey Audit",
+    "h1": [
+      "Students are interested.",
+      "Let’s make it easy to apply."
+    ],
+    "lead": "We design and build websites that take prospective students from first interest to enrolling: programme pages, a clear application and the follow-up that gets them to class.",
+    "persona": "prospective student",
+    "pathParts": "programme pages, application and follow-up",
     "heroImg": "case-afex-hub.webp",
-    "problem": ["Interest isn’t the problem.", "The path to enrolling is."],
+    "problem": [
+      "Interest isn’t the problem.",
+      "The path to enrolling is."
+    ],
     "problemLead": "Students and parents enquire. Then small gaps between the first click and the offer letter quietly lose them.",
     "strategy": "Built around students and parents.",
     "path": "The Enrolment Path",
@@ -39,14 +53,21 @@
   },
   "financial-institutions": {
     "label": "Financial institutions",
-    "title": "Free Customer Journey Audit for Banks, SACCOs & Insurers | Golive Interactive",
-    "description": "Find out where customers drop off before they apply. A free Customer Journey Audit for banks, SACCOs, microfinance and insurers: recorded walkthrough, ranked fix list and a 30-minute call, in 5 working days.",
+    "title": "Website Design for Banks, SACCOs & Insurers | Golive Interactive",
+    "description": "A new website that makes it easy to apply. Book a free 30-minute website planning call and leave with a recommended scope and budget range.",
     "eyebrow": "For banks, SACCOs, microfinance & insurers",
-    "h1": ["People are ready to apply.", "Let’s make it easy to say yes."],
-    "lead": "We find where prospective customers drop off between seeing your campaign and applying, then fix the whole path: campaign page, application, response and the follow-up that turns an enquiry into an account.",
-    "audit": "Customer Journey Audit",
+    "h1": [
+      "People are ready to apply.",
+      "Let’s make it easy to say yes."
+    ],
+    "lead": "We design and build websites that take prospective customers from seeing your campaign to applying: product pages, a simple application, a fast response and the follow-up that turns an enquiry into an account.",
+    "persona": "customer",
+    "pathParts": "product pages, application and follow-up",
     "heroImg": "ins-campaigns.webp",
-    "problem": ["Interest isn’t the problem.", "The path to applying is."],
+    "problem": [
+      "Interest isn’t the problem.",
+      "The path to applying is."
+    ],
     "problemLead": "Your campaigns get attention. Then small gaps between the click and the first call quietly lose people.",
     "strategy": "Built around the decisions customers make.",
     "path": "The Customer Path",
@@ -58,14 +79,21 @@
   },
   "business": {
     "label": "Business",
-    "title": "Free Enquiry Path Audit for Businesses | Golive Interactive",
-    "description": "Find out where buyers drop off before they enquire. A free Enquiry Path Audit for businesses: recorded walkthrough, ranked fix list and a 30-minute call, in 5 working days.",
+    "title": "Website Design for Businesses | Golive Interactive",
+    "description": "A new website that makes it easy to enquire. Book a free 30-minute website planning call and leave with a recommended scope and budget range.",
     "eyebrow": "For growing businesses & startups",
-    "h1": ["People are interested in what you sell.", "Let’s make it easy to enquire."],
-    "lead": "We find where buyers drop off between seeing your ad and getting in touch, then fix the whole path: campaign page, enquiry, follow-up and the after-sale steps that bring them back.",
-    "audit": "Enquiry Path Audit",
+    "h1": [
+      "People are interested in what you sell.",
+      "Let’s make it easy to enquire."
+    ],
+    "lead": "We design and build websites that take buyers from seeing your ad to getting in touch: product pages, an easy enquiry, quick follow-up and the after-sale steps that bring them back.",
+    "persona": "buyer",
+    "pathParts": "product pages, enquiry form and follow-up",
     "heroImg": "hero-person.webp",
-    "problem": ["Traffic isn’t the problem.", "The path to enquiring is."],
+    "problem": [
+      "Traffic isn’t the problem.",
+      "The path to enquiring is."
+    ],
     "problemLead": "Your ads get clicks. Then small gaps between the click and the first reply quietly lose buyers.",
     "strategy": "Built around how your buyers decide.",
     "path": "The Enquiry Path",

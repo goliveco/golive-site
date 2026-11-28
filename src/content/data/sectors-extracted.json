@@ -165,19 +165,19 @@
     "n": "1",
     "time": "1 minute",
     "t": "Book your call",
-    "d": "Pick a 30-minute slot in our calendar and share your website. Choose a time at least a week ahead."
+    "d": "Pick a 30-minute slot in our calendar and share your current website, if you have one."
    },
    {
     "n": "2",
     "time": "Before the call",
-    "t": "We review and record",
-    "d": "We go through your appeals, donate page and follow-up as a supporter would, and record what we find."
+    "t": "We look at what you have",
+    "d": "We go through your current appeal pages, donate flow and follow-up as a supporter would, and note what the new website needs."
    },
    {
     "n": "3",
     "time": "30 minutes",
-    "t": "Walk through the plan",
-    "d": "On the call we share the walkthrough and ranked fix list. Act on it yourselves or with us."
+    "t": "Plan your new website",
+    "d": "We agree the must-haves, a recommended scope and a budget range. You decide whether to go ahead with us."
    }
   ],
   "cases": [
@@ -202,16 +202,16 @@
   ],
   "faqs": [
    {
-    "q": "Is the audit really free?",
-    "a": "Yes. We do it because it’s the clearest way to show how we think. You keep the walkthrough and fix list whether or not you work with us."
+    "q": "Is the planning call really free?",
+    "a": "Yes. It’s 30 minutes with no obligation. You leave with a recommended scope and budget range whether or not you work with us."
    },
    {
     "q": "We’re a small team. How much time does this take?",
-    "a": "About an hour in total: two minutes for the form, a short email to confirm what we review, and the 30-minute call. We do the rest."
+    "a": "About 30 minutes: the call itself. Share your current website when you book and we do the preparation."
    },
    {
     "q": "We already have a website or an agency.",
-    "a": "That’s fine. The audit looks at the whole path, not just the site. Many fixes are things your current team can make, and we’ll say so."
+    "a": "That’s fine. We look at what you have and tell you honestly whether you need a new website or a few fixes your current team can make."
    },
    {
     "q": "Can you work with our donation platform?",
@@ -222,26 +222,8 @@
     "a": "Yes. We have offices in Kenya, the US, the UK and India, and work across time zones with local teams and global headquarters."
    },
    {
-    "q": "What does it cost after the audit?",
-    "a": "Only what you choose. We quote a fixed scope for a single piece, the full Giving Path, or ongoing support, sized to your budget and funding cycle."
-   }
-  ],
-  "audit": [
-   {
-    "t": "Recorded walkthrough",
-    "d": "A video of us giving to you on desktop and mobile, flagging every point where a supporter could drop off."
-   },
-   {
-    "t": "Giving Path score",
-    "d": "How you rate across Attract, Give, Thank and Return, with notes on each."
-   },
-   {
-    "t": "Ranked fix list",
-    "d": "What to change first, ordered by effort and likely impact before year-end."
-   },
-   {
-    "t": "30-minute strategy call",
-    "d": "We walk you through it and answer questions. No sales pitch."
+    "q": "What does a new website cost?",
+    "a": "It depends on the scope. We give you a budget range on the call, then quote a fixed price for the agreed scope, sized to your budget and funding cycle."
    }
   ]
  },
@@ -411,19 +393,19 @@
     "n": "1",
     "time": "1 minute",
     "t": "Book your call",
-    "d": "Pick a 30-minute slot in our calendar and share your website. Choose a time at least a week ahead."
+    "d": "Pick a 30-minute slot in our calendar and share your current website, if you have one."
    },
    {
     "n": "2",
     "time": "Before the call",
-    "t": "We review and record",
-    "d": "We go through your ads, programme pages and application as a student would, and record what we find."
+    "t": "We look at what you have",
+    "d": "We go through your current programme pages, application and follow-up as a prospective student would, and note what the new website needs."
    },
    {
     "n": "3",
     "time": "30 minutes",
-    "t": "Walk through the plan",
-    "d": "We share the walkthrough and fix list on a call. Act on it yourselves or with us."
+    "t": "Plan your new website",
+    "d": "We agree the must-haves, a recommended scope and a budget range. You decide whether to go ahead with us."
    }
   ],
   "cases": [
@@ -448,16 +430,16 @@
   ],
   "faqs": [
    {
-    "q": "Is the audit really free?",
-    "a": "Yes. We do it because it’s the clearest way to show how we think. You keep the walkthrough and fix list whether or not you work with us."
+    "q": "Is the planning call really free?",
+    "a": "Yes. It’s 30 minutes with no obligation. You leave with a recommended scope and budget range whether or not you work with us."
    },
    {
     "q": "Admissions is busy. How much time does this take?",
-    "a": "About an hour in total: two minutes for the form, a short email to confirm what we review, and the 30-minute call. We do the rest."
+    "a": "About 30 minutes: the call itself. Share your current website when you book and we do the preparation."
    },
    {
     "q": "We already have a student system.",
-    "a": "That’s fine. The audit looks at the whole path, and we connect to existing student and admissions systems rather than replacing them."
+    "a": "That’s fine. We plan the new website around your existing student and admissions systems rather than replacing them."
    },
    {
     "q": "Can you handle application fees and documents?",
@@ -468,26 +450,8 @@
     "a": "Yes. We have offices in Kenya, the US, the UK and India, and build journeys for local and international applicants."
    },
    {
-    "q": "What does it cost after the audit?",
-    "a": "Only what you choose. We quote a fixed scope for a single piece, the full Enrolment Path, or ongoing support, sized to your intake calendar."
-   }
-  ],
-  "audit": [
-   {
-    "t": "Recorded walkthrough",
-    "d": "A video of us applying to you on desktop and mobile, flagging every point where an applicant could drop off."
-   },
-   {
-    "t": "Enrolment Path score",
-    "d": "How you rate across Attract, Apply, Enrol and Stay, with notes on each."
-   },
-   {
-    "t": "Ranked fix list",
-    "d": "What to change first, ordered by effort and likely impact before the next intake."
-   },
-   {
-    "t": "30-minute strategy call",
-    "d": "We walk you through it and answer questions. No sales pitch."
+    "q": "What does a new website cost?",
+    "a": "It depends on the scope. We give you a budget range on the call, then quote a fixed price for the agreed scope, planned around your intake calendar."
    }
   ]
  },
@@ -657,19 +621,19 @@
     "n": "1",
     "time": "1 minute",
     "t": "Book your call",
-    "d": "Pick a 30-minute slot in our calendar and share your website. Choose a time at least a week ahead."
+    "d": "Pick a 30-minute slot in our calendar and share your current website, if you have one."
    },
    {
     "n": "2",
     "time": "Before the call",
-    "t": "We review and record",
-    "d": "We go through your campaigns, product pages, application and follow-up as a customer would, and record what we find."
+    "t": "We look at what you have",
+    "d": "We go through your current product pages, application and follow-up as a customer would, and note what the new website needs."
    },
    {
     "n": "3",
     "time": "30 minutes",
-    "t": "Walk through the plan",
-    "d": "We share the walkthrough and fix list on a call. Act on it yourselves or with us."
+    "t": "Plan your new website",
+    "d": "We agree the must-haves, a recommended scope and a budget range. You decide whether to go ahead with us."
    }
   ],
   "cases": [
@@ -694,12 +658,12 @@
   ],
   "faqs": [
    {
-    "q": "Is the audit really free?",
-    "a": "Yes. We do it because it’s the clearest way to show how we think. You keep the walkthrough and fix list whether or not you work with us."
+    "q": "Is the planning call really free?",
+    "a": "Yes. It’s 30 minutes with no obligation. You leave with a recommended scope and budget range whether or not you work with us."
    },
    {
     "q": "How much of our team’s time does this take?",
-    "a": "About an hour in total: two minutes for the form, a short email to confirm what we review, and the 30-minute call. We do the rest."
+    "a": "About 30 minutes: the call itself. Share your current website when you book and we do the preparation."
    },
    {
     "q": "We have compliance and brand rules to follow.",
@@ -714,26 +678,8 @@
     "a": "Yes. We have offices in Kenya, the US, the UK and India, and work across time zones with local teams and head offices."
    },
    {
-    "q": "What does it cost after the audit?",
-    "a": "Only what you choose. We quote a fixed scope for a single piece, the full path, or ongoing support."
-   }
-  ],
-  "audit": [
-   {
-    "t": "Recorded walkthrough",
-    "d": "A video of us applying and enquiring on desktop and mobile, flagging every point where a customer could drop off."
-   },
-   {
-    "t": "Customer path score",
-    "d": "How you rate across Attract, Apply, Respond and Grow, with notes on each."
-   },
-   {
-    "t": "Ranked fix list",
-    "d": "What to change first, ordered by effort and likely impact on applications."
-   },
-   {
-    "t": "30-minute strategy call",
-    "d": "We walk you through it and answer questions. No sales pitch."
+    "q": "What does a new website cost?",
+    "a": "It depends on the scope. We give you a budget range on the call, then quote a fixed price for the agreed scope."
    }
   ]
  },
@@ -903,19 +849,19 @@
     "n": "1",
     "time": "1 minute",
     "t": "Book your call",
-    "d": "Pick a 30-minute slot in our calendar and share your website. Choose a time at least a week ahead."
+    "d": "Pick a 30-minute slot in our calendar and share your current website, if you have one."
    },
    {
     "n": "2",
     "time": "Before the call",
-    "t": "We review and record",
-    "d": "We go through your ads, website, enquiry form and follow-up as a buyer would, and record what we find."
+    "t": "We look at what you have",
+    "d": "We go through your current product pages, enquiry form and follow-up as a buyer would, and note what the new website needs."
    },
    {
     "n": "3",
     "time": "30 minutes",
-    "t": "Walk through the plan",
-    "d": "We share the walkthrough and fix list on a call. Act on it yourselves or with us."
+    "t": "Plan your new website",
+    "d": "We agree the must-haves, a recommended scope and a budget range. You decide whether to go ahead with us."
    }
   ],
   "cases": [
@@ -940,16 +886,16 @@
   ],
   "faqs": [
    {
-    "q": "Is the audit really free?",
-    "a": "Yes. We do it because it’s the clearest way to show how we think. You keep the walkthrough and fix list whether or not you work with us."
+    "q": "Is the planning call really free?",
+    "a": "Yes. It’s 30 minutes with no obligation. You leave with a recommended scope and budget range whether or not you work with us."
    },
    {
     "q": "We’re a small team. How much time does this take?",
-    "a": "About an hour in total: two minutes for the form, a short email to confirm what we review, and the 30-minute call. We do the rest."
+    "a": "About 30 minutes: the call itself. Share your current website when you book and we do the preparation."
    },
    {
     "q": "We already have a website or an agency.",
-    "a": "That’s fine. The audit looks at the whole path, not just the site. Many fixes are things your current team can make, and we’ll say so."
+    "a": "That’s fine. We look at what you have and tell you honestly whether you need a new website or a few fixes your current team can make."
    },
    {
     "q": "Can you work with our CRM or sales tools?",
@@ -960,26 +906,8 @@
     "a": "Yes. We have offices in Kenya, the US, the UK and India, and work across time zones."
    },
    {
-    "q": "What does it cost after the audit?",
-    "a": "Only what you choose. We quote a fixed scope for a single piece, the full path, or ongoing support."
-   }
-  ],
-  "audit": [
-   {
-    "t": "Recorded walkthrough",
-    "d": "A video of us enquiring on desktop and mobile, flagging every point where a buyer could drop off."
-   },
-   {
-    "t": "Enquiry path score",
-    "d": "How you rate across Attract, Enquire, Follow up and Return, with notes on each."
-   },
-   {
-    "t": "Ranked fix list",
-    "d": "What to change first, ordered by effort and likely impact on enquiries and sales."
-   },
-   {
-    "t": "30-minute strategy call",
-    "d": "We walk you through it and answer questions. No sales pitch."
+    "q": "What does a new website cost?",
+    "a": "It depends on the scope. We give you a budget range on the call, then quote a fixed price for the agreed scope."
    }
   ]
  }

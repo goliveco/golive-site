@@ -2,7 +2,7 @@
 /**
  * Sector landing pages: /ngo, /education, /financial-institutions, /business.
  * Copy comes from the Claude Design landing pages (sectors-extracted.json, generated from the canvas)
- * plus the headings in sectors.json. Each page offers a free audit and books through BookingSection.
+ * plus the headings in sectors.json. Each page offers a free website planning call and books through BookingSection.
  */
 import Base from '../layouts/Base.astro';
 import BookingSection from '../components/BookingSection.astro';
@@ -18,10 +18,16 @@ const key = Astro.params.sector as keyof typeof meta;
 const m = meta[key];
 const d = data[key as keyof typeof data];
 const img = (s: string) => asset(s.replace(/^\.\/assets\//, ''));
-const cta = 'Book my free audit call';
+const cta = 'Plan my new website';
+const offer = [
+  { t: 'A look at your current website', d: `Before the call we go through your current ${m.pathParts} as a ${m.persona} would.` },
+  { t: 'A recommended scope', d: 'The pages, features and connections your new website needs, and what can wait.' },
+  { t: 'A budget range', d: 'An honest range for the build, so you can plan, compare and get sign-off.' },
+  { t: 'A 30-minute call', d: 'We talk it through and answer your questions. No hard sell.' },
+];
 const label = 'mb-3 text-xs font-semibold tracking-[.2em] text-violet uppercase';
 ---
-<Base title={m.title} description={m.description} minimal ctaHref="#book" ctaLabel="Book a free audit call">
+<Base title={m.title} description={m.description} minimal ctaHref="#book" ctaLabel="Plan your website">
 
   <!-- HERO -->
   <section class="p-2 sm:p-3">
@@ -35,7 +41,7 @@ const label = 'mb-3 text-xs font-semibold tracking-[.2em] text-violet uppercase'
             <a href="#book" data-cta={`${key}_hero`} class="btn-light">{cta}</a>
             <a href={WA} rel="noopener" class="font-semibold text-white underline decoration-lilac/50 underline-offset-4 hover:text-white">Ask on WhatsApp</a>
           </div>
-          <p class="mt-4 text-sm text-white/60">Free · 30 minutes · Pick a time that suits you</p>
+          <p class="mt-4 text-sm text-white/60">Free · 30 minutes · Leave with a scope and budget range</p>
         </div>
         <img src={asset(m.heroImg)} alt="" width="1200" height="800" fetchpriority="high"
           class="aspect-[4/3] w-full rounded-[24px] object-cover shadow-[0_40px_80px_-40px_rgba(0,0,0,.6)]" />
@@ -43,16 +49,16 @@ const label = 'mb-3 text-xs font-semibold tracking-[.2em] text-violet uppercase'
     </div>
   </section>
 
-  <!-- AUDIT OFFER -->
-  <section id="audit" class="scroll-mt-24 py-[clamp(64px,8vw,112px)]">
+  <!-- PLANNING CALL OFFER -->
+  <section id="plan" class="scroll-mt-24 py-[clamp(64px,8vw,112px)]">
     <div class="wrap">
       <div class="mx-auto mb-10 max-w-[720px] text-center">
-        <h2 class="h2">A free audit that shows exactly what to fix first.</h2>
-        <p class="lead mx-auto">Act on the plan yourselves, with another partner, or with us. No pitch, no strings.</p>
-        <a href="#book" data-cta={`${key}_audit`} class="btn-dark mt-6">{cta}</a>
+        <h2 class="h2">A free planning call for your new website.</h2>
+        <p class="lead mx-auto">Leave with a recommended scope and budget range. Build it with us, with another partner, or not at all.</p>
+        <a href="#book" data-cta={`${key}_offer`} class="btn-dark mt-6">{cta}</a>
       </div>
       <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,240px),1fr))] gap-4">
-        {d.audit.map((a, i) => (
+        {offer.map((a, i) => (
           <article class="rounded-[20px] bg-white p-6 ring-1 ring-line">
             <span class="mb-4 grid size-10 place-items-center rounded-full bg-mist text-sm font-semibold text-night">{i + 1}</span>
             <h3 class="mb-1.5 text-lg font-semibold">{a.t}</h3>
@@ -101,12 +107,12 @@ const label = 'mb-3 text-xs font-semibold tracking-[.2em] text-violet uppercase'
     </div>
   </section>
 
-  <!-- HOW THE AUDIT WORKS -->
+  <!-- HOW THE PLANNING CALL WORKS -->
   <section class="py-[clamp(64px,8vw,112px)]">
     <div class="wrap">
       <div class="mx-auto mb-10 max-w-[720px] text-center">
         <h2 class="h2">How it works</h2>
-        <p class="lead mx-auto">Book a time. We do the work. You get the plan.</p>
+        <p class="lead mx-auto">Book a time. We prepare. You leave with a plan for your new website.</p>
       </div>
       <ol class="grid gap-4 md:grid-cols-3">
         {d.steps.map((s) => (
@@ -145,10 +151,10 @@ const label = 'mb-3 text-xs font-semibold tracking-[.2em] text-violet uppercase'
   </section>
 
   <BookingSection
-    title="Book your free audit call"
-    intro="A free 30-minute call on Google Meet with Lincoln or Patricia. We review your path before we speak. You get:"
-    covers={['A recorded walkthrough of your current path', 'A ranked list of what to fix first', 'A 30-minute call to go through it', 'Free, no obligation']}
-    subject={`${m.audit} request — golive.co.ke/${key}`}
+    title="Book your website planning call"
+    intro="A free 30-minute call on Google Meet with Lincoln. We look at your current website before we speak. You get:"
+    covers={['A look at your current website', 'A recommended scope for your new site', 'A budget range to plan with', 'Free, no obligation']}
+    subject={`Website planning call request — golive.co.ke/${key}`}
     button={cta}
   />
 </Base>
