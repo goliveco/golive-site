@@ -261,12 +261,12 @@ const mahImg = img('case-mahindra-kenya', 700, 1400);
     <div class="wrap">
       <div class="mb-10 grid gap-4 lg:grid-cols-[1fr_1fr] lg:items-end">
         <h2 class="h2 m-0 max-w-[14ch]">What we do</h2>
-        <p class="lead">Five services that work as one team, from the first impression to the follow-up that turns interest into action.</p>
+        <p class="lead">Five services, one team, one owner for every step. Everything we build is set up in your name: the website, the CRM, the ad accounts and the data.</p>
       </div>
       <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,280px),1fr))] gap-4">
         {services.map((s) => (
           <article class="flex flex-col rounded-[22px] bg-paper p-6 ring-1 ring-line">
-            <p class="text-sm font-semibold text-violet">{s.num}</p>
+            <p class="flex items-center justify-between text-sm font-semibold text-violet"><span>{s.num}</span>{(s as { step?: string }).step && <span class="rounded-full bg-mist px-2.5 py-0.5 text-xs text-night">{(s as { step?: string }).step}</span>}</p>
             <h3 class="mt-1 text-xl font-medium tracking-[-0.02em]">{s.title}</h3>
             <p class="mt-2 text-[15px] leading-relaxed text-muted">{s.summary}</p>
             <ul class="mt-4 space-y-1.5 border-t border-line pt-4 text-sm">
