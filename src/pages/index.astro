@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import Walkthrough from '../components/react/Walkthrough';
 import BookingSection from '../components/BookingSection.astro';
 import TechStack from '../components/TechStack.astro';
+import WaysToWork from '../components/WaysToWork.astro';
 import { asset, WA } from '../lib';
 
 const site = await getSite();
@@ -55,17 +56,6 @@ const problems = [
   { title: 'Reports show clicks, not bookings', body: 'Without knowing which campaigns produce real enquiries, budget keeps going to the ones that only produce traffic.' },
 ];
 
-const ladder = [
-  { step: 'Plan', name: 'Website planning call', lead: 'Start here. Free, 30 minutes.',
-    body: 'We look at your current website and how enquiries reach your team, then agree the must-haves, a recommended scope and the outcomes to measure.',
-    points: ['A look at your current website', 'A recommended scope', 'A clear plan for what to build first'] },
-  { step: 'Build', name: 'Connected website', lead: 'The website and everything behind it.',
-    body: 'Website, enquiry capture, CRM, follow-up and reporting, launched, tested and handed over to your team.',
-    points: ['Strategy, design and development', 'Forms or bookings that reach a named person', 'Your website, CRM and data, owned by you'] },
-  { step: 'Grow', name: 'Growth programme', lead: 'Keep improving after launch.',
-    body: 'Campaigns, live experiences, follow-up and monthly reporting. Starts as a 90-day programme and continues month to month.',
-    points: ['Campaigns and landing pages', 'Follow-up routines and reminders', 'Reports on what people did, by source'] },
-];
 
 
 const faqs = [
@@ -281,35 +271,8 @@ const mahImg = img('case-mahindra-kenya', 700, 1400);
   <!-- TECH STACK -->
   <TechStack />
 
-  <!-- WAYS TO WORK: Plan, Build, Grow -->
-  <section id="engage" class="scroll-mt-28 bg-white py-[clamp(64px,8vw,112px)]">
-    <div class="wrap">
-      <div class="mx-auto mb-10 max-w-[720px] text-center">
-        <p class="text-xs font-semibold tracking-[.2em] text-violet uppercase">Ways to work</p>
-        <h2 class="h2">Plan. Build. Grow.</h2>
-        <p class="lead mx-auto">Three steps, one team, and everything we build is owned by you. Start with a free planning call; build when you are ready; keep growing after launch.</p>
-      </div>
-      <ol class="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-3">
-        {ladder.map((e, k) => (
-          <li class:list={['flex flex-col rounded-[28px] p-[clamp(22px,3vw,32px)]', k === 0 ? 'bg-mist' : k === 1 ? 'bg-ink text-white' : 'bg-violet text-white']}>
-            <p class:list={['text-sm font-semibold tracking-[.2em] uppercase', k === 0 ? 'text-violet' : 'text-lilac']}>{String(k + 1).padStart(2, '0')} · {e.step}</p>
-            <h3 class="mt-3 text-[clamp(24px,2.4vw,30px)] font-medium tracking-[-0.02em]">{e.name}</h3>
-            <p class:list={['mt-1 font-medium', k === 0 ? 'text-night' : 'text-white/85']}>{e.lead}</p>
-            <p class:list={['mt-4 text-[15px] leading-relaxed', k === 0 ? 'text-muted' : 'text-white/75']}>{e.body}</p>
-            <ul class="mt-5 flex flex-1 flex-col gap-2.5 text-[15px]">
-              {e.points.map((pt) => (
-                <li class="flex gap-2.5"><span aria-hidden="true" class:list={['mt-0.5 grid size-5 flex-none place-items-center rounded-full text-[11px]', k === 0 ? 'bg-violet text-white' : 'bg-lilac text-night']}>✓</span>{pt}</li>
-              ))}
-            </ul>
-          </li>
-        ))}
-      </ol>
-      <div class="mt-8 text-center">
-        <a href="#book" data-cta="engage" class="btn-dark">{CTA}</a>
-        <p class="mt-3 text-sm text-muted">We agree the scope and the outcomes to measure with you on the planning call.</p>
-      </div>
-    </div>
-  </section>
+  <!-- WAYS TO WORK: Plan, Build, Grow, with deliverables -->
+  <WaysToWork />
 
   <!-- WHO WE HELP -->
   <section id="sectors" class="scroll-mt-28 py-[clamp(64px,8vw,112px)]">

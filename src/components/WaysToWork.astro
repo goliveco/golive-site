@@ -1,0 +1,73 @@
+---
+/**
+ * Plan / Build / Grow with the concrete deliverables of each step.
+ * Shared by the homepage and every sector landing page, so the offer reads the same everywhere.
+ * Value, never prices.
+ */
+interface Props { id?: string; ctaHref?: string; ctaId?: string; tone?: 'white' | 'paper'; eyebrow?: string; title?: string; lead?: string }
+const {
+  id = 'engage', ctaHref = '#book', ctaId = 'engage', tone = 'white', eyebrow = 'Ways to work',
+  title = 'Plan. Build. Grow.',
+  lead = 'Three steps, one team, and everything we build is owned by you. Start with a free planning call; build when you are ready; keep growing after launch.',
+} = Astro.props;
+
+const ladder = [
+  { step: 'Plan', name: 'Website planning call', lead: 'Start here. Free, 30 minutes.',
+    body: 'We look at your current website and how enquiries reach your team before we speak.',
+    get: [
+      'A review of your current website and enquiry path',
+      'The must-haves your new website needs',
+      'A recommended scope and what to build first',
+      'The outcomes we will measure together',
+    ] },
+  { step: 'Build', name: 'Connected website', lead: 'The website and everything behind it.',
+    body: 'A first live asset within 14 days of sign-off, then the full build, tested and handed over.',
+    get: [
+      'Website strategy, content structure and design',
+      'A fast, mobile-first, accessible build',
+      'Forms or bookings that reach a named person',
+      'CRM set up in your name, with routing and reminders',
+      'Analytics and a reporting dashboard',
+      'Testing, launch and redirects from your old site',
+      'Training and handover: your website, CRM and data',
+    ] },
+  { step: 'Grow', name: 'Growth programme', lead: 'Keep improving after launch.',
+    body: 'Starts as a 90-day programme with reviews at Days 30, 60 and 90, then continues month to month.',
+    get: [
+      'Campaigns and landing pages across search, social and email',
+      'Live events with on-site capture and follow-up',
+      'Follow-up routines and reminders for your team',
+      'Monthly report: interest, actions, response time and cost per action',
+      'Weekly improvements to the pages that lose people',
+    ] },
+];
+---
+<section id={id} class:list={['scroll-mt-28 py-[clamp(64px,8vw,112px)]', tone === 'white' && 'bg-white']}>
+  <div class="wrap">
+    <div class="mx-auto mb-10 max-w-[720px] text-center">
+      <p class="text-xs font-semibold tracking-[.2em] text-violet uppercase">{eyebrow}</p>
+      <h2 class="h2">{title}</h2>
+      <p class="lead mx-auto">{lead}</p>
+    </div>
+    <ol class="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-3">
+      {ladder.map((e, k) => (
+        <li class:list={['flex flex-col rounded-[28px] p-[clamp(22px,3vw,32px)]', k === 0 ? 'bg-mist' : k === 1 ? 'bg-ink text-white' : 'bg-violet text-white']}>
+          <p class:list={['text-sm font-semibold tracking-[.2em] uppercase', k === 0 ? 'text-violet' : 'text-lilac']}>{String(k + 1).padStart(2, '0')} · {e.step}</p>
+          <h3 class="mt-3 text-[clamp(24px,2.4vw,30px)] font-medium tracking-[-0.02em]">{e.name}</h3>
+          <p class:list={['mt-1 font-medium', k === 0 ? 'text-night' : 'text-white/85']}>{e.lead}</p>
+          <p class:list={['mt-3 text-[15px] leading-relaxed', k === 0 ? 'text-muted' : 'text-white/75']}>{e.body}</p>
+          <p class:list={['mt-5 border-t pt-4 text-xs font-semibold tracking-[.18em] uppercase', k === 0 ? 'border-line text-violet' : 'border-white/15 text-lilac']}>What you get</p>
+          <ul class="mt-3 flex flex-1 flex-col gap-2.5 text-[15px]">
+            {e.get.map((pt) => (
+              <li class="flex gap-2.5"><span aria-hidden="true" class:list={['mt-0.5 grid size-5 flex-none place-items-center rounded-full text-[11px]', k === 0 ? 'bg-violet text-white' : 'bg-lilac text-night']}>✓</span>{pt}</li>
+            ))}
+          </ul>
+        </li>
+      ))}
+    </ol>
+    <div class="mt-8 text-center">
+      <a href={ctaHref} data-cta={ctaId} class="btn-dark">Book a planning call</a>
+      <p class="mt-3 text-sm text-muted">We agree the scope and the outcomes to measure with you on the planning call.</p>
+    </div>
+  </div>
+</section>
