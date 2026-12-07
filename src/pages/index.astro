@@ -10,8 +10,8 @@ const site = await getSite();
 const cases = await getCases();
 const logos = await getClientLogos();
 const services = await getServices();
-const moreWork = cases.filter((c) => c.metricN && c.slug !== 'mahindra-kenya' && c.img).slice(0, 4);
-const aar = cases.find((c) => c.slug === 'aar-hospital')!;
+const moreWork = cases.filter((c) => c.metricN && c.slug !== 'mahindra-kenya' && c.slug !== 'ebee' && c.img).slice(0, 4);
+const ebee = cases.find((c) => c.slug === 'ebee')!;
 const mahindra = cases.find((c) => c.slug === 'mahindra-kenya')!;
 const CTA = 'Book a planning call';
 // Hero preview cards. The first three follow the walkthrough's business banking enquiry.
@@ -101,7 +101,6 @@ const img = (name: string, small: number, large: number) => ({
   srcset: `/images/${name}-${small}.webp ${small}w, /images/${name}-${large}.webp ${large}w`,
 });
 const hero = img('hero-nairobi', 800, 1671);
-const aarImg = img('case-aar-hospital', 600, 1200);
 const mahImg = img('case-mahindra-kenya', 700, 1400);
 const teamImg = img('team-measure', 600, 1200);
 ---
@@ -212,22 +211,23 @@ const teamImg = img('team-measure', 600, 1200);
     <div class="wrap">
       <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
         <h2 class="h2 m-0 max-w-[16ch]">Selected work</h2>
-        <p class="lead m-0">Results we can show, from hospitals and conservancies to car dealers and restaurants.</p>
+        <p class="lead m-0">Results we can show, from electric bicycles and car dealers to conservancies and restaurants.</p>
       </div>
 
       <article class="grid overflow-hidden rounded-[28px] bg-white shadow-[0_30px_80px_-50px_rgba(20,7,90,.45)] lg:grid-cols-[1.35fr_1fr]">
         <div class="bg-fog p-[clamp(12px,2vw,24px)]">
-          <img src={aarImg.src} srcset={aarImg.srcset} sizes="(min-width:1024px) 60vw, 100vw" alt="AAR Hospital homepage with Book appointment in the hero" width="1200" height="555" loading="lazy"
-            class="w-full rounded-[16px] border border-line object-cover" />
+          <img src={asset(ebee.img)} alt="eBee Africa website showing electric bicycles with Book a test ride" width="1200" height="800" loading="lazy"
+            class="aspect-[3/2] h-full w-full rounded-[16px] border border-line object-cover" />
         </div>
         <div class="flex flex-col p-[clamp(24px,3.4vw,44px)]">
-          <p class="mb-3 text-sm font-semibold text-violet">Healthcare · Hospital</p>
-          <h3 class="text-[clamp(26px,2.8vw,34px)] leading-tight font-medium tracking-[-0.03em]">{aar.client}</h3>
+          <p class="mb-3 text-sm font-semibold text-violet">E-mobility · Website & online shop</p>
+          <h3 class="text-[clamp(26px,2.8vw,34px)] leading-tight font-medium tracking-[-0.03em]">{ebee.client}</h3>
+          <p class="mt-5 flex items-baseline gap-3"><span class="text-[clamp(44px,5vw,60px)] leading-none font-medium tracking-[-0.04em] text-violet">{ebee.metricN}</span><span class="text-[15px] text-muted">{ebee.metricL?.toLowerCase()}</span></p>
           <dl class="mt-6 space-y-5 text-[15px] leading-relaxed">
-            <div><dt class="font-semibold">Goal</dt><dd class="text-muted">{aar.brief}</dd></div>
-            <div><dt class="font-semibold">What Golive did</dt><dd class="text-muted">Built the hospital website around booking: “Book a consultant” and “Book appointment” in the header and hero, scannable services and care packages, a short consultation request form, and routing so every request reaches the hospital team for confirmation.</dd></div>
+            <div><dt class="font-semibold">Goal</dt><dd class="text-muted">{ebee.brief}</dd></div>
+            <div><dt class="font-semibold">What Golive did</dt><dd class="text-muted">Separated the journeys for personal and business riders so each finds the right bicycle, then made a test ride or the online shop the clear next step from every product.</dd></div>
           </dl>
-          {aar.url && <a href={aar.url} rel="noopener" class="mt-auto pt-6 text-sm font-semibold">Visit {aar.urlLabel} ↗</a>}
+          {ebee.url && <a href={ebee.url} rel="noopener" class="mt-auto pt-6 text-sm font-semibold">Visit {ebee.urlLabel} ↗</a>}
         </div>
       </article>
 
