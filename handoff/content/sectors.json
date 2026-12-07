@@ -37,7 +37,7 @@
     "lead": "We design and build websites that take patients from searching for care to a confirmed appointment: clear service pages, booking in a few taps, and the confirmation and reminders that get them through your door.",
     "persona": "patient",
     "pathParts": "service pages, booking flow and follow-up",
-    "heroImg": "case-aar-hospital-c.jpg",
+    "heroImg": "/images/case-aar-hospital-1200.webp",
     "problem": [
       "Demand isn’t the problem.",
       "The path to an appointment is."

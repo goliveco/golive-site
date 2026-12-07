@@ -410,7 +410,7 @@
   ],
   "cases": [
    {
-    "img": "./assets/case-aar-hospital-c.jpg",
+    "img": "/images/case-aar-hospital-1200.webp",
     "alt": "AAR Hospital website with Book appointment in the hero",
     "tag": "Hospital · Website & booking",
     "title": "AAR Hospital",
