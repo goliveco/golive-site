@@ -46,7 +46,11 @@ const steps = ['Pick a day and time', 'Add your details', 'Get your invite and M
         <BookingPicker client:visible email={site.email} cc={site.leadRecipients?.cc ?? []} subject={subject} sector={sector} bookingUrl={bookingUrl || undefined} />
       </div>
 
-      <p class="mt-6 px-2 text-sm text-white/70">Prefer to talk now? <a href={WA} rel="noopener" class="text-lilac hover:text-white">WhatsApp {site.phones[0]}</a> or email <a href={`mailto:${site.email}`} class="text-lilac hover:text-white">{site.email}</a></p>
+      <div class="mt-6 grid gap-3 px-2 sm:grid-cols-[1fr_auto] sm:items-center">
+        <p class="text-[15px] text-white/85"><strong class="font-semibold text-white">Have a tender or RFP?</strong> Send it to <a href={`mailto:${site.email}?subject=${encodeURIComponent('Tender / RFP for Golive Interactive')}`} class="text-lilac hover:text-white">{site.email}</a> and we will reply within one working day with our questions and next steps.</p>
+        <a href={`mailto:${site.email}?subject=${encodeURIComponent('Tender / RFP for Golive Interactive')}`} data-cta="tender" class="btn-line min-h-11 justify-self-start px-5 text-sm">Send a tender</a>
+      </div>
+      <p class="mt-4 px-2 text-sm text-white/70">Every request gets a reply within one working day. Prefer to talk now? <a href={WA} rel="noopener" class="text-lilac hover:text-white">WhatsApp {site.phones[0]}</a> or email <a href={`mailto:${site.email}`} class="text-lilac hover:text-white">{site.email}</a></p>
     </div>
   </div>
 </section>

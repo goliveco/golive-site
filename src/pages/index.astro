@@ -20,6 +20,11 @@ const heroStats = [
   { n: '4', l: 'countries: Kenya, US, UK, India' },
   { n: '1', l: 'team, no handoffs' },
 ];
+const reasons = [
+  { t: 'One partner', h: 'Fewer gaps, faster decisions.', d: 'Strategy, website, campaigns, events and follow-up from one team, with one owner for every step and no handoffs between agencies.' },
+  { t: 'Owned by you', h: 'Everything in your name.', d: 'Your domain, website, CRM, ad accounts and data are set up in your name from day one, with training and a full handover.' },
+  { t: 'Proven to action', h: 'Results you can count.', d: 'We report completed actions, not clicks: 740 test-ride requests for eBee Africa, 413 qualified enquiries for Mahindra Kenya, 1,733 reservations in a month for Ankole Grill.' },
+];
 const aiPoints = [
   { t: 'People make the calls', d: 'Strategy, design and every word come from senior people who know your sector. Lincoln Kamwaro Wangai leads strategy and creative direction; Patricia Wanjira Warui leads the client relationship.' },
   { t: 'AI speeds up the work', d: 'Research, testing, first drafts and repetitive build work go faster, so more of the project goes into the decisions that matter to your customers.' },
@@ -266,6 +271,26 @@ const mahImg = img('case-mahindra-kenya', 700, 1400);
           </article>
         ))}
       </div>
+    </div>
+  </section>
+
+  <!-- WHY GOLIVE: three reasons -->
+  <section id="why" class="scroll-mt-28 bg-mist py-[clamp(56px,7vw,96px)]">
+    <div class="wrap">
+      <div class="mb-10 grid gap-4 lg:grid-cols-[1fr_1fr] lg:items-end">
+        <div><p class="text-xs font-semibold tracking-[.2em] text-violet uppercase">Why Golive</p><h2 class="h2 m-0 mt-2 max-w-[16ch]">Three reasons institutions choose us.</h2></div>
+        <p class="lead">Since 2012, schools, hospitals, financial institutions, NGOs and growing businesses have trusted us with the journey from first click to completed action.</p>
+      </div>
+      <ol class="grid gap-4 lg:grid-cols-3">
+        {reasons.map((r, i) => (
+          <li class:list={['flex flex-col rounded-[24px] p-7', i === 1 ? 'bg-violet text-white' : 'bg-white ring-1 ring-line']}>
+            <span class:list={['grid size-11 place-items-center rounded-full text-sm font-semibold', i === 1 ? 'bg-white text-violet' : 'bg-night text-white']}>{i + 1}</span>
+            <h3 class="mt-5 text-[clamp(24px,2.4vw,30px)] font-medium tracking-[-0.02em]">{r.t}</h3>
+            <p class:list={['mt-1 font-medium', i === 1 ? 'text-white/90' : 'text-violet']}>{r.h}</p>
+            <p class:list={['mt-3 text-[15px] leading-relaxed', i === 1 ? 'text-white/80' : 'text-muted']}>{r.d}</p>
+          </li>
+        ))}
+      </ol>
     </div>
   </section>
 

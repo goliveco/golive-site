@@ -45,7 +45,10 @@
 
 - Benchmark (Solid Digital model) applied to the homepage: hero stats strip, offices on the page, "Results, not just websites", and a "People lead. AI speeds up the work" section.
 
+- Approved 7 Dec: three reasons on the homepage (One partner · Owned by you · Proven to action); Grow named "Golive Growth Programme" with a monthly "Golive Action Score"; care plan under Grow; tender/RFP route with a one-working-day reply promise.
+
 ## Still open after 7 December
+- Average client tenure and total projects since 2012: confirm, then add to the hero stats strip.
 - Stats strip: add the total project count and client/country count once the directors confirm them.
 - Clutch profile and 10 reviews; show the rating in the stats strip once there are 10.
 - Named testimonials (see the testimonial brief), full case-study pages after client approval.

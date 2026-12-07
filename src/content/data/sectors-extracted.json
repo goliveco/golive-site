@@ -157,7 +157,7 @@
    {
     "n": "6",
     "t": "Reports leadership will read",
-    "d": "Four numbers each intake: enquiries, applications, response time and cost per enrolment."
+    "d": "Your monthly Golive Action Score: enquiries, applications, response time and cost per enrolment."
    }
   ],
   "steps": [
@@ -385,7 +385,7 @@
    {
     "n": "6",
     "t": "Reports leadership will read",
-    "d": "Four numbers each month: interest, bookings, response time and cost per booking."
+    "d": "Your monthly Golive Action Score: interest, bookings, response time and cost per booking."
    }
   ],
   "steps": [
@@ -614,7 +614,7 @@
    {
     "n": "6",
     "t": "Reports your board will read",
-    "d": "Four numbers each month: interest, applications, response time and cost per account."
+    "d": "Your monthly Golive Action Score: interest, applications, response time and cost per account."
    }
   ],
   "steps": [
@@ -842,7 +842,7 @@
    {
     "n": "6",
     "t": "Reports your board will read",
-    "d": "Four numbers each month: interest, gifts, response time and cost per gift."
+    "d": "Your monthly Golive Action Score: interest, gifts, response time and cost per gift."
    }
   ],
   "steps": [
@@ -1070,7 +1070,7 @@
    {
     "n": "6",
     "t": "Reports you will actually read",
-    "d": "Four numbers each month: interest, enquiries, response time and cost per sale."
+    "d": "Your monthly Golive Action Score: interest, enquiries, response time and cost per sale."
    }
   ],
   "steps": [
