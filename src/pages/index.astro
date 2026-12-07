@@ -23,36 +23,28 @@ const previewCards: { label: string; title: string; rows: [string, string, Tone?
   { label: 'Report', title: 'Consultation confirmed · Thu 10:00', rows: [['Outcome', 'Booked', 'green'], ['Source', 'LinkedIn · SME Growth']] },
   { label: 'Hospital · Appointment request', title: 'Cardiology clinic · Westlands', rows: [['Source', 'Google · Heart health', 'mist'], ['Status', 'Awaiting confirmation', 'amber']] },
   { label: 'NGO · Partnership enquiry', title: 'Girls’ education programme', rows: [['Owner', 'Partnerships lead'], ['Status', 'New', 'mist']] },
-  { label: 'Startup · Demo request', title: 'Product page · Pricing', rows: [['Source', 'Newsletter · Launch week', 'mist'], ['Outcome', 'Demo booked', 'green']] },
+  { label: 'College · Application started', title: 'Diploma in Business · September intake', rows: [['Source', 'Instagram · Open day', 'mist'], ['Outcome', 'Application submitted', 'green']] },
   { label: 'Follow-up reminder', title: 'Unconfirmed after 24 hours', rows: [['Owner', 'Grace N., Patient services'], ['Next step', 'Call back today', 'amber']] },
   { label: 'Leadership report', title: 'Confirmed bookings this month', rows: [['Total', '18 from 49 enquiries', 'green'], ['Campaigns', '3 compared']] },
 ];
 
 
 const nav = [
-  { href: '#services', label: 'Services' },
-  { href: '#work', label: 'Work' },
-  { href: '#clients', label: 'Clients' },
   { href: '#how', label: 'How it works' },
+  { href: '#work', label: 'Work' },
+  { href: '#services', label: 'Services' },
   { href: '#engage', label: 'Ways to work' },
+  { href: '#sectors', label: 'Who we help' },
   { href: '#faq', label: 'FAQs' },
 ];
 
-const includes = [
-  { title: 'Website and landing pages', body: 'Strategy, UI/UX design, development and technical SEO. Pages are built around the action you need, so visitors always know the next step.',
-    points: ['Page strategy and content structure', 'UI/UX design for mobile and desktop', 'Development and technical SEO'] },
-  { title: 'Lead capture and follow-up', body: 'Forms or bookings that reach a named person. Where it suits you, we connect them to the CRM you already use, assign each lead and set reminders.',
-    points: ['Enquiry forms and bookings', 'Connection to your existing CRM', 'Lead assignment and reminders'] },
-  { title: 'Reporting and improvement', body: 'See where enquiries come from, how quickly they are answered and what happens next. Optional support after launch keeps improving the pages that lose people.',
-    points: ['Sources, response times and outcomes', 'Reports for marketing and leadership', 'Optional post-launch conversion support'] },
-];
 
 const sectors = [
   { org: 'Education', href: '/education', action: 'A prospective student starts an application from a programme page.', measure: 'Completed applications by programme and intake.' },
   { org: 'Healthcare', href: '/healthcare', action: 'A patient books an appointment with a specialist from a service page.', measure: 'Confirmed appointments by service and campaign.' },
   { org: 'Financial institutions', href: '/financial-institutions', action: 'A prospective customer requests a business banking consultation from a campaign page.', measure: 'Qualified consultations booked by campaign.' },
   { org: 'NGOs', href: '/ngo', action: 'A prospective partner or donor gets in touch from a programme page.', measure: 'Qualified partnership enquiries and gifts by programme or campaign.' },
-  { org: 'Businesses and startups', href: '/business', action: 'A prospective buyer requests a quote or demo from a product page.', measure: 'Qualified enquiries and demos booked by acquisition source.' },
+  { org: 'Businesses', href: '/business', action: 'A prospective buyer requests a quote, demo or test drive from a product page.', measure: 'Qualified enquiries by acquisition source.' },
 ];
 
 
@@ -75,15 +67,12 @@ const ladder = [
     points: ['Campaigns and landing pages', 'Follow-up routines and reminders', 'Reports on what people did, by source'] },
 ];
 
-const steps = [
-  { title: 'Find the drop-off', body: 'We review your priority pages and conversion paths, test the enquiry route ourselves and show where interested people leave.' },
-  { title: 'Build the journey', body: 'We design and build the website and the follow-up behind it: forms or bookings, lead routing, owners and reminders.' },
-  { title: 'Measure and improve', body: 'After launch we track the outcomes we agreed with you, report by source and improve the pages and steps that lose people.' },
-];
 
 const faqs = [
   { q: 'Can you redesign our existing website?', a: 'Yes. We start with the pages and paths that matter most, keep what works and rebuild what gets in the way. Before launch we map existing URLs and set redirects so you keep the search traffic you have.' },
   { q: 'Can you connect the CRM we already use?', a: 'Where it is suitable, yes. Forms and bookings can send each enquiry to your CRM with its source and an assigned owner. If you do not have a CRM, we will talk through simple options on the call.' },
+  { q: 'Who owns the website and the data?', a: 'You do, from day one. The website, domain, CRM, analytics and content are set up in your name. Your team keeps every customer conversation; we build and run the system behind them.' },
+  { q: 'How quickly can we see something live?', a: 'We commit to a first live asset within 14 days of sign-off, such as a priority landing page or a booking journey, then improve it weekly while the rest is built.' },
   { q: 'What results can we expect?', a: 'More of the people who notice you taking the next step: enquiring, booking, applying or donating, with every enquiry answered by a named person. We agree the outcomes to measure on the planning call, then report on them by source after launch.' },
   { q: 'How long does it take?', a: 'It depends on the number of pages, integrations and approvals involved. We agree a timeline with you after the planning call, once we have seen your current site and know who signs off.' },
   { q: 'What happens after launch?', a: 'You can take optional post-launch support: we watch sources, response times and outcomes, and keep improving the pages and steps where people drop off. You can also run the site yourselves; we hand over everything you need.' },
@@ -93,7 +82,7 @@ const callCovers = [
   'Your current website and the action you need people to take',
   'Where enquiries come from today and who follows them up',
   'What you need to report to your team and leadership',
-  'A recommended scope and clear next steps',
+  'A recommended scope and a clear plan for what to build first',
 ];
 
 const img = (name: string, small: number, large: number) => ({
@@ -102,7 +91,6 @@ const img = (name: string, small: number, large: number) => ({
 });
 const hero = img('hero-nairobi', 800, 1671);
 const mahImg = img('case-mahindra-kenya', 700, 1400);
-const teamImg = img('team-measure', 600, 1200);
 ---
 <Base header={false} title="Golive Interactive | Websites that turn interest into action" description="We design and build websites that help more people take the next step, and show which campaigns bring in enquiries, who follows up and what happens next.">
 
@@ -133,9 +121,9 @@ const teamImg = img('team-measure', 600, 1200);
 
 
       <div class="relative z-10 mx-auto flex max-w-[1240px] flex-col items-center px-[clamp(16px,4vw,48px)] pt-[clamp(28px,6vw,72px)] pb-[clamp(20px,4vw,48px)] text-center">
-        <p class="mb-5 rounded-full bg-white/80 px-3.5 py-1.5 text-sm text-muted backdrop-blur">One partner for the whole journey. Owned by you.</p>
         <h1 class="max-w-[13ch] text-[clamp(40px,6.6vw,84px)] leading-[1] font-medium tracking-[-0.045em] text-ink">Websites that turn interest into action.</h1>
-        <p class="mt-5 max-w-[36em] text-[clamp(16px,1.6vw,18px)] leading-relaxed text-[#2f2a4a]">We design and build websites that help more people take the next step. See which campaigns bring in enquiries, who follows up and what happens next.</p>
+        <p class="mt-5 text-[clamp(18px,2vw,24px)] font-medium tracking-[-0.01em] text-violet">One partner for the whole journey. Owned by you.</p>
+        <p class="mt-3 max-w-[36em] text-[clamp(16px,1.6vw,18px)] leading-relaxed text-[#2f2a4a]">We design and build websites and the follow-up behind them, so more people book, apply, buy or give. You see which campaigns work, and you keep the website, the CRM and the data.</p>
         <div class="mt-7 flex flex-col items-center gap-4 sm:flex-row">
           <a href="#book" data-cta="hero" class="btn-dark">{CTA}</a>
           <a href="#work" data-cta="hero_work" class="font-semibold text-night underline decoration-violet/40 underline-offset-4 hover:decoration-violet">See our work</a>
@@ -170,7 +158,7 @@ const teamImg = img('team-measure', 600, 1200);
   <section id="clients" class="scroll-mt-28 py-[clamp(56px,7vw,96px)]">
     <div class="wrap grid gap-6 lg:grid-cols-[1fr_1fr] lg:items-end">
       <h2 class="h2 m-0 max-w-[16ch]">Trusted by organisations across East Africa since 2012.</h2>
-      <p class="lead">Golive Interactive is a digital growth and customer experience agency in Nairobi, led by directors Lincoln Kamwaro Wangai and Patricia Wanjira Warui. Hospitals, NGOs, schools, financial firms and growing businesses work with us on their websites, campaigns and follow-up.</p>
+      <p class="lead">Golive Interactive is a digital growth and customer experience agency in Nairobi, led by directors Lincoln Kamwaro Wangai and Patricia Wanjira Warui. Schools, hospitals, banks and insurers, NGOs and growing businesses work with us on their websites, campaigns and follow-up.</p>
     </div>
     <div class="mt-12 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)]">
       <ul class="marquee flex w-max items-center [--speed:40s] hover:[animation-play-state:paused]" aria-label="Organisations we have worked with">
@@ -184,29 +172,37 @@ const teamImg = img('team-measure', 600, 1200);
     </div>
   </section>
 
-  <!-- SERVICES -->
-  <section id="services" class="scroll-mt-28 bg-white py-[clamp(64px,8vw,112px)]">
-    <div class="wrap">
-      <div class="mb-10 grid gap-4 lg:grid-cols-[1fr_1fr] lg:items-end">
-        <h2 class="h2 m-0 max-w-[14ch]">What we do</h2>
-        <p class="lead">Five services that work as one team, from the first impression to the follow-up that turns interest into action.</p>
+  <!-- PROBLEM -->
+  <section class="bg-night py-[clamp(64px,8vw,112px)] text-white">
+    <div class="wrap grid gap-10 lg:grid-cols-[0.9fr_1.1fr]">
+      <div>
+        <h2 class="h2 max-w-[14ch] text-white">Most organisations lose enquiries after the click.</h2>
+        <p class="mt-4 max-w-[32em] text-white/75">Since 2012 we have built websites, campaigns and follow-up for organisations across East Africa. These are the three gaps we see most often.</p>
       </div>
-      <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,280px),1fr))] gap-4">
-        {services.map((s) => (
-          <article class="flex flex-col rounded-[22px] bg-paper p-6 ring-1 ring-line">
-            <p class="text-sm font-semibold text-violet">{s.num}</p>
-            <h3 class="mt-1 text-xl font-medium tracking-[-0.02em]">{s.title}</h3>
-            <p class="mt-2 text-[15px] leading-relaxed text-muted">{s.summary}</p>
-            <ul class="mt-4 space-y-1.5 border-t border-line pt-4 text-sm">
-              {s.deliverables.slice(0, 3).map((d) => <li class="flex gap-2"><span aria-hidden="true" class="text-violet">✓</span>{d}</li>)}
-            </ul>
-          </article>
+      <ol class="grid gap-3">
+        {problems.map((p, i) => (
+          <li class="grid grid-cols-[40px_1fr] gap-4 rounded-[20px] bg-white/[.06] p-5 ring-1 ring-white/10">
+            <span class="grid size-10 place-items-center rounded-full bg-lilac text-sm font-semibold text-night">{i + 1}</span>
+            <div><h3 class="text-lg font-medium">{p.title}</h3><p class="mt-1 text-[15px] leading-relaxed text-white/70">{p.body}</p></div>
+          </li>
         ))}
-      </div>
+      </ol>
     </div>
   </section>
 
-  <!-- 2 · SELECTED WORK -->
+  <!-- SOLUTION: WALKTHROUGH -->
+  <section id="how" class="scroll-mt-28 bg-white py-[clamp(64px,8vw,112px)]">
+    <div class="wrap">
+      <div class="mx-auto mb-10 flex max-w-[760px] flex-col items-center gap-4 text-center">
+        <p class="text-xs font-semibold tracking-[.2em] text-violet uppercase">The solution</p>
+        <h2 class="h2 m-0 max-w-[20ch]">One partner for the whole journey.</h2>
+        <p class="lead mx-auto">We build the website and everything behind it, so every enquiry reaches a named person and every result is counted. Follow one enquiry through a business banking campaign, from the visit to a confirmed consultation.</p>
+      </div>
+      <Walkthrough client:visible />
+    </div>
+  </section>
+
+  <!-- PROOF: SELECTED WORK -->
   <section id="work" class="scroll-mt-28 py-[clamp(56px,7vw,96px)]">
     <div class="wrap">
       <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
@@ -260,41 +256,38 @@ const teamImg = img('team-measure', 600, 1200);
     </div>
   </section>
 
-  <!-- PROBLEM -->
-  <section class="bg-night py-[clamp(64px,8vw,112px)] text-white">
-    <div class="wrap grid gap-10 lg:grid-cols-[0.9fr_1.1fr]">
-      <div>
-        <h2 class="h2 max-w-[14ch] text-white">Most organisations lose enquiries after the click.</h2>
-        <p class="mt-4 max-w-[32em] text-white/75">Golive has spent more than 13 years building websites, campaigns and follow-up for organisations across East Africa. These are the three gaps we see most often.</p>
+  <!-- SERVICES -->
+  <section id="services" class="scroll-mt-28 bg-white py-[clamp(64px,8vw,112px)]">
+    <div class="wrap">
+      <div class="mb-10 grid gap-4 lg:grid-cols-[1fr_1fr] lg:items-end">
+        <h2 class="h2 m-0 max-w-[14ch]">What we do</h2>
+        <p class="lead">Five services that work as one team, from the first impression to the follow-up that turns interest into action.</p>
       </div>
-      <ol class="grid gap-3">
-        {problems.map((p, i) => (
-          <li class="grid grid-cols-[40px_1fr] gap-4 rounded-[20px] bg-white/[.06] p-5 ring-1 ring-white/10">
-            <span class="grid size-10 place-items-center rounded-full bg-lilac text-sm font-semibold text-night">{i + 1}</span>
-            <div><h3 class="text-lg font-medium">{p.title}</h3><p class="mt-1 text-[15px] leading-relaxed text-white/70">{p.body}</p></div>
-          </li>
+      <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,280px),1fr))] gap-4">
+        {services.map((s) => (
+          <article class="flex flex-col rounded-[22px] bg-paper p-6 ring-1 ring-line">
+            <p class="text-sm font-semibold text-violet">{s.num}</p>
+            <h3 class="mt-1 text-xl font-medium tracking-[-0.02em]">{s.title}</h3>
+            <p class="mt-2 text-[15px] leading-relaxed text-muted">{s.summary}</p>
+            <ul class="mt-4 space-y-1.5 border-t border-line pt-4 text-sm">
+              {s.deliverables.slice(0, 3).map((d) => <li class="flex gap-2"><span aria-hidden="true" class="text-violet">✓</span>{d}</li>)}
+            </ul>
+          </article>
         ))}
-      </ol>
+      </div>
     </div>
   </section>
 
-  <!-- 3 · WALKTHROUGH -->
-  <section id="how" class="scroll-mt-28 bg-white py-[clamp(64px,8vw,112px)]">
-    <div class="wrap">
-      <div class="mx-auto mb-10 flex max-w-[760px] flex-col items-center gap-4 text-center">
-        <h2 class="h2 m-0 max-w-[18ch]">See what happens after someone enquires.</h2>
-        <p class="lead mx-auto">Follow one enquiry through a business banking campaign: from the visit, to the team’s lead queue, to a confirmed consultation in the report.</p>
-      </div>
-      <Walkthrough client:visible />
-    </div>
-  </section>
+  <!-- TECH STACK -->
+  <TechStack />
 
   <!-- WAYS TO WORK: Plan, Build, Grow -->
   <section id="engage" class="scroll-mt-28 bg-white py-[clamp(64px,8vw,112px)]">
     <div class="wrap">
       <div class="mx-auto mb-10 max-w-[720px] text-center">
-        <h2 class="h2">One partner for the whole journey. Owned by you.</h2>
-        <p class="lead mx-auto">Three steps, one team. Start with a free planning call; build when you are ready; keep growing after launch.</p>
+        <p class="text-xs font-semibold tracking-[.2em] text-violet uppercase">Ways to work</p>
+        <h2 class="h2">Plan. Build. Grow.</h2>
+        <p class="lead mx-auto">Three steps, one team, and everything we build is owned by you. Start with a free planning call; build when you are ready; keep growing after launch.</p>
       </div>
       <ol class="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-3">
         {ladder.map((e, k) => (
@@ -318,11 +311,11 @@ const teamImg = img('team-measure', 600, 1200);
     </div>
   </section>
 
-  <!-- 5 · WHO WE WORK WITH -->
-  <section class="bg-white py-[clamp(64px,8vw,112px)]">
+  <!-- WHO WE HELP -->
+  <section id="sectors" class="scroll-mt-28 py-[clamp(64px,8vw,112px)]">
     <div class="wrap">
-      <h2 class="h2 max-w-[18ch]">Who we work with</h2>
-      <p class="lead mb-10">One offer, shaped around the action your organisation needs and the number your team reports on.</p>
+      <h2 class="h2 max-w-[18ch]">Who we help</h2>
+      <p class="lead mb-10">One way of working, shaped around the action your organisation needs and the number your team reports on. Pick your sector to see the full story.</p>
       <table class="w-full border-collapse text-left">
         <thead class="hidden text-sm text-muted md:table-header-group">
           <tr><th class="w-[24%] pb-3 font-medium">Organisation</th><th class="pb-3 font-medium">What your website could generate</th><th class="w-[34%] pb-3 font-medium">What you can measure</th></tr>
@@ -340,29 +333,7 @@ const teamImg = img('team-measure', 600, 1200);
     </div>
   </section>
 
-  <!-- 6 · HOW WE WORK -->
-  <section class="py-[clamp(64px,8vw,112px)]">
-    <div class="wrap grid items-center gap-10 lg:grid-cols-[1fr_1fr]">
-      <img src={teamImg.src} srcset={teamImg.srcset} sizes="(min-width:1024px) 50vw, 100vw" alt="A marketing lead reviewing enquiry results at her desk" width="1200" height="633" loading="lazy"
-        class="aspect-[4/3] w-full rounded-[28px] object-cover object-[60%_center] lg:aspect-[4/5]" />
-      <div>
-        <h2 class="h2">How we work</h2>
-        <ol class="mt-8 space-y-7">
-          {steps.map((s, i) => (
-            <li class="grid grid-cols-[44px_1fr] gap-4">
-              <span class="grid size-11 place-items-center rounded-full bg-night text-sm font-semibold text-white">{i + 1}</span>
-              <div>
-                <h3 class="text-xl font-medium tracking-[-0.02em]">{s.title}</h3>
-                <p class="mt-1 text-[15px] leading-relaxed text-muted">{s.body}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </div>
-  </section>
-
-  <!-- 7 · FAQS -->
+  <!-- FAQS -->
   <section id="faq" class="scroll-mt-28 bg-white py-[clamp(64px,8vw,112px)]">
     <div class="wrap grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
       <div>
@@ -386,6 +357,4 @@ const teamImg = img('team-measure', 600, 1200);
   <!-- BOOKING -->
   <BookingSection covers={callCovers} />
 
-  <!-- TECH STACK -->
-  <TechStack />
 </Base>

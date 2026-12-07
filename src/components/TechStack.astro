@@ -16,7 +16,7 @@ const rows: string[][] = [
 const icons = rows.map((r) => r.map((s) => bySlug.get(s)).filter((i): i is Icon => !!i));
 const speeds = ['70s', '80s', '75s'];
 ---
-<section class="overflow-hidden bg-white py-[clamp(64px,8vw,112px)]" aria-labelledby="tech-title">
+<section class="overflow-hidden py-[clamp(64px,8vw,112px)]" aria-labelledby="tech-title">
   <div class="wrap mb-12 grid gap-6 lg:grid-cols-[1.1fr_1fr] lg:items-end">
     <div>
       <p class="mb-4 text-xs font-semibold tracking-[.25em] text-violet uppercase">Technologies</p>
