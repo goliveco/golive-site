@@ -40,6 +40,9 @@
 - Landing pages rebuilt as one story: problem → solution (journey) → how we build it → proof → outcomes → how to start → FAQ → book.
 - No prices or budget ranges anywhere; cost FAQ replaced with "What results can we expect?".
 
+- Homepage aligned (problem → solution → proof → services → Plan/Build/Grow → who we help); eBee is the lead case.
+- Services aligned: website first, "owned by you" in each, Plan/Build/Grow step tags. Services, cases and logos come from Sanity (onf5b7d5/production) when it is reachable: edit them there, then rebuild.
+
 ## Still open after 7 December
 - /healthcare added (proof: AAR Hospital, Lions SightFirst rebuild). Hero uses the AAR case image; swap in a purchased healthcare photo when available.
 - Google Calendar booking page description still mentions "a budget range"; change to "a recommended scope and a clear plan".
