@@ -38,7 +38,7 @@ const NOTICE_H = 24;
 const AHEAD_DAYS = 60;
 const DAY = 86_400_000;
 const WEEK = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-const SECTORS = ['NGO or charity', 'Education', 'Bank, SACCO or insurer', 'Business', 'Other'];
+const SECTORS = ['NGO or charity', 'Education', 'Hospital or clinic', 'Bank, SACCO or insurer', 'Business', 'Other'];
 
 /** A calendar day in East Africa Time, as y/m/d numbers. */
 type Ymd = { y: number; m: number; d: number };

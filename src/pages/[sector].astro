@@ -1,6 +1,6 @@
 ---
 /**
- * Sector landing pages: /education, /financial-institutions, /ngo, /business.
+ * Sector landing pages: /education, /healthcare, /financial-institutions, /ngo, /business.
  * One story from problem to solution: hook → problem → solution (the journey) → how we build it →
  * proof → outcomes → how to start → questions → book. Copy: sectors.json + sectors-extracted.json.
  * One call to action everywhere: Book a planning call. No prices.
@@ -21,7 +21,7 @@ const d = data[key as keyof typeof data];
 const img = (s: string) => asset(s.replace(/^\.\/assets\//, ''));
 const cta = 'Book a planning call';
 const label = 'mb-3 text-xs font-semibold tracking-[.2em] uppercase';
-const sectorName: Record<string, string> = { ngo: 'NGO or charity', education: 'Education', 'financial-institutions': 'Bank, SACCO or insurer', business: 'Business' };
+const sectorName: Record<string, string> = { ngo: 'NGO or charity', education: 'Education', healthcare: 'Hospital or clinic', 'financial-institutions': 'Bank, SACCO or insurer', business: 'Business' };
 ---
 <Base title={m.title} description={m.description} minimal ctaHref="#book" ctaLabel={cta}>
 
@@ -122,7 +122,7 @@ const sectorName: Record<string, string> = { ngo: 'NGO or charity', education: '
       <div class="grid gap-4 md:grid-cols-2">
         {d.cases.map((c) => (
           <article class="overflow-hidden rounded-[24px] bg-paper ring-1 ring-line">
-            <img src={img(c.img)} alt={c.alt} loading="lazy" width="1200" height="800" class="aspect-[16/10] w-full object-cover" />
+            <img src={img(c.img)} alt={c.alt} loading="lazy" width="1200" height="800" class:list={['aspect-[16/10] w-full', (c as { fit?: string }).fit === 'contain' ? 'bg-white object-contain p-[12%]' : 'object-cover']} />
             <div class="p-6">
               <p class="text-sm font-semibold text-violet">{c.tag}</p>
               <h3 class="mt-1 text-2xl font-medium tracking-[-0.02em]">{c.title}</h3>

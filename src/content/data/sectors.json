@@ -1,30 +1,4 @@
 {
-  "ngo": {
-    "label": "NGOs",
-    "title": "Website Design for NGOs & Charities | Golive Interactive",
-    "description": "A new website that makes it easy to give. Book a free 30-minute website planning call and leave with a recommended scope and a clear plan.",
-    "eyebrow": "For NGOs, charities & foundations",
-    "h1": [
-      "People care about your cause.",
-      "Let’s make it easy to give."
-    ],
-    "lead": "We design and build websites that take supporters from hearing about you to giving: appeal pages, a simple donate flow, the thank-you and the follow-up that brings them back.",
-    "persona": "supporter",
-    "pathParts": "appeal pages, donate flow and follow-up",
-    "heroImg": "case-lanterns-for-light.webp",
-    "problem": [
-      "Attention isn’t the problem.",
-      "The path to giving is."
-    ],
-    "problemLead": "Your story moves people. Then small gaps between the appeal and the thank-you quietly lose them.",
-    "strategy": "Built around the people you serve.",
-    "path": "The Giving Path",
-    "pathH": "One team for every step between “I care” and “I give again.”",
-    "includesLead": "Everything supporters need to understand you and give, plus the tools your team needs behind the scenes.",
-    "benefits": "More of the people who care, giving and staying.",
-    "work": "From interest to support.",
-    "who": "Your organisation"
-  },
   "education": {
     "label": "Education",
     "title": "Website Design for Universities, Colleges & Schools | Golive Interactive",
@@ -51,6 +25,32 @@
     "work": "From enquiry to enrolment.",
     "who": "Your institution"
   },
+  "healthcare": {
+    "label": "Healthcare",
+    "title": "Website Design for Hospitals, Clinics & Healthcare | Golive Interactive",
+    "description": "A new website that makes it easy to book care. Book a free 30-minute website planning call and leave with a recommended scope and a clear plan.",
+    "eyebrow": "For hospitals, clinics & healthcare providers",
+    "h1": [
+      "Patients need care.",
+      "Let’s make it easy to book."
+    ],
+    "lead": "We design and build websites that take patients from searching for care to a confirmed appointment: clear service pages, booking in a few taps, and the confirmation and reminders that get them through your door.",
+    "persona": "patient",
+    "pathParts": "service pages, booking flow and follow-up",
+    "heroImg": "case-aar-hospital-c.jpg",
+    "problem": [
+      "Demand isn’t the problem.",
+      "The path to an appointment is."
+    ],
+    "problemLead": "Patients search, find you, then lose their way between your homepage and a confirmed appointment.",
+    "strategy": "Built around how patients choose care.",
+    "path": "The Patient Path",
+    "pathH": "One team for every step between “I need care” and “I’m booked in.”",
+    "includesLead": "Everything patients need to trust you and book, plus the tools your team needs to confirm and follow up.",
+    "benefits": "More of the patients who find you, booked and coming back.",
+    "work": "From search to appointment.",
+    "who": "Your hospital or clinic"
+  },
   "financial-institutions": {
     "label": "Financial institutions",
     "title": "Website Design for Banks, SACCOs & Insurers | Golive Interactive",
@@ -76,6 +76,32 @@
     "benefits": "More of the people who are interested, applying and staying.",
     "work": "From interest to application.",
     "who": "Your institution"
+  },
+  "ngo": {
+    "label": "NGOs",
+    "title": "Website Design for NGOs & Charities | Golive Interactive",
+    "description": "A new website that makes it easy to give. Book a free 30-minute website planning call and leave with a recommended scope and a clear plan.",
+    "eyebrow": "For NGOs, charities & foundations",
+    "h1": [
+      "People care about your cause.",
+      "Let’s make it easy to give."
+    ],
+    "lead": "We design and build websites that take supporters from hearing about you to giving: appeal pages, a simple donate flow, the thank-you and the follow-up that brings them back.",
+    "persona": "supporter",
+    "pathParts": "appeal pages, donate flow and follow-up",
+    "heroImg": "case-lanterns-for-light.webp",
+    "problem": [
+      "Attention isn’t the problem.",
+      "The path to giving is."
+    ],
+    "problemLead": "Your story moves people. Then small gaps between the appeal and the thank-you quietly lose them.",
+    "strategy": "Built around the people you serve.",
+    "path": "The Giving Path",
+    "pathH": "One team for every step between “I care” and “I give again.”",
+    "includesLead": "Everything supporters need to understand you and give, plus the tools your team needs behind the scenes.",
+    "benefits": "More of the people who care, giving and staying.",
+    "work": "From interest to support.",
+    "who": "Your organisation"
   },
   "business": {
     "label": "Business",

@@ -1,232 +1,4 @@
 {
- "ngo": {
-  "pillars": [
-   {
-    "n": "1",
-    "t": "Lead with impact",
-    "d": "Your mission, programmes and the change you create come first, told through real people and clear numbers."
-   },
-   {
-    "n": "2",
-    "t": "Built for giving",
-    "d": "A donate button on every page and a form that takes seconds, by M-Pesa, card or international options."
-   },
-   {
-    "n": "3",
-    "t": "Trust at every step",
-    "d": "Show where money goes: governance, registration, partners, reports and stories from the field."
-   },
-   {
-    "n": "4",
-    "t": "Connected to grow",
-    "d": "Donations, volunteers, events and email feed one CRM, so every supporter is thanked and invited back."
-   }
-  ],
-  "includes": [
-   {
-    "n": "01",
-    "t": "Pages supporters see",
-    "items": [
-     "Home page with your live appeal",
-     "About, governance & team",
-     "Programme and project pages",
-     "Impact stories & annual reports",
-     "Volunteer and partner pages",
-     "News, events & contact with WhatsApp"
-    ]
-   },
-   {
-    "n": "02",
-    "t": "Giving & follow-up",
-    "items": [
-     "One-time and monthly donations",
-     "M-Pesa, card & international payments",
-     "Appeal and campaign landing pages",
-     "Instant thank-you by email or WhatsApp",
-     "Donor CRM with gift history",
-     "Event registration & pledges"
-    ]
-   },
-   {
-    "n": "03",
-    "t": "Behind the scenes",
-    "items": [
-     "Fast, mobile-first build",
-     "SEO and Google Ad Grants ready",
-     "Donation and conversion tracking",
-     "Accessible and multilingual-ready",
-     "Secure hosting & backups",
-     "Training and handover for your team"
-    ]
-   }
-  ],
-  "pains": [
-   {
-    "n": "01",
-    "t": "Appeals send people to your homepage",
-    "d": "Supporters arrive moved by a story, then have to hunt for how to help. Many give up."
-   },
-   {
-    "n": "02",
-    "t": "The donate page asks too much",
-    "d": "Long forms, no M-Pesa or no international option, and a page that struggles on mobile data."
-   },
-   {
-    "n": "03",
-    "t": "A receipt instead of a relationship",
-    "d": "First-time donors get an automated email and never hear from you again until the next appeal."
-   },
-   {
-    "n": "04",
-    "t": "Reports show reach, not gifts",
-    "d": "Your board and funders want donations and returning donors. Your reports show impressions."
-   }
-  ],
-  "stages": [
-   {
-    "n": "01",
-    "t": "Attract",
-    "s": "Appeals, ads, email and events that send people somewhere ready for them.",
-    "promise": "Every appeal lands on a page written for that appeal, not your homepage.",
-    "items": [
-     "Appeal and campaign landing pages",
-     "Google Ad Grants, Meta and email appeals",
-     "Event and field moments with on-the-spot sign-up"
-    ]
-   },
-   {
-    "n": "02",
-    "t": "Give",
-    "s": "A donate page that takes seconds, on any phone.",
-    "promise": "Give in a few taps, by M-Pesa, card or international options.",
-    "items": [
-     "Short, mobile-first donation form",
-     "Suggested amounts tied to real impact",
-     "Monthly giving offered at the right moment"
-    ]
-   },
-   {
-    "n": "03",
-    "t": "Thank",
-    "s": "A personal thank-you within the hour, not just a receipt.",
-    "promise": "Every donor hears from you the same day, by email or WhatsApp.",
-    "items": [
-     "Instant, personal thank-you messages",
-     "Impact update a few weeks later",
-     "Every donor recorded in one CRM"
-    ]
-   },
-   {
-    "n": "04",
-    "t": "Return",
-    "s": "Turn first gifts into supporters who give again.",
-    "promise": "One-time donors become monthly supporters and advocates.",
-    "items": [
-     "Donor journeys by gift type and interest",
-     "Year-end and campaign re-engagement",
-     "Board-ready report on gifts, not clicks"
-    ]
-   }
-  ],
-  "benefits": [
-   {
-    "n": "1",
-    "t": "More visitors become donors",
-    "d": "A focused path from appeal to gift means fewer people lost along the way."
-   },
-   {
-    "n": "2",
-    "t": "First gifts turn into monthly giving",
-    "d": "Timely thank-yous and updates make the second gift the natural next step."
-   },
-   {
-    "n": "3",
-    "t": "Less admin for a small team",
-    "d": "Gifts, thank-yous and follow-ups run from one CRM instead of spreadsheets."
-   },
-   {
-    "n": "4",
-    "t": "Credibility with funders",
-    "d": "A professional giving experience and clear reporting support grant and partner conversations."
-   },
-   {
-    "n": "5",
-    "t": "Every channel pulls the same way",
-    "d": "Website, appeals, events and email share one message and one action."
-   },
-   {
-    "n": "6",
-    "t": "Reports your board will read",
-    "d": "Four numbers each month: interest, gifts, response time and cost per gift."
-   }
-  ],
-  "steps": [
-   {
-    "n": "1",
-    "time": "1 minute",
-    "t": "Book your call",
-    "d": "Pick a 30-minute slot in our calendar and share your current website, if you have one."
-   },
-   {
-    "n": "2",
-    "time": "Before the call",
-    "t": "We look at what you have",
-    "d": "We go through your current appeal pages, donate flow and follow-up as a supporter would, and note what the new website needs."
-   },
-   {
-    "n": "3",
-    "time": "30 minutes",
-    "t": "Plan your new website",
-    "d": "We agree the must-haves, a recommended scope and the outcomes to measure. You decide whether to go ahead with us."
-   }
-  ],
-  "cases": [
-   {
-    "img": "./assets/case-lanterns-for-light.webp",
-    "alt": "Lanterns for Light Foundation website",
-    "tag": "Foundation · Website & donations pipeline",
-    "title": "Lanterns for Light Foundation",
-    "problem": "Supporters needed a clear picture of the work with vulnerable children, and a simple way to give.",
-    "did": "Built a website around the mission and programmes, with donating as the main action and a pipeline that captures, thanks and follows up every gift.",
-    "href": "https://golive.co.ke/#work/lanterns-for-light"
-   },
-   {
-    "img": "./assets/case-ol-pejeta.webp",
-    "alt": "Ol Pejeta Conservancy",
-    "tag": "Conservation · Visitor & supporter path",
-    "title": "Ol Pejeta Conservancy",
-    "problem": "Interest in wildlife and conservation needed a clear route to visiting or supporting the conservancy.",
-    "did": "Shaped the journey from first interest to planning a visit or giving support, with a clear next step at each stage.",
-    "href": "https://golive.co.ke/#work/ol-pejeta"
-   }
-  ],
-  "faqs": [
-   {
-    "q": "Is the planning call really free?",
-    "a": "Yes. It’s 30 minutes with no obligation. You leave with a recommended scope and a clear plan for your new website, whether or not you work with us."
-   },
-   {
-    "q": "We’re a small team. How much time does this take?",
-    "a": "About 30 minutes: the call itself. Share your current website when you book and we do the preparation."
-   },
-   {
-    "q": "We already have a website or an agency.",
-    "a": "That’s fine. We look at what you have and tell you honestly whether you need a new website or a few fixes your current team can make."
-   },
-   {
-    "q": "Can you work with our donation platform?",
-    "a": "Usually, yes. We work with M-Pesa, card gateways and common international donation tools, and connect them to a CRM so every gift is followed up."
-   },
-   {
-    "q": "Do you work with international NGOs?",
-    "a": "Yes. We have offices in Kenya, the US, the UK and India, and work across time zones with local teams and global headquarters."
-   },
-   {
-    "q": "What results can we expect?",
-    "a": "A website built around giving. More visitors become donors, first gifts turn into monthly giving, and your board sees gifts, not clicks. We agree the outcomes to measure on the planning call and report on them after launch."
-   }
-  ]
- },
  "education": {
   "pillars": [
    {
@@ -455,6 +227,235 @@
    }
   ]
  },
+ "healthcare": {
+  "pillars": [
+   {
+    "n": "1",
+    "t": "Lead with booking",
+    "d": "Book an appointment, find a doctor and call or WhatsApp sit in the header and hero on every page."
+   },
+   {
+    "n": "2",
+    "t": "Services patients can scan",
+    "d": "Specialties, clinics, packages and opening hours laid out so patients find the right care in seconds."
+   },
+   {
+    "n": "3",
+    "t": "Trust at every step",
+    "d": "Doctor profiles, accreditation, insurance partners and patient information shown where patients are deciding."
+   },
+   {
+    "n": "4",
+    "t": "Connected to your team",
+    "d": "Every booking and enquiry reaches a named person to confirm, with reminders and follow-up from one CRM."
+   }
+  ],
+  "includes": [
+   {
+    "n": "01",
+    "t": "Pages patients see",
+    "items": [
+     "Home page with booking up front",
+     "Services, specialties and clinics",
+     "Doctor and consultant profiles",
+     "Care packages and health checks",
+     "Insurance and payment information",
+     "Locations, hours & contact with WhatsApp"
+    ]
+   },
+   {
+    "n": "02",
+    "t": "Booking & follow-up",
+    "items": [
+     "Appointment and consultant booking",
+     "Online consultation requests",
+     "Confirmation by email, SMS or WhatsApp",
+     "Reminders before the visit",
+     "Patient enquiry CRM",
+     "Campaign pages for clinics and screenings"
+    ]
+   },
+   {
+    "n": "03",
+    "t": "Behind the scenes",
+    "items": [
+     "Fast, mobile-first build",
+     "SEO for services and locations",
+     "Booking and enquiry tracking",
+     "Accessible and multilingual-ready",
+     "Secure hosting, backups and data protection",
+     "Training and handover for your team"
+    ]
+   }
+  ],
+  "pains": [
+   {
+    "n": "01",
+    "t": "Patients can’t find the right service",
+    "d": "Specialties are buried in menus and PDFs, so patients call around or go elsewhere."
+   },
+   {
+    "n": "02",
+    "t": "Booking means a phone call",
+    "d": "No way to book online, or a long form that struggles on a phone. Busy lines lose patients."
+   },
+   {
+    "n": "03",
+    "t": "Requests wait in an inbox",
+    "d": "Appointment requests land in a shared mailbox and no one confirms them the same day."
+   },
+   {
+    "n": "04",
+    "t": "Reports show visits, not bookings",
+    "d": "You can see website traffic, but not which campaigns and services bring in booked patients."
+   }
+  ],
+  "stages": [
+   {
+    "n": "01",
+    "t": "Find",
+    "s": "Search, ads, referrals and health campaigns that send patients somewhere ready for them.",
+    "promise": "Every campaign lands on the page for that service, not your homepage.",
+    "items": [
+     "Service and location pages that rank",
+     "Campaign pages for clinics and screenings",
+     "Referral and partner pages"
+    ]
+   },
+   {
+    "n": "02",
+    "t": "Book",
+    "s": "An appointment request that takes a few taps, on any phone.",
+    "promise": "Book a doctor, service or online consultation in under two minutes.",
+    "items": [
+     "Short, mobile-first booking form",
+     "Choose a service, doctor and time",
+     "Call and WhatsApp one tap away"
+    ]
+   },
+   {
+    "n": "03",
+    "t": "Confirm",
+    "s": "Every request confirmed by a named person, the same day.",
+    "promise": "Every patient hears from your team the same day, by SMS, email or WhatsApp.",
+    "items": [
+     "Requests routed to the right desk",
+     "Confirmation and reminder messages",
+     "Every enquiry recorded in one CRM"
+    ]
+   },
+   {
+    "n": "04",
+    "t": "Return",
+    "s": "Bring patients back for follow-ups, check-ups and screenings.",
+    "promise": "One visit becomes an ongoing relationship with your hospital.",
+    "items": [
+     "Follow-up and check-up reminders",
+     "Health campaigns to existing patients",
+     "Leadership report on bookings, not clicks"
+    ]
+   }
+  ],
+  "benefits": [
+   {
+    "n": "1",
+    "t": "More visitors become booked patients",
+    "d": "A clear path from search to appointment means fewer patients lost along the way."
+   },
+   {
+    "n": "2",
+    "t": "Fewer missed requests",
+    "d": "Every booking reaches a named person to confirm, so no request waits in an inbox."
+   },
+   {
+    "n": "3",
+    "t": "Less pressure on your phone lines",
+    "d": "Patients find answers and book online, so your front desk handles fewer routine calls."
+   },
+   {
+    "n": "4",
+    "t": "Trust before the first visit",
+    "d": "Doctor profiles, accreditation and clear information help patients choose you with confidence."
+   },
+   {
+    "n": "5",
+    "t": "Every channel pulls the same way",
+    "d": "Website, campaigns, referrals and WhatsApp share one message and one action: book."
+   },
+   {
+    "n": "6",
+    "t": "Reports leadership will read",
+    "d": "Four numbers each month: interest, bookings, response time and cost per booking."
+   }
+  ],
+  "steps": [
+   {
+    "n": "1",
+    "time": "1 minute",
+    "t": "Book your call",
+    "d": "Pick a 30-minute slot in our calendar and share your current website, if you have one."
+   },
+   {
+    "n": "2",
+    "time": "Before the call",
+    "t": "We look at what you have",
+    "d": "We go through your current service pages, booking flow and follow-up as a patient would, and note what the new website needs."
+   },
+   {
+    "n": "3",
+    "time": "30 minutes",
+    "t": "Plan your new website",
+    "d": "We agree the must-haves, a recommended scope and the outcomes to measure. You decide whether to go ahead with us."
+   }
+  ],
+  "cases": [
+   {
+    "img": "./assets/case-aar-hospital-c.jpg",
+    "alt": "AAR Hospital website with Book appointment in the hero",
+    "tag": "Hospital · Website & booking",
+    "title": "AAR Hospital",
+    "problem": "Patients arrive with a specific need and must see what is offered and act in a few seconds, on any phone.",
+    "did": "Built the website around booking: Book a consultant and Book appointment in the header and hero, scannable services and care packages, a short consultation request form, and routing so every request reaches the hospital team for confirmation.",
+    "href": "https://aarhospital.com/"
+   },
+   {
+    "img": "./assets/client-lions.png",
+    "fit": "contain",
+    "alt": "Lions SightFirst Eye Hospital logo",
+    "tag": "Eye hospital · Website rebuild",
+    "title": "Lions SightFirst Eye Hospital",
+    "problem": "Patients and partners needed one clear website covering every department, with an easy route to care.",
+    "did": "Designed a new patient-first website across all departments, built around finding the right service and booking an appointment. The client signed off the design and the build is under way.",
+    "href": "https://lionsloresho.org/"
+   }
+  ],
+  "faqs": [
+   {
+    "q": "Is the planning call really free?",
+    "a": "Yes. It’s 30 minutes with no obligation. You leave with a recommended scope and a clear plan for your new website, whether or not you work with us."
+   },
+   {
+    "q": "Our team is stretched. How much time does this take?",
+    "a": "About 30 minutes: the call itself. Share your current website when you book and we do the preparation."
+   },
+   {
+    "q": "Can you connect to our booking or hospital system?",
+    "a": "Often, yes. We look at the system you use on the planning call. Where a direct connection isn’t possible, requests reach your team in a CRM with reminders, so every patient is confirmed."
+   },
+   {
+    "q": "How do you handle patient data?",
+    "a": "We collect only what a booking needs, use secure hosting and access controls, and set the website up to follow Kenya’s Data Protection Act. Medical records stay in your clinical systems."
+   },
+   {
+    "q": "We already have a website or an agency.",
+    "a": "That’s fine. We look at what you have and tell you honestly whether you need a new website or a few fixes your current team can make."
+   },
+   {
+    "q": "What results can we expect?",
+    "a": "A website built around booking. More visitors become booked patients, every request is confirmed the same day, and leadership sees bookings, not clicks. We agree the outcomes to measure on the planning call and report on them after launch."
+   }
+  ]
+ },
  "financial-institutions": {
   "pillars": [
    {
@@ -680,6 +681,234 @@
    {
     "q": "What results can we expect?",
     "a": "A website built around applying. More visitors start an application, every enquiry gets a fast response from a named owner, and leadership sees applications and accounts by campaign. We agree the outcomes to measure on the planning call and report on them after launch."
+   }
+  ]
+ },
+ "ngo": {
+  "pillars": [
+   {
+    "n": "1",
+    "t": "Lead with impact",
+    "d": "Your mission, programmes and the change you create come first, told through real people and clear numbers."
+   },
+   {
+    "n": "2",
+    "t": "Built for giving",
+    "d": "A donate button on every page and a form that takes seconds, by M-Pesa, card or international options."
+   },
+   {
+    "n": "3",
+    "t": "Trust at every step",
+    "d": "Show where money goes: governance, registration, partners, reports and stories from the field."
+   },
+   {
+    "n": "4",
+    "t": "Connected to grow",
+    "d": "Donations, volunteers, events and email feed one CRM, so every supporter is thanked and invited back."
+   }
+  ],
+  "includes": [
+   {
+    "n": "01",
+    "t": "Pages supporters see",
+    "items": [
+     "Home page with your live appeal",
+     "About, governance & team",
+     "Programme and project pages",
+     "Impact stories & annual reports",
+     "Volunteer and partner pages",
+     "News, events & contact with WhatsApp"
+    ]
+   },
+   {
+    "n": "02",
+    "t": "Giving & follow-up",
+    "items": [
+     "One-time and monthly donations",
+     "M-Pesa, card & international payments",
+     "Appeal and campaign landing pages",
+     "Instant thank-you by email or WhatsApp",
+     "Donor CRM with gift history",
+     "Event registration & pledges"
+    ]
+   },
+   {
+    "n": "03",
+    "t": "Behind the scenes",
+    "items": [
+     "Fast, mobile-first build",
+     "SEO and Google Ad Grants ready",
+     "Donation and conversion tracking",
+     "Accessible and multilingual-ready",
+     "Secure hosting & backups",
+     "Training and handover for your team"
+    ]
+   }
+  ],
+  "pains": [
+   {
+    "n": "01",
+    "t": "Appeals send people to your homepage",
+    "d": "Supporters arrive moved by a story, then have to hunt for how to help. Many give up."
+   },
+   {
+    "n": "02",
+    "t": "The donate page asks too much",
+    "d": "Long forms, no M-Pesa or no international option, and a page that struggles on mobile data."
+   },
+   {
+    "n": "03",
+    "t": "A receipt instead of a relationship",
+    "d": "First-time donors get an automated email and never hear from you again until the next appeal."
+   },
+   {
+    "n": "04",
+    "t": "Reports show reach, not gifts",
+    "d": "Your board and funders want donations and returning donors. Your reports show impressions."
+   }
+  ],
+  "stages": [
+   {
+    "n": "01",
+    "t": "Attract",
+    "s": "Appeals, ads, email and events that send people somewhere ready for them.",
+    "promise": "Every appeal lands on a page written for that appeal, not your homepage.",
+    "items": [
+     "Appeal and campaign landing pages",
+     "Google Ad Grants, Meta and email appeals",
+     "Event and field moments with on-the-spot sign-up"
+    ]
+   },
+   {
+    "n": "02",
+    "t": "Give",
+    "s": "A donate page that takes seconds, on any phone.",
+    "promise": "Give in a few taps, by M-Pesa, card or international options.",
+    "items": [
+     "Short, mobile-first donation form",
+     "Suggested amounts tied to real impact",
+     "Monthly giving offered at the right moment"
+    ]
+   },
+   {
+    "n": "03",
+    "t": "Thank",
+    "s": "A personal thank-you within the hour, not just a receipt.",
+    "promise": "Every donor hears from you the same day, by email or WhatsApp.",
+    "items": [
+     "Instant, personal thank-you messages",
+     "Impact update a few weeks later",
+     "Every donor recorded in one CRM"
+    ]
+   },
+   {
+    "n": "04",
+    "t": "Return",
+    "s": "Turn first gifts into supporters who give again.",
+    "promise": "One-time donors become monthly supporters and advocates.",
+    "items": [
+     "Donor journeys by gift type and interest",
+     "Year-end and campaign re-engagement",
+     "Board-ready report on gifts, not clicks"
+    ]
+   }
+  ],
+  "benefits": [
+   {
+    "n": "1",
+    "t": "More visitors become donors",
+    "d": "A focused path from appeal to gift means fewer people lost along the way."
+   },
+   {
+    "n": "2",
+    "t": "First gifts turn into monthly giving",
+    "d": "Timely thank-yous and updates make the second gift the natural next step."
+   },
+   {
+    "n": "3",
+    "t": "Less admin for a small team",
+    "d": "Gifts, thank-yous and follow-ups run from one CRM instead of spreadsheets."
+   },
+   {
+    "n": "4",
+    "t": "Credibility with funders",
+    "d": "A professional giving experience and clear reporting support grant and partner conversations."
+   },
+   {
+    "n": "5",
+    "t": "Every channel pulls the same way",
+    "d": "Website, appeals, events and email share one message and one action."
+   },
+   {
+    "n": "6",
+    "t": "Reports your board will read",
+    "d": "Four numbers each month: interest, gifts, response time and cost per gift."
+   }
+  ],
+  "steps": [
+   {
+    "n": "1",
+    "time": "1 minute",
+    "t": "Book your call",
+    "d": "Pick a 30-minute slot in our calendar and share your current website, if you have one."
+   },
+   {
+    "n": "2",
+    "time": "Before the call",
+    "t": "We look at what you have",
+    "d": "We go through your current appeal pages, donate flow and follow-up as a supporter would, and note what the new website needs."
+   },
+   {
+    "n": "3",
+    "time": "30 minutes",
+    "t": "Plan your new website",
+    "d": "We agree the must-haves, a recommended scope and the outcomes to measure. You decide whether to go ahead with us."
+   }
+  ],
+  "cases": [
+   {
+    "img": "./assets/case-lanterns-for-light.webp",
+    "alt": "Lanterns for Light Foundation website",
+    "tag": "Foundation · Website & donations pipeline",
+    "title": "Lanterns for Light Foundation",
+    "problem": "Supporters needed a clear picture of the work with vulnerable children, and a simple way to give.",
+    "did": "Built a website around the mission and programmes, with donating as the main action and a pipeline that captures, thanks and follows up every gift.",
+    "href": "https://golive.co.ke/#work/lanterns-for-light"
+   },
+   {
+    "img": "./assets/case-ol-pejeta.webp",
+    "alt": "Ol Pejeta Conservancy",
+    "tag": "Conservation · Visitor & supporter path",
+    "title": "Ol Pejeta Conservancy",
+    "problem": "Interest in wildlife and conservation needed a clear route to visiting or supporting the conservancy.",
+    "did": "Shaped the journey from first interest to planning a visit or giving support, with a clear next step at each stage.",
+    "href": "https://golive.co.ke/#work/ol-pejeta"
+   }
+  ],
+  "faqs": [
+   {
+    "q": "Is the planning call really free?",
+    "a": "Yes. It’s 30 minutes with no obligation. You leave with a recommended scope and a clear plan for your new website, whether or not you work with us."
+   },
+   {
+    "q": "We’re a small team. How much time does this take?",
+    "a": "About 30 minutes: the call itself. Share your current website when you book and we do the preparation."
+   },
+   {
+    "q": "We already have a website or an agency.",
+    "a": "That’s fine. We look at what you have and tell you honestly whether you need a new website or a few fixes your current team can make."
+   },
+   {
+    "q": "Can you work with our donation platform?",
+    "a": "Usually, yes. We work with M-Pesa, card gateways and common international donation tools, and connect them to a CRM so every gift is followed up."
+   },
+   {
+    "q": "Do you work with international NGOs?",
+    "a": "Yes. We have offices in Kenya, the US, the UK and India, and work across time zones with local teams and global headquarters."
+   },
+   {
+    "q": "What results can we expect?",
+    "a": "A website built around giving. More visitors become donors, first gifts turn into monthly giving, and your board sees gifts, not clicks. We agree the outcomes to measure on the planning call and report on them after launch."
    }
   ]
  },

@@ -41,7 +41,7 @@
 - No prices or budget ranges anywhere; cost FAQ replaced with "What results can we expect?".
 
 ## Still open after 7 December
-- Healthcare is #2 in the 2027 sector order but has no landing page yet (/healthcare).
+- /healthcare added (proof: AAR Hospital, Lions SightFirst rebuild). Hero uses the AAR case image; swap in a purchased healthcare photo when available.
 - Google Calendar booking page description still mentions "a budget range"; change to "a recommended scope and a clear plan".
 - Cloudflare Pages + DNS cutover (needs Cloudflare and HostAfrica sign-in); set PUBLIC_ALLOW_INDEX at cutover.
 - Images still load from the old site at build time; move them into the repo before cutover.
