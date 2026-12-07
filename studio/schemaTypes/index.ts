@@ -63,7 +63,9 @@ const service = defineType({
   fields: [
     str('title'),
     defineField({ name: 'slug', type: 'slug', options: { source: 'title' }, validation: (r) => r.required() }),
-    str('num', 'Number (01, 02…)'), str('summary', undefined, 2), str('detail', undefined, 4), str('problem', 'The problem', 2),
+    str('num', 'Number (01, 02…)'),
+    defineField({ name: 'step', title: 'Plan / Build / Grow step', type: 'string', options: { list: ['Plan', 'Build', 'Grow', 'Plan · Build'] } }),
+    str('summary', undefined, 2), str('detail', undefined, 4), str('problem', 'The problem', 2),
     strings('rightFor', 'Right for'),
     list('approach', 'How we work', [str('title'), str('body', undefined, 2)]),
     strings('deliverables', 'What you get'),
