@@ -1,0 +1,265 @@
+---
+/**
+ * TEST PAGE (/test): the Golive homepage laid out on the structure of soliddigital.com,
+ * in Golive's brand, words, photos and results. For review only; not linked from the site.
+ */
+import { getSite, getCases, getClientLogos } from '../content';
+import Base from '../layouts/Base.astro';
+import BookingSection from '../components/BookingSection.astro';
+import { asset } from '../lib';
+
+const site = await getSite();
+const cases = await getCases();
+const logos = await getClientLogos();
+const pick = (slug: string) => cases.find((c) => c.slug === slug)!;
+const featured = [pick('ebee'), pick('mahindra-kenya')];
+const more = [pick('afex-hub'), pick('ol-pejeta'), pick('ankole-grill')];
+
+// Hero texture: a field of violet and lilac dots, generated at build time (deterministic).
+let seed = 7;
+const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const dots = Array.from({ length: 900 }, () => {
+  const band = rnd() < 0.5 ? 0 : 1;
+  const x = band === 0 ? 120 + rnd() * 380 : 520 + rnd() * 420;
+  const y = band === 0 ? 40 + rnd() * 110 + (x - 120) * 0.05 : 150 + rnd() * 120 - (x - 520) * 0.04;
+  return { x: x.toFixed(1), y: y.toFixed(1), r: (0.8 + rnd() * 1.6).toFixed(2), c: band === 0 ? '#c4b5fd' : '#6f2ae8', o: (0.35 + rnd() * 0.6).toFixed(2) };
+});
+
+const nav = [
+  { href: '#work', label: 'Work' },
+  { href: '#journey', label: 'How we work' },
+  { href: '#why', label: 'Why Golive' },
+  { href: '#sectors', label: 'Who we help' },
+];
+const steps = [
+  { n: '01', t: 'Plan', lead: 'A free 30-minute website planning call.', d: 'We look at your current website and how enquiries reach your team, then agree the must-haves, a recommended scope and the outcomes to measure.' },
+  { n: '02', t: 'Build', lead: 'The connected website.', d: 'Strategy, design and a fast, mobile-first build, with forms or bookings that reach a named person, a CRM in your name, analytics, training and handover. A first live asset within 14 days of sign-off.' },
+  { n: '03', t: 'Grow', lead: 'The Golive Growth Programme.', d: 'Campaigns, live events, follow-up routines and a care plan, tracked by your monthly Golive Action Score: interest, actions, response time and cost per action.' },
+];
+const outcomes = [
+  { n: '1,733', l: 'reservations in the highest month for Ankole Grill', href: 'https://www.ankole.co.ke/' },
+  { n: '740', l: 'test-ride requests in six months for eBee Africa', href: 'https://ebee.africa/' },
+  { n: '413', l: 'qualified vehicle enquiries in one quarter for Mahindra Kenya', href: 'https://mahindra.co.ke/' },
+];
+const ai = [
+  { t: 'People make the calls', d: 'Strategy, design and every word come from senior people who know your sector and your customers.' },
+  { t: 'AI speeds up the work', d: 'Research, testing and first drafts go faster, so more of the project goes into the decisions that matter.' },
+  { t: 'Nothing ships unreviewed', d: 'Every page, message and line of code is checked by our team. Your customers always hear from your people.' },
+];
+const reasons = [
+  { t: 'One partner', d: 'Strategy, website, campaigns, events and follow-up from one team, with one owner for every step and no handoffs between agencies.' },
+  { t: 'Owned by you', d: 'Your domain, website, CRM, ad accounts and data are set up in your name from day one, with training and a full handover.' },
+  { t: 'Proven to action', d: 'We report completed actions, not clicks: bookings, applications, enquiries and gifts, counted at the source.' },
+];
+const sectors = [
+  { t: 'Education', d: 'Applications and enrolments', href: '/education' },
+  { t: 'Healthcare', d: 'Booked and confirmed appointments', href: '/healthcare' },
+  { t: 'Financial institutions', d: 'Consultations and applications', href: '/financial-institutions' },
+  { t: 'NGOs', d: 'Gifts, volunteers and partners', href: '/ngo' },
+  { t: 'Businesses', d: 'Quotes, demos and test drives', href: '/business' },
+];
+const covers = [
+  'A look at your current website and enquiry path',
+  'A recommended scope and what to build first',
+  'The outcomes we will measure together',
+  'Free, no obligation',
+];
+const eyebrow = 'mb-4 flex items-center gap-2.5 text-[11px] font-semibold tracking-[.18em] text-muted uppercase';
+const sq = 'inline-block size-2 bg-violet';
+const btnSolid = 'inline-flex min-h-12 items-center gap-2 bg-violet px-6 text-[13px] font-semibold tracking-[.08em] text-white uppercase transition hover:bg-night hover:text-white';
+const btnLine = 'inline-flex min-h-12 items-center gap-2 border border-ink/25 px-6 text-[13px] font-semibold tracking-[.08em] text-ink uppercase transition hover:border-ink hover:text-ink';
+const h2 = 'text-[clamp(40px,5.4vw,76px)] leading-[1.02] font-medium tracking-[-0.04em] text-ink';
+const dot = 'text-violet';
+---
+<Base header={false} title="Golive Interactive | Test layout" description="Test layout of the Golive homepage.">
+
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur">
+    <div class="wrap flex items-center justify-between gap-6 py-4">
+      <a href="#top" aria-label="Golive Interactive, back to top"><img src="/brand/golive-logo.svg" alt="Golive Interactive" width="120" height="32" class="h-8 w-auto" /></a>
+      <nav aria-label="Main" class="hidden items-center gap-8 lg:flex">
+        {nav.map((n) => <a href={n.href} class="navlink text-[12px] font-semibold tracking-[.14em] text-ink uppercase hover:text-ink">{n.label}</a>)}
+      </nav>
+      <a href="#book" class:list={[btnSolid, 'min-h-11 px-5 text-[12px]']}>Book a planning call</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="top" class="relative overflow-hidden bg-white">
+    <svg aria-hidden="true" viewBox="0 0 1000 320" preserveAspectRatio="xMidYMid slice" class="pointer-events-none absolute top-[60px] left-1/2 h-[340px] w-[1100px] max-w-none -translate-x-1/2 opacity-70">
+      {dots.map((d) => <circle cx={d.x} cy={d.y} r={d.r} fill={d.c} opacity={d.o} />)}
+    </svg>
+    <div class="wrap relative pt-[clamp(48px,8vw,110px)] pb-[clamp(40px,6vw,72px)]">
+      <p class={eyebrow}><span class={sq}></span>Strategy · Websites · Campaigns · Follow-up</p>
+      <h1 class="max-w-[12ch] text-[clamp(52px,8.4vw,118px)] leading-[0.98] font-medium tracking-[-0.05em] text-ink">Websites that turn interest into action<span class={dot}>.</span></h1>
+      <div class="mt-10 grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
+        <div>
+          <p class="max-w-[34em] text-[18px] leading-relaxed text-[#2f2a4a]">One partner for the whole journey, from the first click to the booking, application or gift. Everything we build is owned by you.</p>
+          <div class="mt-7 flex flex-wrap gap-3">
+            <a href="#book" class={btnSolid}>Book a planning call <span aria-hidden="true">→</span></a>
+            <a href="#journey" class={btnLine}>See how we work</a>
+          </div>
+        </div>
+        <dl class="flex gap-10">
+          <div><dt class="sr-only">Founded</dt><dd class="text-[clamp(36px,4vw,54px)] leading-none font-medium tracking-[-0.04em]">2012</dd><p class="mt-2 text-[10px] font-semibold tracking-[.18em] text-muted uppercase">Since</p></div>
+          <div><dt class="sr-only">Countries</dt><dd class="text-[clamp(36px,4vw,54px)] leading-none font-medium tracking-[-0.04em]">4</dd><p class="mt-2 text-[10px] font-semibold tracking-[.18em] text-muted uppercase">Countries</p></div>
+          <div><dt class="sr-only">Sectors</dt><dd class="text-[clamp(36px,4vw,54px)] leading-none font-medium tracking-[-0.04em]">5</dd><p class="mt-2 text-[10px] font-semibold tracking-[.18em] text-muted uppercase">Sectors</p></div>
+        </dl>
+      </div>
+    </div>
+    <div class="wrap"><hr class="border-ink/20" /></div>
+    <div class="overflow-hidden py-10 [mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)]">
+      <ul class="marquee flex w-max items-center [--speed:45s]" aria-label="Organisations we have worked with">
+        {[...logos, ...logos].map((l, i) => (
+          <li class="flex-none px-7 sm:px-10" aria-hidden={i >= logos.length ? 'true' : undefined}>
+            <img src={asset(l.file)} alt={i >= logos.length ? '' : l.name} width={l.width} height={l.height} decoding="async" class="h-8 w-auto max-w-[120px] object-contain opacity-70 grayscale" />
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- SELECTED WORK -->
+  <section id="work" class="scroll-mt-20 bg-white py-[clamp(56px,7vw,96px)]">
+    <div class="wrap">
+      <p class={eyebrow}><span class={sq}></span>Selected work</p>
+      <div class="flex flex-wrap items-end justify-between gap-6 border-b border-ink/80 pb-8">
+        <h2 class={h2}>Results people can count<span class={dot}>.</span></h2>
+        <a href="#book" class={btnLine}>Start your project</a>
+      </div>
+      <div class="mt-9 grid gap-x-6 gap-y-12 md:grid-cols-2">
+        {featured.map((c) => (
+          <a href={c.url} rel="noopener" class="group block text-ink hover:text-ink">
+            <img src={asset(c.img)} alt={`${c.client} website`} loading="lazy" width="1200" height="760" class="aspect-[16/10] w-full object-cover" />
+            <div class="mt-4 flex items-center justify-between"><h3 class="text-[30px] leading-tight font-medium tracking-[-0.03em]">{c.client}</h3><span aria-hidden="true" class="text-xl text-violet transition group-hover:translate-x-1">→</span></div>
+            <p class="mt-1 text-[15px] text-muted">{c.scope}</p>
+            <p class="mt-3 inline-block bg-mist px-2.5 py-1 text-[13px] font-semibold text-violet">{c.metricN} {c.metricL?.toLowerCase()}</p>
+          </a>
+        ))}
+      </div>
+      <div class="mt-12 grid gap-x-6 gap-y-10 md:grid-cols-3">
+        {more.map((c) => (
+          <a href={c.url} rel="noopener" class="group block text-ink hover:text-ink">
+            <img src={asset(c.img)} alt={`${c.client} website`} loading="lazy" width="800" height="500" class="aspect-[16/10] w-full object-cover" />
+            <div class="mt-4 flex items-center justify-between"><h3 class="text-[24px] leading-tight font-medium tracking-[-0.03em]">{c.client}</h3><span aria-hidden="true" class="text-lg text-violet transition group-hover:translate-x-1">→</span></div>
+            <p class="mt-1 text-[14px] text-muted">{c.metricN} {c.metricL?.toLowerCase()}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- THE JOURNEY: Plan, Build, Grow -->
+  <section id="journey" class="scroll-mt-20 mx-2 bg-[#f3f1f7] py-[clamp(72px,9vw,128px)] sm:mx-4">
+    <div class="wrap grid gap-12 lg:grid-cols-[1.1fr_0.9fr]">
+      <div>
+        <p class={eyebrow}><span class={sq}></span>From plan to growth</p>
+        <h2 class={h2}>One partner for the whole journey<span class={dot}>.</span></h2>
+        <div class="mt-10 border-t border-ink/20">
+          {steps.map((s, i) => (
+            <details class="group border-b border-ink/20" open={i === 0}>
+              <summary class="flex cursor-pointer list-none items-baseline gap-5 py-6 [&::-webkit-details-marker]:hidden">
+                <span class="w-7 text-[11px] font-semibold text-violet">{s.n}</span>
+                <span class="text-[clamp(28px,3vw,40px)] leading-none font-medium tracking-[-0.03em] text-ink/40 transition group-open:text-ink">{s.t}</span>
+              </summary>
+              <div class="pb-7 pl-12">
+                <p class="font-medium text-ink">{s.lead}</p>
+                <p class="mt-2 max-w-[36em] text-[15px] leading-relaxed text-muted">{s.d}</p>
+              </div>
+            </details>
+          ))}
+        </div>
+        <a href="/#engage" class:list={[btnLine, 'mt-8']}>See what you get <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="relative hidden lg:block" aria-hidden="true">
+        <svg viewBox="0 0 400 400" class="absolute right-0 bottom-0 w-[85%]">
+          {[0, 1, 2].map((k) => Array.from({ length: 70 }, (_, j) => {
+            const a = (j * 137.5) * Math.PI / 180, r = 6 + Math.sqrt(j) * 6;
+            return <circle cx={70 + k * 130 + Math.cos(a) * r} cy={300 - k * 60 + Math.sin(a) * r} r="2.2" fill={k === 2 ? '#6f2ae8' : '#c4b5fd'} />;
+          }))}
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- REAL RESULTS -->
+  <section id="results" class="bg-white py-[clamp(72px,9vw,128px)]">
+    <div class="wrap">
+      <div class="grid gap-8 lg:grid-cols-2 lg:items-end">
+        <div><p class={eyebrow}><span class={sq}></span>Real results</p><h2 class={h2}>Proven to action<span class={dot}>.</span></h2></div>
+        <p class="max-w-[32em] text-[16px] leading-relaxed text-muted lg:justify-self-end">We count completed actions, not clicks. Every number below was recorded in the client’s own systems.</p>
+      </div>
+      <div class="mt-12 grid border-t border-ink/20 md:grid-cols-3">
+        {outcomes.map((o, i) => (
+          <div class:list={['py-8 md:px-8', i > 0 && 'md:border-l md:border-ink/20', i === 0 && 'md:pl-0']}>
+            <p class="text-[clamp(56px,6vw,88px)] leading-none font-medium tracking-[-0.05em] text-ink">{o.n}</p>
+            <p class="mt-3 max-w-[22em] text-[15px] text-muted">{o.l}</p>
+            <a href={o.href} rel="noopener" class="mt-6 inline-flex items-center gap-2 text-[12px] font-semibold tracking-[.12em] text-ink uppercase">Visit the website <span aria-hidden="true" class="text-violet">→</span></a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW WE WORK: people and AI -->
+  <section id="ai" class="bg-white pb-[clamp(72px,9vw,128px)]">
+    <div class="wrap grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
+      <div>
+        <p class={eyebrow}><span class={sq}></span>How we work</p>
+        <h2 class={h2}>People lead. AI speeds up the work<span class={dot}>.</span></h2>
+        <p class="mt-6 max-w-[30em] text-[16px] leading-relaxed text-muted">We use AI the way a good builder uses better tools: to move faster and test more ideas. It never replaces judgement, and it never talks to your customers on its own.</p>
+        <a href="#book" class:list={[btnLine, 'mt-8']}>Talk to the team <span aria-hidden="true">→</span></a>
+      </div>
+      <ol class="border-t border-ink/80">
+        {ai.map((p, i) => (
+          <li class="grid grid-cols-[48px_1fr] gap-4 border-b border-ink/20 py-7 sm:grid-cols-[48px_0.9fr_1.1fr]">
+            <span class="pt-2 text-[11px] font-semibold text-violet">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="text-[26px] leading-tight font-medium tracking-[-0.03em]">{p.t}</h3>
+            <p class="col-start-2 text-[15px] leading-relaxed text-muted sm:col-start-3">{p.d}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- WHY GOLIVE -->
+  <section id="why" class="scroll-mt-20 mx-2 bg-[#f3f1f7] py-[clamp(72px,9vw,128px)] sm:mx-4">
+    <div class="wrap">
+      <p class={eyebrow}><span class={sq}></span>Why Golive</p>
+      <div class="flex flex-wrap items-end justify-between gap-6 border-b border-ink/80 pb-8">
+        <h2 class={h2}>Why institutions choose us<span class={dot}>.</span></h2>
+        <p class="max-w-[22em] text-[15px] text-muted">One partner with full-journey capabilities, one team and no handoffs.</p>
+      </div>
+      <div class="mt-9 grid gap-5 md:grid-cols-3">
+        {reasons.map((r) => (
+          <article class="bg-white p-8">
+            <h3 class="text-[28px] leading-tight font-medium tracking-[-0.03em]">{r.t}<span class={dot}>.</span></h3>
+            <p class="mt-4 text-[15px] leading-relaxed text-muted">{r.d}</p>
+          </article>
+        ))}
+      </div>
+      <p class="mt-8 flex items-baseline gap-3"><span class="text-[34px] font-medium tracking-[-0.03em]">Since 2012</span><span class="text-[14px] text-muted">schools, hospitals, financial institutions, NGOs and growing businesses</span></p>
+    </div>
+  </section>
+
+  <!-- WHO WE HELP -->
+  <section id="sectors" class="scroll-mt-20 bg-white py-[clamp(72px,9vw,128px)]">
+    <div class="wrap">
+      <p class={eyebrow}><span class={sq}></span>Who we help</p>
+      <h2 class={h2}>Built around the action that matters to you<span class={dot}>.</span></h2>
+      <ul class="mt-10 border-t border-ink/80">
+        {sectors.map((s, i) => (
+          <li class="border-b border-ink/20">
+            <a href={s.href} class="group grid grid-cols-[48px_1fr_auto] items-baseline gap-4 py-6 text-ink hover:text-ink sm:grid-cols-[48px_1fr_1fr_auto]">
+              <span class="text-[11px] font-semibold text-violet">{String(i + 1).padStart(2, '0')}</span>
+              <span class="text-[clamp(24px,2.6vw,34px)] leading-none font-medium tracking-[-0.03em]">{s.t}</span>
+              <span class="hidden text-[15px] text-muted sm:block">{s.d}</span>
+              <span aria-hidden="true" class="text-xl text-violet transition group-hover:translate-x-1">→</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <BookingSection covers={covers} subject="Website planning call request (golive.co.ke/test)" />
+</Base>
