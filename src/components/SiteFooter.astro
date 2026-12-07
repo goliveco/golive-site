@@ -16,13 +16,13 @@ const agency = [
   { href: '/#work', label: 'Work' },
   { href: '/#clients', label: 'Clients' },
   { href: '/#how', label: 'How it works' },
-  { href: '/#engage', label: 'Pricing' },
+  { href: '/#engage', label: 'Ways to work' },
   { href: '/#faq', label: 'FAQs' },
 ];
 const sectors = [
-  { href: '/ngo', label: 'NGOs' },
   { href: '/education', label: 'Education' },
   { href: '/financial-institutions', label: 'Financial institutions' },
+  { href: '/ngo', label: 'NGOs' },
   { href: '/business', label: 'Business' },
 ];
 const head = 'mb-5 text-[15px] text-muted';
@@ -57,7 +57,7 @@ const link = 'text-ink hover:text-violet';
     <div>
       <p class={head}>Contact</p>
       <ul class="space-y-3 text-[17px]">
-        <li><a href={bookHref} data-cta="footer_book" class={link}>Plan your website</a></li>
+        <li><a href={bookHref} data-cta="footer_book" class={link}>Book a planning call</a></li>
         <li><a href={`mailto:${site.email}`} class={link}>{site.email}</a></li>
       </ul>
       <p class="mt-6 text-[15px] text-muted">Prefer to talk now?</p>

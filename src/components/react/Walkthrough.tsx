@@ -9,7 +9,7 @@ import { useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 
 const STEPS = [
   { id: 'visit', label: 'Visit', title: 'A prospective customer arrives from a campaign',
-    body: 'Wanjiru runs a growing trading business. She clicks Example Bank’s LinkedIn ad and lands on a business banking page built around one action: book a consultation. The campaign source is captured with her visit.' },
+    body: 'Wanjiru runs a growing trading business. She clicks her bank’s LinkedIn ad and lands on a business banking page built around one action: book a consultation. The campaign source is captured with her visit.' },
   { id: 'enquire', label: 'Enquire', title: 'Her enquiry lands in the team’s lead queue',
     body: 'She requests a consultation in under a minute. The enquiry arrives in the queue with its source, so marketing knows which campaign produced it, and it is assigned to a relationship manager straight away.' },
   { id: 'follow', label: 'Follow up', title: 'An owner follows up, with reminders',
@@ -37,7 +37,7 @@ const Tag = ({ children, tone = 'mist' }: { children: ReactNode; tone?: 'mist' |
 function View({ step }: { step: number }) {
   if (step === 0)
     return (
-      <Frame label="examplebank.co.ke/business/consultation">
+      <Frame label="Business banking · Book a consultation">
         <div className="grid gap-5 sm:grid-cols-[1.2fr_1fr]">
           <div>
             <p className="text-xs font-semibold text-violet">Business banking</p>

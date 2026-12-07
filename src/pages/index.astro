@@ -13,12 +13,12 @@ const services = await getServices();
 const moreWork = cases.filter((c) => c.metricN && c.slug !== 'mahindra-kenya' && c.img).slice(0, 4);
 const aar = cases.find((c) => c.slug === 'aar-hospital')!;
 const mahindra = cases.find((c) => c.slug === 'mahindra-kenya')!;
-const CTA = 'Book a website planning call';
-// Hero preview cards. The first three follow the walkthrough's Example Bank enquiry.
+const CTA = 'Book a planning call';
+// Hero preview cards. The first three follow the walkthrough's business banking enquiry.
 type Tone = 'mist' | 'amber' | 'green';
 const tones: Record<Tone, string> = { mist: 'bg-mist text-night', amber: 'bg-[#fdf1d8] text-[#7a4b00]', green: 'bg-[#e3f5ea] text-[#17643a]' };
 const previewCards: { label: string; title: string; rows: [string, string, Tone?][]; cta?: string }[] = [
-  { label: 'Campaign landing page', title: 'Example Bank · Business banking consultation', rows: [['Source', 'LinkedIn · SME Growth', 'mist']], cta: 'Book a consultation' },
+  { label: 'Campaign landing page', title: 'Business banking · Consultation request', rows: [['Source', 'LinkedIn · SME Growth', 'mist']], cta: 'Book a consultation' },
   { label: 'Lead queue', title: 'Wanjiru K. · Kilele Traders', rows: [['Owner', 'David O., Relationship manager'], ['Status', 'Contacted', 'amber']] },
   { label: 'Report', title: 'Consultation confirmed · Thu 10:00', rows: [['Outcome', 'Booked', 'green'], ['Source', 'LinkedIn · SME Growth']] },
   { label: 'Hospital · Appointment request', title: 'Cardiology clinic · Westlands', rows: [['Source', 'Google · Heart health', 'mist'], ['Status', 'Awaiting confirmation', 'amber']] },
@@ -34,7 +34,7 @@ const nav = [
   { href: '#work', label: 'Work' },
   { href: '#clients', label: 'Clients' },
   { href: '#how', label: 'How it works' },
-  { href: '#engage', label: 'Pricing' },
+  { href: '#engage', label: 'Ways to work' },
   { href: '#faq', label: 'FAQs' },
 ];
 
@@ -48,9 +48,9 @@ const includes = [
 ];
 
 const sectors = [
-  { org: 'NGOs', href: '/ngo', action: 'A prospective partner or donor gets in touch from a programme page.', measure: 'Qualified partnership enquiries and gifts by programme or campaign.' },
   { org: 'Education', href: '/education', action: 'A prospective student starts an application from a programme page.', measure: 'Completed applications by programme and intake.' },
   { org: 'Financial institutions', href: '/financial-institutions', action: 'A prospective customer requests a business banking consultation from a campaign page.', measure: 'Qualified consultations booked by campaign.' },
+  { org: 'NGOs', href: '/ngo', action: 'A prospective partner or donor gets in touch from a programme page.', measure: 'Qualified partnership enquiries and gifts by programme or campaign.' },
   { org: 'Businesses and startups', href: '/business', action: 'A prospective buyer requests a quote or demo from a product page.', measure: 'Qualified enquiries and demos booked by acquisition source.' },
 ];
 
@@ -62,16 +62,16 @@ const problems = [
   { title: 'Reports show clicks, not bookings', body: 'Without knowing which campaigns produce real enquiries, budget keeps going to the ones that only produce traffic.' },
 ];
 
-const engagements = [
-  { name: 'Start with a project', lead: 'A defined piece of work with a clear start, scope and end.',
-    options: [
-      { name: 'Website and enquiry review', price: 'KES 350,000–500,000', body: 'We review your priority pages and enquiry paths and give you a ranked list of fixes.' },
-      { name: 'Website build', price: 'KES 1.5–4 million', body: 'Website, lead capture, follow-up and reporting, built and launched.' },
-    ] },
-  { name: 'Stay on a retainer', lead: 'Ongoing support once the website is live.',
-    options: [
-      { name: 'Growth retainer', price: 'KES 100,000–250,000 a month', body: 'Campaign pages, CRM and follow-up routines, monthly reporting and continuous improvement.' },
-    ] },
+const ladder = [
+  { step: 'Plan', name: 'Website planning call', lead: 'Start here. Free, 30 minutes.',
+    body: 'We look at your current website and how enquiries reach your team, then agree the must-haves, a recommended scope and the outcomes to measure.',
+    points: ['A look at your current website', 'A recommended scope', 'A clear plan for what to build first'] },
+  { step: 'Build', name: 'Connected website', lead: 'The website and everything behind it.',
+    body: 'Website, enquiry capture, CRM, follow-up and reporting, launched, tested and handed over to your team.',
+    points: ['Strategy, design and development', 'Forms or bookings that reach a named person', 'Your website, CRM and data, owned by you'] },
+  { step: 'Grow', name: 'Growth programme', lead: 'Keep improving after launch.',
+    body: 'Campaigns, live experiences, follow-up and monthly reporting. Starts as a 90-day programme and continues month to month.',
+    points: ['Campaigns and landing pages', 'Follow-up routines and reminders', 'Reports on what people did, by source'] },
 ];
 
 const steps = [
@@ -83,7 +83,7 @@ const steps = [
 const faqs = [
   { q: 'Can you redesign our existing website?', a: 'Yes. We start with the pages and paths that matter most, keep what works and rebuild what gets in the way. Before launch we map existing URLs and set redirects so you keep the search traffic you have.' },
   { q: 'Can you connect the CRM we already use?', a: 'Where it is suitable, yes. Forms and bookings can send each enquiry to your CRM with its source and an assigned owner. If you do not have a CRM, we will talk through simple options on the call.' },
-  { q: 'What does it cost?', a: 'A website build is typically KES 1.5–4 million, depending on scope. A standalone review of your current site and enquiry paths is KES 350,000–500,000. Ongoing support and improvement is KES 100,000–250,000 a month. We confirm a fixed quote after the planning call.' },
+  { q: 'What results can we expect?', a: 'More of the people who notice you taking the next step: enquiring, booking, applying or donating, with every enquiry answered by a named person. We agree the outcomes to measure on the planning call, then report on them by source after launch.' },
   { q: 'How long does it take?', a: 'It depends on the number of pages, integrations and approvals involved. We agree a timeline with you after the planning call, once we have seen your current site and know who signs off.' },
   { q: 'What happens after launch?', a: 'You can take optional post-launch support: we watch sources, response times and outcomes, and keep improving the pages and steps where people drop off. You can also run the site yourselves; we hand over everything you need.' },
 ];
@@ -92,7 +92,7 @@ const callCovers = [
   'Your current website and the action you need people to take',
   'Where enquiries come from today and who follows them up',
   'What you need to report to your team and leadership',
-  'A rough scope, investment range and next steps',
+  'A recommended scope and clear next steps',
 ];
 
 const img = (name: string, small: number, large: number) => ({
@@ -115,7 +115,7 @@ const teamImg = img('team-measure', 600, 1200);
           {nav.map((n) => <li><a href={n.href} class="block rounded-full px-4 py-2 text-ink hover:bg-mist hover:text-ink">{n.label}</a></li>)}
         </ul>
       </nav>
-      <a href="#book" data-cta="header" class="btn-dark min-h-11 px-5 text-sm"><span class="sm:hidden">Plan your website</span><span class="hidden sm:inline">Book a planning call</span></a>
+      <a href="#book" data-cta="header" class="btn-dark min-h-11 px-5 text-sm">Book a planning call</a>
     </div>
     <nav aria-label="Main (mobile)" class="border-t border-line/70 lg:hidden">
       <ul class="mx-auto flex max-w-[1240px] gap-5 overflow-x-auto px-[clamp(16px,3vw,32px)] py-2.5 text-sm font-medium whitespace-nowrap">
@@ -133,7 +133,7 @@ const teamImg = img('team-measure', 600, 1200);
 
 
       <div class="relative z-10 mx-auto flex max-w-[1240px] flex-col items-center px-[clamp(16px,4vw,48px)] pt-[clamp(28px,6vw,72px)] pb-[clamp(20px,4vw,48px)] text-center">
-        <p class="mb-5 rounded-full bg-white/80 px-3.5 py-1.5 text-sm text-muted backdrop-blur">Website strategy, design and development</p>
+        <p class="mb-5 rounded-full bg-white/80 px-3.5 py-1.5 text-sm text-muted backdrop-blur">One partner for the whole journey. Owned by you.</p>
         <h1 class="max-w-[13ch] text-[clamp(40px,6.6vw,84px)] leading-[1] font-medium tracking-[-0.045em] text-ink">Websites that turn interest into action.</h1>
         <p class="mt-5 max-w-[36em] text-[clamp(16px,1.6vw,18px)] leading-relaxed text-[#2f2a4a]">We design and build websites that help more people take the next step. See which campaigns bring in enquiries, who follows up and what happens next.</p>
         <div class="mt-7 flex flex-col items-center gap-4 sm:flex-row">
@@ -144,7 +144,7 @@ const teamImg = img('team-measure', 600, 1200);
         <!-- Enquiry preview: enquiries moving through the journey, scrolling continuously -->
         <figure class="relative left-1/2 mt-[clamp(32px,6vw,64px)] w-screen -translate-x-1/2">
           <div class="overflow-hidden py-6 [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)] motion-reduce:overflow-x-auto">
-            <ul class="marquee flex w-max items-stretch text-left [--speed:60s] hover:[animation-play-state:paused]" aria-label="Example enquiries, from campaign to confirmed booking">
+            <ul class="marquee flex w-max items-stretch text-left [--speed:60s] hover:[animation-play-state:paused]" aria-label="Enquiries moving from campaign to confirmed booking">
               {[...previewCards, ...previewCards].map((c, i) => (
                 <li class="w-[clamp(260px,26vw,330px)] flex-none px-2" aria-hidden={i >= previewCards.length ? 'true' : undefined}>
                   <div class="h-full rounded-[18px] bg-white/95 p-4 shadow-[0_24px_50px_-30px_rgba(20,7,90,.5)] backdrop-blur">
@@ -288,34 +288,32 @@ const teamImg = img('team-measure', 600, 1200);
     </div>
   </section>
 
-  <!-- WAYS TO WORK -->
+  <!-- WAYS TO WORK: Plan, Build, Grow -->
   <section id="engage" class="scroll-mt-28 bg-white py-[clamp(64px,8vw,112px)]">
     <div class="wrap">
       <div class="mx-auto mb-10 max-w-[720px] text-center">
-        <h2 class="h2">Two ways to work with us</h2>
-        <p class="lead mx-auto">Not sure which fits? Start with a project. You can move to a retainer once the website is live.</p>
+        <h2 class="h2">One partner for the whole journey. Owned by you.</h2>
+        <p class="lead mx-auto">Three steps, one team. Start with a free planning call; build when you are ready; keep growing after launch.</p>
       </div>
-      <div class="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-2">
-        {engagements.map((e, k) => (
-          <article class:list={['flex flex-col rounded-[28px] p-[clamp(22px,3vw,36px)]', k === 0 ? 'bg-paper ring-1 ring-line' : 'bg-ink text-white']}>
-            <h3 class="text-[clamp(24px,2.4vw,30px)] font-medium tracking-[-0.02em]">{e.name}</h3>
-            <p class:list={['mt-1 mb-6', k === 0 ? 'text-muted' : 'text-white/70']}>{e.lead}</p>
-            <ul class="flex flex-1 flex-col gap-3">
-              {e.options.map((o) => (
-                <li class:list={['rounded-[18px] p-5', k === 0 ? 'bg-white ring-1 ring-line' : 'bg-white/[.07] ring-1 ring-white/10']}>
-                  <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                    <p class="font-semibold">{o.name}</p>
-                    <p class:list={['text-sm font-semibold tabular-nums', k === 0 ? 'text-violet' : 'text-lilac']}>{o.price}</p>
-                  </div>
-                  <p class:list={['mt-1.5 text-[15px] leading-relaxed', k === 0 ? 'text-muted' : 'text-white/70']}>{o.body}</p>
-                </li>
+      <ol class="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-3">
+        {ladder.map((e, k) => (
+          <li class:list={['flex flex-col rounded-[28px] p-[clamp(22px,3vw,32px)]', k === 0 ? 'bg-mist' : k === 1 ? 'bg-ink text-white' : 'bg-violet text-white']}>
+            <p class:list={['text-sm font-semibold tracking-[.2em] uppercase', k === 0 ? 'text-violet' : 'text-lilac']}>{String(k + 1).padStart(2, '0')} · {e.step}</p>
+            <h3 class="mt-3 text-[clamp(24px,2.4vw,30px)] font-medium tracking-[-0.02em]">{e.name}</h3>
+            <p class:list={['mt-1 font-medium', k === 0 ? 'text-night' : 'text-white/85']}>{e.lead}</p>
+            <p class:list={['mt-4 text-[15px] leading-relaxed', k === 0 ? 'text-muted' : 'text-white/75']}>{e.body}</p>
+            <ul class="mt-5 flex flex-1 flex-col gap-2.5 text-[15px]">
+              {e.points.map((pt) => (
+                <li class="flex gap-2.5"><span aria-hidden="true" class:list={['mt-0.5 grid size-5 flex-none place-items-center rounded-full text-[11px]', k === 0 ? 'bg-violet text-white' : 'bg-lilac text-night']}>✓</span>{pt}</li>
               ))}
             </ul>
-            <a href="#book" data-cta={k === 0 ? 'engage_project' : 'engage_retainer'} class:list={['mt-6 self-start whitespace-normal text-center', k === 0 ? 'btn-dark' : 'btn-light']}>{CTA}</a>
-          </article>
+          </li>
         ))}
+      </ol>
+      <div class="mt-8 text-center">
+        <a href="#book" data-cta="engage" class="btn-dark">{CTA}</a>
+        <p class="mt-3 text-sm text-muted">We agree the scope and the outcomes to measure with you on the planning call.</p>
       </div>
-      <p class="mt-4 text-center text-sm text-muted">We confirm a fixed quote after the planning call.</p>
     </div>
   </section>
 

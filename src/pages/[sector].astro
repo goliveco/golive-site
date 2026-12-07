@@ -1,8 +1,9 @@
 ---
 /**
- * Sector landing pages: /ngo, /education, /financial-institutions, /business.
- * Copy comes from the Claude Design landing pages (sectors-extracted.json, generated from the canvas)
- * plus the headings in sectors.json. Each page offers a free website planning call and books through BookingSection.
+ * Sector landing pages: /education, /financial-institutions, /ngo, /business.
+ * One story from problem to solution: hook → problem → solution (the journey) → how we build it →
+ * proof → outcomes → how to start → questions → book. Copy: sectors.json + sectors-extracted.json.
+ * One call to action everywhere: Book a planning call. No prices.
  */
 import Base from '../layouts/Base.astro';
 import BookingSection from '../components/BookingSection.astro';
@@ -18,30 +19,25 @@ const key = Astro.params.sector as keyof typeof meta;
 const m = meta[key];
 const d = data[key as keyof typeof data];
 const img = (s: string) => asset(s.replace(/^\.\/assets\//, ''));
-const cta = 'Plan my new website';
-const offer = [
-  { t: 'A look at your current website', d: `Before the call we go through your current ${m.pathParts} as a ${m.persona} would.` },
-  { t: 'A recommended scope', d: 'The pages, features and connections your new website needs, and what can wait.' },
-  { t: 'A budget range', d: 'An honest range for the build, so you can plan, compare and get sign-off.' },
-  { t: 'A 30-minute call', d: 'We talk it through and answer your questions. No hard sell.' },
-];
-const label = 'mb-3 text-xs font-semibold tracking-[.2em] text-violet uppercase';
+const cta = 'Book a planning call';
+const label = 'mb-3 text-xs font-semibold tracking-[.2em] uppercase';
+const sectorName: Record<string, string> = { ngo: 'NGO or charity', education: 'Education', 'financial-institutions': 'Bank, SACCO or insurer', business: 'Business' };
 ---
-<Base title={m.title} description={m.description} minimal ctaHref="#book" ctaLabel="Plan your website">
+<Base title={m.title} description={m.description} minimal ctaHref="#book" ctaLabel={cta}>
 
-  <!-- HERO -->
+  <!-- 1 · HOOK -->
   <section class="p-2 sm:p-3">
     <div class="relative overflow-hidden rounded-[22px] bg-[radial-gradient(90%_80%_at_20%_0%,#2a1290_0%,#14075a_45%,#04021a_100%)] text-white sm:rounded-[30px]">
       <div class="wrap grid items-center gap-10 py-[clamp(48px,7vw,96px)] lg:grid-cols-[1.05fr_0.95fr]">
         <div>
-          <p class="mb-5 inline-flex rounded-full bg-white/10 px-3.5 py-1.5 text-sm text-white/85"><span class="mr-2 font-semibold text-lilac">Free</span>{m.eyebrow}</p>
+          <p class="mb-5 inline-flex rounded-full bg-white/10 px-3.5 py-1.5 text-sm text-white/85">{m.eyebrow}</p>
           <h1 class="text-[clamp(38px,5.6vw,72px)] leading-[1.02] font-medium tracking-[-0.04em]">{m.h1[0]} <span class="text-lilac">{m.h1[1]}</span></h1>
           <p class="mt-5 max-w-[34em] text-[17px] leading-relaxed text-white/80">{m.lead}</p>
           <div class="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
             <a href="#book" data-cta={`${key}_hero`} class="btn-light">{cta}</a>
             <a href={WA} rel="noopener" class="font-semibold text-white underline decoration-lilac/50 underline-offset-4 hover:text-white">Ask on WhatsApp</a>
           </div>
-          <p class="mt-4 text-sm text-white/60">Free · 30 minutes · Leave with a scope and budget range</p>
+          <p class="mt-4 text-sm text-white/60">Free · 30 minutes · Leave with a clear plan for your new website</p>
         </div>
         <img src={asset(m.heroImg)} alt="" width="1200" height="800" fetchpriority="high"
           class="aspect-[4/3] w-full rounded-[24px] object-cover shadow-[0_40px_80px_-40px_rgba(0,0,0,.6)]" />
@@ -49,47 +45,79 @@ const label = 'mb-3 text-xs font-semibold tracking-[.2em] text-violet uppercase'
     </div>
   </section>
 
-  <!-- PLANNING CALL OFFER -->
-  <section id="plan" class="scroll-mt-24 py-[clamp(64px,8vw,112px)]">
+  <!-- 2 · THE PROBLEM -->
+  <section id="problem" class="scroll-mt-24 py-[clamp(64px,8vw,112px)]">
     <div class="wrap">
-      <div class="mx-auto mb-10 max-w-[720px] text-center">
-        <h2 class="h2">A free planning call for your new website.</h2>
-        <p class="lead mx-auto">Leave with a recommended scope and budget range. Build it with us, with another partner, or not at all.</p>
-        <a href="#book" data-cta={`${key}_offer`} class="btn-dark mt-6">{cta}</a>
-      </div>
-      <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,240px),1fr))] gap-4">
-        {offer.map((a, i) => (
-          <article class="rounded-[20px] bg-white p-6 ring-1 ring-line">
-            <span class="mb-4 grid size-10 place-items-center rounded-full bg-mist text-sm font-semibold text-night">{i + 1}</span>
-            <h3 class="mb-1.5 text-lg font-semibold">{a.t}</h3>
-            <p class="text-[15px] leading-relaxed text-muted">{a.d}</p>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- PROBLEM -->
-  <section class="bg-night py-[clamp(64px,8vw,112px)] text-white">
-    <div class="wrap">
-      <p class:list={[label, 'text-lilac']}>The real problem</p>
-      <h2 class="h2 max-w-[18ch] text-white">{m.problem[0]} {m.problem[1]}</h2>
-      <p class="mt-2 mb-10 max-w-[36em] text-white/75">{m.problemLead}</p>
+      <p class:list={[label, 'text-violet']}>The problem</p>
+      <h2 class="h2 max-w-[20ch]">{m.problem[0]} <span class="text-violet">{m.problem[1]}</span></h2>
+      <p class="lead mb-10">{m.problemLead}</p>
       <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,240px),1fr))] gap-3">
         {d.pains.map((p) => (
-          <article class="rounded-[20px] bg-white/[.06] p-6 ring-1 ring-white/10">
-            <p class="mb-3 text-sm font-semibold text-lilac">{p.n}</p>
-            <h3 class="mb-1.5 text-lg font-medium">{p.t}</h3>
-            <p class="text-[15px] leading-relaxed text-white/70">{p.d}</p>
+          <article class="rounded-[20px] bg-white p-6 ring-1 ring-line">
+            <p class="mb-3 text-sm font-semibold text-violet">{p.n}</p>
+            <h3 class="mb-1.5 text-lg font-semibold">{p.t}</h3>
+            <p class="text-[15px] leading-relaxed text-muted">{p.d}</p>
           </article>
         ))}
       </div>
     </div>
   </section>
 
-  <!-- WORK -->
+  <!-- 3 · THE SOLUTION: one journey -->
+  <section id="solution" class="scroll-mt-24 bg-night py-[clamp(64px,8vw,112px)] text-white">
+    <div class="wrap">
+      <p class:list={[label, 'text-lilac']}>The solution · {m.path}</p>
+      <h2 class="h2 max-w-[22ch] text-white">{m.pathH}</h2>
+      <p class="mt-2 mb-10 max-w-[38em] text-white/75">One partner for the whole journey. Owned by you. We build every step, run it with your team, and you keep the website, the CRM and the data.</p>
+      <ol class="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+        {d.stages.map((s) => (
+          <li class="flex flex-col rounded-[22px] bg-white/[.06] p-6 ring-1 ring-white/10">
+            <p class="text-sm font-semibold text-lilac">{s.n}</p>
+            <h3 class="mt-1 text-2xl font-medium tracking-[-0.02em]">{s.t}</h3>
+            <p class="mt-2 text-[15px] leading-relaxed text-white/75">{s.s}</p>
+            <p class="mt-4 rounded-xl bg-white/[.07] p-3 text-[15px] font-medium text-white">{s.promise}</p>
+            <ul class="mt-4 flex flex-col gap-2 text-[14px] text-white/75">
+              {s.items.map((it) => <li class="flex gap-2"><span aria-hidden="true" class="text-lilac">✓</span>{it}</li>)}
+            </ul>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- 4 · HOW WE BUILD IT -->
+  <section id="includes" class="scroll-mt-24 py-[clamp(64px,8vw,112px)]">
+    <div class="wrap">
+      <p class:list={[label, 'text-violet']}>How we build it</p>
+      <h2 class="h2 max-w-[22ch]">{m.strategy}</h2>
+      <div class="mt-8 mb-14 grid grid-cols-[repeat(auto-fit,minmax(min(100%,240px),1fr))] gap-4">
+        {d.pillars.map((p) => (
+          <article class="rounded-[20px] bg-white p-6 ring-1 ring-line">
+            <span class="mb-4 grid size-10 place-items-center rounded-full bg-mist text-sm font-semibold text-night">{p.n}</span>
+            <h3 class="mb-1.5 text-lg font-semibold">{p.t}</h3>
+            <p class="text-[15px] leading-relaxed text-muted">{p.d}</p>
+          </article>
+        ))}
+      </div>
+      <h3 class="text-2xl font-medium tracking-[-0.02em]">What your new website includes</h3>
+      <p class="lead mb-8">{m.includesLead}</p>
+      <div class="grid gap-4 md:grid-cols-3">
+        {d.includes.map((g) => (
+          <article class="rounded-[22px] bg-mist p-6">
+            <h4 class="mb-4 text-lg font-semibold text-night">{g.t}</h4>
+            <ul class="flex flex-col gap-2.5 text-[15px]">
+              {g.items.map((it) => <li class="flex gap-2.5"><span aria-hidden="true" class="mt-0.5 grid size-5 flex-none place-items-center rounded-full bg-violet text-[11px] text-white">✓</span>{it}</li>)}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · PROOF -->
   <section id="work" class="scroll-mt-24 bg-white py-[clamp(64px,8vw,112px)]">
     <div class="wrap">
+      <p class:list={[label, 'text-violet']}>Proof</p>
       <h2 class="h2 mb-10">{m.work}</h2>
       <div class="grid gap-4 md:grid-cols-2">
         {d.cases.map((c) => (
@@ -107,16 +135,36 @@ const label = 'mb-3 text-xs font-semibold tracking-[.2em] text-violet uppercase'
     </div>
   </section>
 
-  <!-- HOW THE PLANNING CALL WORKS -->
-  <section class="py-[clamp(64px,8vw,112px)]">
+  <!-- 6 · OUTCOMES -->
+  <section id="outcomes" class="scroll-mt-24 py-[clamp(64px,8vw,112px)]">
+    <div class="wrap">
+      <p class:list={[label, 'text-violet']}>What changes</p>
+      <h2 class="h2 max-w-[22ch]">{m.benefits}</h2>
+      <div class="mt-8 grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-4">
+        {d.benefits.map((b) => (
+          <article class="flex gap-4 rounded-[20px] bg-white p-6 ring-1 ring-line">
+            <span class="grid size-10 flex-none place-items-center rounded-full bg-violet text-sm font-semibold text-white">{b.n}</span>
+            <div>
+              <h3 class="mb-1 text-lg font-semibold">{b.t}</h3>
+              <p class="text-[15px] leading-relaxed text-muted">{b.d}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 · HOW TO START -->
+  <section id="start" class="scroll-mt-24 bg-white py-[clamp(64px,8vw,112px)]">
     <div class="wrap">
       <div class="mx-auto mb-10 max-w-[720px] text-center">
-        <h2 class="h2">How it works</h2>
-        <p class="lead mx-auto">Book a time. We prepare. You leave with a plan for your new website.</p>
+        <p class:list={[label, 'text-violet']}>How to start</p>
+        <h2 class="h2">Start with a free planning call.</h2>
+        <p class="lead mx-auto">Leave with a recommended scope and a clear plan. Build it with us, with another partner, or not at all.</p>
       </div>
       <ol class="grid gap-4 md:grid-cols-3">
         {d.steps.map((s) => (
-          <li class="rounded-[22px] bg-white p-6 ring-1 ring-line">
+          <li class="rounded-[22px] bg-paper p-6 ring-1 ring-line">
             <div class="mb-4 flex items-center justify-between">
               <span class="grid size-10 place-items-center rounded-full bg-night text-sm font-semibold text-white">{s.n}</span>
               <span class="rounded-full bg-mist px-3 py-1 text-xs font-semibold text-night">{s.time}</span>
@@ -126,11 +174,12 @@ const label = 'mb-3 text-xs font-semibold tracking-[.2em] text-violet uppercase'
           </li>
         ))}
       </ol>
+      <div class="mt-8 text-center"><a href="#book" data-cta={`${key}_start`} class="btn-dark">{cta}</a></div>
     </div>
   </section>
 
-  <!-- FAQ -->
-  <section id="faq" class="scroll-mt-24 bg-white py-[clamp(64px,8vw,112px)]">
+  <!-- 8 · QUESTIONS -->
+  <section id="faq" class="scroll-mt-24 py-[clamp(64px,8vw,112px)]">
     <div class="wrap grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
       <div>
         <h2 class="h2">Common questions</h2>
@@ -138,7 +187,7 @@ const label = 'mb-3 text-xs font-semibold tracking-[.2em] text-violet uppercase'
       </div>
       <div class="flex flex-col gap-2.5">
         {d.faqs.map((f) => (
-          <details class="group rounded-[16px] border border-line bg-paper">
+          <details class="group rounded-[16px] border border-line bg-white">
             <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-5 py-3 font-medium [&::-webkit-details-marker]:hidden">
               {f.q}
               <span aria-hidden="true" class="grid size-7 flex-none place-items-center rounded-lg bg-night text-lg leading-none text-white transition group-open:rotate-45">+</span>
@@ -150,11 +199,12 @@ const label = 'mb-3 text-xs font-semibold tracking-[.2em] text-violet uppercase'
     </div>
   </section>
 
+  <!-- 9 · BOOK -->
   <BookingSection
     title="Book your website planning call"
     intro="A free 30-minute call on Google Meet with Lincoln. We look at your current website before we speak. You get:"
-    covers={['A look at your current website', 'A recommended scope for your new site', 'A budget range to plan with', 'Free, no obligation']}
+    covers={['A look at your current website', 'A recommended scope for your new site', 'A clear plan for what to build first', 'Free, no obligation']}
     subject={`Website planning call request (golive.co.ke/${key})`}
-    sector={({ ngo: 'NGO or charity', education: 'Education', 'financial-institutions': 'Bank, SACCO or insurer', business: 'Business' } as Record<string, string>)[key] ?? ''}
+    sector={sectorName[key] ?? ''}
   />
 </Base>

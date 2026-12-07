@@ -33,6 +33,19 @@
 - "Illustrative example" labels removed (Golive confirmed content is real); photos confirmed purchased.
 - Domain: registrar and DNS are HostAfrica (ns1/ns2.host-ww.net), not Cloudflare.
 
+## Done 7 December 2026 (approved 2027–2030 decisions)
+- USP on the homepage and every landing page: "One partner for the whole journey. Owned by you."
+- One call to action everywhere: "Book a planning call". One offer ladder on the homepage: Plan → Build → Grow.
+- Sector order: Education, Financial institutions, NGOs, Business (nav, homepage, footer).
+- Landing pages rebuilt as one story: problem → solution (journey) → how we build it → proof → outcomes → how to start → FAQ → book.
+- No prices or budget ranges anywhere; cost FAQ replaced with "What results can we expect?".
+
+## Still open after 7 December
+- Healthcare is #2 in the 2027 sector order but has no landing page yet (/healthcare).
+- Google Calendar booking page description still mentions "a budget range"; change to "a recommended scope and a clear plan".
+- Cloudflare Pages + DNS cutover (needs Cloudflare and HostAfrica sign-in); set PUBLIC_ALLOW_INDEX at cutover.
+- Images still load from the old site at build time; move them into the repo before cutover.
+
 ## Later
 - Instant booking: connect BookingPicker to the info@ calendar (free/busy + create event with Meet) via a Google service account.
 - Move homepage copy into Sanity and add the publish → rebuild webhook (Vercel deploy hook).
