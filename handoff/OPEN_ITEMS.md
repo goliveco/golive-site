@@ -43,7 +43,13 @@
 - Homepage aligned (problem → solution → proof → services → Plan/Build/Grow → who we help); eBee is the lead case.
 - Services aligned: website first, "owned by you" in each, Plan/Build/Grow step tags. Services, cases and logos come from Sanity (onf5b7d5/production) when it is reachable: edit them there, then rebuild.
 
+- Benchmark (Solid Digital model) applied to the homepage: hero stats strip, offices on the page, "Results, not just websites", and a "People lead. AI speeds up the work" section.
+
 ## Still open after 7 December
+- Stats strip: add the total project count and client/country count once the directors confirm them.
+- Clutch profile and 10 reviews; show the rating in the stats strip once there are 10.
+- Named testimonials (see the testimonial brief), full case-study pages after client approval.
+- A name for the Plan / Build / Grow method; monthly insights articles; list any awards.
 - /healthcare added (proof: AAR Hospital, Lions SightFirst rebuild). Hero uses the AAR case image; swap in a purchased healthcare photo when available.
 - Google Calendar booking page description still mentions "a budget range"; change to "a recommended scope and a clear plan".
 - Cloudflare Pages + DNS cutover (needs Cloudflare and HostAfrica sign-in); set PUBLIC_ALLOW_INDEX at cutover.

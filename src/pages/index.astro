@@ -15,6 +15,16 @@ const moreWork = cases.filter((c) => c.metricN && c.slug !== 'mahindra-kenya' &&
 const ebee = cases.find((c) => c.slug === 'ebee')!;
 const mahindra = cases.find((c) => c.slug === 'mahindra-kenya')!;
 const CTA = 'Book a planning call';
+const heroStats = [
+  { n: 'Since 2012', l: 'building websites' },
+  { n: '4', l: 'countries: Kenya, US, UK, India' },
+  { n: '1', l: 'team, no handoffs' },
+];
+const aiPoints = [
+  { t: 'People make the calls', d: 'Strategy, design and every word come from senior people who know your sector. Lincoln Kamwaro Wangai leads strategy and creative direction; Patricia Wanjira Warui leads the client relationship.' },
+  { t: 'AI speeds up the work', d: 'Research, testing, first drafts and repetitive build work go faster, so more of the project goes into the decisions that matter to your customers.' },
+  { t: 'Nothing ships unreviewed', d: 'Every page, message and line of code is checked by our team before it goes live. Replies to your customers come from your people, and their records stay in your CRM.' },
+];
 // Hero preview cards. The first three follow the walkthrough's business banking enquiry.
 type Tone = 'mist' | 'amber' | 'green';
 const tones: Record<Tone, string> = { mist: 'bg-mist text-night', amber: 'bg-[#fdf1d8] text-[#7a4b00]', green: 'bg-[#e3f5ea] text-[#17643a]' };
@@ -118,6 +128,11 @@ const mahImg = img('case-mahindra-kenya', 700, 1400);
           <a href="#book" data-cta="hero" class="btn-dark">{CTA}</a>
           <a href="#work" data-cta="hero_work" class="font-semibold text-night underline decoration-violet/40 underline-offset-4 hover:decoration-violet">See our work</a>
         </div>
+        <ul class="mt-8 flex flex-wrap justify-center gap-x-8 gap-y-3 text-left" aria-label="Golive at a glance">
+          {heroStats.map((s) => (
+            <li class="flex items-baseline gap-2"><span class="text-[clamp(22px,2.4vw,28px)] font-medium tracking-[-0.03em] text-ink">{s.n}</span><span class="text-sm text-[#2f2a4a]">{s.l}</span></li>
+          ))}
+        </ul>
 
         <!-- Enquiry preview: enquiries moving through the journey, scrolling continuously -->
         <figure class="relative left-1/2 mt-[clamp(32px,6vw,64px)] w-screen -translate-x-1/2">
@@ -147,7 +162,7 @@ const mahImg = img('case-mahindra-kenya', 700, 1400);
   <!-- CLIENTS -->
   <section id="clients" class="scroll-mt-28 py-[clamp(56px,7vw,96px)]">
     <div class="wrap grid gap-6 lg:grid-cols-[1fr_1fr] lg:items-end">
-      <h2 class="h2 m-0 max-w-[16ch]">Trusted by organisations across East Africa since 2012.</h2>
+      <h2 class="h2 m-0 max-w-[18ch]">Built in Nairobi. Trusted across Africa and beyond since 2012.</h2>
       <p class="lead">Golive Interactive is a digital growth and customer experience agency in Nairobi, led by directors Lincoln Kamwaro Wangai and Patricia Wanjira Warui. Schools, hospitals, banks and insurers, NGOs and growing businesses work with us on their websites, campaigns and follow-up.</p>
     </div>
     <div class="mt-12 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)]">
@@ -159,6 +174,14 @@ const mahImg = img('case-mahindra-kenya', 700, 1400);
           </li>
         ))}
       </ul>
+    </div>
+    <div class="wrap mt-12">
+      <ul class="grid gap-3 border-t border-line pt-8 sm:grid-cols-2 lg:grid-cols-4" aria-label="Our offices">
+        {site.offices.map((o) => (
+          <li><p class="text-sm font-semibold text-violet">{o.country}</p><p class="mt-1 text-[15px] text-muted">{o.city}</p></li>
+        ))}
+      </ul>
+      <p class="mt-4 text-sm text-muted">One team, working across time zones with local teams and global headquarters.</p>
     </div>
   </section>
 
@@ -196,8 +219,8 @@ const mahImg = img('case-mahindra-kenya', 700, 1400);
   <section id="work" class="scroll-mt-28 py-[clamp(56px,7vw,96px)]">
     <div class="wrap">
       <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
-        <h2 class="h2 m-0 max-w-[16ch]">Selected work</h2>
-        <p class="lead m-0">Results we can show, from electric bicycles and car dealers to conservancies and restaurants.</p>
+        <div><p class="text-xs font-semibold tracking-[.2em] text-violet uppercase">Selected work</p><h2 class="h2 m-0 mt-2 max-w-[16ch]">Results, not just websites.</h2></div>
+        <p class="lead m-0">Every result below is a completed action counted at the source: test rides, enquiries, bookings and reservations.</p>
       </div>
 
       <article class="grid overflow-hidden rounded-[28px] bg-white shadow-[0_30px_80px_-50px_rgba(20,7,90,.45)] lg:grid-cols-[1.35fr_1fr]">
@@ -270,6 +293,25 @@ const mahImg = img('case-mahindra-kenya', 700, 1400);
 
   <!-- TECH STACK -->
   <TechStack />
+
+  <!-- PEOPLE LEAD, AI SUPPORTS -->
+  <section id="ai" class="scroll-mt-28 bg-night py-[clamp(64px,8vw,112px)] text-white">
+    <div class="wrap grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
+      <div>
+        <p class="text-xs font-semibold tracking-[.2em] text-lilac uppercase">How we use AI</p>
+        <h2 class="h2 mt-2 max-w-[14ch] text-white">People lead. AI speeds up the work.</h2>
+        <p class="mt-4 max-w-[32em] text-white/75">We use AI the way a good builder uses better tools: to move faster and test more ideas. It never replaces the judgement, and it never talks to your customers on its own.</p>
+      </div>
+      <ol class="grid gap-3">
+        {aiPoints.map((p, i) => (
+          <li class="grid grid-cols-[40px_1fr] gap-4 rounded-[20px] bg-white/[.06] p-5 ring-1 ring-white/10">
+            <span class="grid size-10 place-items-center rounded-full bg-lilac text-sm font-semibold text-night">{i + 1}</span>
+            <div><h3 class="text-lg font-medium">{p.t}</h3><p class="mt-1 text-[15px] leading-relaxed text-white/70">{p.d}</p></div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
 
   <!-- WAYS TO WORK: Plan, Build, Grow, with deliverables -->
   <WaysToWork />
