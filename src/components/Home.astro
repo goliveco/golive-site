@@ -153,7 +153,6 @@ const callCovers = t.booking.covers;
     <div class="wrap">
       <div class="mb-10 flex items-end justify-between gap-4">
         <h2 class="h2 m-0"><span class="text-violet" aria-hidden="true">☞</span> {t.work.title}</h2>
-        <a href="/classic#work" class="rounded-xl bg-white px-4 py-2 text-[14px] font-semibold text-ink shadow-[0_0_0_1px_var(--color-line)]">{t.work.all}</a>
       </div>
       <ul data-reveal class="grid gap-x-8 gap-y-10 md:grid-cols-2">
         {work.map((c, i) => (
@@ -236,8 +235,8 @@ const callCovers = t.booking.covers;
     </div>
   </section>
 
-  <!-- TEAM -->
-  <section class="section">
+  <!-- TEAM / ABOUT US -->
+  <section id="about" class="scroll-mt-24 section">
     <div class="wrap grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
       <div class="overflow-hidden rounded-[24px] bg-white p-2 shadow-[0_0_0_1px_var(--color-line)]"><img src="/images/team-measure-1200.webp" alt={t.team.alt} class="aspect-[4/3] w-full rounded-[18px] object-cover" loading="lazy" /></div>
       <div>
