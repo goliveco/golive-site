@@ -8,6 +8,7 @@
 import Base from '../layouts/Base.astro';
 import BookingSection from '../components/BookingSection.astro';
 import WaysToWork from '../components/WaysToWork.astro';
+import HospitalTour from '../components/HospitalTour.astro';
 import meta from '../content/data/sectors.json';
 import data from '../content/data/sectors-extracted.json';
 import { asset, WA } from '../lib';
@@ -59,7 +60,7 @@ const sectorName: Record<string, string> = { ngo: 'NGO or charity', education: '
   ] })} />
 
   <!-- 1 · HOOK -->
-  <section class="p-2 sm:p-3">
+  <section id={key === 'healthcare' ? 'entrance' : undefined} class="p-2 sm:p-3">
     <div class="relative overflow-hidden rounded-[22px] bg-[radial-gradient(90%_80%_at_20%_0%,#2a1290_0%,#14075a_45%,#04021a_100%)] text-white sm:rounded-[30px]">
       <div class="wrap grid items-center gap-10 py-[clamp(48px,7vw,96px)] lg:grid-cols-[1.05fr_0.95fr]">
         <div>
@@ -234,6 +235,7 @@ const sectorName: Record<string, string> = { ngo: 'NGO or charity', education: '
     subject={`Website planning call request (golive.co.ke/${key})`}
     sector={sectorName[key] ?? ''}
   />
+  {key === 'healthcare' && <HospitalTour />}
   <!-- Mobile: a sticky booking button once the visitor has scrolled past the hero -->
   <div data-sticky-cta class="pointer-events-none fixed inset-x-0 bottom-0 z-30 translate-y-full p-3 pr-[76px] transition-transform duration-300 data-[show]:pointer-events-auto data-[show]:translate-y-0 md:hidden">
     <a href="#book" data-cta={`${key}_sticky`} class="btn-dark w-full justify-center shadow-[0_10px_30px_-10px_rgba(20,7,90,.6)]">{cta}</a>

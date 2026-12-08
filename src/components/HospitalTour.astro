@@ -1,0 +1,174 @@
+---
+/**
+ * Hospital walk-through (pilot) for /healthcare.
+ * Progressive enhancement only: the page HTML is unchanged. When the tour is switched on, this script
+ * turns the hero, problem and solution sections into three rooms (entrance, reception, corridor),
+ * moves the visitor "forward" with CSS scroll-driven animations and turns the four Patient Path steps into doors.
+ *
+ * Who gets the tour:
+ *  - never with prefers-reduced-motion, data saver, or browsers without scroll-driven animations;
+ *  - ?tour=1 / ?tour=0 forces it on or off (remembered in localStorage);
+ *  - Vercel preview hosts (*.vercel.app) get it by default;
+ *  - otherwise PUBLIC_TOUR_SPLIT (0-100, default 0) is the share of visitors assigned to it (A/B test).
+ *
+ * PLACEHOLDER ART: the scene images are AI concept frames (OpenArt, 8 Dec 2026, watermarked). Replace with the
+ * final illustrations before any live use. Director approval is needed before the split is above 0.
+ */
+const scenes = {
+  entrance: 'https://cdn.openart.ai/watermarked_images/p8MTta5kzfzAY2nPoSBo/thumbnail_c08c0316_1796755042742.webp',
+  reception: 'https://cdn.openart.ai/watermarked_images/p8MTta5kzfzAY2nPoSBo/thumbnail_9daaedcc_1796755043252.webp',
+  corridor: 'https://cdn.openart.ai/watermarked_images/p8MTta5kzfzAY2nPoSBo/thumbnail_1741f6bb_1796755044230.webp',
+};
+const split = Number(import.meta.env.PUBLIC_TOUR_SPLIT ?? 0) || 0;
+---
+<script is:inline define:vars={{ scenes, split }}>
+(function () {
+  var root = document.documentElement;
+  var q = new URLSearchParams(location.search).get('tour');
+  var store; try { store = window.localStorage; } catch (e) {}
+  var get = function () { try { return store && store.getItem('gl_tour'); } catch (e) { return null; } };
+  var set = function (v) { try { store && store.setItem('gl_tour', v); } catch (e) {} };
+  if (q === '1' || q === '0') set(q);
+  var pick = get();
+  if (pick === null && /\.vercel\.app$/.test(location.hostname)) pick = '1';
+  if (pick === null && split > 0) { pick = Math.random() * 100 < split ? '1' : '0'; set(pick); }
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var saveData = navigator.connection && navigator.connection.saveData;
+  var supports = window.CSS && CSS.supports && CSS.supports('animation-timeline: view()');
+  var on = pick === '1' && !reduce && !saveData && supports;
+  (window.dataLayer = window.dataLayer || []).push({ event: 'tour_variant', tour: on ? 'tour' : 'plain' });
+  if (!on) return;
+  root.classList.add('tour');
+
+  function stage(sec, img) {
+    if (!sec) return null;
+    var st = document.createElement('div'); st.className = 'tour-stage';
+    var bg = document.createElement('img'); bg.className = 'tour-bg'; bg.src = img; bg.alt = ''; bg.decoding = 'async';
+    var veil = document.createElement('div'); veil.className = 'tour-veil';
+    while (sec.firstChild) st.appendChild(sec.firstChild);
+    sec.appendChild(st); st.insertBefore(veil, st.firstChild); st.insertBefore(bg, st.firstChild);
+    return st;
+  }
+
+  // Room 0: entrance. The hero keeps its own layout; the street scene sits behind the text.
+  var hero = document.getElementById('entrance');
+  if (hero) {
+    var box = hero.firstElementChild;
+    var bg = document.createElement('img'); bg.className = 'tour-bg tour-bg-hero'; bg.src = scenes.entrance; bg.alt = ''; bg.fetchPriority = 'high';
+    var veil = document.createElement('div'); veil.className = 'tour-veil tour-veil-hero';
+    box.insertBefore(veil, box.firstChild); box.insertBefore(bg, box.firstChild);
+  }
+
+  // Room 1: reception (the problem). Cards arrive one by one as you walk up to the desk.
+  stage(document.getElementById('problem'), scenes.reception);
+
+  // Room 2: corridor (the solution). Each step becomes a door.
+  var corr = document.getElementById('solution');
+  stage(corr, scenes.corridor);
+  if (corr) {
+    corr.querySelectorAll('ol > li').forEach(function (li, i) {
+      var num = li.children[0], title = li.children[1];
+      var body = document.createElement('div'); body.className = 'door-body'; body.id = 'door-' + i; body.hidden = true;
+      while (title.nextSibling) body.appendChild(title.nextSibling);
+      var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'door-btn';
+      btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', body.id);
+      btn.innerHTML = '<span class="door-sign"></span>';
+      btn.querySelector('.door-sign').textContent = 'Door ' + (i + 1);
+      btn.appendChild(num); btn.appendChild(title);
+      var hint = document.createElement('span'); hint.className = 'door-hint'; hint.textContent = 'Open the door';
+      btn.appendChild(hint);
+      li.appendChild(btn); li.appendChild(body); li.classList.add('door');
+      btn.addEventListener('click', function () {
+        var open = btn.getAttribute('aria-expanded') !== 'true';
+        btn.setAttribute('aria-expanded', String(open)); body.hidden = !open; li.classList.toggle('is-open', open);
+        hint.textContent = open ? 'Close the door' : 'Open the door';
+        if (open) window.dataLayer.push({ event: 'tour_door_open', door: title.textContent });
+      });
+    });
+  }
+
+  // Tour map, added by script only, so the page HTML stays identical to the plain version.
+  var map = document.createElement('nav'); map.setAttribute('data-tour-map', ''); map.setAttribute('aria-label', 'Hospital tour');
+  [['#entrance', 'Entrance'], ['#problem', 'Reception'], ['#solution', 'Corridor'], ['#book', 'Skip to booking']].forEach(function (l) {
+    var a = document.createElement('a'); a.href = l[0]; a.textContent = l[1]; if (l[0] === '#book') a.className = 'tour-skip'; map.appendChild(a);
+  });
+  document.body.appendChild(map);
+  if (map) { map.addEventListener('click', function (e) { var a = e.target.closest('a'); if (a) window.dataLayer.push({ event: 'tour_map', to: a.getAttribute('href') }); }); }
+})();
+</script>
+
+<style is:global>
+  html.tour { scroll-behavior: auto; }
+  .tour .tour-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; pointer-events: none; transform-origin: 50% 45%; }
+  .tour .tour-veil { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+
+  /* Entrance: text stays readable over the street, and the scene grows as you walk in. */
+  .tour #entrance > div { isolation: isolate; }
+  .tour #entrance > div > :not(.tour-bg, .tour-veil) { position: relative; z-index: 1; }
+  .tour #entrance img[fetchpriority='high']:not(.tour-bg) { display: none; }
+  .tour .tour-veil-hero { background: linear-gradient(90deg, rgba(4, 2, 26, .86) 0%, rgba(4, 2, 26, .6) 45%, rgba(4, 2, 26, .05) 80%); }
+  .tour .tour-bg-hero { animation: tour-walk linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
+
+  /* Reception and corridor. Small screens: the room is a backdrop and the cards arrive as they scroll into view.
+     Large screens: the section is a tall track and the room stays put while you walk forward. */
+  .tour #problem, .tour #solution { position: relative; padding: 0; background: #0b0820; overflow: clip; }
+  .tour .tour-stage { position: relative; min-height: 100vh; display: flex; align-items: center; overflow: hidden; padding: 88px 0 56px; isolation: isolate; }
+  .tour .tour-stage > .wrap { position: relative; z-index: 1; }
+  .tour .tour-stage .tour-bg { position: absolute; }
+  .tour .tour-stage .tour-veil { background: linear-gradient(180deg, rgba(4, 2, 26, .5), rgba(4, 2, 26, .2) 40%, rgba(4, 2, 26, .6)); }
+  .tour .tour-stage > .wrap > :is(p, h2) { width: fit-content; max-width: min(100%, 44rem); background: rgba(255, 255, 255, .94); border-radius: 14px; padding: 8px 14px; }
+  .tour .tour-stage > .wrap > h2 { padding: 12px 16px; font-size: clamp(28px, 3.2vw, 44px); }
+  .tour #solution .tour-stage > .wrap > p.mt-2 { margin-bottom: 24px; }
+  .tour #problem article, .tour #solution li.door { box-shadow: 0 20px 40px -24px rgba(0, 0, 0, .55); animation: tour-arrive linear both; animation-timeline: view(); animation-range: entry 10% entry 90%; }
+
+  @media (min-width: 1024px) {
+    .tour #problem { height: 260vh; view-timeline: --room block; }
+    .tour #problem .tour-stage { position: sticky; top: 0; }
+    .tour #problem .tour-bg { animation: tour-walk linear both; animation-timeline: --room; animation-range: contain 0% contain 100%; }
+    .tour #problem article { animation-timeline: --room; }
+    .tour #problem article:nth-child(1) { animation-range: contain 5% contain 20%; }
+    .tour #problem article:nth-child(2) { animation-range: contain 20% contain 35%; }
+    .tour #problem article:nth-child(3) { animation-range: contain 35% contain 50%; }
+    .tour #problem article:nth-child(4) { animation-range: contain 50% contain 65%; }
+  }
+  @media (min-width: 1280px) {
+    .tour #solution { height: 220vh; view-timeline: --room block; }
+    .tour #solution .tour-stage { position: sticky; top: 0; overflow: visible; }
+    .tour #solution .tour-bg { animation: tour-walk linear both; animation-timeline: --room; animation-range: contain 0% contain 100%; }
+    .tour #solution li.door { animation-timeline: --room; }
+    .tour #solution li.door:nth-child(1) { animation-range: contain 0% contain 15%; }
+    .tour #solution li.door:nth-child(2) { animation-range: contain 12% contain 27%; }
+    .tour #solution li.door:nth-child(3) { animation-range: contain 24% contain 39%; }
+    .tour #solution li.door:nth-child(4) { animation-range: contain 36% contain 51%; }
+  }
+
+  /* Corridor: four doors with yellow signs; open one to see that step. */
+  .tour #solution ol { align-items: end; }
+  .tour #solution li.door { padding: 0; overflow: hidden; background: #f4f2ee; border-radius: 18px 18px 6px 6px; box-shadow: 0 30px 50px -28px rgba(0, 0, 0, .7); }
+  .tour .door-btn { display: flex; width: 100%; min-height: 170px; flex-direction: column; align-items: flex-start; gap: 6px; padding: 0 22px 22px; text-align: left; cursor: pointer; background: linear-gradient(180deg, #e9e6df, #f7f5f1); border: 0; font: inherit; color: inherit; position: relative; }
+  .tour .door-btn::after { content: ''; position: absolute; right: 18px; top: 55%; width: 10px; height: 26px; border-radius: 6px; background: #121212; }
+  .tour .door-btn:focus-visible { outline: 3px solid #ffd200; outline-offset: -3px; }
+  .tour .door-sign { align-self: stretch; margin: 0 -22px 14px; padding: 8px 22px; background: #ffd200; color: #121212; font-size: 13px; font-weight: 700; letter-spacing: .04em; }
+  .tour .door-hint { margin-top: auto; padding-top: 12px; font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+  .tour li.door.is-open .door-btn { min-height: 0; background: #fff8d6; }
+  .tour li.door.is-open .door-btn::after { display: none; }
+  .tour .door-body { padding: 0 22px 22px; background: #fff8d6; }
+
+  /* Tour map: where you are, and a way out to booking. */
+  [data-tour-map] { position: fixed; left: 12px; bottom: 12px; z-index: 40; display: flex; flex-wrap: wrap; gap: 4px; padding: 6px; border-radius: 14px; background: rgba(18, 18, 18, .88); backdrop-filter: blur(6px); font-size: 13px; }
+  [data-tour-map][hidden] { display: none; }
+  [data-tour-map] a { color: #fff; padding: 8px 10px; border-radius: 10px; text-decoration: none; min-height: 36px; display: inline-flex; align-items: center; }
+  [data-tour-map] a:hover, [data-tour-map] a:focus-visible { background: rgba(255, 255, 255, .14); outline: none; }
+  [data-tour-map] .tour-skip { background: #ffd200; color: #121212; font-weight: 700; }
+  [data-tour-map] .tour-skip:hover { background: #ffe14d; }
+
+  @keyframes tour-walk { from { transform: scale(1); } to { transform: scale(1.45); } }
+  @keyframes tour-arrive { from { opacity: 0; transform: translateY(40px) scale(.96); } to { opacity: 1; transform: none; } }
+
+  @media (max-width: 767px) {
+    .tour .door-btn { min-height: 150px; }
+    .tour .tour-stage { padding-top: 76px; }
+    [data-tour-map] { left: 8px; right: 80px; bottom: 76px; justify-content: center; }
+  }
+  @media (prefers-reduced-motion: reduce) { .tour .tour-bg, .tour #problem article, .tour #solution li.door { animation: none !important; } }
+</style>
