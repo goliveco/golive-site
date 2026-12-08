@@ -47,10 +47,16 @@ const answers: Record<string, { q: string; a: string }> = {
   business: { q: 'Who builds business websites that bring in enquiries in Kenya?', a: 'Golive Interactive, a Nairobi web studio, has built over 600 websites in more than 12 years. We build product pages, an easy enquiry, quick follow-up and the after-sale steps that bring buyers back, all connected to a CRM in your company’s name. Business clients include Oppenhaus (2,030 vendor registrations), Dynamic People (192 consultation requests in one quarter) and Mahindra Kenya (32% increase in website visits). The first live part of your site is ready within 14 days.' },
 };
 const answer = answers[key] ?? answers.business;
+const pageUrl = `https://golive.co.ke/${key}`;
+const serviceName: Record<string, string> = { education: 'Websites for schools, colleges and universities', healthcare: 'Websites for hospitals and clinics', 'financial-institutions': 'Websites for banks, SACCOs and insurers', ngo: 'Websites for NGOs and charities', business: 'Websites for businesses' };
 const sectorName: Record<string, string> = { ngo: 'NGO or charity', education: 'Education', healthcare: 'Hospital or clinic', 'financial-institutions': 'Bank, SACCO or insurer', business: 'Business' };
 ---
 <Base title={m.title} description={m.description} minimal ctaHref="#book" ctaLabel={cta}>
-  <script type="application/ld+json" slot="head" set:html={JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [answer, ...faqs].map((f: any) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) })} />
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': [
+    { '@type': 'FAQPage', '@id': `${pageUrl}#faq`, mainEntity: [answer, ...faqs].map((f: any) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+    { '@type': 'Service', '@id': `${pageUrl}#service`, name: serviceName[key] ?? m.title.split(' | ')[0], serviceType: 'Website design and development', description: m.description, url: pageUrl, provider: { '@id': 'https://golive.co.ke/#org' }, areaServed: ['Kenya', 'East Africa'], audience: { '@type': 'Audience', audienceType: sectorName[key] ?? 'Business' } },
+    { '@type': 'BreadcrumbList', itemListElement: [ { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://golive.co.ke/' }, { '@type': 'ListItem', position: 2, name: serviceName[key] ?? m.title.split(' | ')[0], item: pageUrl } ] },
+  ] })} />
 
   <!-- 1 · HOOK -->
   <section class="p-2 sm:p-3">

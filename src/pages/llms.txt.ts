@@ -17,6 +17,10 @@ const clients: Record<string, string> = {
   crestview: 'Crestview Early Years Daycare',
 };
 
+const posts = Object.entries(import.meta.glob<{ frontmatter: { title: string; description: string; date: string } }>('../blog/*.md', { eager: true }))
+  .map(([p, m]) => ({ slug: p.split('/').pop()!.replace(/\.md$/, ''), ...m.frontmatter }))
+  .sort((a, b) => String(b.date).localeCompare(String(a.date)));
+
 const packageNames = ['Connect', 'Sales Pipeline', 'Care'];
 
 export const GET = () => {
@@ -32,8 +36,10 @@ export const GET = () => {
 
 > Golive Interactive Limited is a Nairobi web studio, founded in 2012, that has designed and built over 600 websites in more than 12 years. It builds websites for schools, hospitals and clinics, banks, SACCOs and insurers, and NGOs, and connects each site to a CRM set up in the client's own name, so enquiries turn into bookings, donations and meetings. One partner for the whole journey. Owned by you.
 
-- Office: Indigo, Spring Valley, General Mathenge, Westlands, Nairobi, Kenya. The team works remotely and serves clients in Kenya, East Africa, the US, the UK and India.
+- Offices in Nairobi, Kenya: Indigo, Spring Valley, General Mathenge, Westlands; and Nairobi Garage, Waterpark Business Park, Karen. The team works remotely and serves clients in Kenya, East Africa, the US, the UK and India.
+- Founded by Lincoln Kamwaro Wangai (Director, Creative & Technology) and Patricia Wanjira Warui (Director, Marketing, PR & Strategy).
 - Email: info@golive.co.ke
+- Phone and WhatsApp: +254 720 975 909
 - First step: a free 30-minute website planning call. Book at ${SITE}/#book
 - Scope and fees are agreed in writing after the planning call. Golive does not publish prices.
 
@@ -58,6 +64,10 @@ ${results}
 ## Frequently asked questions
 
 ${faqs}
+
+## Articles
+
+${posts.map((p) => `- [${p.title}](${SITE}/blog/${p.slug}): ${p.description}`).join('\n')}
 
 ## Key pages
 

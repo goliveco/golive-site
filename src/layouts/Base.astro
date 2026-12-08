@@ -1,5 +1,6 @@
 ---
 import { getSite, contentSource } from '../content';
+import siteJson from '../content/data/site.json';
 import '../styles/global.css';
 import { asset } from '../lib';
 import SiteFooter from '../components/SiteFooter.astro';
@@ -13,7 +14,39 @@ interface Props { title: string; description: string; header?: boolean; minimal?
 const { title, description, header = true, minimal = false, ctaHref = '/#book', ctaLabel = 'Book a planning call', lang = 'en', alternates = false } = Astro.props;
 // Previews stay out of search until the production cutover sets PUBLIC_ALLOW_INDEX=true.
 const allowIndex = import.meta.env.PUBLIC_ALLOW_INDEX === 'true';
-const canonical = new URL(Astro.url.pathname, Astro.site);
+// One URL per page: internal links and the sitemap use no trailing slash (language homes keep theirs, e.g. /sw/).
+const rawPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const langHome = LANGS.map((l) => homePath(l)).find((h) => h.replace(/\/$/, '') === rawPath);
+const canonical = new URL(rawPath === '/' ? '/' : langHome ?? rawPath, Astro.site);
+const ogLocale: Record<Lang, string> = { en: 'en_GB', sw: 'sw_KE', fr: 'fr_FR', es: 'es_ES', de: 'de_DE', pl: 'pl_PL' };
+// Social profiles: Sanity's site settings may not hold them yet, so fall back to the JSON copy.
+const social = { ...siteJson.social, ...((site as { social?: Record<string, string> }).social ?? {}) };
+const ORG = 'https://golive.co.ke/#org';
+const graph = [
+  {
+    '@type': ['Organization', 'ProfessionalService'], '@id': ORG,
+    name: 'Golive Interactive', legalName: 'Golive Interactive Limited', alternateName: 'Golive', url: 'https://golive.co.ke/',
+    logo: { '@type': 'ImageObject', url: 'https://golive.co.ke/brand/golive-logo.svg' }, image: 'https://golive.co.ke/images/team-measure-1200.webp',
+    slogan: site.tagline, foundingDate: '2012', email: site.email, telephone: site.phones[0],
+    description: 'Nairobi web studio that has designed and built over 600 websites in more than 12 years for schools, hospitals, financial institutions and NGOs, connecting each site to a CRM owned by the client so enquiries become bookings and meetings. One partner for the whole journey. Owned by you.',
+    founder: [
+      { '@type': 'Person', name: 'Lincoln Kamwaro Wangai', jobTitle: 'Director, Creative & Technology' },
+      { '@type': 'Person', name: 'Patricia Wanjira Warui', jobTitle: 'Director, Marketing, PR & Strategy' },
+    ],
+    address: [
+      { '@type': 'PostalAddress', streetAddress: 'Indigo, Spring Valley, General Mathenge', addressLocality: 'Nairobi', addressRegion: 'Westlands', addressCountry: 'KE' },
+      { '@type': 'PostalAddress', streetAddress: 'Nairobi Garage, Waterpark Business Park', addressLocality: 'Nairobi', addressRegion: 'Karen', addressCountry: 'KE' },
+    ],
+    areaServed: ['Kenya', 'East Africa', 'United States', 'United Kingdom', 'India'],
+    knowsAbout: ['Website design', 'Website development', 'CRM setup', 'Lead generation', 'Digital marketing', 'Website maintenance', 'Education websites', 'Healthcare websites', 'Financial services websites', 'NGO websites'],
+    knowsLanguage: ['en', 'sw'],
+    openingHours: ['Mo-Fr 09:00-16:30', 'Sa 09:00-12:00'],
+    contactPoint: [{ '@type': 'ContactPoint', contactType: 'sales', email: site.email, telephone: site.phones[0], areaServed: 'KE', availableLanguage: ['English', 'Swahili'] }],
+    sameAs: Object.values(social),
+  },
+  { '@type': 'WebSite', '@id': 'https://golive.co.ke/#website', url: 'https://golive.co.ke/', name: 'Golive Interactive', publisher: { '@id': ORG }, inLanguage: ['en', 'sw', 'fr', 'es', 'de', 'pl'] },
+  { '@type': 'WebPage', '@id': `${canonical.href}#webpage`, url: canonical.href, name: title, description, isPartOf: { '@id': 'https://golive.co.ke/#website' }, about: { '@id': ORG }, inLanguage: lang },
+];
 const nav = [
   { href: '/#work', label: 'Work' },
   { href: '/#services', label: 'Services' },
@@ -32,26 +65,22 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
   <meta name="description" content={description} />
   <meta name="msvalidate.01" content="B0E4052A62460DD0EF6252AC105BA9D6" />
   <link rel="canonical" href={canonical} />
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="Golive Interactive for AI assistants" />
   {alternates && LANGS.map((l) => <link rel="alternate" hreflang={l} href={new URL(homePath(l), Astro.site)} />)}
   {alternates && <link rel="alternate" hreflang="x-default" href={new URL('/', Astro.site)} />}
-  <script type="application/ld+json" set:html={JSON.stringify({
-    '@context': 'https://schema.org', '@type': 'ProfessionalService', '@id': 'https://golive.co.ke/#org',
-    name: 'Golive Interactive', legalName: 'Golive Interactive Limited', url: 'https://golive.co.ke/',
-    logo: 'https://golive.co.ke/brand/golive-logo.svg', image: 'https://golive.co.ke/images/team-measure-1200.webp',
-    slogan: site.tagline, foundingDate: '2012', email: site.email, telephone: site.phones[0],
-    description: 'Nairobi web studio that has designed and built over 600 websites in more than 12 years for schools, hospitals, financial institutions and NGOs, connecting each site to a CRM owned by the client so enquiries become bookings and meetings.',
-    address: { '@type': 'PostalAddress', streetAddress: 'Indigo, Spring Valley, General Mathenge', addressLocality: 'Westlands, Nairobi', addressCountry: 'KE' },
-    areaServed: ['Kenya', 'East Africa', 'United States', 'United Kingdom', 'India'],
-    knowsAbout: ['Website design', 'Website development', 'CRM setup', 'Lead generation', 'Digital marketing', 'Website maintenance', 'Education websites', 'Healthcare websites', 'Financial services websites', 'NGO websites'],
-    openingHours: ['Mo-Fr 09:00-16:30', 'Sa 09:00-12:00'],
-    sameAs: Object.values((site as { social?: Record<string, string> }).social ?? {}),
-  })} />
+  <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })} />
   <slot name="head" />
   <script is:inline>try { if (localStorage.getItem('gl-theme') === 'dark') document.documentElement.classList.add('dark'); } catch (e) {}</script>
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Golive Interactive" />
+  <meta property="og:locale" content={ogLocale[lang]} />
+  <meta property="og:url" content={canonical} />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:image" content={new URL(asset('share.png'), Astro.site)} />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
   <meta name="content-source" content={contentSource()} />
   {!allowIndex && <meta name="robots" content="noindex, nofollow" />}
   <link rel="icon" href={asset('logo-icon-color-sm.png')} />
@@ -63,7 +92,7 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
     window.gtag = function () { window.dataLayer.push(arguments); };
     window.gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', wait_for_update: 500 });
   </script>
-  <script is:inline src="/analytics.js"></script>
+  <script is:inline defer src="/analytics.js"></script>
   <script is:inline>
     // Old single-page links (golive.co.ke/#privacy etc.) open the matching page on the new site.
     (function () {
