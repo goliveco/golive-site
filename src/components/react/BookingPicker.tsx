@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { ui } from '../../i18n/ui';
 import { LANG_NAMES, type Lang } from '../../i18n/home';
+import { sendLead } from '../../lib';
 
 /**
  * Website planning call booking card, on one screen: day (month grid, or a day strip on phones), time and details, one button.
@@ -156,9 +157,7 @@ export default function BookingPicker({ email, cc, subject, sector = '', host = 
     setSending(true);
     setFailed(false);
     try {
-      const r = await fetch(`https://formsubmit.co/ajax/${email}`, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
-      const body = await r.json().catch(() => ({}));
-      if (!r.ok || String(body.success) === 'false') throw new Error(String(r.status));
+      await sendLead(new FormData(form));
       const { lead_ref, utm_source, utm_medium, utm_campaign } = attr;
       window.golive?.track('enquiry_submitted', { form: 'planning_call', lead_ref, utm_source, utm_medium, utm_campaign }, `sent-${lead_ref}`);
       setStep('sent');
@@ -215,10 +214,10 @@ export default function BookingPicker({ email, cc, subject, sector = '', host = 
           {attr.lead_ref && <p className="mt-3 text-sm text-muted">{w.ref} <strong className="text-ink">{attr.lead_ref}</strong></p>}
         </div>
       ) : (
-        <form id="bp-form" action={`https://formsubmit.co/${email}`} method="POST" onSubmit={onSubmit} onFocus={onStart} noValidate>
+        <form id="bp-form" onSubmit={onSubmit} onFocus={onStart} noValidate>
           <input type="hidden" name="_subject" value={`[Golive lead] ${subject ?? 'Website planning call request'}: ${summary}`} />
           <input type="hidden" name="_cc" value={cc.join(',')} />
-          <input type="hidden" name="_template" value="table" />
+          <input type="hidden" name="_form" value="booking" />
           <input type="hidden" name="Language" value={language} />
           <input type="text" name="_honey" className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
           <input type="hidden" name="Requested time (EAT)" value={summary ?? ''} />

@@ -7,6 +7,7 @@ import { WA } from '../lib';
 const site = await getSite();
 const needs = ['A new website', 'A redesign', 'Campaigns and booked meetings (Sales Pipeline)', 'Website care', 'A tender or RFP', 'Something else'];
 const field = 'min-h-12 w-full rounded-xl border border-line bg-white px-3.5 text-[15px] text-ink focus:border-violet focus:outline-none';
+import { LEAD_URL } from '../lib';
 ---
 <Base title="Contact | Golive Interactive" description="Tell us about your website. Email, call or WhatsApp Golive Interactive in Nairobi, or send a message and we reply within one working day.">
   <section class="section pt-[clamp(40px,6vw,80px)]">
@@ -66,7 +67,7 @@ const field = 'min-h-12 w-full rounded-xl border border-line bg-white px-3.5 tex
   </section>
   <LetsTalk />
 </Base>
-<script is:inline define:vars={{ to: site.email }}>
+<script is:inline define:vars={{ leadUrl: LEAD_URL, to: site.email }}>
 (function () {
   var form = document.querySelector('[data-contact-form]'); if (!form) return;
   var err = document.querySelector('[data-contact-error]');
@@ -78,9 +79,10 @@ const field = 'min-h-12 w-full rounded-xl border border-line bg-white px-3.5 tex
     err.classList.add('hidden');
     var btn = form.querySelector('button[type=submit]'); btn.disabled = true; btn.textContent = 'Sending…';
     try {
-      var r = await fetch('https://formsubmit.co/ajax/' + to, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
+      var fd = new FormData(form); fd.append('_form', 'contact');
+      var r = await fetch(leadUrl, { method: 'POST', body: new URLSearchParams(fd) });
       var body = await r.json().catch(function () { return {}; });
-      if (!r.ok || String(body.success) === 'false') throw new Error('send');
+      if (!r.ok || body.success !== true) throw new Error('send');
       form.hidden = true; document.querySelector('[data-contact-done]').hidden = false;
       if (window.golive) window.golive.track('enquiry_submitted', { form: 'contact' });
     } catch (x) {

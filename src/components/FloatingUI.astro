@@ -18,6 +18,7 @@ const site = await getSite();
 const ga4 = (site as { ga4?: string }).ga4 ?? '';
 const categories = privacy.cookieCategories.map((c) => ({ key: c.k, title: c.title, desc: c.desc }));
 const services = privacy.cookieServices;
+import { LEAD_URL } from '../lib';
 ---
 <div class="pointer-events-none fixed right-4 bottom-4 z-40 flex flex-col items-end gap-3 sm:right-6 sm:bottom-6">
   <button type="button" data-top aria-label={c.top}
@@ -149,7 +150,7 @@ const services = privacy.cookieServices;
   </div>
 </div>
 
-<script is:inline define:vars={{ chatTo: site.email, t: { errMsg: c.errMsg, errName: c.errName, errEmail: c.errEmail, sending: c.sending, send: c.send, failed: c.failed } }}>
+<script is:inline define:vars={{ leadUrl: LEAD_URL, chatTo: site.email, t: { errMsg: c.errMsg, errName: c.errName, errEmail: c.errEmail, sending: c.sending, send: c.send, failed: c.failed } }}>
 (function () {
   var panel = document.querySelector('[data-chat-panel]');
   var toggle = document.querySelector('[data-chat-toggle]');
@@ -176,9 +177,10 @@ const services = privacy.cookieServices;
     form.querySelector('[data-chat-page]').value = location.pathname;
     var btn = form.querySelector('button[type=submit]'); btn.disabled = true; btn.textContent = t.sending;
     try {
-      var r = await fetch('https://formsubmit.co/ajax/' + chatTo, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
+      var fd = new FormData(form); fd.append('_form', 'chat');
+      var r = await fetch(leadUrl, { method: 'POST', body: new URLSearchParams(fd) });
       var body = await r.json().catch(function () { return {}; });
-      if (!r.ok || String(body.success) === 'false') throw new Error('send');
+      if (!r.ok || body.success !== true) throw new Error('send');
       panel.querySelector('[data-chat-start]').hidden = true;
       panel.querySelector('[data-chat-done]').hidden = false;
       if (window.golive) window.golive.track('chat_message_sent', { page: location.pathname });
