@@ -8,6 +8,7 @@
  */
 import { getSite } from '../content';
 import privacy from '../content/data/privacy.json';
+import siteJson from '../content/data/site.json';
 import { asset } from '../lib';
 import { ui } from '../i18n/ui';
 import { home, homePath, type Lang } from '../i18n/home';
@@ -15,7 +16,8 @@ interface Props { lang?: Lang }
 const { lang = 'en' } = Astro.props;
 const c = ui[lang].chat, k = ui[lang].cookie, cta = home[lang].cta, book = `${homePath(lang)}#book`;
 const site = await getSite();
-const ga4 = (site as { ga4?: string }).ga4 ?? '';
+// The GA4 id lives in site.json; the Sanity site document has no ga4 field, so fall back to the JSON.
+const ga4 = (site as { ga4?: string }).ga4 || siteJson.ga4 || '';
 const categories = privacy.cookieCategories.map((c) => ({ key: c.k, title: c.title, desc: c.desc }));
 const services = privacy.cookieServices;
 import { LEAD_URL } from '../lib';
