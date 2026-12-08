@@ -9,6 +9,7 @@ const ways = [
   ['Senior people, real work', 'You work directly with clients and own your part of the project from plan to launch.'],
   ['Results you can see', 'Every site is measured by the enquiries and bookings it brings, so you see what your work changed.'],
   ['People decide', 'AI speeds up research and first drafts. The judgment, the design and the decisions are yours.'],
+  ['Fully remote', 'Every role is remote. Work from wherever you do your best work, with the team and clients on calls and shared tools.'],
 ];
 const people = ['Designers who think about the user first', 'Developers who care about speed and accessibility', 'Writers and strategists who make complex things clear', 'Marketers who measure what matters', 'Account people who keep clients informed'];
 ---
@@ -17,7 +18,7 @@ const people = ['Designers who think about the user first', 'Developers who care
     <div class="wrap grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
       <div>
         <h1 class="text-[clamp(38px,5.6vw,68px)] leading-[1.03] font-medium tracking-[-0.045em]">Work on websites that change what happens next</h1>
-        <p class="mt-5 max-w-[46ch] text-[17px] leading-relaxed text-muted">We are a small Nairobi team that has built websites since 2012 for schools, hospitals, financial institutions and NGOs. Senior people do the work, every result is counted, and everything we build belongs to the client.</p>
+        <p class="mt-5 max-w-[46ch] text-[17px] leading-relaxed text-muted">We are a small, fully remote team, based in Nairobi, that has built websites since 2012 for schools, hospitals, financial institutions and NGOs. Senior people do the work, every result is counted, and everything we build belongs to the client.</p>
         <a href={apply} data-cta="careers_hero" class="mt-7 inline-flex rounded-xl bg-violet px-5 py-3 text-[15px] font-semibold text-white hover:bg-night hover:text-white">Send your CV</a>
       </div>
       <div class="grid grid-cols-2 gap-3">
@@ -30,7 +31,7 @@ const people = ['Designers who think about the user first', 'Developers who care
   <section class="section">
     <div class="wrap">
       <h2 class="h2 mb-10">What working here looks like</h2>
-      <ul class="grid gap-4 md:grid-cols-3">
+      <ul class="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         {ways.map(([t, d]) => <li class="rounded-[22px] bg-white p-7 shadow-[0_0_0_1px_var(--color-line)]"><h3 class="text-lg font-semibold">{t}</h3><p class="mt-2 text-[15px] leading-relaxed text-muted">{d}</p></li>)}
       </ul>
     </div>
@@ -43,7 +44,7 @@ const people = ['Designers who think about the user first', 'Developers who care
       <ul class="mt-8 border-t border-line">
         {people.map((r) => (
           <li class="flex flex-wrap items-center justify-between gap-3 border-b border-line py-5">
-            <div><p class="text-[18px] font-medium">{r}</p><p class="text-[14px] text-muted">Nairobi or remote · Open application</p></div>
+            <div><p class="text-[18px] font-medium">{r}</p><p class="text-[14px] text-muted">Remote · Open application</p></div>
             <a href={apply} class="rounded-xl bg-white px-4 py-2 text-[14px] font-semibold text-ink shadow-[0_0_0_1px_var(--color-line)] hover:text-violet">Apply</a>
           </li>
         ))}
