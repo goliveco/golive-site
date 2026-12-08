@@ -10,7 +10,7 @@ We have built over 600 websites in more than 12 years. This report looks at ten 
 
 ## The short version
 
-Seven of the ten clients count actions: enquiries, donations, registrations, leads and shop visits. Together those seven websites produced **4,146 actions**. The other three track growth, and each grew by more than 30%.
+Seven of the ten clients count actions: registrations, donations, booked consultations, leads and shop visits. Together those seven websites produced **3,963 actions**. The other three track growth, and each grew by more than 30%.
 
 ## The results, client by client
 
@@ -20,9 +20,9 @@ Seven of the ten clients count actions: enquiries, donations, registrations, lea
 | eBee Africa | E-mobility | 617 shop visits |
 | Lanterns for Light Foundation | NGO | 457 donation submissions |
 | A Better Education | Education | 388 donation submissions |
-| AFEX Hub | Education | 286 consultation enquiries in one application season |
 | Dynamic People | HR consulting | 192 consultation requests in one quarter |
 | Crestview Early Years Daycare | Early childhood education | 176 leads closed |
+| AFEX Hub | Education | 103 booked consultations |
 | Ol Pejeta Conservancy | Conservation | 39% increase in shop visits |
 | Mahindra Kenya | Automotive | 32% increase in website visits |
 | Ankole Grill | Hospitality | 31% increase in reservations |
@@ -31,7 +31,7 @@ Seven of the ten clients count actions: enquiries, donations, registrations, lea
 
 **Each site is built around one action.** For Oppenhaus it is a vendor registration. For Lanterns for Light and A Better Education it is a donation. For AFEX Hub and Dynamic People it is a consultation. For Ankole Grill it is a reservation. Knowing the action first shapes every page, form and follow-up.
 
-**The action is counted.** Each result here is a count or a change the client measured. Where a client measured over a set period, such as AFEX Hub's application season or Dynamic People's quarter, we say so.
+**The action is counted.** Each result here is a count or a change the client measured. Where a client measured over a set period, such as Dynamic People's quarter, we say so.
 
 ## What this means if you are planning a new website
 
