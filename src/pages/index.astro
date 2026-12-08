@@ -1,244 +1,307 @@
 ---
-import { getSite, getCases, getClientLogos } from '../content';
+/**
+ * Homepage v2: a fresh layout in General Sans, after the structure of the free "Hatch" Framer template
+ * (floating menu, fanned work hero, numbered services, four-step process, package cards, questions, big call to action).
+ * Golive's own logo, colours, words, clients and results throughout. Value, never prices.
+ */
+import { getCases, getClientLogos } from '../content';
 import Base from '../layouts/Base.astro';
 import BookingSection from '../components/BookingSection.astro';
-import WaysToWork from '../components/WaysToWork.astro';
+import Faq from '../components/Faq.astro';
 import { asset } from '../lib';
 
-const site = await getSite();
 const cases = await getCases();
 const logos = await getClientLogos();
-const moreWork = cases.filter((c) => c.metricN && c.slug !== 'ebee' && c.img).slice(0, 5);
-const ebee = cases.find((c) => c.slug === 'ebee')!;
+const withImg = cases.filter((c) => c.img);
+const fan = ['ankole-grill', 'ol-pejeta', 'ebee', 'mahindra-kenya', 'afex-hub', 'dynamic-people', 'lanterns-for-light']
+  .map((s) => withImg.find((c) => c.slug === s)).filter(Boolean) as typeof cases;
+const work = ['ebee', 'mahindra-kenya', 'afex-hub', 'ankole-grill', 'ol-pejeta', 'dynamic-people']
+  .map((s) => withImg.find((c) => c.slug === s)).filter(Boolean) as typeof cases;
+const results = cases.filter((c) => c.metricN);
 const CTA = 'Book a planning call';
-const heroStats = [
-  { n: 'Since 2012', l: 'building websites' },
-  { n: '4', l: 'countries: Kenya, US, UK, India' },
-  { n: '1', l: 'team, no handoffs' },
-];
-const reasons = [
-  { t: 'One partner', h: 'Fewer gaps, faster decisions.', d: 'Strategy, website, campaigns, events and follow-up from one team, with one owner for every step and no handoffs between agencies.' },
-  { t: 'Owned by you', h: 'Everything in your name.', d: 'Your domain, website, CRM, ad accounts and data are set up in your name from day one, with training and a full handover.' },
-  { t: 'Proven to action', h: 'Results you can count.', d: 'We report completed actions, not clicks: 740 test-ride requests for eBee Africa, 413 qualified enquiries for Mahindra Kenya, 1,733 reservations in a month for Ankole Grill.' },
-];
-const aiPoints = [
-  { t: 'People make the calls', d: 'Strategy, design and every word come from senior people who know your sector. Lincoln Kamwaro Wangai leads strategy and creative direction; Patricia Wanjira Warui leads the client relationship.' },
-  { t: 'AI speeds up the work', d: 'Research, testing, first drafts and repetitive build work go faster, so more of the project goes into the decisions that matter to your customers.' },
-  { t: 'Nothing ships unreviewed', d: 'Every page, message and line of code is checked by our team before it goes live. Replies to your customers come from your people, and their records stay in your CRM.' },
-];
 
 const nav = [
   { href: '#work', label: 'Work' },
-  { href: '#engage', label: 'How we work' },
-  { href: '#why', label: 'Why Golive' },
-  { href: '#sectors', label: 'Who we help' },
-];;
+  { href: '#services', label: 'Services' },
+  { href: '#packages', label: 'Packages' },
+  { href: '#process', label: 'Process' },
+  { href: '#questions', label: 'Questions' },
+];
 
-const sectors = [
-  { org: 'Education', href: '/education', action: 'A prospective student starts an application from a programme page.', measure: 'Completed applications by programme and intake.' },
-  { org: 'Healthcare', href: '/healthcare', action: 'A patient books an appointment with a specialist from a service page.', measure: 'Confirmed appointments by service and campaign.' },
-  { org: 'Financial institutions', href: '/financial-institutions', action: 'A prospective customer requests a business banking consultation from a campaign page.', measure: 'Qualified consultations booked by campaign.' },
-  { org: 'NGOs', href: '/ngo', action: 'A prospective partner or donor gets in touch from a programme page.', measure: 'Qualified partnership enquiries and gifts by programme or campaign.' },
-  { org: 'Businesses', href: '/business', action: 'A prospective buyer requests a quote, demo or test drive from a product page.', measure: 'Qualified enquiries by acquisition source.' },
+const services = [
+  { n: '01', t: 'Website design and build', d: 'Fast, accessible websites planned around the questions your audience asks before they act.', tag: 'Connect' },
+  { n: '02', t: 'Enquiry follow-up and CRM', d: 'Forms and bookings that reach a named person, with reminders, so no enquiry goes cold.', tag: 'Connect' },
+  { n: '03', t: 'Campaigns and digital marketing', d: 'Search, social and email that send people to pages ready to turn them into meetings.', tag: 'Sales Pipeline' },
+  { n: '04', t: 'Events and live experiences', d: 'Launches, open days and symposiums with sign-ups captured and followed up.', tag: 'Sales Pipeline' },
+  { n: '05', t: 'Strategy and branding', d: 'Positioning, messaging and identity built around the action you need people to take.', tag: 'Plan' },
+  { n: '06', t: 'Website care', d: 'Updates, security, backups and monthly checks, so your site keeps bringing in enquiries.', tag: 'Care' },
+];
+
+const tools = [
+  ['Astro', 'Fast websites'], ['WordPress', 'Easy editing'], ['Sanity', 'Content you edit'], ['HubSpot', 'CRM in your name'],
+  ['Google Analytics', 'Traffic and actions'], ['Search Console', 'Google rankings'], ['Google Ads', 'Search campaigns'], ['Meta Ads', 'Social campaigns'],
+  ['Mailchimp', 'Email follow-up'], ['Google Calendar', 'Booked meetings'], ['Cloudflare', 'Hosting and security'], ['WhatsApp', 'Quick replies'],
+];
+
+const steps = [
+  { n: '01', t: 'Plan', d: 'A free 30-minute planning call, then a short workshop on your audience, your offer and the action you need. You get a page plan and a clear scope.', w: 'Week 1' },
+  { n: '02', t: 'Design', d: 'Page structure first, then full designs for phone and desktop. You comment on the designs and we refine them with you.', w: 'Weeks 2 to 3' },
+  { n: '03', t: 'Build', d: 'We build every page, connect your forms, bookings and CRM, and test on phones, tablets and browsers.', w: 'Weeks 3 to 5' },
+  { n: '04', t: 'Launch and grow', d: 'We connect your domain, set up reporting and train your team. Then Care keeps it working and Sales Pipeline fills your calendar.', w: 'Week 6 onwards', hot: true },
+];
+
+const packages = [
+  { name: 'Golive Connect', label: 'The website', for: 'For schools, hospitals, financial institutions and NGOs that lose enquiries between the website and the team.',
+    items: ['Strategy, content and design', 'Fast, mobile-first, accessible build', 'Forms and bookings to a named person', 'CRM set up in your name', 'Reporting dashboard', 'Training and handover', 'First live part within 14 days'] },
+  { name: 'Golive Sales Pipeline', label: 'Most complete', dark: true, for: 'For organisations with interest but too few meetings. We run the campaigns and follow-up and book meetings into your calendar.',
+    items: ['Everything in Connect and Care', 'Campaigns: search, social, email, events', 'Every enquiry answered and qualified', 'Meetings booked into your calendar', 'Monthly Golive Action Score', 'Weekly page improvements', '90 days, then month to month'] },
+  { name: 'Golive Care', label: 'Keep it working', for: 'For any website you already have, or every Connect site after launch.',
+    items: ['Software and security updates', 'Daily backups and uptime checks', 'Small content changes each month', 'Form and booking checks', 'Monthly health report', 'Quarterly review call'] },
+];
+
+const included = [
+  ['A senior team, not an account manager', 'You speak to the people who plan, design and build your site.'],
+  ['Owned by you', 'Domain, website, CRM, ad accounts and data are set up in your name.'],
+  ['Phone-first pages', 'Every page is designed and tested for the phones your audience uses.'],
+  ['Speed and search basics', 'Fast pages, clean structure and Google set up from launch day.'],
+  ['Training and handover', 'Your team learns to edit pages and follow up enquiries.'],
+  ['A reply within one working day', 'Enquiries and tenders get an answer from us within a working day.'],
+];
+
+const faq = [
+  { q: 'Who do you work with?', a: 'Schools and universities, hospitals and clinics, banks, SACCOs and insurers, NGOs and growing businesses across East Africa and beyond.' },
+  { q: 'How long does a website take?', a: 'Most Connect projects go live in five to six weeks, with a first live part within 14 days of sign-off.' },
+  { q: 'How much does a website cost?', a: 'It depends on what the site needs to do. We agree the package, the scope and the outcomes on the free planning call, then send a fixed proposal in writing.' },
+  { q: 'Who owns the website?', a: 'You do. Your domain, website, CRM, ad accounts and data are set up in your name from day one.' },
+  { q: 'Do you handle sales for us?', a: 'With Golive Sales Pipeline we run the campaigns and follow-up and book qualified meetings into your calendar. Your team takes the meeting and closes.' },
+  { q: 'Can you respond to our tender or RFP?', a: 'Yes. Send it with your booking request and we reply within one working day.' },
 ];
 
 const callCovers = [
   'Your current website and the action you need people to take',
   'Where enquiries come from today and who follows them up',
-  'What you need to report to your team and leadership',
-  'A recommended scope and a clear plan for what to build first',
+  'Which package fits: Connect, Sales Pipeline or Care',
+  'A recommended scope and what to build first',
 ];
-
-const img = (name: string, small: number, large: number) => ({
-  src: `/images/${name}-${large}.webp`,
-  srcset: `/images/${name}-${small}.webp ${small}w, /images/${name}-${large}.webp ${large}w`,
-});
-const hero = img('hero-nairobi', 800, 1671);
 ---
-<Base header={false} title="Golive Interactive | Websites that turn interest into action" description="We design and build websites that help more people take the next step, and show which campaigns bring in enquiries, who follows up and what happens next.">
-
-  <!-- STICKY HEADER: every link goes to a section on this page -->
-  <header class="sticky top-0 z-50 border-b border-line/70 bg-paper/85 backdrop-blur-md">
-    <div class="mx-auto flex max-w-[1240px] items-center justify-between gap-4 px-[clamp(16px,3vw,32px)] py-3">
-      <a href="#top" aria-label="Golive Interactive, back to top"><img src="/brand/golive-logo.svg" alt="Golive Interactive" width="120" height="32" class="h-8 w-auto" /></a>
-      <nav aria-label="Main" class="hidden lg:block">
-        <ul class="flex gap-1 rounded-full bg-white p-1 text-sm font-medium shadow-sm ring-1 ring-line">
-          {nav.map((n) => <li><a href={n.href} data-spy={n.href.slice(1)} class="navlink block rounded-full px-4 py-2 text-ink hover:bg-mist hover:text-ink">{n.label}</a></li>)}
-        </ul>
-      </nav>
-      <a href="#book" data-cta="header" class="btn-dark min-h-11 px-5 text-sm">Book a planning call</a>
-    </div>
-    <nav aria-label="Main (mobile)" class="border-t border-line/70 lg:hidden">
-      <ul class="mx-auto flex max-w-[1240px] gap-5 overflow-x-auto px-[clamp(16px,3vw,32px)] py-2.5 text-sm font-medium whitespace-nowrap">
-        {nav.map((n) => <li><a href={n.href} data-spy={n.href.slice(1)} class="navlink text-ink/80 hover:text-ink">{n.label}</a></li>)}
+<Base header={false} title="Golive Interactive | Websites that bring you enquiries" description="Golive designs and builds websites for schools, hospitals, financial institutions and NGOs that turn interest into enquiries, bookings and meetings. Since 2012.">
+  <!-- FLOATING MENU -->
+  <header class="sticky top-3 z-40 px-3">
+    <nav aria-label="Main" class="mx-auto flex max-w-[1080px] items-center justify-between gap-3 rounded-2xl bg-white/90 px-3 py-2 shadow-[0_1px_2px_rgba(4,2,26,.06),0_0_0_1px_var(--color-line)] backdrop-blur">
+      <a href="/" class="flex items-center" aria-label="Golive Interactive home"><img src="/brand/golive-logo.svg" alt="Golive Interactive" class="h-7 w-auto" width="120" height="28" /></a>
+      <ul class="hidden items-center gap-6 text-[14px] font-medium md:flex">
+        {nav.map((n) => <li><a href={n.href} class="text-ink/80 hover:text-violet">{n.label}</a></li>)}
       </ul>
+      <a href="#book" data-cta="nav" class="rounded-xl bg-ink px-4 py-2.5 text-[14px] font-semibold text-white hover:bg-violet hover:text-white">{CTA}</a>
     </nav>
   </header>
 
-  <!-- 1 · HERO -->
-  <section id="top" class="scroll-mt-28 p-2 sm:p-3">
-    <div class="relative overflow-hidden rounded-[22px] bg-[#cfe3f5] sm:rounded-[30px]">
-      <img src={hero.src} srcset={hero.srcset} sizes="100vw" alt="" width="1671" height="941" fetchpriority="high"
-        class="absolute inset-0 size-full object-cover object-[50%_85%]" />
-      <div aria-hidden="true" class="absolute inset-0 bg-[linear-gradient(180deg,rgba(247,246,251,.95)_0%,rgba(247,246,251,.9)_55%,rgba(247,246,251,.55)_78%,rgba(247,246,251,.1)_100%)]"></div>
+  <!-- HERO -->
+  <section class="overflow-hidden pt-[clamp(48px,7vw,88px)]">
+    <div class="wrap text-center">
+      <p class="mx-auto inline-flex items-center gap-2 rounded-full bg-white px-3 py-1.5 text-[13px] font-medium shadow-[0_0_0_1px_var(--color-line)]">
+        <span class="size-2 rounded-full bg-[#12a150]" aria-hidden="true"></span>Web studio in Nairobi since 2012 · Kenya, US, UK and India
+      </p>
+      <h1 class="mx-auto mt-6 max-w-[15ch] text-[clamp(42px,7vw,84px)] leading-[1.02] font-medium tracking-[-0.045em]">We build websites that bring you <span class="text-violet">enquiries</span></h1>
+      <p class="mx-auto mt-5 max-w-[56ch] text-[clamp(16px,1.6vw,19px)] leading-relaxed text-muted">For schools, hospitals, financial institutions and NGOs. Every enquiry reaches a named person, every result is counted, and everything is owned by you.</p>
+      <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
+        <a href="#book" data-cta="hero" class="rounded-xl bg-violet px-5 py-3 text-[15px] font-semibold text-white hover:bg-night hover:text-white">{CTA}</a>
+        <a href="#work" class="rounded-xl bg-white px-5 py-3 text-[15px] font-semibold text-ink shadow-[0_0_0_1px_var(--color-line)] hover:text-violet">See our work</a>
+      </div>
+      <p class="mt-3 font-serif text-[17px] text-violet italic">free 30-minute call, no pitch</p>
+    </div>
+    <!-- fanned work -->
+    <div class="relative mx-auto mt-10 h-[clamp(220px,30vw,360px)] max-w-[1300px]" aria-hidden="true">
+      {fan.map((c, i) => {
+        const mid = (fan.length - 1) / 2, o = i - mid;
+        return <div class="absolute top-0 left-1/2 w-[clamp(150px,20vw,260px)] overflow-hidden rounded-[18px] bg-white p-1.5 shadow-[0_18px_40px_-12px_rgba(4,2,26,.25)]"
+          style={`transform: translateX(calc(-50% + ${o * 15}vw)) translateY(${Math.abs(o) * Math.abs(o) * 14}px) rotate(${o * 6}deg); z-index:${10 - Math.abs(o)}`}>
+          <img src={asset(c.img!)} alt="" class="aspect-[4/5] w-full rounded-[13px] object-cover" loading={i === 3 ? 'eager' : 'lazy'} />
+        </div>;
+      })}
+    </div>
+    <!-- proof strip -->
+    <div class="wrap mt-6 flex items-center justify-center gap-x-8 overflow-hidden border-y border-line py-5">
+      <p class="flex-none text-[13px] font-medium text-muted"><span class="text-violet">★★★★★</span> Trusted by institutions since 2012</p>
+      {logos.slice(0, 6).map((l) => <img src={asset(l.file)} alt={l.name} class="hidden h-8 w-auto flex-none sm:block opacity-70 grayscale" loading="lazy" width={l.width} height={l.height} />)}
+    </div>
+  </section>
 
+  <!-- INTRO STATEMENT -->
+  <section class="section">
+    <div class="wrap">
+      <p class="max-w-[30ch] text-[clamp(26px,3.6vw,44px)] leading-[1.2] font-medium tracking-[-0.03em]">
+        <span class="text-ink/35">We're a Nairobi team who build websites for</span> schools, hospitals, banks and NGOs. <span class="text-ink/35">Every site is connected to a CRM in your name, so</span> no enquiry goes unanswered.
+      </p>
+    </div>
+  </section>
 
-      <div class="relative z-10 mx-auto flex max-w-[1240px] flex-col items-center px-[clamp(16px,4vw,48px)] pt-[clamp(28px,6vw,72px)] pb-[clamp(48px,7vw,96px)] text-center">
-        <p class="mb-5 text-sm font-medium tracking-[.02em] text-muted">Strategy · Websites · Campaigns · Follow-up</p>
-        <h1 class="max-w-[13ch] text-[clamp(40px,6.6vw,84px)] leading-[1] font-medium tracking-[-0.045em] text-ink">Websites that turn interest into action.</h1>
-        <p class="mt-5 text-[clamp(18px,2vw,24px)] font-medium tracking-[-0.01em] text-violet">One partner for the whole journey. Owned by you.</p>
-        <p class="mt-3 max-w-[36em] text-[clamp(16px,1.6vw,18px)] leading-relaxed text-[#2f2a4a]">We design and build websites and the follow-up behind them, so more people book, apply, buy or give. You see which campaigns work, and you keep the website, the CRM and the data.</p>
-        <div class="mt-7 flex flex-col items-center gap-4 sm:flex-row">
-          <a href="#book" data-cta="hero" class="btn-dark">{CTA}</a>
-          <a href="#work" data-cta="hero_work" class="font-semibold text-night underline decoration-violet/40 underline-offset-4 hover:decoration-violet">See our work</a>
-        </div>
-        <ul class="mt-8 flex flex-wrap justify-center gap-x-8 gap-y-2 rounded-[18px] bg-white/90 px-6 py-3.5 text-left shadow-[0_20px_40px_-30px_rgba(20,7,90,.5)] backdrop-blur" aria-label="Golive at a glance">
-          {heroStats.map((s) => (
-            <li class="flex items-baseline gap-2"><span class="text-[clamp(22px,2.4vw,28px)] font-medium tracking-[-0.03em] text-ink">{s.n}</span><span class="text-sm text-[#2f2a4a]">{s.l}</span></li>
+  <!-- RECENT WORK -->
+  <section id="work" class="scroll-mt-24 pb-[clamp(72px,9vw,120px)]">
+    <div class="wrap">
+      <div class="mb-10 flex items-end justify-between gap-4">
+        <h2 class="h2 m-0"><span class="text-violet" aria-hidden="true">☞</span> Recent work</h2>
+        <a href="/classic#work" class="rounded-xl bg-white px-4 py-2 text-[14px] font-semibold text-ink shadow-[0_0_0_1px_var(--color-line)]">All projects</a>
+      </div>
+      <ul class="grid gap-x-8 gap-y-10 md:grid-cols-2">
+        {work.map((c, i) => (
+          <li class:list={[i % 2 === 1 && 'md:mt-16']}>
+            <div class="overflow-hidden rounded-[22px] bg-white p-2 shadow-[0_0_0_1px_var(--color-line)]"><img src={asset(c.img!)} alt={`${c.client} website`} class="aspect-[4/3] w-full rounded-[16px] object-cover" loading="lazy" /></div>
+            <div class="mt-3 flex items-baseline justify-between gap-4">
+              <h3 class="text-lg font-semibold">{c.client}</h3>
+              {c.metricN && <p class="text-right text-[13px] font-semibold text-violet">{c.metricN} {c.metricL?.toLowerCase()}</p>}
+            </div>
+            <p class="mt-1 text-[14px] text-muted">{c.sector}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- WHAT WE DO -->
+  <section id="services" class="scroll-mt-24 section bg-white">
+    <div class="wrap">
+      <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+        <h2 class="h2 m-0"><span class="text-violet" aria-hidden="true">☞</span> What we do</h2>
+        <p class="max-w-[38ch] text-[15px] text-muted">Six services, one team. Each one belongs to a package, so you always know what you are getting.</p>
+      </div>
+      <ul class="border-t border-line">
+        {services.map((s) => (
+          <li class="grid grid-cols-[2.5rem_1fr] items-baseline gap-x-6 gap-y-2 border-b border-line py-6 md:grid-cols-[3rem_minmax(0,1.1fr)_minmax(0,1fr)_9rem]">
+            <span class="text-[13px] text-muted">{s.n}</span>
+            <h3 class="text-[clamp(22px,2.4vw,30px)] font-medium tracking-[-0.02em]">{s.t}</h3>
+            <p class="col-start-2 text-[15px] leading-relaxed text-muted md:col-start-auto">{s.d}</p>
+            <p class="col-start-2 text-[13px] font-semibold text-violet md:col-start-auto md:text-right">{s.tag}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- TOOLS -->
+  <section class="section">
+    <div class="wrap">
+      <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+        <h2 class="h2 m-0"><span class="text-violet" aria-hidden="true">☞</span> The tools we build with</h2>
+        <p class="max-w-[38ch] text-[15px] text-muted">Every account is set up in your name, so nothing is locked to us.</p>
+      </div>
+      <ul class="grid grid-cols-2 gap-2 rounded-[22px] bg-fog p-2 sm:grid-cols-3 lg:grid-cols-6">
+        {tools.map(([t, d]) => (
+          <li class="rounded-[16px] bg-white p-4"><span class="grid size-8 place-items-center rounded-lg bg-mist text-[13px] font-bold text-violet">{t[0]}</span><p class="mt-3 text-[14px] font-semibold">{t}</p><p class="text-[12px] text-muted">{d}</p></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process" class="scroll-mt-24 section bg-white">
+    <div class="wrap">
+      <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+        <h2 class="h2 m-0"><span class="text-violet" aria-hidden="true">☞</span> Six weeks, plan to launch</h2>
+        <p class="max-w-[38ch] text-[15px] text-muted">The same four steps on every project, with a review with you at the end of each.</p>
+      </div>
+      <ol class="grid gap-8 border-t border-line pt-8 sm:grid-cols-2 lg:grid-cols-4">
+        {steps.map((s) => (
+          <li>
+            <p class:list={['text-[clamp(56px,7vw,88px)] leading-none font-medium tracking-[-0.05em]', s.hot ? 'text-violet' : 'text-ink']}>{s.n}</p>
+            <h3 class="mt-4 text-lg font-semibold">{s.t}</h3>
+            <p class="mt-2 text-[15px] leading-relaxed text-muted">{s.d}</p>
+            <p class="mt-3 text-[13px] font-semibold text-violet">{s.w}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section class="section">
+    <div class="wrap grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+      <div class="overflow-hidden rounded-[24px] bg-white p-2 shadow-[0_0_0_1px_var(--color-line)]"><img src="/images/team-measure-1200.webp" alt="The Golive team reviewing results" class="aspect-[4/3] w-full rounded-[18px] object-cover" loading="lazy" /></div>
+      <div>
+        <h2 class="h2"><span class="text-violet" aria-hidden="true">☞</span> One team for the whole journey</h2>
+        <p class="lead">Golive has built websites since 2012. Lincoln Kamwaro Wangai leads strategy and creative direction, and Patricia Wanjira Warui leads the client relationship. AI speeds up research and first drafts; people make every decision.</p>
+        <ul class="mt-6 border-t border-line">
+          {['A director is on your first call', 'Senior people plan, design and build your site', 'One owner for every step, no handoffs between agencies', 'You get a direct line, not a ticket queue'].map((t) => (
+            <li class="flex items-center gap-3 border-b border-line py-3 text-[15px]"><span class="size-1.5 rounded-full bg-violet" aria-hidden="true"></span>{t}</li>
           ))}
         </ul>
-
+        <a href="#book" data-cta="team" class="mt-6 inline-flex rounded-xl bg-violet px-5 py-3 text-[15px] font-semibold text-white hover:bg-night hover:text-white">{CTA} →</a>
       </div>
     </div>
   </section>
 
-  <!-- CLIENTS: logo strip -->
-  <section id="clients" class="scroll-mt-28 py-[clamp(40px,5vw,64px)]">
-    <p class="wrap mb-8 text-center text-sm font-medium text-muted">Trusted by schools, hospitals, financial institutions, NGOs and growing businesses since 2012</p>
-    <div class="overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)]">
-      <ul class="marquee flex w-max items-center [--speed:40s] hover:[animation-play-state:paused]" aria-label="Organisations we have worked with">
-        {[...logos, ...logos].map((l, i) => (
-          <li class="flex-none px-6 sm:px-9" aria-hidden={i >= logos.length ? 'true' : undefined}>
-            <img src={asset(l.file)} alt={i >= logos.length ? '' : l.name} width={l.width} height={l.height} decoding="async"
-              class="h-8 w-auto max-w-[120px] object-contain opacity-60 grayscale transition hover:opacity-100 hover:grayscale-0" />
-          </li>
-        ))}
-      </ul>
+  <!-- RESULTS MARQUEE -->
+  <section aria-label="Results" class="overflow-hidden border-y border-line bg-white py-5">
+    <div class="gl-marquee flex w-max gap-10">
+      {[...results, ...results].map((c) => (
+        <p class="flex items-center gap-3 whitespace-nowrap text-[17px]"><b class="font-semibold">{c.metricN}</b><span class="text-muted">{c.metricL?.toLowerCase()} · {c.client}</span><span class="size-1.5 rounded-full bg-violet" aria-hidden="true"></span></p>
+      ))}
     </div>
   </section>
 
-  <!-- PROOF: SELECTED WORK -->
-  <section id="work" class="scroll-mt-28 py-[clamp(56px,7vw,96px)]">
+  <!-- PACKAGES -->
+  <section id="packages" class="scroll-mt-24 section">
     <div class="wrap">
       <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
-        <div><p class="text-xs font-semibold tracking-[.2em] text-violet uppercase">Selected work</p><h2 class="h2 m-0 mt-2 max-w-[16ch]">Results, not just websites.</h2></div>
-        <a href="#book" class="font-semibold text-violet">Start your project →</a>
+        <h2 class="h2 m-0"><span class="text-violet" aria-hidden="true">☞</span> Choose your package</h2>
+        <p class="max-w-[38ch] text-[15px] text-muted">Every package is scoped and fixed in writing after your free planning call. No hourly bills.</p>
       </div>
-
-      <article class="grid overflow-hidden rounded-[28px] bg-white shadow-[0_30px_80px_-50px_rgba(20,7,90,.45)] lg:grid-cols-[1.35fr_1fr]">
-        <div class="bg-fog p-[clamp(12px,2vw,24px)]">
-          <img src={asset(ebee.img)} alt="A smiling rider leaning on an eBee electric bicycle" width="1200" height="800" loading="lazy"
-            class="aspect-[3/2] h-full w-full rounded-[16px] border border-line object-cover" />
-        </div>
-        <div class="flex flex-col p-[clamp(24px,3.4vw,44px)]">
-          <p class="mb-3 text-sm font-semibold text-violet">E-mobility · Website & online shop</p>
-          <h3 class="text-[clamp(26px,2.8vw,34px)] leading-tight font-medium tracking-[-0.03em]">{ebee.client}</h3>
-          <p class="mt-5 flex items-baseline gap-3"><span class="text-[clamp(44px,5vw,60px)] leading-none font-medium tracking-[-0.04em] text-violet">{ebee.metricN}</span><span class="text-[15px] text-muted">{ebee.metricL?.toLowerCase()}</span></p>
-          <dl class="mt-6 space-y-5 text-[15px] leading-relaxed">
-            <div><dt class="font-semibold">Goal</dt><dd class="text-muted">{ebee.brief}</dd></div>
-            <div><dt class="font-semibold">What Golive did</dt><dd class="text-muted">Separated the journeys for personal and business riders so each finds the right bicycle, then made a test ride or the online shop the clear next step from every product.</dd></div>
-          </dl>
-          {ebee.url && <a href={ebee.url} rel="noopener" class="mt-auto pt-6 text-sm font-semibold">Visit {ebee.urlLabel} ↗</a>}
-        </div>
-      </article>
-
-
-
-      <div class="mt-4 grid grid-cols-[repeat(auto-fit,minmax(min(100%,230px),1fr))] gap-4">
-        {moreWork.map((c) => (
-          <article class="overflow-hidden rounded-[22px] bg-white ring-1 ring-line">
-            <img src={asset(c.img)} alt="" loading="lazy" width="600" height="400" class="aspect-[3/2] w-full object-cover" />
-            <div class="p-5">
-              <p class="text-xs font-semibold text-violet">{c.sector}</p>
-              <h3 class="mt-0.5 font-semibold">{c.client}</h3>
-              <p class="mt-3 text-3xl font-medium tracking-[-0.03em] text-night">{c.metricN}</p>
-              <p class="text-sm text-muted">{c.metricL}</p>
+      <ul class="grid gap-4 lg:grid-cols-3">
+        {packages.map((p) => (
+          <li class:list={['flex flex-col rounded-[24px] p-7', p.dark ? 'bg-ink text-white' : 'bg-white shadow-[0_0_0_1px_var(--color-line)]']}>
+            <div class="flex items-center justify-between gap-3">
+              <h3 class="text-lg font-semibold">{p.name}</h3>
+              <span class:list={['font-serif text-[17px] italic', p.dark ? 'text-lilac' : 'text-violet']}>{p.label}</span>
             </div>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- WAYS TO WORK: Plan, Build, Grow, with deliverables -->
-  <WaysToWork />
-
-  <!-- WHY GOLIVE: three reasons -->
-  <section id="why" class="scroll-mt-28 bg-mist py-[clamp(56px,7vw,96px)]">
-    <div class="wrap">
-      <div class="mb-10 grid gap-4 lg:grid-cols-[1fr_1fr] lg:items-end">
-        <div><p class="text-xs font-semibold tracking-[.2em] text-violet uppercase">Why Golive</p><h2 class="h2 m-0 mt-2 max-w-[16ch]">Three reasons institutions choose us.</h2></div>
-        <p class="lead">Since 2012, schools, hospitals, financial institutions, NGOs and growing businesses have trusted us with the journey from first click to completed action.</p>
-      </div>
-      <ol class="grid gap-4 lg:grid-cols-3">
-        {reasons.map((r, i) => (
-          <li class:list={['flex flex-col rounded-[24px] p-7', i === 1 ? 'bg-violet text-white' : 'bg-white ring-1 ring-line']}>
-            <span class:list={['grid size-11 place-items-center rounded-full text-sm font-semibold', i === 1 ? 'bg-white text-violet' : 'bg-night text-white']}>{i + 1}</span>
-            <h3 class="mt-5 text-[clamp(24px,2.4vw,30px)] font-medium tracking-[-0.02em]">{r.t}</h3>
-            <p class:list={['mt-1 font-medium', i === 1 ? 'text-white/90' : 'text-violet']}>{r.h}</p>
-            <p class:list={['mt-3 text-[15px] leading-relaxed', i === 1 ? 'text-white/80' : 'text-muted']}>{r.d}</p>
+            <p class:list={['mt-4 text-[15px] leading-relaxed', p.dark ? 'text-white/75' : 'text-muted']}>{p.for}</p>
+            <ul class:list={['mt-6 flex flex-1 flex-col gap-3 border-t pt-6 text-[15px]', p.dark ? 'border-white/15' : 'border-line']}>
+              {p.items.map((t) => <li class="flex gap-2.5"><span aria-hidden="true" class={p.dark ? 'text-lilac' : 'text-violet'}>✓</span>{t}</li>)}
+            </ul>
+            <a href="#book" data-cta={`pkg_${p.name}`} class:list={['mt-7 rounded-xl px-5 py-3 text-center text-[15px] font-semibold', p.dark ? 'bg-violet text-white hover:bg-white hover:text-ink' : 'bg-white text-ink shadow-[0_0_0_1px_var(--color-line)] hover:text-violet']}>{CTA}</a>
           </li>
         ))}
-      </ol>
-    </div>
-  </section>
-
-  <!-- PEOPLE LEAD, AI SUPPORTS -->
-  <section id="ai" class="scroll-mt-28 bg-night py-[clamp(64px,8vw,112px)] text-white">
-    <div class="wrap grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
-      <div>
-        <p class="text-xs font-semibold tracking-[.2em] text-lilac uppercase">How we use AI</p>
-        <h2 class="h2 mt-2 max-w-[14ch] text-white">People lead. AI speeds up the work.</h2>
-        <p class="mt-4 max-w-[32em] text-white/75">We use AI the way a good builder uses better tools: to move faster and test more ideas. It never replaces the judgement, and it never talks to your customers on its own.</p>
+      </ul>
+      <div class="mt-4 flex flex-col items-start justify-between gap-4 rounded-[20px] bg-white p-6 shadow-[0_0_0_1px_var(--color-line)] sm:flex-row sm:items-center">
+        <div><h3 class="font-semibold">Have a tender or RFP?</h3><p class="mt-1 text-[15px] text-muted">Send it with your booking request. We reply within one working day.</p></div>
+        <a href="#book" data-cta="tender" class="rounded-xl bg-white px-4 py-2.5 text-[14px] font-semibold text-ink shadow-[0_0_0_1px_var(--color-line)]">Send a tender</a>
       </div>
-      <ol class="grid gap-3">
-        {aiPoints.map((p, i) => (
-          <li class="grid grid-cols-[40px_1fr] gap-4 rounded-[20px] bg-white/[.06] p-5 ring-1 ring-white/10">
-            <span class="grid size-10 place-items-center rounded-full bg-lilac text-sm font-semibold text-night">{i + 1}</span>
-            <div><h3 class="text-lg font-medium">{p.t}</h3><p class="mt-1 text-[15px] leading-relaxed text-white/70">{p.d}</p></div>
-          </li>
-        ))}
-      </ol>
     </div>
   </section>
 
-  <!-- WHO WE HELP -->
-  <section id="sectors" class="scroll-mt-28 py-[clamp(64px,8vw,112px)]">
+  <!-- INCLUDED -->
+  <section class="section bg-white">
     <div class="wrap">
-      <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
-        <div><p class="text-xs font-semibold tracking-[.2em] text-violet uppercase">Who we help</p><h2 class="h2 m-0 mt-2 max-w-[18ch]">Built around the action that matters to you.</h2></div>
-      </div>
-      <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-        {sectors.map((s) => (
-          <li><a href={s.href} class="group flex h-full flex-col rounded-[20px] bg-white p-5 ring-1 ring-line transition hover:-translate-y-0.5 hover:ring-violet">
-            <span class="text-lg font-semibold text-ink">{s.org}</span>
-            <span class="mt-2 flex-1 text-[15px] leading-relaxed text-muted">{s.action}</span>
-            <span class="mt-4 text-sm font-semibold text-violet">See how <span aria-hidden="true" class="inline-block transition group-hover:translate-x-0.5">→</span></span>
-          </a></li>
-        ))}
+      <h2 class="h2 mb-8"><span class="text-violet" aria-hidden="true">☞</span> Included with every package</h2>
+      <ul class="grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
+        {included.map(([t, d]) => <li class="border-t border-line pt-4"><h3 class="font-semibold">{t}</h3><p class="mt-1 text-[15px] text-muted">{d}</p></li>)}
       </ul>
     </div>
   </section>
 
-  <!-- BOOKING -->
+  <!-- QUESTIONS -->
+  <section id="questions" class="scroll-mt-24 section">
+    <div class="wrap grid gap-10 lg:grid-cols-[minmax(0,.7fr)_minmax(0,1.3fr)]">
+      <div>
+        <h2 class="h2"><span class="text-violet" aria-hidden="true">☞</span> Questions</h2>
+        <p class="text-[15px] text-muted">Still unsure? Ask us on a free planning call.</p>
+        <a href="#book" data-cta="faq" class="mt-5 inline-flex rounded-xl bg-white px-4 py-2.5 text-[14px] font-semibold text-ink shadow-[0_0_0_1px_var(--color-line)]">{CTA}</a>
+      </div>
+      <Faq items={faq} />
+    </div>
+  </section>
+
+  <!-- LET'S TALK -->
+  <section class="pt-[clamp(48px,7vw,96px)] text-center">
+    <div class="wrap">
+      <p class="font-serif text-[clamp(18px,2vw,24px)] text-violet italic">we reply within one working day</p>
+      <p class="text-[clamp(84px,17vw,230px)] leading-[.9] font-medium tracking-[-0.06em]" aria-hidden="true">let's talk</p>
+      <p class="mt-4 text-[17px] text-muted">Tell us about your organisation on a free 30-minute planning call.</p>
+    </div>
+  </section>
   <BookingSection covers={callCovers} />
 
-  <script>
-    // Underline the menu item for the section currently in view.
-    const links = [...document.querySelectorAll<HTMLAnchorElement>('a[data-spy]')];
-    const ids = [...new Set(links.map((a) => a.dataset.spy!))];
-    const sections = ids.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
-    const setActive = (id: string | null) => links.forEach((a) => (a.dataset.spy === id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
-    const update = () => {
-      const line = window.innerHeight * 0.35;
-      let current: string | null = null;
-      for (const s of sections) if (s.getBoundingClientRect().top <= line) current = s.id;
-      const last = sections[sections.length - 1];
-      if (last && last.getBoundingClientRect().bottom < line) current = null;
-      setActive(current);
-    };
-    addEventListener('scroll', update, { passive: true });
-    addEventListener('hashchange', update);
-    update();
-  </script>
+  <style>
+    .gl-marquee { animation: gl-marq 40s linear infinite; }
+    @keyframes gl-marq { to { transform: translateX(-50%); } }
+  </style>
 </Base>
