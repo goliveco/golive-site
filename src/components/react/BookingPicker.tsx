@@ -223,7 +223,7 @@ export default function BookingPicker({ email, cc, subject, sector = '', host = 
           <input type="hidden" name="Requested time (EAT)" value={summary ?? ''} />
           {abroad && slot !== null && <input type="hidden" name="Requested time (visitor)" value={`${time(slot, tz)} ${tz}`} />}
           {sector && <input type="hidden" name="Sector" value={sector} />}
-          {['lead_ref', 'utm_source', 'utm_medium', 'utm_campaign', 'landing_page', 'referrer'].map((k) => (
+          {['lead_ref', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'gclid', 'gbraid', 'wbraid', 'landing_page', 'referrer'].map((k) => (
             <input key={k} type="hidden" name={k} value={attr[k] ?? ''} />
           ))}
 

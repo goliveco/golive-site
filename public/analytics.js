@@ -8,7 +8,7 @@
  * Booking confirmation and qualification happen outside the site (calendar / CRM) and are
  * not recorded here. See README "Booking path and events".
  *
- * Campaign source: utm_* and the first landing page are kept in sessionStorage for the visit
+ * Campaign source: utm_*, Google Ads click ids (gclid/gbraid/wbraid) and the first landing page are kept in sessionStorage for the visit
  * and sent with the enquiry as hidden fields, together with a lead reference, so the
  * enquiry can be matched to its source in the inbox or CRM.
  */
@@ -24,7 +24,7 @@
   var attr = store.get();
   var q = new URLSearchParams(location.search);
   var utm = {};
-  ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (k) {
+  ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid', 'gbraid', 'wbraid'].forEach(function (k) {
     if (q.get(k)) utm[k] = q.get(k).slice(0, 100);
   });
   if (!attr || Object.keys(utm).length) {

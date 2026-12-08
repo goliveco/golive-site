@@ -79,7 +79,7 @@ import { LEAD_URL } from '../lib';
     err.classList.add('hidden');
     var btn = form.querySelector('button[type=submit]'); btn.disabled = true; btn.textContent = 'Sending…';
     try {
-      var fd = new FormData(form); fd.append('_form', 'contact');
+      var fd = new FormData(form); var at = (window.golive && window.golive.attribution()) || {}; Object.keys(at).forEach(function (k) { if (at[k]) fd.append(k, at[k]); }); fd.append('_form', 'contact');
       var r = await fetch(leadUrl, { method: 'POST', body: new URLSearchParams(fd) });
       var body = await r.json().catch(function () { return {}; });
       if (!r.ok || body.success !== true) throw new Error('send');
