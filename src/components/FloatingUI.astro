@@ -44,7 +44,7 @@ const services = privacy.cookieServices;
             <a href={`mailto:${site.email}?subject=${encodeURIComponent('Tender / RFP for Golive Interactive')}`} data-cta="chat_tender" class="rounded-full border border-line px-3.5 py-2 text-sm font-medium text-ink hover:border-violet hover:text-violet">{c.tender}</a>
           </div>
           <form data-chat-form class="mt-4 grid gap-2.5" novalidate>
-            <input type="hidden" name="_subject" value="New chat message from golive.co.ke" />
+            <input type="hidden" name="_subject" value="[Golive lead] Chat message from golive.co.ke" />
             <input type="hidden" name="_template" value="table" />
             <input type="hidden" name="_captcha" value="false" />
             <input type="hidden" name="_cc" value={(site.leadRecipients?.cc ?? []).join(',')} />

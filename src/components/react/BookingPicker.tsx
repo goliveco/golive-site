@@ -256,7 +256,7 @@ export default function BookingPicker({ email, cc, subject, sector = '', host = 
       {step === 'details' && slot !== null && (
         <form id="bp-form" action={`https://formsubmit.co/${email}`} method="POST" onSubmit={onSubmit} onFocus={onStart} noValidate
           className="grid gap-4 px-[clamp(18px,3vw,28px)] py-6 sm:grid-cols-2">
-          <input type="hidden" name="_subject" value={`${subject ?? 'Website planning call request'}: ${summary}`} />
+          <input type="hidden" name="_subject" value={`[Golive lead] ${subject ?? 'Website planning call request'}: ${summary}`} />
           <input type="hidden" name="_cc" value={cc.join(',')} />
           <input type="hidden" name="_template" value="table" />
           <input type="hidden" name="Language" value={language} />

@@ -41,7 +41,7 @@ export default function ContactForm({ email, cc, topics }: Props) {
 
   return (
     <form action={action} method="POST" onSubmit={onSubmit} className="card flex flex-col gap-4 border border-line p-7">
-      <input type="hidden" name="_subject" value="New enquiry from golive.co.ke" />
+      <input type="hidden" name="_subject" value="[Golive lead] Enquiry from golive.co.ke" />
       <input type="hidden" name="_cc" value={cc.join(',')} />
       <input type="text" name="_honey" className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
       {FIELDS.map((f) => (
