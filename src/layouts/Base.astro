@@ -43,7 +43,7 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
     address: { '@type': 'PostalAddress', streetAddress: 'Indigo, Spring Valley, General Mathenge', addressLocality: 'Westlands, Nairobi', addressCountry: 'KE' },
     areaServed: ['Kenya', 'East Africa', 'United States', 'United Kingdom', 'India'],
     knowsAbout: ['Website design', 'Website development', 'CRM setup', 'Lead generation', 'Digital marketing', 'Website maintenance', 'Education websites', 'Healthcare websites', 'Financial services websites', 'NGO websites'],
-    openingHours: 'Mo-Fr 09:00-17:00',
+    openingHours: ['Mo-Fr 09:00-16:30', 'Sa 09:00-12:00'],
     sameAs: Object.values((site as { social?: Record<string, string> }).social ?? {}),
   })} />
   <slot name="head" />
