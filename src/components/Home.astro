@@ -29,7 +29,6 @@ const CTA = t.cta;
 const statement = t.statement;
 const talk = t.talk.word.split('');
 const caseOf = (c: { slug: string; sector: string; metricL?: string }) => t.cases[c.slug] ?? { sector: c.sector, metric: c.metricL?.toLowerCase() };
-const sectorLinks = ['/education', '/healthcare', '/financial-institutions', '/ngo', '/business'].map((href, i) => ({ href, label: t.sectorLinks[i] }));
 const nav = [
   { href: '#work', label: t.nav.work },
   { href: '#services', label: t.nav.services },
@@ -59,23 +58,13 @@ const callCovers = t.booking.covers;
 ---
 <Base header={false} title={t.meta.title} description={t.meta.description} lang={lang} alternates>
   <script is:inline slot="head">try { if (localStorage.getItem('gl-theme') === 'dark') document.documentElement.classList.add('dark'); } catch (e) {}</script>
-  <!-- FLOATING MENU (matched to the Hatch header: glass bar, underline slide, Sectors dropdown, sweep button) -->
-  <header class="sticky top-[14px] z-40 px-3">
+  <!-- FLOATING MENU (matched to the Hatch header: glass bar, underline slide, language menu, sweep button). Sector pages are reached from ads, emails and the footer. -->
+  <header class="fixed inset-x-0 top-[14px] z-40 px-3">
+    <!-- fixed (not sticky) so the menu stays on screen all the way down, footer included -->
     <nav aria-label={t.nav.main} class="gl-bar mx-auto flex h-[62px] max-w-[1180px] items-center justify-between gap-3 rounded-[16px] pr-[8px] pl-5">
       <a href={hp} class="flex items-center" aria-label={t.nav.home}><img src="/brand/golive-logo.svg" alt="Golive Interactive" class="gl-logo-l h-7 w-auto" width="120" height="28" /><img src="/brand/golive-logo-white.svg" alt="" aria-hidden="true" class="gl-logo-d h-7 w-auto" width="120" height="28" /></a>
       <ul class="hidden items-center gap-7 text-[15px] font-medium lg:flex">
         {nav.map((n) => <li><a href={n.href} class="gl-link"><span>{n.label}</span><span class="gl-uclip" aria-hidden="true"><span class="gl-uline"></span></span></a></li>)}
-        <li class="gl-dd relative">
-          <button type="button" class="gl-link gl-dd-btn inline-flex items-center gap-1" aria-expanded="false" aria-controls="gl-sectors">
-            <span>{t.nav.sectors}</span>
-            <svg class="gl-chev size-3.5" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 5.5 7 9l3.5-3.5" /></svg>
-          </button>
-          <div id="gl-sectors" class="gl-dd-panel absolute top-full left-1/2 pt-3">
-            <ul class="w-[230px] rounded-[14px] bg-white p-2 text-[14px] shadow-[0_1px_2px_rgba(4,2,26,.05),0_16px_40px_-16px_rgba(4,2,26,.28),0_0_0_1px_var(--color-line)]">
-              {sectorLinks.map((x) => <li><a href={x.href} class="block rounded-[10px] px-3 py-2.5 text-ink hover:bg-mist hover:text-violet">{x.label}</a></li>)}
-            </ul>
-          </div>
-        </li>
       </ul>
       <div class="flex items-center gap-2">
         <div class="gl-dd relative hidden sm:block">
@@ -101,6 +90,7 @@ const callCovers = t.booking.covers;
       </div>
     </nav>
   </header>
+  <div class="h-[76px]" aria-hidden="true"></div>
 
   <!-- HERO -->
   <section class="overflow-hidden pt-[clamp(48px,7vw,88px)]">
