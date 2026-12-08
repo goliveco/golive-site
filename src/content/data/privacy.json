@@ -48,9 +48,15 @@
   "cookieServices": [
     {
       "name": "Google Analytics",
-      "purpose": "Which pages are visited and where people drop off.",
+      "purpose": "Which pages are visited and where people drop off. Before you choose, it receives only cookieless signals (Google consent mode); cookies are set only if you allow them.",
       "cat": "Functional",
       "k": "an"
+    },
+    {
+      "name": "Google Ads",
+      "purpose": "Measures which Google ads lead to enquiries. Before you choose, it receives only cookieless signals with no identifiers (Google consent mode).",
+      "cat": "Marketing",
+      "k": "mk"
     },
     {
       "name": "Meta Pixel",

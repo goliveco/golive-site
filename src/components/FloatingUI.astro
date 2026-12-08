@@ -216,20 +216,26 @@ import { LEAD_URL } from '../lib';
       prefs.querySelector('[data-badge=' + k + ']').textContent = on ? 'Allowed' : 'Not allowed';
     });
   }
+  // Google consent mode (advanced): the tag loads on every visit with storage DENIED by default (set in Base).
+  // Until a visitor accepts, Google gets only cookieless pings, which let Analytics and Ads model the
+  // conversions they cannot observe. No cookies are set and no ad personalisation happens without consent.
+  function loadTag() {
+    if (loaded || !ga4) return;
+    loaded = true;
+    window.gtag('set', 'ads_data_redaction', true);
+    window.gtag('set', 'url_passthrough', true);
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ga4;
+    document.head.appendChild(s);
+    window.gtag('js', new Date());
+    window.gtag('config', ga4);
+  }
   function apply(c) {
     var g = function (v) { return v ? 'granted' : 'denied'; };
     window.gtag && window.gtag('consent', 'update', {
       analytics_storage: g(c.analytics), ad_storage: g(c.marketing), ad_user_data: g(c.marketing), ad_personalization: g(c.marketing),
     });
-    if ((c.analytics || c.marketing) && ga4 && !loaded) {
-      loaded = true;
-      var s = document.createElement('script');
-      s.async = true;
-      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ga4;
-      document.head.appendChild(s);
-      window.gtag('js', new Date());
-      window.gtag('config', ga4);
-    }
     document.querySelectorAll('[data-consent-status]').forEach(function (el) { el.textContent = label(c); });
     document.dispatchEvent(new CustomEvent('golive:consent', { detail: c }));
   }
@@ -281,6 +287,7 @@ import { LEAD_URL } from '../lib';
 
   var saved = read();
   if (saved) apply(saved); else { banner.hidden = false; document.querySelectorAll('[data-consent-status]').forEach(function (el) { el.textContent = label(null); }); }
+  loadTag();
 
   var top = document.querySelector('[data-top]');
   var ring = top.querySelector('[data-top-ring]');
