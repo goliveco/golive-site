@@ -38,9 +38,19 @@ const research = [
 ];
 const faqPick: Record<string, number[]> = { healthcare: [0, 2, 3, 5] };
 const faqs = (faqPick[key] ?? [0, 1, 2, 5]).map((i) => d.faqs[i]).filter(Boolean);
+// Answer-first block (SEO/GEO): the question buyers type, answered in the first lines under the hero.
+const answers: Record<string, { q: string; a: string }> = {
+  education: { q: 'Who builds school and university websites in Kenya?', a: 'Golive Interactive, a Nairobi web studio, has built over 600 websites in more than 12 years, including sites for schools, colleges and education programmes. We build the programme pages, the online application and the follow-up, and connect every enquiry to a CRM in your institution’s name. Education clients include AFEX Hub (286 consultation enquiries in one application season), A Better Education (388 donation submissions) and Crestview Early Years Daycare (176 leads closed). The first live part of your site is ready within 14 days.' },
+  healthcare: { q: 'Who builds hospital and clinic websites in Kenya?', a: 'Golive Interactive, a Nairobi web studio, has built over 600 websites in more than 12 years for hospitals, clinics and other organisations. We build clear service and doctor pages, appointment booking in a few taps, and the confirmation and reminder messages that get patients through the door. Every appointment request goes to a named person on your team and into a CRM in your hospital’s name. The first live part of your site is ready within 14 days.' },
+  'financial-institutions': { q: 'Who builds bank, SACCO and insurance websites in Kenya?', a: 'Golive Interactive, a Nairobi web studio, has built over 600 websites in more than 12 years for financial institutions and other organisations. We build product pages, a simple application or enquiry, and the follow-up that turns an enquiry into an account, a loan or a policy. Every enquiry goes into a CRM in your institution’s name, so your team can see and answer it within one working day. The first live part of your site is ready within 14 days.' },
+  ngo: { q: 'Who builds NGO and charity websites in Kenya?', a: 'Golive Interactive, a Nairobi web studio, has built over 600 websites in more than 12 years, including sites for NGOs, foundations and charities. We build appeal pages, a simple donate flow, the thank-you and the follow-up that brings supporters back, all connected to a CRM in your organisation’s name. NGO clients include Lanterns for Light Foundation (457 donation submissions) and A Better Education (388 donation submissions). The first live part of your site is ready within 14 days.' },
+  business: { q: 'Who builds business websites that bring in enquiries in Kenya?', a: 'Golive Interactive, a Nairobi web studio, has built over 600 websites in more than 12 years. We build product pages, an easy enquiry, quick follow-up and the after-sale steps that bring buyers back, all connected to a CRM in your company’s name. Business clients include Oppenhaus (2,030 vendor registrations), Dynamic People (192 consultation requests in one quarter) and Mahindra Kenya (32% increase in website visits). The first live part of your site is ready within 14 days.' },
+};
+const answer = answers[key] ?? answers.business;
 const sectorName: Record<string, string> = { ngo: 'NGO or charity', education: 'Education', healthcare: 'Hospital or clinic', 'financial-institutions': 'Bank, SACCO or insurer', business: 'Business' };
 ---
 <Base title={m.title} description={m.description} minimal ctaHref="#book" ctaLabel={cta}>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [answer, ...faqs].map((f: any) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) })} />
 
   <!-- 1 · HOOK -->
   <section class="p-2 sm:p-3">
@@ -58,6 +68,16 @@ const sectorName: Record<string, string> = { ngo: 'NGO or charity', education: '
         </div>
         <img src={asset(m.heroImg)} alt="" width="1200" height="800" fetchpriority="high"
           class="aspect-[4/3] w-full rounded-[24px] object-cover shadow-[0_40px_80px_-40px_rgba(0,0,0,.6)]" />
+      </div>
+    </div>
+  </section>
+
+  <!-- 1b · ANSWER FIRST -->
+  <section aria-labelledby="answer-q" class="pt-[clamp(40px,5vw,64px)]">
+    <div class="wrap">
+      <div class="max-w-[52em] rounded-[20px] bg-white p-6 ring-1 ring-line sm:p-8">
+        <h2 id="answer-q" class="text-[clamp(20px,2.2vw,26px)] leading-snug font-semibold tracking-[-0.02em]">{answer.q}</h2>
+        <p class="mt-3 text-[16px] leading-relaxed text-muted">{answer.a}</p>
       </div>
     </div>
   </section>

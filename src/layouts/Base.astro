@@ -33,6 +33,18 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
   <link rel="canonical" href={canonical} />
   {alternates && LANGS.map((l) => <link rel="alternate" hreflang={l} href={new URL(homePath(l), Astro.site)} />)}
   {alternates && <link rel="alternate" hreflang="x-default" href={new URL('/', Astro.site)} />}
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'ProfessionalService', '@id': 'https://golive.co.ke/#org',
+    name: 'Golive Interactive', legalName: 'Golive Interactive Limited', url: 'https://golive.co.ke/',
+    logo: 'https://golive.co.ke/brand/golive-logo.svg', image: 'https://golive.co.ke/images/team-measure-1200.webp',
+    slogan: site.tagline, foundingDate: '2012', email: site.email, telephone: site.phones[0],
+    description: 'Nairobi web studio that has designed and built over 600 websites in more than 12 years for schools, hospitals, financial institutions and NGOs, connecting each site to a CRM owned by the client so enquiries become bookings and meetings.',
+    address: { '@type': 'PostalAddress', streetAddress: 'Indigo, Spring Valley, General Mathenge', addressLocality: 'Westlands, Nairobi', addressCountry: 'KE' },
+    areaServed: ['Kenya', 'East Africa', 'United States', 'United Kingdom', 'India'],
+    knowsAbout: ['Website design', 'Website development', 'CRM setup', 'Lead generation', 'Digital marketing', 'Website maintenance', 'Education websites', 'Healthcare websites', 'Financial services websites', 'NGO websites'],
+    openingHours: 'Mo-Fr 09:00-17:00',
+    sameAs: Object.values((site as { social?: Record<string, string> }).social ?? {}),
+  })} />
   <slot name="head" />
   <script is:inline>try { if (localStorage.getItem('gl-theme') === 'dark') document.documentElement.classList.add('dark'); } catch (e) {}</script>
   <meta property="og:title" content={title} />

@@ -57,6 +57,7 @@ const faq = t.faq.items;
 const callCovers = t.booking.covers;
 ---
 <Base title={t.meta.title} description={t.meta.description} lang={lang} alternates>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: lang, mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) })} />
 
   <!-- HERO -->
   <section class="overflow-hidden pt-[clamp(48px,7vw,88px)]">

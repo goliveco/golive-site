@@ -1,0 +1,75 @@
+// /llms.txt: a plain-text summary of Golive for AI assistants and answer engines (llmstxt.org format).
+import { home } from '../i18n/home';
+
+const SITE = 'https://golive.co.ke';
+const t = home.en;
+
+const clients: Record<string, string> = {
+  'ankole-grill': 'Ankole Grill',
+  'ol-pejeta': 'Ol Pejeta Conservancy',
+  ebee: 'eBee Africa',
+  'mahindra-kenya': 'Mahindra Kenya',
+  'afex-hub': 'AFEX Hub',
+  'dynamic-people': 'Dynamic People',
+  'lanterns-for-light': 'Lanterns for Light Foundation',
+  abe: 'A Better Education',
+  oppenhaus: 'Oppenhaus',
+  crestview: 'Crestview Early Years Daycare',
+};
+
+const packageNames = ['Connect', 'Sales Pipeline', 'Care'];
+
+export const GET = () => {
+  const results = Object.entries(t.cases)
+    .map(([slug, c]) => `- ${clients[slug] ?? slug} (${c.sector}): ${c.pill}`)
+    .join('\n');
+  const packages = t.packages.list
+    .map((p, i) => `### ${packageNames[i] ?? p.label}\n${p.for}\nIncludes: ${p.items.join('; ')}.`)
+    .join('\n\n');
+  const faqs = t.faq.items.map((f) => `### ${f.q}\n${f.a}`).join('\n\n');
+
+  const body = `# Golive Interactive
+
+> Golive Interactive Limited is a Nairobi web studio, founded in 2012, that has designed and built over 600 websites in more than 12 years. It builds websites for schools, hospitals and clinics, banks, SACCOs and insurers, and NGOs, and connects each site to a CRM set up in the client's own name, so enquiries turn into bookings, donations and meetings. One partner for the whole journey. Owned by you.
+
+- Office: Indigo, Spring Valley, General Mathenge, Westlands, Nairobi, Kenya. The team works remotely and serves clients in Kenya, East Africa, the US, the UK and India.
+- Email: info@golive.co.ke
+- First step: a free 30-minute website planning call. Book at ${SITE}/#book
+- Scope and fees are agreed in writing after the planning call. Golive does not publish prices.
+
+## Who Golive works with
+
+- [Education websites](${SITE}/education): schools, colleges and universities that need admissions enquiries and open-day bookings.
+- [Healthcare websites](${SITE}/healthcare): hospitals and clinics that need appointment requests and patient enquiries.
+- [Financial institution websites](${SITE}/financial-institutions): banks, SACCOs and insurers that need account, loan and policy enquiries.
+- [NGO websites](${SITE}/ngo): NGOs and charities that need donations, partners and volunteers.
+- [Business websites](${SITE}/business): companies that need quote requests, demos and sales meetings.
+
+## Packages
+
+${packages}
+
+## Client results
+
+Results reported by Golive clients after their websites went live:
+
+${results}
+
+## Frequently asked questions
+
+${faqs}
+
+## Key pages
+
+- [Home](${SITE}/)
+- [About Golive](${SITE}/about)
+- [Contact](${SITE}/contact)
+- [Blog](${SITE}/blog)
+- [Careers](${SITE}/careers)
+
+## Languages
+
+The homepage is available in English (${SITE}/), Kiswahili (${SITE}/sw/), French (${SITE}/fr/), Spanish (${SITE}/es/), German (${SITE}/de/) and Polish (${SITE}/pl/).
+`;
+  return new Response(body, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+};
