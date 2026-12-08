@@ -103,7 +103,7 @@ const callCovers = [
       <p class="mx-auto inline-flex items-center gap-2 rounded-full bg-white px-3 py-1.5 text-[13px] font-medium shadow-[0_0_0_1px_var(--color-line)]">
         <span class="size-2 rounded-full bg-[#12a150]" aria-hidden="true"></span>Web studio in Kenya since 2012 · Serving US, UK and India
       </p>
-      <h1 class="mx-auto mt-6 max-w-[15ch] text-[clamp(42px,7vw,84px)] leading-[1.02] font-medium tracking-[-0.045em]">We build websites that turn interest into <span class="text-violet">action</span></h1>
+      <h1 data-reveal class="mx-auto mt-6 max-w-[15ch] text-[clamp(42px,7vw,84px)] leading-[1.02] font-medium tracking-[-0.045em]">We build websites that turn interest into <span class="text-violet">action</span></h1>
       <p class="mx-auto mt-5 max-w-[56ch] text-[clamp(16px,1.6vw,19px)] leading-relaxed text-muted">For schools, hospitals, financial institutions and NGOs. Every enquiry reaches a named person, every result is counted, and everything is owned by you.</p>
       <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
         <span class="relative">
@@ -121,23 +121,27 @@ const callCovers = [
     <div class="relative mx-auto mt-10 h-[clamp(220px,30vw,360px)] max-w-[1300px]" aria-hidden="true">
       {fan.map((c, i) => {
         const mid = (fan.length - 1) / 2, o = i - mid;
-        return <div class="absolute top-0 left-1/2 w-[clamp(150px,20vw,260px)] overflow-hidden rounded-[18px] bg-white p-1.5 shadow-[0_18px_40px_-12px_rgba(4,2,26,.25)]"
-          style={`transform: translateX(calc(-50% + ${o * 15}vw)) translateY(${Math.abs(o) * Math.abs(o) * 14}px) rotate(${o * 6}deg); z-index:${10 - Math.abs(o)}`}>
+        return <div class="gl-fan absolute top-0 left-1/2 w-[clamp(150px,20vw,260px)] overflow-hidden rounded-[18px] bg-white p-1.5 shadow-[0_18px_40px_-12px_rgba(4,2,26,.25)]"
+          style={`--tx: calc(-50% + ${o * 15}vw); --ty: ${Math.abs(o) * Math.abs(o) * 14}px; --r: ${o * 6}deg; --d: ${Math.abs(o) * 90}ms; z-index:${10 - Math.abs(o)}`}>
           <img src={asset(c.img!)} alt="" class="aspect-[4/5] w-full rounded-[13px] object-cover" loading={i === 3 ? 'eager' : 'lazy'} />
         </div>;
       })}
     </div>
-    <!-- proof strip -->
-    <div class="wrap mt-6 flex items-center justify-center gap-x-8 overflow-hidden border-y border-line py-5">
-      <p class="flex-none text-[13px] font-medium text-muted"><span class="text-violet">★★★★★</span> Trusted by institutions since 2012</p>
-      {logos.slice(0, 6).map((l) => <img src={asset(l.file)} alt={l.name} class="hidden h-8 w-auto flex-none sm:block opacity-70 grayscale" loading="lazy" width={l.width} height={l.height} />)}
+    <!-- proof strip: client logos scrolling left to right -->
+    <div class="wrap mt-6 flex items-center gap-8 border-y border-line py-5">
+      <p class="hidden flex-none text-[13px] font-medium text-muted sm:block"><span class="text-violet">★★★★★</span> Trusted by institutions since 2012</p>
+      <div class="gl-logos relative min-w-0 flex-1 overflow-hidden">
+        <div class="gl-logos-track flex w-max items-center gap-14">
+          {[...logos, ...logos].map((l, i) => <img src={asset(l.file)} alt={i < logos.length ? l.name : ''} aria-hidden={i >= logos.length ? 'true' : undefined} class="h-9 w-auto flex-none opacity-70 grayscale" loading="lazy" width={l.width} height={l.height} />)}
+        </div>
+      </div>
     </div>
   </section>
 
   <!-- INTRO STATEMENT -->
   <section class="section">
     <div class="wrap">
-      <p class="max-w-[30ch] text-[clamp(26px,3.6vw,44px)] leading-[1.2] font-medium tracking-[-0.03em]">
+      <p data-reveal class="max-w-[30ch] text-[clamp(26px,3.6vw,44px)] leading-[1.2] font-medium tracking-[-0.03em]">
         <span class="text-ink/35">We're a Nairobi team who build websites for</span> schools, hospitals, banks and NGOs. <span class="text-ink/35">Every site is connected to a CRM in your name, so</span> no enquiry goes unanswered.
       </p>
     </div>
@@ -147,10 +151,10 @@ const callCovers = [
   <section id="work" class="scroll-mt-24 pb-[clamp(72px,9vw,120px)]">
     <div class="wrap">
       <div class="mb-10 flex items-end justify-between gap-4">
-        <h2 class="h2 m-0"><span class="text-violet" aria-hidden="true">☞</span> Recent work</h2>
+        <h2 data-reveal class="h2 m-0"><span class="text-violet" aria-hidden="true">☞</span> Recent work</h2>
         <a href="/classic#work" class="rounded-xl bg-white px-4 py-2 text-[14px] font-semibold text-ink shadow-[0_0_0_1px_var(--color-line)]">All projects</a>
       </div>
-      <ul class="grid gap-x-8 gap-y-10 md:grid-cols-2">
+      <ul data-reveal class="grid gap-x-8 gap-y-10 md:grid-cols-2">
         {work.map((c, i) => (
           <li class:list={[i % 2 === 1 && 'md:mt-16']}>
             <div class="overflow-hidden rounded-[22px] bg-white p-2 shadow-[0_0_0_1px_var(--color-line)]"><img src={asset(c.img!)} alt={`${c.client} website`} class="aspect-[4/3] w-full rounded-[16px] object-cover" loading="lazy" /></div>
@@ -169,10 +173,10 @@ const callCovers = [
   <section id="services" class="scroll-mt-24 section bg-white">
     <div class="wrap">
       <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
-        <h2 class="h2 m-0"><span class="text-violet" aria-hidden="true">☞</span> What we do</h2>
+        <h2 data-reveal class="h2 m-0"><span class="text-violet" aria-hidden="true">☞</span> What we do</h2>
         <p class="max-w-[38ch] text-[15px] text-muted">Six services, one team. Each one belongs to a package, so you always know what you are getting.</p>
       </div>
-      <ul class="border-t border-line">
+      <ul data-reveal class="border-t border-line">
         {services.map((s) => (
           <li class="grid grid-cols-[2.5rem_1fr] items-baseline gap-x-6 gap-y-2 border-b border-line py-6 md:grid-cols-[3rem_minmax(0,1.1fr)_minmax(0,1fr)_9rem]">
             <span class="text-[13px] text-muted">{s.n}</span>
@@ -189,10 +193,10 @@ const callCovers = [
   <section class="section">
     <div class="wrap">
       <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
-        <h2 class="h2 m-0"><span class="text-violet" aria-hidden="true">☞</span> The tools we build with</h2>
+        <h2 data-reveal class="h2 m-0"><span class="text-violet" aria-hidden="true">☞</span> The tools we build with</h2>
         <p class="max-w-[38ch] text-[15px] text-muted">Every account is set up in your name, so nothing is locked to us.</p>
       </div>
-      <ul class="grid grid-cols-2 gap-2 rounded-[22px] bg-fog p-2 sm:grid-cols-3 lg:grid-cols-6">
+      <ul data-reveal class="grid grid-cols-2 gap-2 rounded-[22px] bg-fog p-2 sm:grid-cols-3 lg:grid-cols-6">
         {tools.map(([t, d]) => (
           <li class="rounded-[16px] bg-white p-4"><span class="grid size-8 place-items-center rounded-lg bg-mist text-[13px] font-bold text-violet">{t[0]}</span><p class="mt-3 text-[14px] font-semibold">{t}</p><p class="text-[12px] text-muted">{d}</p></li>
         ))}
@@ -204,10 +208,10 @@ const callCovers = [
   <section id="process" class="scroll-mt-24 section bg-white">
     <div class="wrap">
       <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
-        <h2 class="h2 m-0"><span class="text-violet" aria-hidden="true">☞</span> Six weeks, plan to launch</h2>
+        <h2 data-reveal class="h2 m-0"><span class="text-violet" aria-hidden="true">☞</span> Six weeks, plan to launch</h2>
         <p class="max-w-[38ch] text-[15px] text-muted">The same four steps on every project, with a review with you at the end of each.</p>
       </div>
-      <ol class="grid gap-8 border-t border-line pt-8 sm:grid-cols-2 lg:grid-cols-4">
+      <ol data-reveal class="grid gap-8 border-t border-line pt-8 sm:grid-cols-2 lg:grid-cols-4">
         {steps.map((s) => (
           <li>
             <p class:list={['text-[clamp(56px,7vw,88px)] leading-none font-medium tracking-[-0.05em]', s.hot ? 'text-violet' : 'text-ink']}>{s.n}</p>
@@ -250,10 +254,10 @@ const callCovers = [
   <section id="packages" class="scroll-mt-24 section">
     <div class="wrap">
       <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
-        <h2 class="h2 m-0"><span class="text-violet" aria-hidden="true">☞</span> Choose your package</h2>
+        <h2 data-reveal class="h2 m-0"><span class="text-violet" aria-hidden="true">☞</span> Choose your package</h2>
         <p class="max-w-[38ch] text-[15px] text-muted">Every package is scoped and fixed in writing after your free planning call. No hourly bills.</p>
       </div>
-      <ul class="grid gap-4 lg:grid-cols-3">
+      <ul data-reveal class="grid gap-4 lg:grid-cols-3">
         {packages.map((p) => (
           <li class:list={['flex flex-col rounded-[24px] p-7', p.dark ? 'bg-ink text-white' : 'bg-white shadow-[0_0_0_1px_var(--color-line)]']}>
             <div class="flex items-center justify-between gap-3">
@@ -279,7 +283,7 @@ const callCovers = [
   <section class="section bg-white">
     <div class="wrap">
       <h2 class="h2 mb-8"><span class="text-violet" aria-hidden="true">☞</span> Included with every package</h2>
-      <ul class="grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
+      <ul data-reveal class="grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
         {included.map(([t, d]) => <li class="border-t border-line pt-4"><h3 class="font-semibold">{t}</h3><p class="mt-1 text-[15px] text-muted">{d}</p></li>)}
       </ul>
     </div>
@@ -307,7 +311,31 @@ const callCovers = [
   </section>
   <BookingSection covers={callCovers} />
 
+  <script>
+    // Reveal sections and their items as they scroll into view (Framer-style), skipped when reduced motion is on.
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('gl-js');
+      document.querySelectorAll('[data-reveal]').forEach((el) => el.querySelectorAll(':scope > li').forEach((li, i) => li.style.setProperty('--i', String(i))));
+      const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
+      document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
+    }
+  </script>
   <style>
+    .gl-fan { transform: translateX(var(--tx)) translateY(var(--ty)) rotate(var(--r)); transition: transform .5s cubic-bezier(.2,.7,.2,1); animation: gl-fan-in 1s cubic-bezier(.2,.7,.2,1) both; animation-delay: var(--d); }
+    .gl-fan:hover { transform: translateX(var(--tx)) translateY(calc(var(--ty) - 14px)) rotate(var(--r)) scale(1.03); }
+    @keyframes gl-fan-in { from { transform: translateX(-50%) translateY(60px) rotate(0deg); opacity: 0; } }
+    [data-reveal] > li { transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); transition-delay: calc(var(--i, 0) * 70ms); }
+    html.gl-js [data-reveal]:not(ul):not(ol) { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+    html.gl-js [data-reveal]:is(ul, ol) > li { opacity: 0; transform: translateY(24px); }
+    html.gl-js [data-reveal].is-in, html.gl-js [data-reveal].is-in > li { opacity: 1; transform: none; }
+    #work li img, #packages > .wrap > ul > li { transition: transform .4s cubic-bezier(.2,.7,.2,1); }
+    #work li:hover img { transform: scale(1.03); }
+    #packages > .wrap > ul > li:hover { transform: translateY(-6px); }
+    @media (prefers-reduced-motion: reduce) { .gl-fan { animation: none; } html.gl-js [data-reveal], html.gl-js [data-reveal] > li { opacity: 1 !important; transform: none !important; } }
+    .gl-logos { mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+    .gl-logos-track { animation: gl-ltr 45s linear infinite; }
+    .gl-logos:hover .gl-logos-track { animation-play-state: paused; }
+    @keyframes gl-ltr { from { transform: translateX(-50%); } to { transform: translateX(0); } }
     .gl-note { font-family: 'Reenie Beanie', cursive; }
     .gl-marquee { animation: gl-marq 40s linear infinite; }
     @keyframes gl-marq { to { transform: translateX(-50%); } }
