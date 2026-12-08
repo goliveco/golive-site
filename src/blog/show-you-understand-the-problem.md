@@ -36,7 +36,7 @@ In each case your services still appear. They just arrive as the answer to a que
 
 ## Prove it with your own numbers
 
-Understanding is more convincing with evidence. Where you can, show a real result from a client or programme like the reader's. On our own site we show the results our clients recorded, such as **740 test-ride requests in six months for eBee Africa** and **413 qualified vehicle enquiries in one quarter for Mahindra Kenya**, because a specific number from a named client is easier to believe than a claim.
+Understanding is more convincing with evidence. Where you can, show a real result from a client or programme like the reader's. On our own site we show the results our clients recorded, such as **617 shop visits for eBee Africa** and **2,030 vendor registrations for Oppenhaus**, because a specific number from a named client is easier to believe than a claim.
 
 If you do not have numbers yet, start measuring now. That is what the reporting dashboard in every Golive Connect website is for.
 

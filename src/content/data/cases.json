@@ -162,8 +162,8 @@
     "services": "Customer journey · Content · Website",
     "url": "https://www.olpejetaconservancy.org/",
     "urlLabel": "olpejetaconservancy.org",
-    "metricN": "1,240",
-    "metricL": "Experience bookings, average per month",
+    "metricN": "39%",
+    "metricL": "Increase in shop visits",
     "brief": "Guide visitors from an interest in conservation and wildlife experiences towards planning a visit or supporting the conservancy.",
     "approach": [
       {
@@ -194,8 +194,8 @@
     "services": "Digital experience · Reservations",
     "url": "https://www.ankole.co.ke/",
     "urlLabel": "ankole.co.ke",
-    "metricN": "43%",
-    "metricL": "Increase in reservations and interactions",
+    "metricN": "31%",
+    "metricL": "Increase in reservations",
     "brief": "Give prospective guests a feel for the restaurant while making menus, locations and reservations easy to access.",
     "approach": [
       {
@@ -224,10 +224,10 @@
     "title": "eBee Africa",
     "scope": "Helping customers find the right electric bicycle and move from interest to a test ride or purchase.",
     "services": "Customer journey · Website · Online shop",
-    "url": "https://ebee.africa/",
+    "url": "https://ebee.africa/ke/",
     "urlLabel": "ebee.africa",
-    "metricN": "740",
-    "metricL": "Test-ride requests in six months",
+    "metricN": "617",
+    "metricL": "Shop visits",
     "brief": "Explain which electric bicycle suits each customer and make the move from product interest to a test ride or purchase straightforward.",
     "approach": [
       {
@@ -258,8 +258,8 @@
     "services": "Customer journey · Website · CRM",
     "url": "https://mahindra.co.ke/",
     "urlLabel": "mahindra.co.ke",
-    "metricN": "413",
-    "metricL": "Qualified vehicle enquiries in one quarter",
+    "metricN": "32%",
+    "metricL": "Increase in website visits",
     "brief": "Guide buyers across vehicle options, financing, dealer information and test-drive requests.",
     "approach": [
       {
@@ -344,7 +344,9 @@
       "Programme pages",
       "Donations pipeline and donor follow-up"
     ],
-    "outcome": "A clearer picture of the foundation’s work, a direct route for supporters to give, and a pipeline the team can manage."
+    "outcome": "A clearer picture of the foundation’s work, a direct route for supporters to give, and a pipeline the team can manage.",
+    "metricN": "457",
+    "metricL": "Donation submissions"
   },
   {
     "slug": "kcspog",
@@ -425,5 +427,32 @@
       "Members directory and news",
       "Contact and enquiry routing"
     ]
+  },
+  {
+    "slug": "abe",
+    "client": "A Better Education",
+    "title": "A Better Education",
+    "sector": "Education",
+    "url": "https://abettereducation.or.ke/",
+    "metricN": "388",
+    "metricL": "Donation submissions"
+  },
+  {
+    "slug": "oppenhaus",
+    "client": "Oppenhaus",
+    "title": "Oppenhaus",
+    "sector": "Real estate",
+    "url": "https://www.oppenhaus.com/",
+    "metricN": "2,030",
+    "metricL": "Vendor registrations"
+  },
+  {
+    "slug": "crestview",
+    "client": "Crestview Early Years Daycare",
+    "title": "Crestview Early Years Daycare",
+    "sector": "Early childhood education",
+    "url": "https://crestviewdaycare.co.ke/",
+    "metricN": "176",
+    "metricL": "Leads closed"
   }
 ]

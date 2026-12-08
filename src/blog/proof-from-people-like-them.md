@@ -22,11 +22,14 @@ The effect continues after publication. **81%** say that when a trusted outside 
 
 The most convincing proof is a specific result for a named client. On our own website we show what our clients recorded after launch, for example:
 
-- **eBee Africa**: 740 test-ride requests in six months,
-- **Mahindra Kenya**: 413 qualified vehicle enquiries in one quarter,
-- **Ankole Grill**: reservations and interactions up 43%,
-- **Ol Pejeta Conservancy**: an average of 1,240 experience bookings a month,
-- **AFEX Hub**: 286 consultation enquiries in one application season.
+- **eBee Africa**: 617 shop visits,
+- **Mahindra Kenya**: website visits up 32%,
+- **Ankole Grill**: reservations up 31%,
+- **Ol Pejeta Conservancy**: shop visits up 39%,
+- **Oppenhaus**: 2,030 vendor registrations,
+- **Lanterns for Light Foundation**: 457 donation submissions,
+- **A Better Education**: 388 donation submissions,
+- **Crestview Early Years Daycare**: 176 leads closed.
 
 None of these claims needs an adjective. The number and the name do the work.
 
