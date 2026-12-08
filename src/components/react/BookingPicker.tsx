@@ -77,6 +77,7 @@ export default function BookingPicker({ email, cc, subject, sector = '', host = 
   const [step, setStep] = useState<Step>('form');
   const [sending, setSending] = useState(false);
   const [failed, setFailed] = useState(false);
+  const [fallback, setFallback] = useState('');
   const [errors, setErrors] = useState<Errors>({});
   const [attr, setAttr] = useState<Record<string, string>>({});
   const [tz, setTz] = useState('Africa/Nairobi');
@@ -162,6 +163,11 @@ export default function BookingPicker({ email, cc, subject, sector = '', host = 
       window.golive?.track('enquiry_submitted', { form: 'planning_call', lead_ref, utm_source, utm_medium, utm_campaign }, `sent-${lead_ref}`);
       setStep('sent');
     } catch {
+      // Sending service unreachable: hand the visitor a prefilled email so the request still reaches us.
+      const fd = new FormData(form);
+      const lines = ['Name', 'Organisation', 'Email', 'Phone', 'Website', 'Sector'].map((k) => [k, String(fd.get(k) ?? '').trim()]).filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`);
+      setFallback(`mailto:${email}?cc=${encodeURIComponent(cc.join(','))}&subject=${encodeURIComponent(`[Golive lead] ${subject ?? 'Website planning call request'}: ${summary}`)}&body=${encodeURIComponent(`Please book my website planning call.\n\nRequested time: ${summary}\n${lines.join('\n')}`)}`);
+      window.golive?.track('form_send_failed', { form: 'planning_call' });
       setFailed(true);
     } finally {
       setSending(false);
@@ -311,7 +317,15 @@ export default function BookingPicker({ email, cc, subject, sector = '', host = 
                   <input id="bp-site" name="Website" type="text" inputMode="url" autoComplete="url" placeholder="yourorganisation.co.ke" className={`${field} border-line`} />
                 </div>
               </div>
-              <p role="alert" className="text-sm text-[#b42318] empty:hidden">{failed && w.failed(email)}</p>
+              {failed && (
+                <div role="alert" className="rounded-xl bg-[#fef3f2] p-3 text-sm text-[#b42318]">
+                  <p>{w.failed(email)}</p>
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    {fallback && <a href={fallback} data-cta="booking_fallback_email" className="rounded-lg bg-violet px-3 py-1.5 font-semibold text-white no-underline">Email these details</a>}
+                    {bookingUrl && <a href={bookingUrl} target="_blank" rel="noopener" data-cta="booking_fallback_calendar" className="rounded-lg border border-line bg-white px-3 py-1.5 font-semibold text-ink no-underline">Book on Google Calendar</a>}
+                  </div>
+                </div>
+              )}
             </div>
           </div>
 
