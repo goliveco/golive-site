@@ -9,13 +9,18 @@
 import { getSite } from '../content';
 import privacy from '../content/data/privacy.json';
 import { asset } from '../lib';
+import { ui } from '../i18n/ui';
+import { home, homePath, type Lang } from '../i18n/home';
+interface Props { lang?: Lang }
+const { lang = 'en' } = Astro.props;
+const c = ui[lang].chat, k = ui[lang].cookie, cta = home[lang].cta, book = `${homePath(lang)}#book`;
 const site = await getSite();
 const ga4 = (site as { ga4?: string }).ga4 ?? '';
 const categories = privacy.cookieCategories.map((c) => ({ key: c.k, title: c.title, desc: c.desc }));
 const services = privacy.cookieServices;
 ---
 <div class="pointer-events-none fixed right-4 bottom-4 z-40 flex flex-col items-end gap-3 sm:right-6 sm:bottom-6">
-  <button type="button" data-top aria-label="Back to top"
+  <button type="button" data-top aria-label={c.top}
     class="pointer-events-auto invisible grid size-12 translate-y-2 cursor-pointer place-items-center rounded-full bg-ink text-white opacity-0 shadow-lg transition hover:bg-night data-[show]:visible data-[show]:translate-y-0 data-[show]:opacity-100 sm:size-14">
     <svg aria-hidden="true" viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
   </button>
@@ -24,17 +29,17 @@ const services = privacy.cookieServices;
       class="absolute right-0 bottom-[calc(100%+12px)] w-[min(92vw,360px)] overflow-hidden rounded-[22px] bg-white text-ink shadow-[0_30px_80px_-30px_rgba(20,7,90,.55)] ring-1 ring-line">
       <div class="flex items-start justify-between gap-3 bg-ink px-5 py-4 text-white">
         <div>
-          <p id="chat-title" class="font-semibold">Chat with Golive</p>
-          <p class="text-sm text-white/75">We reply within one working day.</p>
+          <p id="chat-title" class="font-semibold">{c.title}</p>
+          <p class="text-sm text-white/75">{c.reply}</p>
         </div>
-        <button type="button" data-chat-close aria-label="Close chat" class="grid size-9 cursor-pointer place-items-center rounded-full text-xl leading-none text-white/80 hover:bg-white/10 hover:text-white">×</button>
+        <button type="button" data-chat-close aria-label={c.close} class="grid size-9 cursor-pointer place-items-center rounded-full text-xl leading-none text-white/80 hover:bg-white/10 hover:text-white">×</button>
       </div>
       <div class="p-5">
         <div data-chat-start>
-          <p class="rounded-2xl rounded-tl-sm bg-mist px-4 py-3 text-[15px]">Hi! How can we help you today?</p>
+          <p class="rounded-2xl rounded-tl-sm bg-mist px-4 py-3 text-[15px]">{c.hi}</p>
           <div class="mt-3 flex flex-wrap gap-2">
-            <a href="/#book" data-chat-link data-cta="chat_book" class="rounded-full border border-line px-3.5 py-2 text-sm font-medium text-ink hover:border-violet hover:text-violet">Book a planning call</a>
-            <a href={`mailto:${site.email}?subject=${encodeURIComponent('Tender / RFP for Golive Interactive')}`} data-cta="chat_tender" class="rounded-full border border-line px-3.5 py-2 text-sm font-medium text-ink hover:border-violet hover:text-violet">Send a tender</a>
+            <a href={book} data-chat-link data-cta="chat_book" class="rounded-full border border-line px-3.5 py-2 text-sm font-medium text-ink hover:border-violet hover:text-violet">{cta}</a>
+            <a href={`mailto:${site.email}?subject=${encodeURIComponent('Tender / RFP for Golive Interactive')}`} data-cta="chat_tender" class="rounded-full border border-line px-3.5 py-2 text-sm font-medium text-ink hover:border-violet hover:text-violet">{c.tender}</a>
           </div>
           <form data-chat-form class="mt-4 grid gap-2.5" novalidate>
             <input type="hidden" name="_subject" value="New chat message from golive.co.ke" />
@@ -43,25 +48,26 @@ const services = privacy.cookieServices;
             <input type="hidden" name="_cc" value={(site.leadRecipients?.cc ?? []).join(',')} />
             <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
             <input type="hidden" name="Page" data-chat-page />
-            <label class="sr-only" for="chat-msg">Your message</label>
-            <textarea id="chat-msg" name="Message" rows="3" required placeholder="Type your message…" class="w-full resize-none rounded-xl border border-line px-3.5 py-2.5 text-[15px] focus:border-violet focus:outline-none"></textarea>
+            <input type="hidden" name="Language" value={lang} />
+            <label class="sr-only" for="chat-msg">{c.msg}</label>
+            <textarea id="chat-msg" name="Message" rows="3" required placeholder={c.msgPh} class="w-full resize-none rounded-xl border border-line px-3.5 py-2.5 text-[15px] focus:border-violet focus:outline-none"></textarea>
             <div class="grid grid-cols-2 gap-2.5">
-              <label class="sr-only" for="chat-name">Your name</label>
-              <input id="chat-name" name="Name" required autocomplete="name" placeholder="Your name" class="min-h-11 rounded-xl border border-line px-3.5 text-[15px] focus:border-violet focus:outline-none" />
-              <label class="sr-only" for="chat-email">Your email</label>
-              <input id="chat-email" name="email" type="email" required autocomplete="email" placeholder="Your email" class="min-h-11 rounded-xl border border-line px-3.5 text-[15px] focus:border-violet focus:outline-none" />
+              <label class="sr-only" for="chat-name">{c.name}</label>
+              <input id="chat-name" name="Name" required autocomplete="name" placeholder={c.name} class="min-h-11 rounded-xl border border-line px-3.5 text-[15px] focus:border-violet focus:outline-none" />
+              <label class="sr-only" for="chat-email">{c.email}</label>
+              <input id="chat-email" name="email" type="email" required autocomplete="email" placeholder={c.email} class="min-h-11 rounded-xl border border-line px-3.5 text-[15px] focus:border-violet focus:outline-none" />
             </div>
             <p data-chat-error class="hidden text-sm text-[#b42318]" role="alert"></p>
-            <button type="submit" class="btn-dark min-h-11 w-full justify-center text-sm">Send message</button>
+            <button type="submit" class="btn-dark min-h-11 w-full justify-center text-sm" data-label={c.send}>{c.send}</button>
           </form>
         </div>
         <div data-chat-done hidden>
-          <p class="rounded-2xl rounded-tl-sm bg-mist px-4 py-3 text-[15px]">Thanks! Your message is with our team. We will reply by email within one working day.</p>
-          <a href="/#book" data-chat-link class="btn-dark mt-4 min-h-11 w-full justify-center text-sm">Book a planning call</a>
+          <p class="rounded-2xl rounded-tl-sm bg-mist px-4 py-3 text-[15px]">{c.thanks}</p>
+          <a href={book} data-chat-link class="btn-dark mt-4 min-h-11 w-full justify-center text-sm">{cta}</a>
         </div>
       </div>
     </div>
-    <button type="button" data-chat-toggle aria-controls="chat-panel" aria-expanded="false" aria-label="Chat with Golive" data-cta="float_chat"
+    <button type="button" data-chat-toggle aria-controls="chat-panel" aria-expanded="false" aria-label={c.open} data-cta="float_chat"
       class="grid size-12 cursor-pointer place-items-center rounded-full bg-violet text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-night sm:size-14">
       <svg data-chat-icon aria-hidden="true" viewBox="0 0 24 24" class="size-6 sm:size-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg>
       <svg data-chat-x hidden aria-hidden="true" viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
@@ -75,13 +81,13 @@ const services = privacy.cookieServices;
 </button>
 
 <!-- Cookie notice (first visit) -->
-<div data-consent hidden role="region" aria-label="Cookie notice"
+<div data-consent hidden role="region" aria-label={k.label}
   class="fixed inset-x-3 bottom-3 z-50 max-w-[580px] rounded-[22px] bg-white p-5 text-ink shadow-[0_24px_60px_-20px_rgba(4,2,26,.45)] ring-1 ring-line sm:bottom-6 sm:left-6 sm:p-6">
-  <p class="text-[16px] leading-relaxed">We use cookies to measure and improve the site. <a href="/privacy">Privacy policy</a></p>
+  <p class="text-[16px] leading-relaxed">{k.text} <a href="/privacy">{k.policy}</a></p>
   <div class="mt-4 flex flex-wrap items-center justify-end gap-3">
-    <button type="button" data-consent-open class="min-h-11 cursor-pointer px-2 font-semibold underline underline-offset-4">Settings</button>
-    <button type="button" data-consent-essential class="btn min-h-11 cursor-pointer border border-line bg-white px-5 text-ink hover:border-ink">Essential only</button>
-    <button type="button" data-consent-all class="btn-dark min-h-11 cursor-pointer px-5">Accept all</button>
+    <button type="button" data-consent-open class="min-h-11 cursor-pointer px-2 font-semibold underline underline-offset-4">{k.settings}</button>
+    <button type="button" data-consent-essential class="btn min-h-11 cursor-pointer border border-line bg-white px-5 text-ink hover:border-ink">{k.essential}</button>
+    <button type="button" data-consent-all class="btn-dark min-h-11 cursor-pointer px-5">{k.all}</button>
   </div>
 </div>
 
@@ -141,7 +147,7 @@ const services = privacy.cookieServices;
   </div>
 </div>
 
-<script is:inline define:vars={{ chatTo: site.email }}>
+<script is:inline define:vars={{ chatTo: site.email, t: { errMsg: c.errMsg, errName: c.errName, errEmail: c.errEmail, sending: c.sending, send: c.send, failed: c.failed } }}>
 (function () {
   var panel = document.querySelector('[data-chat-panel]');
   var toggle = document.querySelector('[data-chat-toggle]');
@@ -162,11 +168,11 @@ const services = privacy.cookieServices;
   form.addEventListener('submit', async function (e) {
     e.preventDefault();
     var msg = form.Message.value.trim(), name = form.Name.value.trim(), email = form.email.value.trim();
-    var problem = !msg ? 'Please type a message.' : !name ? 'Please add your name.' : !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) ? 'Please add a valid email so we can reply.' : '';
+    var problem = !msg ? t.errMsg : !name ? t.errName : !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) ? t.errEmail : '';
     if (problem) { err.textContent = problem; err.classList.remove('hidden'); return; }
     err.classList.add('hidden');
     form.querySelector('[data-chat-page]').value = location.pathname;
-    var btn = form.querySelector('button[type=submit]'); btn.disabled = true; btn.textContent = 'Sending…';
+    var btn = form.querySelector('button[type=submit]'); btn.disabled = true; btn.textContent = t.sending;
     try {
       var r = await fetch('https://formsubmit.co/ajax/' + chatTo, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
       var body = await r.json().catch(function () { return {}; });
@@ -175,9 +181,9 @@ const services = privacy.cookieServices;
       panel.querySelector('[data-chat-done]').hidden = false;
       if (window.golive) window.golive.track('chat_message_sent', { page: location.pathname });
     } catch (x) {
-      err.textContent = 'Sorry, that did not send. Please email ' + chatTo + '.';
+      err.textContent = t.failed + chatTo + '.';
       err.classList.remove('hidden');
-    } finally { btn.disabled = false; btn.textContent = 'Send message'; }
+    } finally { btn.disabled = false; btn.textContent = t.send; }
   });
 })();
 </script>

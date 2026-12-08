@@ -6,26 +6,24 @@
  */
 import { getSite } from '../content';
 import { WA } from '../lib';
-interface Props { minimal?: boolean; bookHref?: string }
-const { minimal = false, bookHref = '/#book' } = Astro.props;
+import { ui } from '../i18n/ui';
+import { home, homePath, type Lang } from '../i18n/home';
+interface Props { minimal?: boolean; bookHref?: string; lang?: Lang }
+const { minimal = false, lang = 'en' } = Astro.props;
+const u = ui[lang].footer, h = home[lang], hp = homePath(lang);
+const bookHref = Astro.props.bookHref ?? `${hp}#book`;
 const site = await getSite();
 const social = (site as { social?: Record<string, string> }).social ?? {};
 const agency = [
-  { href: '/', label: 'Home' },
-  { href: '/#work', label: 'Work' },
-  { href: '/#services', label: 'Services' },
-  { href: '/#packages', label: 'Packages' },
-  { href: '/#process', label: 'Process' },
-  { href: '/#questions', label: 'FAQs' },
-  { href: '/#book', label: 'Book a planning call' },
+  { href: hp, label: u.home },
+  { href: `${hp}#work`, label: h.nav.work },
+  { href: `${hp}#services`, label: h.nav.services },
+  { href: `${hp}#packages`, label: h.nav.packages },
+  { href: `${hp}#process`, label: h.nav.process },
+  { href: `${hp}#questions`, label: h.nav.faqs },
+  { href: `${hp}#book`, label: h.cta },
 ];
-const sectors = [
-  { href: '/education', label: 'Education' },
-  { href: '/healthcare', label: 'Healthcare' },
-  { href: '/financial-institutions', label: 'Financial institutions' },
-  { href: '/ngo', label: 'NGOs' },
-  { href: '/business', label: 'Business' },
-];
+const sectors = ['/education', '/healthcare', '/financial-institutions', '/ngo', '/business'].map((href, i) => ({ href, label: u.sectors[i] }));
 const head = 'mb-5 text-[15px] text-muted';
 const link = 'text-ink hover:text-violet';
 ---
@@ -33,9 +31,9 @@ const link = 'text-ink hover:text-violet';
   <div class:list={['wrap grid gap-12 sm:grid-cols-2', minimal ? 'lg:grid-cols-[1.3fr_1fr_1.2fr]' : 'lg:grid-cols-[1.3fr_0.8fr_1fr_1.2fr]']}>
     <div>
       <img src="/brand/golive-logo.svg" alt="Golive Interactive" width="140" height="38" class="mb-6 h-[38px] w-auto" />
-      <p class="max-w-[22em] text-[16px] leading-relaxed text-muted">{site.footerBlurb}</p>
+      <p class="max-w-[22em] text-[16px] leading-relaxed text-muted">{u.blurb ?? site.footerBlurb}</p>
       {!minimal && (social.linkedin || social.facebook) && (
-        <ul class="mt-6 flex gap-3" aria-label="Golive on social media">
+        <ul class="mt-6 flex gap-3" aria-label={u.social}>
           {social.linkedin && <li><a href={social.linkedin} rel="noopener" class="inline-flex min-h-11 items-center rounded-full border border-line bg-white px-4 text-sm font-medium text-ink hover:border-violet hover:text-violet">LinkedIn</a></li>}
           {social.facebook && <li><a href={social.facebook} rel="noopener" class="inline-flex min-h-11 items-center rounded-full border border-line bg-white px-4 text-sm font-medium text-ink hover:border-violet hover:text-violet">Facebook</a></li>}
         </ul>
@@ -44,11 +42,11 @@ const link = 'text-ink hover:text-violet';
 
     {!minimal && (
       <nav aria-label="Footer">
-        <p class={head}>Agency</p>
+        <p class={head}>{u.agency}</p>
         <ul class="space-y-3 text-[17px]">
           {agency.map((n) => <li><a href={n.href} class={link}>{n.label}</a></li>)}
         </ul>
-        <p class:list={[head, 'mt-8']}>Websites for</p>
+        <p class:list={[head, 'mt-8']}>{u.websitesFor}</p>
         <ul class="space-y-3 text-[17px]">
           {sectors.map((n) => <li><a href={n.href} class={link}>{n.label}</a></li>)}
         </ul>
@@ -56,12 +54,12 @@ const link = 'text-ink hover:text-violet';
     )}
 
     <div>
-      <p class={head}>Contact</p>
+      <p class={head}>{u.contact}</p>
       <ul class="space-y-3 text-[17px]">
-        <li><a href={bookHref} data-cta="footer_book" class={link}>Book a planning call</a></li>
+        <li><a href={bookHref} data-cta="footer_book" class={link}>{h.cta}</a></li>
         <li><a href={`mailto:${site.email}`} class={link}>{site.email}</a></li>
       </ul>
-      <p class="mt-6 text-[15px] text-muted">Prefer to talk now?</p>
+      <p class="mt-6 text-[15px] text-muted">{u.talkNow}</p>
       <ul class="mt-2 space-y-1.5 text-[16px]">
         {site.phones.map((p) => <li><a href={`tel:${p.replace(/\s/g, '')}`} class={link}>{p}</a></li>)}
         <li><a href={WA} rel="noopener" data-cta="footer_whatsapp" class={link}>WhatsApp</a></li>
@@ -69,7 +67,7 @@ const link = 'text-ink hover:text-violet';
     </div>
 
     <div>
-      <p class={head}>Offices</p>
+      <p class={head}>{u.offices}</p>
       <div class="space-y-5">
         {site.offices.map((o) => (
           <div>
@@ -85,10 +83,10 @@ const link = 'text-ink hover:text-violet';
     <div class="flex flex-col gap-4 border-t border-line pt-7 text-[15px] text-muted md:flex-row md:items-center md:justify-between">
       <div class="flex flex-wrap items-center gap-x-7 gap-y-2">
         <span>{site.copyright}</span>
-        <a href="/privacy" class="text-muted underline underline-offset-4 hover:text-ink">Privacy &amp; cookies</a>
-        <button type="button" data-consent-open class="min-h-11 cursor-pointer text-muted underline underline-offset-4 hover:text-ink">Cookie settings</button>
+        <a href="/privacy" class="text-muted underline underline-offset-4 hover:text-ink">{u.privacy}</a>
+        <button type="button" data-consent-open class="min-h-11 cursor-pointer text-muted underline underline-offset-4 hover:text-ink">{u.cookies}</button>
       </div>
-      <span>{site.tagline}</span>
+      <span>{u.tagline ?? site.tagline}</span>
     </div>
   </div>
 </footer>

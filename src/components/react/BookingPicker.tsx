@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
+import { ui, SECTOR_VALUES, type BookingWords } from '../../i18n/ui';
 
 /**
  * Website planning call booking card: month calendar, time slots, then contact details.
@@ -19,6 +20,9 @@ type Props = {
   sector?: string;
   host?: string;
   bookingUrl?: string;
+  /** Interface words; English when not given. The team always receives English field names and sector values. */
+  w?: BookingWords;
+  language?: string;
 };
 
 type Step = 'pick' | 'details' | 'sent';
@@ -37,8 +41,6 @@ const STEP_MIN = 30;
 const NOTICE_H = 24;
 const AHEAD_DAYS = 60;
 const DAY = 86_400_000;
-const WEEK = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-const SECTORS = ['NGO or charity', 'Education', 'Hospital or clinic', 'Bank, SACCO or insurer', 'Business', 'Other'];
 
 /** A calendar day in East Africa Time, as y/m/d numbers. */
 type Ymd = { y: number; m: number; d: number };
@@ -63,7 +65,8 @@ const fmt = (t: number, opts: Intl.DateTimeFormatOptions, tz = 'Africa/Nairobi')
 const time = (t: number, tz?: string) => fmt(t, { hour: 'numeric', minute: '2-digit', hour12: true }, tz).replace(' ', '').toLowerCase();
 const longDate = (t: number) => fmt(t, { weekday: 'long', day: 'numeric', month: 'long' });
 
-export default function BookingPicker({ email, cc, subject, sector = '', host = 'Lincoln', bookingUrl }: Props) {
+export default function BookingPicker({ email, cc, subject, sector = '', host = 'Lincoln', bookingUrl, w = ui.en.booking, language = 'English' }: Props) {
+  const dayName = (y: number, m: number, d: number) => new Intl.DateTimeFormat(w.locale, { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(Date.UTC(y, m, d)));
   const [now] = useState(() => Date.now());
   const today = ymdOf(eatNow());
   const [view, setView] = useState({ y: today.y, m: today.m });
@@ -101,7 +104,7 @@ export default function BookingPicker({ email, cc, subject, sector = '', host = 
   }, [view]);
 
   const slots = day ? slotsFor(day, now) : [];
-  const monthLabel = new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(Date.UTC(view.y, view.m, 1)));
+  const monthLabel = new Intl.DateTimeFormat(w.locale, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(Date.UTC(view.y, view.m, 1)));
   const firstMonth = view.y === today.y && view.m === today.m;
   const lastDay = ymdOf(new Date(Date.UTC(today.y, today.m, today.d) + AHEAD_DAYS * DAY));
   const lastMonth = view.y > lastDay.y || (view.y === lastDay.y && view.m >= lastDay.m);
@@ -128,9 +131,9 @@ export default function BookingPicker({ email, cc, subject, sector = '', host = 
   function validate(f: HTMLFormElement): Errors {
     const v = (n: string) => ((f.elements.namedItem(n) as HTMLInputElement | null)?.value ?? '').trim();
     const e: Errors = {};
-    if (!v('Name')) e.Name = 'Enter your name.';
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('Email'))) e.Email = 'Enter an email we can send the invite to.';
-    if (!v('Organisation')) e.Organisation = 'Enter your organisation.';
+    if (!v('Name')) e.Name = w.errName;
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('Email'))) e.Email = w.errEmail;
+    if (!v('Organisation')) e.Organisation = w.errOrg;
     return e;
   }
 
@@ -174,12 +177,12 @@ export default function BookingPicker({ email, cc, subject, sector = '', host = 
         </span>
         <div className="min-w-0">
           <h3 ref={heading} tabIndex={-1} className="text-[17px] font-semibold outline-none">
-            {step === 'pick' ? 'Website planning call' : step === 'details' ? 'Your details' : 'Request received'}
+            {step === 'pick' ? w.titlePick : step === 'details' ? w.titleDetails : w.titleSent}
           </h3>
-          <p className="text-[15px] text-muted">30 minutes · Google Meet · with {host}</p>
+          <p className="text-[15px] text-muted">{w.meta(host)}</p>
         </div>
-        <ol aria-label="Booking steps" className="ml-auto hidden items-center gap-2 text-xs font-semibold sm:flex">
-          {['Time', 'Details', 'Done'].map((s, i) => {
+        <ol aria-label={w.stepsLabel} className="ml-auto hidden items-center gap-2 text-xs font-semibold sm:flex">
+          {w.steps.map((s, i) => {
             const at = ['pick', 'details', 'sent'].indexOf(step);
             return (
               <li key={s} aria-current={at === i ? 'step' : undefined}
@@ -194,14 +197,14 @@ export default function BookingPicker({ email, cc, subject, sector = '', host = 
           {/* Calendar */}
           <div className="px-[clamp(14px,3vw,28px)] py-6 md:border-r md:border-line">
             <div className="mb-4 flex items-center justify-between">
-              <button type="button" onClick={() => moveMonth(-1)} disabled={firstMonth} aria-label="Previous month"
+              <button type="button" onClick={() => moveMonth(-1)} disabled={firstMonth} aria-label={w.prev}
                 className="grid size-11 cursor-pointer place-items-center rounded-full text-muted hover:bg-mist disabled:cursor-default disabled:opacity-30">‹</button>
               <p className="text-[17px] font-semibold" aria-live="polite">{monthLabel}</p>
-              <button type="button" onClick={() => moveMonth(1)} disabled={lastMonth} aria-label="Next month"
+              <button type="button" onClick={() => moveMonth(1)} disabled={lastMonth} aria-label={w.next}
                 className="grid size-11 cursor-pointer place-items-center rounded-full text-muted hover:bg-mist disabled:cursor-default disabled:opacity-30">›</button>
             </div>
             <div className="grid grid-cols-7 gap-y-1 text-center">
-              {WEEK.map((w) => <div key={w} aria-hidden="true" className="pb-2 text-sm text-muted">{w}</div>)}
+              {w.week.map((x) => <div key={x} aria-hidden="true" className="pb-2 text-sm text-muted">{x}</div>)}
               {cells.map((c, i) => {
                 if (!c) return <div key={`e${i}`} />;
                 const free = slotsFor(c, now).length > 0;
@@ -210,7 +213,7 @@ export default function BookingPicker({ email, cc, subject, sector = '', host = 
                 return (
                   <div key={key(c)} className="grid place-items-center py-0.5">
                     <button type="button" disabled={!free} onClick={() => pickDay(c)} aria-pressed={!!selected}
-                      aria-label={`${new Intl.DateTimeFormat('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(Date.UTC(c.y, c.m, c.d)))}${free ? '' : ', unavailable'}`}
+                      aria-label={`${dayName(c.y, c.m, c.d)}${free ? '' : w.unavailable}`}
                       className={`grid size-10 place-items-center rounded-full text-[15px] transition sm:size-11
                         ${selected ? 'bg-violet font-semibold text-white' : free ? 'cursor-pointer bg-mist/70 font-medium text-night hover:bg-violet hover:text-white' : 'text-muted/40'}
                         ${isToday && !selected ? 'ring-1 ring-violet/40' : ''}`}>
@@ -220,15 +223,15 @@ export default function BookingPicker({ email, cc, subject, sector = '', host = 
                 );
               })}
             </div>
-            <p className="mt-4 text-sm text-muted">Weekdays, 9am to 5pm East Africa Time. Book at least a day ahead.</p>
+            <p className="mt-4 text-sm text-muted">{w.hours}</p>
           </div>
 
           {/* Times */}
           <div className="px-[clamp(14px,3vw,28px)] py-6">
-            <p className="mb-1 text-[15px] font-semibold">{day ? new Intl.DateTimeFormat('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(Date.UTC(day.y, day.m, day.d))) : 'Choose a day'}</p>
-            <p className="mb-4 text-sm text-muted">Times in East Africa Time (Nairobi){tz !== 'Africa/Nairobi' ? ` · your time zone: ${tz.replace(/_/g, ' ')}` : ''}</p>
+            <p className="mb-1 text-[15px] font-semibold">{day ? dayName(day.y, day.m, day.d) : w.chooseDay}</p>
+            <p className="mb-4 text-sm text-muted">{w.times}{tz !== 'Africa/Nairobi' ? ` · ${w.yourTz}: ${tz.replace(/_/g, ' ')}` : ''}</p>
             {day && slots.length > 0 ? (
-              <div className="grid max-h-[340px] grid-cols-2 gap-2 overflow-y-auto pr-1 sm:grid-cols-3 md:grid-cols-2 lg:grid-cols-3" role="group" aria-label="Available times">
+              <div className="grid max-h-[340px] grid-cols-2 gap-2 overflow-y-auto pr-1 sm:grid-cols-3 md:grid-cols-2 lg:grid-cols-3" role="group" aria-label={w.available}>
                 {slots.map((t) => (
                   <button key={t} type="button" aria-pressed={slot === t} onClick={() => setSlot(t)}
                     className={`min-h-11 cursor-pointer rounded-xl border text-[15px] font-medium transition
@@ -238,7 +241,7 @@ export default function BookingPicker({ email, cc, subject, sector = '', host = 
                 ))}
               </div>
             ) : (
-              <p className="rounded-xl bg-paper p-4 text-[15px] text-muted">Pick a highlighted day to see times.</p>
+              <p className="rounded-xl bg-paper p-4 text-[15px] text-muted">{w.pickDay}</p>
             )}
           </div>
         </div>
@@ -250,6 +253,7 @@ export default function BookingPicker({ email, cc, subject, sector = '', host = 
           <input type="hidden" name="_subject" value={`${subject ?? 'Website planning call request'}: ${summary}`} />
           <input type="hidden" name="_cc" value={cc.join(',')} />
           <input type="hidden" name="_template" value="table" />
+          <input type="hidden" name="Language" value={language} />
           <input type="text" name="_honey" className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
           <input type="hidden" name="Requested time (EAT)" value={summary ?? ''} />
           {abroad && <input type="hidden" name="Requested time (visitor)" value={`${time(slot, tz)} ${tz}`} />}
@@ -257,49 +261,49 @@ export default function BookingPicker({ email, cc, subject, sector = '', host = 
             <input key={k} type="hidden" name={k} value={attr[k] ?? ''} />
           ))}
           <div>
-            <label htmlFor="bp-name" className="mb-1.5 block text-sm font-semibold">Name</label>
+            <label htmlFor="bp-name" className="mb-1.5 block text-sm font-semibold">{w.name}</label>
             <input id="bp-name" name="Name" autoComplete="name" className={`${field} ${border('Name')}`} {...a11y('Name')} />
             {err('Name')}
           </div>
           <div>
-            <label htmlFor="bp-email" className="mb-1.5 block text-sm font-semibold">Email for the invite</label>
+            <label htmlFor="bp-email" className="mb-1.5 block text-sm font-semibold">{w.email}</label>
             <input id="bp-email" name="Email" type="email" autoComplete="email" className={`${field} ${border('Email')}`} {...a11y('Email')} />
             {err('Email')}
           </div>
           <div>
-            <label htmlFor="bp-org" className="mb-1.5 block text-sm font-semibold">Organisation</label>
+            <label htmlFor="bp-org" className="mb-1.5 block text-sm font-semibold">{w.org}</label>
             <input id="bp-org" name="Organisation" autoComplete="organization" className={`${field} ${border('Organisation')}`} {...a11y('Organisation')} />
             {err('Organisation')}
           </div>
           <div>
-            <label htmlFor="bp-sector" className="mb-1.5 block text-sm font-semibold">Sector</label>
+            <label htmlFor="bp-sector" className="mb-1.5 block text-sm font-semibold">{w.sector}</label>
             <select id="bp-sector" name="Sector" defaultValue={sector} className={`${field} border-line`}>
-              <option value="">Choose one</option>
-              {SECTORS.map((s) => <option key={s}>{s}</option>)}
+              <option value="">{w.choose}</option>
+              {SECTOR_VALUES.map((s, i) => <option key={s} value={s}>{w.sectors[i]}</option>)}
             </select>
           </div>
           <div>
-            <label htmlFor="bp-phone" className="mb-1.5 block text-sm font-semibold">Phone or WhatsApp <span className="font-normal text-muted">(optional)</span></label>
+            <label htmlFor="bp-phone" className="mb-1.5 block text-sm font-semibold">{w.phone} <span className="font-normal text-muted">{w.optional}</span></label>
             <input id="bp-phone" name="Phone" type="tel" autoComplete="tel" className={`${field} border-line`} />
           </div>
           <div>
-            <label htmlFor="bp-site" className="mb-1.5 block text-sm font-semibold">Current website <span className="font-normal text-muted">(optional)</span></label>
+            <label htmlFor="bp-site" className="mb-1.5 block text-sm font-semibold">{w.site} <span className="font-normal text-muted">{w.optional}</span></label>
             <input id="bp-site" name="Website" type="url" inputMode="url" placeholder="https://" className={`${field} border-line`} />
           </div>
-          <p className="text-xs text-muted sm:col-span-2">We use these details only to arrange and prepare for the call. <a href="/privacy">Privacy notice</a>.</p>
+          <p className="text-xs text-muted sm:col-span-2">{w.privacy} <a href="/privacy">{w.privacyLink}</a>.</p>
           <p role="alert" className="text-sm text-[#b42318] empty:hidden sm:col-span-2">
-            {failed && `That didn’t send. Please try again, or email ${email}.`}
+            {failed && w.failed(email)}
           </p>
         </form>
       )}
 
       {step === 'sent' && slot !== null && (
         <div role="status" className="px-[clamp(18px,3vw,28px)] py-8">
-          <p className="text-2xl font-semibold">Thanks. Your time is requested.</p>
+          <p className="text-2xl font-semibold">{w.thanks}</p>
           <p className="mt-2 max-w-[34em] text-muted">
-            {host} will confirm <strong className="text-ink">{summary}</strong> with a Google Calendar invite and Meet link within one working day.
+            {host} {w.confirm[0]} <strong className="text-ink">{summary}</strong> {w.confirm[1]}
           </p>
-          {attr.lead_ref && <p className="mt-3 text-sm text-muted">Your reference: <strong className="text-ink">{attr.lead_ref}</strong></p>}
+          {attr.lead_ref && <p className="mt-3 text-sm text-muted">{w.ref} <strong className="text-ink">{attr.lead_ref}</strong></p>}
         </div>
       )}
 
@@ -307,18 +311,18 @@ export default function BookingPicker({ email, cc, subject, sector = '', host = 
       {step !== 'sent' && (
         <div className="flex flex-col gap-4 border-t border-line px-[clamp(18px,3vw,28px)] py-5 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-[15px] text-muted" aria-live="polite">
-            {summary ? <>Call: <span className="font-medium text-ink">{summary}</span>{abroad && slot !== null && <> ({time(slot, tz)} your time)</>}</> : 'Choose a day and time.'}
+            {summary ? <>{w.call} <span className="font-medium text-ink">{summary}</span>{abroad && slot !== null && <> ({time(slot, tz)} {w.yourTime})</>}</> : w.chooseDayTime}
           </p>
           <div className="flex gap-3">
             {step === 'details' && (
-              <button key="back" type="button" onClick={() => { setErrors({}); setStep('pick'); }} className="btn min-h-12 cursor-pointer border border-line bg-white px-6 text-ink hover:border-ink">Back</button>
+              <button key="back" type="button" onClick={() => { setErrors({}); setStep('pick'); }} className="btn min-h-12 cursor-pointer border border-line bg-white px-6 text-ink hover:border-ink">{w.back}</button>
             )}
             {step === 'pick' ? (
               <button key="continue" type="button" disabled={slot === null} data-cta="booking_time_chosen"
-                onClick={() => setStep('details')} className="btn-dark min-h-12 cursor-pointer px-7 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-y-0">Continue</button>
+                onClick={() => setStep('details')} className="btn-dark min-h-12 cursor-pointer px-7 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-y-0">{w.cont}</button>
             ) : (
               <button key="submit" type="submit" form="bp-form" disabled={sending} data-cta="booking_submit"
-                className="btn-dark min-h-12 cursor-pointer px-7 disabled:opacity-60">{sending ? 'Sending…' : 'Request this time'}</button>
+                className="btn-dark min-h-12 cursor-pointer px-7 disabled:opacity-60">{sending ? w.sending : w.request}</button>
             )}
           </div>
         </div>
@@ -326,7 +330,7 @@ export default function BookingPicker({ email, cc, subject, sector = '', host = 
 
       {bookingUrl && step === 'pick' && (
         <p className="border-t border-line bg-paper px-[clamp(18px,3vw,28px)] py-3 text-sm text-muted">
-          Prefer Google Calendar? <a href={bookingUrl} target="_blank" rel="noopener" data-cta="booking_open">Book on our Google booking page</a>
+          {w.google} <a href={bookingUrl} target="_blank" rel="noopener" data-cta="booking_open">{w.googleLink}</a>
         </p>
       )}
     </div>

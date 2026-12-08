@@ -51,3 +51,33 @@
 /* Menu: the current page, or the section in view on the homepage, is underlined. */
 @utility navlink { @apply underline-offset-[7px] decoration-2 transition-[text-decoration-color]; text-decoration-line: underline; text-decoration-color: transparent; &:hover { text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); } &[aria-current] { text-decoration-color: var(--color-violet); } }
 .on-dark .navlink[aria-current] { text-decoration-color: var(--color-lilac); }
+
+/* Dark mode (homepages: toggle in the header, choice kept on the device).
+   Brand ink stays the dark band colour; text, surfaces and lines switch. */
+.gl-logo-d, .gl-sun { display: none; }
+html.dark .gl-logo-l, html.dark .gl-moon { display: none; }
+html.dark .gl-logo-d, html.dark .gl-sun { display: block; }
+html.dark {
+  color-scheme: dark;
+  --color-paper: #0c0a1c;
+  --color-fog: #1b1733;
+  --color-mist: #241e44;
+  --color-line: #2c2749;
+  --color-muted: #aaa4c6;
+}
+html.dark body { color: #f1effa; }
+html.dark :is(.text-ink, [class*="text-ink/"]) { color: #f1effa; }
+html.dark .text-night { color: #d9ccff; }
+html.dark :is(.text-violet, a:not([class])) { color: #b69cff; }
+html.dark :is(.bg-white, [class~="bg-white/90"], [class~="bg-white/95"]) { background-color: #16132b; }
+html.dark :is(input, select, textarea) { background-color: #16132b; color: #f1effa; }
+html.dark .gl-bar { background: rgba(22, 19, 43, .86); box-shadow: 0 1px 2px rgba(0,0,0,.3), 0 12px 32px -16px rgba(0,0,0,.6), 0 0 0 1px #2c2749; }
+html.dark .bg-ink { box-shadow: 0 0 0 1px #2c2749; }
+html.dark footer { background-color: #0c0a1c; }
+html.dark footer img[src$="golive-logo.svg"] { content: url(/brand/golive-logo-white.svg); }
+html.dark .gl-logos-track[data-marquee] img { filter: brightness(0) invert(1); opacity: .8; }
+html.dark .gl-mono { fill: #fff; }
+html.dark .gl-hot.is-in, html.dark .gl-hot { color: #b69cff; }
+html.dark :is(.bg-violet, .btn-dark, .gl-btn) { color: #fff; }
+html.dark .gl-sweep { background: #f1effa; }
+html.dark .gl-btn:hover { color: var(--color-ink); }

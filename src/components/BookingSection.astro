@@ -7,17 +7,21 @@
 import { getSite } from '../content';
 import BookingPicker from './react/BookingPicker';
 import { WA } from '../lib';
-interface Props { covers: string[]; title?: string; intro?: string; subject?: string; button?: string; sector?: string }
+import { ui } from '../i18n/ui';
+import { LANG_NAMES, type Lang } from '../i18n/home';
+interface Props { covers: string[]; title?: string; intro?: string; subject?: string; button?: string; sector?: string; lang?: Lang }
 const {
   covers,
   title = 'Book your website planning call',
   intro = 'A free 30-minute call on Google Meet with Lincoln. We look at your current website before we speak. You get:',
   subject = 'Website planning call request',
   sector = '',
+  lang = 'en',
 } = Astro.props;
+const u = ui[lang];
 const site = await getSite();
 const bookingUrl = (import.meta.env.PUBLIC_BOOKING_URL as string | undefined)?.trim() || '';
-const steps = ['Pick a day and time', 'Add your details', 'Get your invite and Meet link'];
+const steps = u.section.steps;
 ---
 <section id="book" class="scroll-mt-28 p-2 sm:p-3">
   <div class="relative overflow-hidden rounded-[22px] bg-ink px-[clamp(12px,4vw,48px)] py-[clamp(48px,7vw,96px)] text-white sm:rounded-[30px]">
@@ -33,7 +37,7 @@ const steps = ['Pick a day and time', 'Add your details', 'Get your invite and M
             ))}
           </ul>
         </div>
-        <ol class="flex flex-col gap-2 text-[15px]" aria-label="How booking works">
+        <ol class="flex flex-col gap-2 text-[15px]" aria-label={u.section.howLabel}>
           {steps.map((s, i) => (
             <li class="flex items-center gap-3 rounded-2xl bg-white/[.06] px-4 py-3 ring-1 ring-white/10">
               <span class="grid size-8 flex-none place-items-center rounded-full bg-lilac text-sm font-semibold text-night">{i + 1}</span>{s}
@@ -43,14 +47,14 @@ const steps = ['Pick a day and time', 'Add your details', 'Get your invite and M
       </div>
 
       <div class="mt-10">
-        <BookingPicker client:visible email={site.email} cc={site.leadRecipients?.cc ?? []} subject={subject} sector={sector} bookingUrl={bookingUrl || undefined} />
+        <BookingPicker client:visible email={site.email} cc={site.leadRecipients?.cc ?? []} subject={subject} sector={sector} bookingUrl={bookingUrl || undefined} w={u.booking} language={LANG_NAMES[lang]} />
       </div>
 
       <div class="mt-6 grid gap-3 px-2 sm:grid-cols-[1fr_auto] sm:items-center">
-        <p class="text-[15px] text-white/85"><strong class="font-semibold text-white">Have a tender or RFP?</strong> Send it to <a href={`mailto:${site.email}?subject=${encodeURIComponent('Tender / RFP for Golive Interactive')}`} class="text-lilac hover:text-white">{site.email}</a> and we will reply within one working day with our questions and next steps.</p>
-        <a href={`mailto:${site.email}?subject=${encodeURIComponent('Tender / RFP for Golive Interactive')}`} data-cta="tender" class="btn-line min-h-11 justify-self-start px-5 text-sm">Send a tender</a>
+        <p class="text-[15px] text-white/85"><strong class="font-semibold text-white">{u.section.tenderQ}</strong> {u.section.tenderA[0]} <a href={`mailto:${site.email}?subject=${encodeURIComponent('Tender / RFP for Golive Interactive')}`} class="text-lilac hover:text-white">{site.email}</a> {u.section.tenderA[1]}</p>
+        <a href={`mailto:${site.email}?subject=${encodeURIComponent('Tender / RFP for Golive Interactive')}`} data-cta="tender" class="btn-line min-h-11 justify-self-start px-5 text-sm">{u.section.tenderBtn}</a>
       </div>
-      <p class="mt-4 px-2 text-sm text-white/70">Every request gets a reply within one working day. Prefer to talk now? <a href={WA} rel="noopener" class="text-lilac hover:text-white">WhatsApp {site.phones[0]}</a> or email <a href={`mailto:${site.email}`} class="text-lilac hover:text-white">{site.email}</a></p>
+      <p class="mt-4 px-2 text-sm text-white/70">{u.section.reply} <a href={WA} rel="noopener" class="text-lilac hover:text-white">{u.section.whatsapp} {site.phones[0]}</a> {u.section.orEmail} <a href={`mailto:${site.email}`} class="text-lilac hover:text-white">{site.email}</a></p>
     </div>
   </div>
 </section>

@@ -4,10 +4,12 @@ import '../styles/global.css';
 import { asset } from '../lib';
 import SiteFooter from '../components/SiteFooter.astro';
 import FloatingUI from '../components/FloatingUI.astro';
+import { LANGS, homePath, type Lang } from '../i18n/home';
+import { ui } from '../i18n/ui';
 const site = await getSite();
-interface Props { title: string; description: string; header?: boolean; minimal?: boolean; ctaHref?: string; ctaLabel?: string }
+interface Props { title: string; description: string; header?: boolean; minimal?: boolean; ctaHref?: string; ctaLabel?: string; lang?: Lang; alternates?: boolean }
 // minimal: ad landing pages. Logo and one call to action, no site navigation to leak traffic.
-const { title, description, header = true, minimal = false, ctaHref = '/#book', ctaLabel = 'Book a planning call' } = Astro.props;
+const { title, description, header = true, minimal = false, ctaHref = '/#book', ctaLabel = 'Book a planning call', lang = 'en', alternates = false } = Astro.props;
 // Previews stay out of search until the production cutover sets PUBLIC_ALLOW_INDEX=true.
 const allowIndex = import.meta.env.PUBLIC_ALLOW_INDEX === 'true';
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -21,13 +23,16 @@ const nav = [
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 ---
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
+  {alternates && LANGS.map((l) => <link rel="alternate" hreflang={l} href={new URL(homePath(l), Astro.site)} />)}
+  {alternates && <link rel="alternate" hreflang="x-default" href={new URL('/', Astro.site)} />}
+  <slot name="head" />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:image" content={new URL(asset('share.png'), Astro.site)} />
@@ -55,7 +60,7 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
   </script>
 </head>
 <body>
-  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded focus:bg-white focus:px-4 focus:py-2">Skip to content</a>
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded focus:bg-white focus:px-4 focus:py-2">{ui[lang].footer.skip}</a>
 {header && (
   <header class="on-dark sticky top-0 z-40 bg-ink/95 text-white backdrop-blur-md">
     <div class="wrap flex items-center justify-between gap-4 py-3">
@@ -81,7 +86,7 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 
   <main id="main"><slot /></main>
 
-  <SiteFooter minimal={minimal} bookHref={minimal ? ctaHref : '/#book'} />
-  <FloatingUI />
+  <SiteFooter minimal={minimal} bookHref={minimal ? ctaHref : undefined} lang={lang} />
+  <FloatingUI lang={lang} />
 </body>
 </html>
