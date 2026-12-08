@@ -265,14 +265,11 @@ const callCovers = t.booking.covers;
 
   <!-- RESULTS MARQUEE -->
   <section aria-label={t.resultsLabel} class="overflow-hidden border-y border-line bg-white py-5">
-    {[0, 1].map((row) => {
-      const list = row ? [...results].reverse() : results;
-      return <div class:list={['gl-marquee flex w-max gap-10', row === 1 && 'gl-rev mt-3']} aria-hidden={row === 1 ? 'true' : undefined}>
-        {[...list, ...list].map((c) => (
-          <p class="flex items-center gap-3 whitespace-nowrap text-[17px]"><b class="font-semibold">{c.metricN}</b><span class="text-muted">{caseOf(c).metric} · {c.client}</span><span class="size-1.5 rounded-full bg-violet" aria-hidden="true"></span></p>
-        ))}
-      </div>;
-    })}
+    <div class="gl-marquee flex w-max gap-10">
+      {[...results, ...results].map((c, i) => (
+        <p class="flex items-center gap-3 whitespace-nowrap text-[17px]" aria-hidden={i >= results.length ? 'true' : undefined}><b class="font-semibold">{c.metricN}</b><span class="text-muted">{caseOf(c).metric} · {c.client}</span><span class="size-1.5 rounded-full bg-violet" aria-hidden="true"></span></p>
+      ))}
+    </div>
   </section>
 
   <!-- PACKAGES -->
