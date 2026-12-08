@@ -43,14 +43,15 @@ const nav = [
   { href: '#sectors', label: 'Who we help' },
 ];
 const steps = [
-  { n: '01', t: 'Plan', lead: 'A free 30-minute website planning call.', d: 'We look at your current website and how enquiries reach your team, then agree the must-haves, a recommended scope and the outcomes to measure.' },
-  { n: '02', t: 'Build', lead: 'The connected website.', d: 'Strategy, design and a fast, mobile-first build, with forms or bookings that reach a named person, a CRM in your name, analytics, training and handover. A first live asset within 14 days of sign-off.' },
-  { n: '03', t: 'Grow', lead: 'The Golive Growth Programme.', d: 'Campaigns, live events, follow-up routines and a care plan, tracked by your monthly Golive Action Score: interest, actions, response time and cost per action.' },
+  { n: '01', t: 'Plan', lead: 'Start here: a free 30-minute website planning call.', d: 'We review your website and how enquiries reach your team, then agree what to build first and the outcomes we will measure together.' },
+  { n: '02', t: 'Golive Connect', lead: 'An enquiry-ready website.', d: 'A fast, mobile-first website where every enquiry reaches a named person, is followed up and is counted, with a CRM in your name, analytics, training and handover. A first live part within 14 days of sign-off.' },
+  { n: '03', t: 'Golive Sales Pipeline', lead: 'We fill your calendar with meetings.', d: 'We run the campaigns and the follow-up, answer and qualify every enquiry, and book qualified meetings and appointments into your calendar. Your team takes it from there. Tracked by your monthly Golive Action Score.' },
+  { n: '04', t: 'Golive Care', lead: 'Your website stays up, safe and current.', d: 'Updates, security, daily backups, uptime monitoring, small content changes and form checks every month, so no enquiry goes missing.' },
 ];
 const ai = [
   { t: 'People make the calls', d: 'Strategy, design and every word come from senior people who know your sector and your customers.' },
   { t: 'AI speeds up the work', d: 'Research, testing and first drafts go faster, so more of the project goes into the decisions that matter.' },
-  { t: 'Nothing ships unreviewed', d: 'Every page, message and line of code is checked by our team. Your customers always hear from your people.' },
+  { t: 'Nothing ships unreviewed', d: 'Every page, message and line of code is checked by our team. Your customers always hear from a real person.' },
 ];
 const reasons = [
   { t: 'One partner', d: 'Strategy, website, campaigns, events and follow-up from one team, with one owner for every step and no handoffs between agencies.' },
@@ -180,6 +181,7 @@ const dot = 'text-violet';
       <div>
         <p class={eyebrow}><span class={sq}></span>The solution</p>
         <h2 class={h2}>One partner for the whole journey<span class={dot}>.</span></h2>
+        <p class="mt-6 max-w-[32em] text-[16px] leading-relaxed text-muted">Start with a free plan, then choose the package that fits: a website that captures every enquiry, a team that books meetings for you, and care that keeps it all working.</p>
         <div class="mt-10 border-t border-ink/20">
           {steps.map((s, i) => (
             <details class="group border-b border-ink/20" open={i === 0}>
@@ -194,7 +196,7 @@ const dot = 'text-violet';
             </details>
           ))}
         </div>
-        <a href="/#engage" class:list={[btnLine, 'mt-8']}>See what you get <span aria-hidden="true">→</span></a>
+        <a href="#book" data-cta="journey_book" class:list={[btnLine, 'mt-8']}>Book a planning call <span aria-hidden="true">→</span></a>
       </div>
       <div class="relative hidden lg:block" aria-hidden="true">
         <svg viewBox="0 0 400 400" class="absolute right-0 bottom-0 w-[85%]">
