@@ -1,45 +1,60 @@
 ---
 /**
- * Plan / Build / Grow with the concrete deliverables of each step.
- * Shared by the homepage and every sector landing page, so the offer reads the same everywhere.
- * Value, never prices.
+ * The free planning call, then Golive's three packages: Connect, Sales Pipeline and Care.
+ * Each package is written problem first (PAS), and the lines change by sector on the landing pages.
+ * Shared by the homepage and every sector landing page. Value, never prices.
  */
-interface Props { id?: string; ctaHref?: string; ctaId?: string; tone?: 'white' | 'paper'; eyebrow?: string; title?: string; lead?: string }
+interface Props { id?: string; ctaHref?: string; ctaId?: string; tone?: 'white' | 'paper'; eyebrow?: string; title?: string; lead?: string; sector?: string }
 const {
   id = 'engage', ctaHref = '#book', ctaId = 'engage', tone = 'white', eyebrow = 'Ways to work',
-  title = 'Plan. Build. Grow.',
-  lead = 'Three steps, one team, and everything we build is owned by you. Start with a free planning call; build when you are ready; keep growing after launch.',
+  title = 'Start with a plan. Then choose your package.',
+  lead = 'One team for every step, and everything we build is set up in your name. Start with a free planning call, then build, grow and keep your website working.',
+  sector = '',
 } = Astro.props;
 
-const ladder = [
-  { step: 'Plan', name: 'Website planning call', lead: 'Start here. Free, 30 minutes.',
-    body: 'We look at your current website and how enquiries reach your team before we speak.',
-    get: [
-      'A review of your current website and enquiry path',
-      'The must-haves your new website needs',
-      'A recommended scope and what to build first',
-      'The outcomes we will measure together',
-    ] },
-  { step: 'Build', name: 'Connected website', lead: 'The website and everything behind it.',
-    body: 'A first live asset within 14 days of sign-off, then the full build, tested and handed over.',
+// Sector wording: who enquires, and what a booked meeting means for them
+const S: Record<string, { who: string; meeting: string; site: string }> = {
+  education: { who: 'parents and students', meeting: 'applications and campus visits', site: 'An admissions-ready website' },
+  healthcare: { who: 'patients', meeting: 'consultations and appointments', site: 'A patient-ready website' },
+  'financial-institutions': { who: 'customers and members', meeting: 'account and loan meetings', site: 'A customer-ready website' },
+  ngo: { who: 'donors and partners', meeting: 'donor and partner meetings', site: 'A donor-ready website' },
+  business: { who: 'buyers', meeting: 'sales meetings', site: 'A sales-ready website' },
+};
+const s = S[sector] ?? { who: 'the people you serve', meeting: 'meetings and appointments', site: 'An enquiry-ready website' };
+
+const packages = [
+  { step: 'Build', name: 'Golive Connect', tag: s.site,
+    problem: `Enquiries from ${s.who} arrive by form, email and WhatsApp, and some are never answered.`,
+    solution: 'A connected website where every enquiry reaches a named person, is followed up and is counted.',
     get: [
       'Website strategy, content structure and design',
       'A fast, mobile-first, accessible build',
       'Forms or bookings that reach a named person',
       'CRM set up in your name, with routing and reminders',
       'Analytics and a reporting dashboard',
-      'Testing, launch and redirects from your old site',
-      'Training and handover: your website, CRM and data',
+      'Testing, launch, training and handover',
+      'A first live part within 14 days of sign-off',
     ] },
-  { step: 'Grow', name: 'Golive Growth Programme', lead: 'Keep improving after launch.',
-    body: 'Starts as a 90-day programme with reviews at Days 30, 60 and 90, then continues month to month.',
+  { step: 'Grow', name: 'Golive Sales Pipeline', tag: `We fill your calendar with ${s.meeting}`,
+    problem: `There is interest, but too few ${s.meeting} reach your team.`,
+    solution: `We run the campaigns and the follow-up, and book qualified ${s.meeting} into your calendar. Your team takes it from there.`,
     get: [
-      'Campaigns and landing pages across search, social and email',
-      'Live events with on-site capture and follow-up',
-      'Follow-up routines and reminders for your team',
-      'Your monthly Golive Action Score: interest, actions, response time and cost per action',
+      'Campaigns across search, social, email and events',
+      'Every enquiry answered, qualified and followed up by our team',
+      `${s.meeting.charAt(0).toUpperCase() + s.meeting.slice(1)} booked straight into your calendar`,
+      'Your monthly Golive Action Score: interest, bookings, response time and cost per booking',
       'Weekly improvements to the pages that lose people',
-      'Care plan: updates, security, backups, uptime monitoring and a quarterly review',
+      'Golive Care included',
+    ] },
+  { step: 'Keep', name: 'Golive Care', tag: 'Your website stays up, safe and current',
+    problem: 'Websites break, slow down, get hacked or go out of date, and enquiries are lost without anyone noticing.',
+    solution: 'We look after your website every month, so it keeps working and keeps bringing in enquiries.',
+    get: [
+      'Software and security updates',
+      'Daily backups and uptime monitoring',
+      'Small content changes every month',
+      'Form and booking checks, so no enquiry goes missing',
+      'A monthly health report and a quarterly review',
     ] },
 ];
 ---
@@ -50,17 +65,28 @@ const ladder = [
       <h2 class="h2">{title}</h2>
       <p class="lead mx-auto">{lead}</p>
     </div>
+    <div class="mb-4 flex flex-col gap-4 rounded-[28px] bg-mist p-[clamp(22px,3vw,32px)] md:flex-row md:items-center md:justify-between">
+      <div>
+        <p class="text-sm font-semibold tracking-[.2em] text-violet uppercase">Start here · Plan</p>
+        <h3 class="mt-2 text-[clamp(22px,2.2vw,28px)] font-medium tracking-[-0.02em]">Free website planning call, 30 minutes</h3>
+        <p class="mt-2 text-[15px] leading-relaxed text-muted">We review your website and how enquiries reach your team, then agree what to build first and the outcomes we will measure together.</p>
+      </div>
+      <a href={ctaHref} data-cta={`${ctaId}_plan`} class="btn-dark flex-none">Book a planning call</a>
+    </div>
     <ol class="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-3">
-      {ladder.map((e, k) => (
-        <li class:list={['flex flex-col rounded-[28px] p-[clamp(22px,3vw,32px)]', k === 0 ? 'bg-mist' : k === 1 ? 'bg-ink text-white' : 'bg-violet text-white']}>
-          <p class:list={['text-sm font-semibold tracking-[.2em] uppercase', k === 0 ? 'text-violet' : 'text-lilac']}>{String(k + 1).padStart(2, '0')} · {e.step}</p>
+      {packages.map((e, k) => (
+        <li class:list={['flex flex-col rounded-[28px] p-[clamp(22px,3vw,32px)]', k === 0 ? 'bg-ink text-white' : k === 1 ? 'bg-violet text-white' : 'bg-mist']}>
+          <p class:list={['text-sm font-semibold tracking-[.2em] uppercase', k === 2 ? 'text-violet' : 'text-lilac']}>{String(k + 1).padStart(2, '0')} · {e.step}</p>
           <h3 class="mt-3 text-[clamp(24px,2.4vw,30px)] font-medium tracking-[-0.02em]">{e.name}</h3>
-          <p class:list={['mt-1 font-medium', k === 0 ? 'text-night' : 'text-white/85']}>{e.lead}</p>
-          <p class:list={['mt-3 text-[15px] leading-relaxed', k === 0 ? 'text-muted' : 'text-white/75']}>{e.body}</p>
-          <p class:list={['mt-5 border-t pt-4 text-xs font-semibold tracking-[.18em] uppercase', k === 0 ? 'border-line text-violet' : 'border-white/15 text-lilac']}>What you get</p>
+          <p class:list={['mt-1 font-medium', k === 2 ? 'text-night' : 'text-white/85']}>{e.tag}</p>
+          <p class:list={['mt-4 text-xs font-semibold tracking-[.18em] uppercase', k === 2 ? 'text-violet' : 'text-lilac']}>The problem</p>
+          <p class:list={['mt-1 text-[15px] leading-relaxed', k === 2 ? 'text-muted' : 'text-white/75']}>{e.problem}</p>
+          <p class:list={['mt-3 text-xs font-semibold tracking-[.18em] uppercase', k === 2 ? 'text-violet' : 'text-lilac']}>What we do</p>
+          <p class:list={['mt-1 text-[15px] leading-relaxed', k === 2 ? 'text-muted' : 'text-white/75']}>{e.solution}</p>
+          <p class:list={['mt-5 border-t pt-4 text-xs font-semibold tracking-[.18em] uppercase', k === 2 ? 'border-line text-violet' : 'border-white/15 text-lilac']}>What you get</p>
           <ul class="mt-3 flex flex-1 flex-col gap-2.5 text-[15px]">
             {e.get.map((pt) => (
-              <li class="flex gap-2.5"><span aria-hidden="true" class:list={['mt-0.5 grid size-5 flex-none place-items-center rounded-full text-[11px]', k === 0 ? 'bg-violet text-white' : 'bg-lilac text-night']}>✓</span>{pt}</li>
+              <li class="flex gap-2.5"><span aria-hidden="true" class:list={['mt-0.5 grid size-5 flex-none place-items-center rounded-full text-[11px]', k === 2 ? 'bg-violet text-white' : 'bg-lilac text-night']}>✓</span>{pt}</li>
             ))}
           </ul>
         </li>
@@ -68,7 +94,7 @@ const ladder = [
     </ol>
     <div class="mt-8 text-center">
       <a href={ctaHref} data-cta={ctaId} class="btn-dark">Book a planning call</a>
-      <p class="mt-3 text-sm text-muted">We agree the scope and the outcomes to measure with you on the planning call.</p>
+      <p class="mt-3 text-sm text-muted">We agree the package, the scope and the outcomes to measure with you on the planning call.</p>
     </div>
   </div>
 </section>
