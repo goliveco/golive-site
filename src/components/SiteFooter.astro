@@ -12,12 +12,11 @@ const site = await getSite();
 const social = (site as { social?: Record<string, string> }).social ?? {};
 const agency = [
   { href: '/', label: 'Home' },
-  { href: '/#services', label: 'Services' },
   { href: '/#work', label: 'Work' },
-  { href: '/#clients', label: 'Clients' },
-  { href: '/#how', label: 'How it works' },
-  { href: '/#engage', label: 'Ways to work' },
-  { href: '/#faq', label: 'FAQs' },
+  { href: '/#journey', label: 'How we work' },
+  { href: '/#why', label: 'Why Golive' },
+  { href: '/#sectors', label: 'Who we help' },
+  { href: '/#book', label: 'Book a planning call' },
 ];
 const sectors = [
   { href: '/education', label: 'Education' },

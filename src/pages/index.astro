@@ -1,244 +1,302 @@
 ---
+/**
+ * Homepage. Problem–Agitate–Solve on an editorial layout (benchmarked on soliddigital.com):
+ * hero → logos → problem → what it costs → the journey (Plan/Build/Grow) → work → people & AI → why → who we help → book.
+ * Value, never prices. One call to action: Book a planning call.
+ */
 import { getSite, getCases, getClientLogos } from '../content';
 import Base from '../layouts/Base.astro';
 import BookingSection from '../components/BookingSection.astro';
-import WaysToWork from '../components/WaysToWork.astro';
 import { asset } from '../lib';
 
 const site = await getSite();
 const cases = await getCases();
 const logos = await getClientLogos();
-const moreWork = cases.filter((c) => c.metricN && c.slug !== 'ebee' && c.img).slice(0, 5);
-const ebee = cases.find((c) => c.slug === 'ebee')!;
-const CTA = 'Book a planning call';
-const heroStats = [
-  { n: 'Since 2012', l: 'building websites' },
-  { n: '4', l: 'countries: Kenya, US, UK, India' },
-  { n: '1', l: 'team, no handoffs' },
-];
-const reasons = [
-  { t: 'One partner', h: 'Fewer gaps, faster decisions.', d: 'Strategy, website, campaigns, events and follow-up from one team, with one owner for every step and no handoffs between agencies.' },
-  { t: 'Owned by you', h: 'Everything in your name.', d: 'Your domain, website, CRM, ad accounts and data are set up in your name from day one, with training and a full handover.' },
-  { t: 'Proven to action', h: 'Results you can count.', d: 'We report completed actions, not clicks: 740 test-ride requests for eBee Africa, 413 qualified enquiries for Mahindra Kenya, 1,733 reservations in a month for Ankole Grill.' },
-];
-const aiPoints = [
-  { t: 'People make the calls', d: 'Strategy, design and every word come from senior people who know your sector. Lincoln Kamwaro Wangai leads strategy and creative direction; Patricia Wanjira Warui leads the client relationship.' },
-  { t: 'AI speeds up the work', d: 'Research, testing, first drafts and repetitive build work go faster, so more of the project goes into the decisions that matter to your customers.' },
-  { t: 'Nothing ships unreviewed', d: 'Every page, message and line of code is checked by our team before it goes live. Replies to your customers come from your people, and their records stay in your CRM.' },
-];
+const pick = (slug: string) => cases.find((c) => c.slug === slug)!;
+const featured = [pick('ebee'), pick('mahindra-kenya')];
+const more = [pick('afex-hub'), pick('ol-pejeta'), pick('ankole-grill')];
 
+// Hero texture: a field of violet and lilac dots, generated at build time (deterministic).
+let seed = 7;
+const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const dots = Array.from({ length: 900 }, () => {
+  const band = rnd() < 0.5 ? 0 : 1;
+  const x = band === 0 ? 120 + rnd() * 380 : 520 + rnd() * 420;
+  const y = band === 0 ? 40 + rnd() * 110 + (x - 120) * 0.05 : 150 + rnd() * 120 - (x - 520) * 0.04;
+  return { x: x.toFixed(1), y: y.toFixed(1), r: (0.8 + rnd() * 1.6).toFixed(2), c: band === 0 ? '#c4b5fd' : '#6f2ae8', o: (0.35 + rnd() * 0.6).toFixed(2) };
+});
+
+const problems = [
+  { t: 'Ads lead to the homepage', d: 'People click on a campaign, land on a general page and have to hunt for the next step. Many give up.' },
+  { t: 'The next step is hard on a phone', d: 'Long forms, slow pages and no WhatsApp or M-Pesa option lose people halfway.' },
+  { t: 'Enquiries wait for a reply', d: 'Requests land in a shared inbox, nobody owns them, and people go to whoever answered first.' },
+];
+const costs = [
+  { n: '7×', l: 'more likely to qualify a lead when you reply within an hour rather than an hour later; 60× more likely than waiting a day.', src: 'Harvard Business Review, 2011', href: 'https://scholarsarchive.byu.edu/facpub/9711' },
+  { n: '42 hrs', l: 'was the average time companies took to reply to an online enquiry.', src: 'Harvard Business Review, 2011', href: 'https://scholarsarchive.byu.edu/facpub/9711' },
+  { n: '53%', l: 'of mobile visits are likely to be abandoned when a page takes longer than three seconds to load.', src: 'Google', href: 'https://blog.google/products/admanager/the-need-for-mobile-speed/' },
+];
 const nav = [
   { href: '#work', label: 'Work' },
-  { href: '#engage', label: 'How we work' },
+  { href: '#journey', label: 'How we work' },
   { href: '#why', label: 'Why Golive' },
   { href: '#sectors', label: 'Who we help' },
-];;
-
+];
+const steps = [
+  { n: '01', t: 'Plan', lead: 'A free 30-minute website planning call.', d: 'We look at your current website and how enquiries reach your team, then agree the must-haves, a recommended scope and the outcomes to measure.' },
+  { n: '02', t: 'Build', lead: 'The connected website.', d: 'Strategy, design and a fast, mobile-first build, with forms or bookings that reach a named person, a CRM in your name, analytics, training and handover. A first live asset within 14 days of sign-off.' },
+  { n: '03', t: 'Grow', lead: 'The Golive Growth Programme.', d: 'Campaigns, live events, follow-up routines and a care plan, tracked by your monthly Golive Action Score: interest, actions, response time and cost per action.' },
+];
+const ai = [
+  { t: 'People make the calls', d: 'Strategy, design and every word come from senior people who know your sector and your customers.' },
+  { t: 'AI speeds up the work', d: 'Research, testing and first drafts go faster, so more of the project goes into the decisions that matter.' },
+  { t: 'Nothing ships unreviewed', d: 'Every page, message and line of code is checked by our team. Your customers always hear from your people.' },
+];
+const reasons = [
+  { t: 'One partner', d: 'Strategy, website, campaigns, events and follow-up from one team, with one owner for every step and no handoffs between agencies.' },
+  { t: 'Owned by you', d: 'Your domain, website, CRM, ad accounts and data are set up in your name from day one, with training and a full handover.' },
+  { t: 'Proven to action', d: 'We report completed actions, not clicks: bookings, applications, enquiries and gifts, counted at the source.' },
+];
 const sectors = [
-  { org: 'Education', href: '/education', action: 'A prospective student starts an application from a programme page.', measure: 'Completed applications by programme and intake.' },
-  { org: 'Healthcare', href: '/healthcare', action: 'A patient books an appointment with a specialist from a service page.', measure: 'Confirmed appointments by service and campaign.' },
-  { org: 'Financial institutions', href: '/financial-institutions', action: 'A prospective customer requests a business banking consultation from a campaign page.', measure: 'Qualified consultations booked by campaign.' },
-  { org: 'NGOs', href: '/ngo', action: 'A prospective partner or donor gets in touch from a programme page.', measure: 'Qualified partnership enquiries and gifts by programme or campaign.' },
-  { org: 'Businesses', href: '/business', action: 'A prospective buyer requests a quote, demo or test drive from a product page.', measure: 'Qualified enquiries by acquisition source.' },
+  { t: 'Education', d: 'Applications and enrolments', href: '/education' },
+  { t: 'Healthcare', d: 'Booked and confirmed appointments', href: '/healthcare' },
+  { t: 'Financial institutions', d: 'Consultations and applications', href: '/financial-institutions' },
+  { t: 'NGOs', d: 'Gifts, volunteers and partners', href: '/ngo' },
+  { t: 'Businesses', d: 'Quotes, demos and test drives', href: '/business' },
 ];
-
-const callCovers = [
-  'Your current website and the action you need people to take',
-  'Where enquiries come from today and who follows them up',
-  'What you need to report to your team and leadership',
-  'A recommended scope and a clear plan for what to build first',
+const covers = [
+  'A look at your current website and enquiry path',
+  'A recommended scope and what to build first',
+  'The outcomes we will measure together',
+  'Free, no obligation',
 ];
-
-const img = (name: string, small: number, large: number) => ({
-  src: `/images/${name}-${large}.webp`,
-  srcset: `/images/${name}-${small}.webp ${small}w, /images/${name}-${large}.webp ${large}w`,
-});
-const hero = img('hero-nairobi', 800, 1671);
+const eyebrow = 'mb-4 flex items-center gap-2.5 text-[11px] font-semibold tracking-[.18em] text-muted uppercase';
+const sq = 'inline-block size-2 bg-violet';
+const btnSolid = 'inline-flex min-h-12 items-center gap-2 bg-violet px-6 text-[13px] font-semibold tracking-[.08em] text-white uppercase transition hover:bg-night hover:text-white';
+const btnLine = 'inline-flex min-h-12 items-center gap-2 border border-ink/25 px-6 text-[13px] font-semibold tracking-[.08em] text-ink uppercase transition hover:border-ink hover:text-ink';
+const h2 = 'text-[clamp(40px,5.4vw,76px)] leading-[1.02] font-medium tracking-[-0.04em] text-ink';
+const dot = 'text-violet';
 ---
-<Base header={false} title="Golive Interactive | Websites that turn interest into action" description="We design and build websites that help more people take the next step, and show which campaigns bring in enquiries, who follows up and what happens next.">
+<Base header={false} title="Golive Interactive | Websites that turn interest into action" description="One partner for the whole journey: websites, campaigns and follow-up that turn interest into bookings, applications and enquiries. Owned by you.">
 
-  <!-- STICKY HEADER: every link goes to a section on this page -->
-  <header class="sticky top-0 z-50 border-b border-line/70 bg-paper/85 backdrop-blur-md">
-    <div class="mx-auto flex max-w-[1240px] items-center justify-between gap-4 px-[clamp(16px,3vw,32px)] py-3">
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur">
+    <div class="wrap flex items-center justify-between gap-6 py-4">
       <a href="#top" aria-label="Golive Interactive, back to top"><img src="/brand/golive-logo.svg" alt="Golive Interactive" width="120" height="32" class="h-8 w-auto" /></a>
-      <nav aria-label="Main" class="hidden lg:block">
-        <ul class="flex gap-1 rounded-full bg-white p-1 text-sm font-medium shadow-sm ring-1 ring-line">
-          {nav.map((n) => <li><a href={n.href} data-spy={n.href.slice(1)} class="navlink block rounded-full px-4 py-2 text-ink hover:bg-mist hover:text-ink">{n.label}</a></li>)}
-        </ul>
+      <nav aria-label="Main" class="hidden items-center gap-8 lg:flex">
+        {nav.map((n) => <a href={n.href} class="navlink text-[12px] font-semibold tracking-[.14em] text-ink uppercase hover:text-ink">{n.label}</a>)}
       </nav>
-      <a href="#book" data-cta="header" class="btn-dark min-h-11 px-5 text-sm">Book a planning call</a>
-    </div>
-    <nav aria-label="Main (mobile)" class="border-t border-line/70 lg:hidden">
-      <ul class="mx-auto flex max-w-[1240px] gap-5 overflow-x-auto px-[clamp(16px,3vw,32px)] py-2.5 text-sm font-medium whitespace-nowrap">
-        {nav.map((n) => <li><a href={n.href} data-spy={n.href.slice(1)} class="navlink text-ink/80 hover:text-ink">{n.label}</a></li>)}
-      </ul>
-    </nav>
-  </header>
-
-  <!-- 1 · HERO -->
-  <section id="top" class="scroll-mt-28 p-2 sm:p-3">
-    <div class="relative overflow-hidden rounded-[22px] bg-[#cfe3f5] sm:rounded-[30px]">
-      <img src={hero.src} srcset={hero.srcset} sizes="100vw" alt="" width="1671" height="941" fetchpriority="high"
-        class="absolute inset-0 size-full object-cover object-[50%_85%]" />
-      <div aria-hidden="true" class="absolute inset-0 bg-[linear-gradient(180deg,rgba(247,246,251,.95)_0%,rgba(247,246,251,.9)_55%,rgba(247,246,251,.55)_78%,rgba(247,246,251,.1)_100%)]"></div>
-
-
-      <div class="relative z-10 mx-auto flex max-w-[1240px] flex-col items-center px-[clamp(16px,4vw,48px)] pt-[clamp(28px,6vw,72px)] pb-[clamp(48px,7vw,96px)] text-center">
-        <p class="mb-5 text-sm font-medium tracking-[.02em] text-muted">Strategy · Websites · Campaigns · Follow-up</p>
-        <h1 class="max-w-[13ch] text-[clamp(40px,6.6vw,84px)] leading-[1] font-medium tracking-[-0.045em] text-ink">Websites that turn interest into action.</h1>
-        <p class="mt-5 text-[clamp(18px,2vw,24px)] font-medium tracking-[-0.01em] text-violet">One partner for the whole journey. Owned by you.</p>
-        <p class="mt-3 max-w-[36em] text-[clamp(16px,1.6vw,18px)] leading-relaxed text-[#2f2a4a]">We design and build websites and the follow-up behind them, so more people book, apply, buy or give. You see which campaigns work, and you keep the website, the CRM and the data.</p>
-        <div class="mt-7 flex flex-col items-center gap-4 sm:flex-row">
-          <a href="#book" data-cta="hero" class="btn-dark">{CTA}</a>
-          <a href="#work" data-cta="hero_work" class="font-semibold text-night underline decoration-violet/40 underline-offset-4 hover:decoration-violet">See our work</a>
-        </div>
-        <ul class="mt-8 flex flex-wrap justify-center gap-x-8 gap-y-2 rounded-[18px] bg-white/90 px-6 py-3.5 text-left shadow-[0_20px_40px_-30px_rgba(20,7,90,.5)] backdrop-blur" aria-label="Golive at a glance">
-          {heroStats.map((s) => (
-            <li class="flex items-baseline gap-2"><span class="text-[clamp(22px,2.4vw,28px)] font-medium tracking-[-0.03em] text-ink">{s.n}</span><span class="text-sm text-[#2f2a4a]">{s.l}</span></li>
-          ))}
-        </ul>
-
+      <div class="flex items-center gap-2">
+        <a href="#book" data-cta="header_book" class:list={[btnSolid, 'min-h-11 px-4 text-[11px] sm:px-5 sm:text-[12px]']}>Book a planning call</a>
+        <details class="relative lg:hidden">
+          <summary class="grid size-11 cursor-pointer list-none place-items-center border border-ink/20 [&::-webkit-details-marker]:hidden" aria-label="Menu">
+            <svg aria-hidden="true" viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </summary>
+          <ul class="absolute right-0 mt-2 w-56 bg-white p-2 shadow-xl ring-1 ring-line">
+            {nav.map((n) => <li><a href={n.href} class="block px-4 py-3 text-[13px] font-semibold tracking-[.12em] text-ink uppercase hover:bg-mist hover:text-ink">{n.label}</a></li>)}
+          </ul>
+        </details>
       </div>
     </div>
-  </section>
+  </header>
 
-  <!-- CLIENTS: logo strip -->
-  <section id="clients" class="scroll-mt-28 py-[clamp(40px,5vw,64px)]">
-    <p class="wrap mb-8 text-center text-sm font-medium text-muted">Trusted by schools, hospitals, financial institutions, NGOs and growing businesses since 2012</p>
-    <div class="overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)]">
-      <ul class="marquee flex w-max items-center [--speed:40s] hover:[animation-play-state:paused]" aria-label="Organisations we have worked with">
+  <!-- HERO -->
+  <section id="top" class="relative overflow-hidden bg-white">
+    <svg aria-hidden="true" viewBox="0 0 1000 320" preserveAspectRatio="xMidYMid slice" class="pointer-events-none absolute top-[60px] left-1/2 h-[340px] w-[1100px] max-w-none -translate-x-1/2 opacity-70">
+      {dots.map((d) => <circle cx={d.x} cy={d.y} r={d.r} fill={d.c} opacity={d.o} />)}
+    </svg>
+    <div class="wrap relative pt-[clamp(48px,8vw,110px)] pb-[clamp(40px,6vw,72px)]">
+      <p class={eyebrow}><span class={sq}></span>Strategy · Websites · Campaigns · Follow-up</p>
+      <h1 class="max-w-[12ch] text-[clamp(52px,8.4vw,118px)] leading-[0.98] font-medium tracking-[-0.05em] text-ink">Websites that turn interest into action<span class={dot}>.</span></h1>
+      <div class="mt-10 grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
+        <div>
+          <p class="max-w-[34em] text-[18px] leading-relaxed text-[#2f2a4a]">One partner for the whole journey, from the first click to the booking, application or gift. Everything we build is owned by you.</p>
+          <div class="mt-7 flex flex-wrap gap-3">
+            <a href="#book" data-cta="hero_book" class={btnSolid}>Book a planning call <span aria-hidden="true">→</span></a>
+            <a href="#work" data-cta="hero_work" class={btnLine}>See our work</a>
+          </div>
+        </div>
+        <dl class="flex gap-10">
+          <div><dt class="sr-only">Founded</dt><dd class="text-[clamp(36px,4vw,54px)] leading-none font-medium tracking-[-0.04em]">2012</dd><p class="mt-2 text-[10px] font-semibold tracking-[.18em] text-muted uppercase">Since</p></div>
+          <div><dt class="sr-only">Countries</dt><dd class="text-[clamp(36px,4vw,54px)] leading-none font-medium tracking-[-0.04em]">4</dd><p class="mt-2 text-[10px] font-semibold tracking-[.18em] text-muted uppercase">Countries</p></div>
+          <div><dt class="sr-only">Sectors</dt><dd class="text-[clamp(36px,4vw,54px)] leading-none font-medium tracking-[-0.04em]">5</dd><p class="mt-2 text-[10px] font-semibold tracking-[.18em] text-muted uppercase">Sectors</p></div>
+        </dl>
+      </div>
+    </div>
+    <div class="wrap"><hr class="border-ink/20" /></div>
+    <div class="overflow-hidden py-10 [mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)]">
+      <ul class="marquee flex w-max items-center [--speed:45s]" aria-label="Organisations we have worked with">
         {[...logos, ...logos].map((l, i) => (
-          <li class="flex-none px-6 sm:px-9" aria-hidden={i >= logos.length ? 'true' : undefined}>
-            <img src={asset(l.file)} alt={i >= logos.length ? '' : l.name} width={l.width} height={l.height} decoding="async"
-              class="h-8 w-auto max-w-[120px] object-contain opacity-60 grayscale transition hover:opacity-100 hover:grayscale-0" />
+          <li class="flex-none px-7 sm:px-10" aria-hidden={i >= logos.length ? 'true' : undefined}>
+            <img src={asset(l.file)} alt={i >= logos.length ? '' : l.name} width={l.width} height={l.height} decoding="async" class="h-8 w-auto max-w-[120px] object-contain opacity-70 grayscale" />
           </li>
         ))}
       </ul>
     </div>
   </section>
 
-  <!-- PROOF: SELECTED WORK -->
-  <section id="work" class="scroll-mt-28 py-[clamp(56px,7vw,96px)]">
-    <div class="wrap">
-      <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
-        <div><p class="text-xs font-semibold tracking-[.2em] text-violet uppercase">Selected work</p><h2 class="h2 m-0 mt-2 max-w-[16ch]">Results, not just websites.</h2></div>
-        <a href="#book" class="font-semibold text-violet">Start your project →</a>
+  <!-- PROBLEM -->
+  <section id="problem" class="bg-white py-[clamp(64px,8vw,112px)]">
+    <div class="wrap grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
+      <div>
+        <p class={eyebrow}><span class={sq}></span>The problem</p>
+        <h2 class={h2}>Most organisations lose enquiries after the click<span class={dot}>.</span></h2>
+        <p class="mt-6 max-w-[30em] text-[16px] leading-relaxed text-muted">Interest isn’t the problem. Since 2012 we have seen the same three gaps between the first click and a completed booking, application or gift.</p>
       </div>
+      <ol class="border-t border-ink/80">
+        {problems.map((p, i) => (
+          <li class="grid grid-cols-[48px_1fr] gap-4 border-b border-ink/20 py-7 sm:grid-cols-[48px_0.9fr_1.1fr]">
+            <span class="pt-2 text-[11px] font-semibold text-violet">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="text-[26px] leading-tight font-medium tracking-[-0.03em]">{p.t}</h3>
+            <p class="col-start-2 text-[15px] leading-relaxed text-muted sm:col-start-3">{p.d}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
 
-      <article class="grid overflow-hidden rounded-[28px] bg-white shadow-[0_30px_80px_-50px_rgba(20,7,90,.45)] lg:grid-cols-[1.35fr_1fr]">
-        <div class="bg-fog p-[clamp(12px,2vw,24px)]">
-          <img src={asset(ebee.img)} alt="A smiling rider leaning on an eBee electric bicycle" width="1200" height="800" loading="lazy"
-            class="aspect-[3/2] h-full w-full rounded-[16px] border border-line object-cover" />
+  <!-- AGITATE: what the gaps cost -->
+  <section id="cost" class="mx-2 bg-ink py-[clamp(64px,8vw,112px)] text-white sm:mx-4">
+    <div class="wrap">
+      <p class="mb-4 flex items-center gap-2.5 text-[11px] font-semibold tracking-[.18em] text-white/60 uppercase"><span class="inline-block size-2 bg-lilac"></span>What the gaps cost</p>
+      <div class="grid gap-6 lg:grid-cols-2 lg:items-end">
+        <h2 class="text-[clamp(40px,5.4vw,76px)] leading-[1.02] font-medium tracking-[-0.04em] text-white">Every hour an enquiry waits, it goes cold<span class="text-lilac">.</span></h2>
+        <p class="max-w-[30em] text-[16px] leading-relaxed text-white/75 lg:justify-self-end">Every unanswered enquiry is a student, patient, customer or donor who chooses someone else, after you have already paid to reach them.</p>
+      </div>
+      <div class="mt-12 grid border-t border-white/20 md:grid-cols-3">
+        {costs.map((c, i) => (
+          <div class:list={['py-8 md:px-8', i > 0 && 'md:border-l md:border-white/20', i === 0 && 'md:pl-0']}>
+            <p class="text-[clamp(52px,5.6vw,84px)] leading-none font-medium tracking-[-0.05em] text-white">{c.n}</p>
+            <p class="mt-3 max-w-[24em] text-[15px] text-white/75">{c.l}</p>
+            <a href={c.href} rel="noopener" class="mt-4 inline-block text-[12px] font-semibold tracking-[.1em] text-lilac uppercase hover:text-white">Source: {c.src}</a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- THE JOURNEY: Plan, Build, Grow -->
+  <section id="journey" class="scroll-mt-20 mx-2 bg-[#f3f1f7] py-[clamp(72px,9vw,128px)] sm:mx-4">
+    <div class="wrap grid gap-12 lg:grid-cols-[1.1fr_0.9fr]">
+      <div>
+        <p class={eyebrow}><span class={sq}></span>The solution</p>
+        <h2 class={h2}>One partner for the whole journey<span class={dot}>.</span></h2>
+        <div class="mt-10 border-t border-ink/20">
+          {steps.map((s, i) => (
+            <details class="group border-b border-ink/20" open={i === 0}>
+              <summary class="flex cursor-pointer list-none items-baseline gap-5 py-6 [&::-webkit-details-marker]:hidden">
+                <span class="w-7 text-[11px] font-semibold text-violet">{s.n}</span>
+                <span class="text-[clamp(28px,3vw,40px)] leading-none font-medium tracking-[-0.03em] text-ink/40 transition group-open:text-ink">{s.t}</span>
+              </summary>
+              <div class="pb-7 pl-12">
+                <p class="font-medium text-ink">{s.lead}</p>
+                <p class="mt-2 max-w-[36em] text-[15px] leading-relaxed text-muted">{s.d}</p>
+              </div>
+            </details>
+          ))}
         </div>
-        <div class="flex flex-col p-[clamp(24px,3.4vw,44px)]">
-          <p class="mb-3 text-sm font-semibold text-violet">E-mobility · Website & online shop</p>
-          <h3 class="text-[clamp(26px,2.8vw,34px)] leading-tight font-medium tracking-[-0.03em]">{ebee.client}</h3>
-          <p class="mt-5 flex items-baseline gap-3"><span class="text-[clamp(44px,5vw,60px)] leading-none font-medium tracking-[-0.04em] text-violet">{ebee.metricN}</span><span class="text-[15px] text-muted">{ebee.metricL?.toLowerCase()}</span></p>
-          <dl class="mt-6 space-y-5 text-[15px] leading-relaxed">
-            <div><dt class="font-semibold">Goal</dt><dd class="text-muted">{ebee.brief}</dd></div>
-            <div><dt class="font-semibold">What Golive did</dt><dd class="text-muted">Separated the journeys for personal and business riders so each finds the right bicycle, then made a test ride or the online shop the clear next step from every product.</dd></div>
-          </dl>
-          {ebee.url && <a href={ebee.url} rel="noopener" class="mt-auto pt-6 text-sm font-semibold">Visit {ebee.urlLabel} ↗</a>}
-        </div>
-      </article>
+        <a href="/#engage" class:list={[btnLine, 'mt-8']}>See what you get <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="relative hidden lg:block" aria-hidden="true">
+        <svg viewBox="0 0 400 400" class="absolute right-0 bottom-0 w-[85%]">
+          {[0, 1, 2].map((k) => Array.from({ length: 70 }, (_, j) => {
+            const a = (j * 137.5) * Math.PI / 180, r = 6 + Math.sqrt(j) * 6;
+            return <circle cx={70 + k * 130 + Math.cos(a) * r} cy={300 - k * 60 + Math.sin(a) * r} r="2.2" fill={k === 2 ? '#6f2ae8' : '#c4b5fd'} />;
+          }))}
+        </svg>
+      </div>
+    </div>
+  </section>
 
+  <!-- SELECTED WORK -->
+  <section id="work" class="scroll-mt-20 bg-white py-[clamp(56px,7vw,96px)]">
+    <div class="wrap">
+      <p class={eyebrow}><span class={sq}></span>Selected work</p>
+      <div class="flex flex-wrap items-end justify-between gap-6 border-b border-ink/80 pb-8">
+        <h2 class={h2}>Results people can count<span class={dot}>.</span></h2>
+        <a href="#book" class={btnLine}>Start your project</a>
+      </div>
+      <div class="mt-9 grid gap-x-6 gap-y-12 md:grid-cols-2">
+        {featured.map((c) => (
+          <a href={c.url} rel="noopener" class="group block text-ink hover:text-ink">
+            <img src={asset(c.img)} alt={`${c.client} website`} loading="lazy" width="1200" height="760" class="aspect-[16/10] w-full object-cover" />
+            <div class="mt-4 flex items-center justify-between"><h3 class="text-[30px] leading-tight font-medium tracking-[-0.03em]">{c.client}</h3><span aria-hidden="true" class="text-xl text-violet transition group-hover:translate-x-1">→</span></div>
+            <p class="mt-1 text-[15px] text-muted">{c.scope}</p>
+            <p class="mt-3 inline-block bg-mist px-2.5 py-1 text-[13px] font-semibold text-violet">{c.metricN} {c.metricL?.toLowerCase()}</p>
+          </a>
+        ))}
+      </div>
+      <div class="mt-12 grid gap-x-6 gap-y-10 md:grid-cols-3">
+        {more.map((c) => (
+          <a href={c.url} rel="noopener" class="group block text-ink hover:text-ink">
+            <img src={asset(c.img)} alt={`${c.client} website`} loading="lazy" width="800" height="500" class="aspect-[16/10] w-full object-cover" />
+            <div class="mt-4 flex items-center justify-between"><h3 class="text-[24px] leading-tight font-medium tracking-[-0.03em]">{c.client}</h3><span aria-hidden="true" class="text-lg text-violet transition group-hover:translate-x-1">→</span></div>
+            <p class="mt-1 text-[14px] text-muted">{c.metricN} {c.metricL?.toLowerCase()}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
 
+  <!-- HOW WE WORK: people and AI -->
+  <section id="ai" class="bg-white pb-[clamp(72px,9vw,128px)]">
+    <div class="wrap grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
+      <div>
+        <p class={eyebrow}><span class={sq}></span>How we work</p>
+        <h2 class={h2}>People lead. AI speeds up the work<span class={dot}>.</span></h2>
+        <p class="mt-6 max-w-[30em] text-[16px] leading-relaxed text-muted">We use AI the way a good builder uses better tools: to move faster and test more ideas. It never replaces judgement, and it never talks to your customers on its own.</p>
+        <a href="#book" class:list={[btnLine, 'mt-8']}>Talk to the team <span aria-hidden="true">→</span></a>
+      </div>
+      <ol class="border-t border-ink/80">
+        {ai.map((p, i) => (
+          <li class="grid grid-cols-[48px_1fr] gap-4 border-b border-ink/20 py-7 sm:grid-cols-[48px_0.9fr_1.1fr]">
+            <span class="pt-2 text-[11px] font-semibold text-violet">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="text-[26px] leading-tight font-medium tracking-[-0.03em]">{p.t}</h3>
+            <p class="col-start-2 text-[15px] leading-relaxed text-muted sm:col-start-3">{p.d}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
 
-      <div class="mt-4 grid grid-cols-[repeat(auto-fit,minmax(min(100%,230px),1fr))] gap-4">
-        {moreWork.map((c) => (
-          <article class="overflow-hidden rounded-[22px] bg-white ring-1 ring-line">
-            <img src={asset(c.img)} alt="" loading="lazy" width="600" height="400" class="aspect-[3/2] w-full object-cover" />
-            <div class="p-5">
-              <p class="text-xs font-semibold text-violet">{c.sector}</p>
-              <h3 class="mt-0.5 font-semibold">{c.client}</h3>
-              <p class="mt-3 text-3xl font-medium tracking-[-0.03em] text-night">{c.metricN}</p>
-              <p class="text-sm text-muted">{c.metricL}</p>
-            </div>
+  <!-- WHY GOLIVE -->
+  <section id="why" class="scroll-mt-20 mx-2 bg-[#f3f1f7] py-[clamp(72px,9vw,128px)] sm:mx-4">
+    <div class="wrap">
+      <p class={eyebrow}><span class={sq}></span>Why Golive</p>
+      <div class="flex flex-wrap items-end justify-between gap-6 border-b border-ink/80 pb-8">
+        <h2 class={h2}>Why institutions choose us<span class={dot}>.</span></h2>
+        <p class="max-w-[22em] text-[15px] text-muted">One partner with full-journey capabilities, one team and no handoffs.</p>
+      </div>
+      <div class="mt-9 grid gap-5 md:grid-cols-3">
+        {reasons.map((r) => (
+          <article class="bg-white p-8">
+            <h3 class="text-[28px] leading-tight font-medium tracking-[-0.03em]">{r.t}<span class={dot}>.</span></h3>
+            <p class="mt-4 text-[15px] leading-relaxed text-muted">{r.d}</p>
           </article>
         ))}
       </div>
-    </div>
-  </section>
-
-  <!-- WAYS TO WORK: Plan, Build, Grow, with deliverables -->
-  <WaysToWork />
-
-  <!-- WHY GOLIVE: three reasons -->
-  <section id="why" class="scroll-mt-28 bg-mist py-[clamp(56px,7vw,96px)]">
-    <div class="wrap">
-      <div class="mb-10 grid gap-4 lg:grid-cols-[1fr_1fr] lg:items-end">
-        <div><p class="text-xs font-semibold tracking-[.2em] text-violet uppercase">Why Golive</p><h2 class="h2 m-0 mt-2 max-w-[16ch]">Three reasons institutions choose us.</h2></div>
-        <p class="lead">Since 2012, schools, hospitals, financial institutions, NGOs and growing businesses have trusted us with the journey from first click to completed action.</p>
-      </div>
-      <ol class="grid gap-4 lg:grid-cols-3">
-        {reasons.map((r, i) => (
-          <li class:list={['flex flex-col rounded-[24px] p-7', i === 1 ? 'bg-violet text-white' : 'bg-white ring-1 ring-line']}>
-            <span class:list={['grid size-11 place-items-center rounded-full text-sm font-semibold', i === 1 ? 'bg-white text-violet' : 'bg-night text-white']}>{i + 1}</span>
-            <h3 class="mt-5 text-[clamp(24px,2.4vw,30px)] font-medium tracking-[-0.02em]">{r.t}</h3>
-            <p class:list={['mt-1 font-medium', i === 1 ? 'text-white/90' : 'text-violet']}>{r.h}</p>
-            <p class:list={['mt-3 text-[15px] leading-relaxed', i === 1 ? 'text-white/80' : 'text-muted']}>{r.d}</p>
-          </li>
-        ))}
-      </ol>
-    </div>
-  </section>
-
-  <!-- PEOPLE LEAD, AI SUPPORTS -->
-  <section id="ai" class="scroll-mt-28 bg-night py-[clamp(64px,8vw,112px)] text-white">
-    <div class="wrap grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
-      <div>
-        <p class="text-xs font-semibold tracking-[.2em] text-lilac uppercase">How we use AI</p>
-        <h2 class="h2 mt-2 max-w-[14ch] text-white">People lead. AI speeds up the work.</h2>
-        <p class="mt-4 max-w-[32em] text-white/75">We use AI the way a good builder uses better tools: to move faster and test more ideas. It never replaces the judgement, and it never talks to your customers on its own.</p>
-      </div>
-      <ol class="grid gap-3">
-        {aiPoints.map((p, i) => (
-          <li class="grid grid-cols-[40px_1fr] gap-4 rounded-[20px] bg-white/[.06] p-5 ring-1 ring-white/10">
-            <span class="grid size-10 place-items-center rounded-full bg-lilac text-sm font-semibold text-night">{i + 1}</span>
-            <div><h3 class="text-lg font-medium">{p.t}</h3><p class="mt-1 text-[15px] leading-relaxed text-white/70">{p.d}</p></div>
-          </li>
-        ))}
-      </ol>
+      <p class="mt-8 flex items-baseline gap-3"><span class="text-[34px] font-medium tracking-[-0.03em]">Since 2012</span><span class="text-[14px] text-muted">schools, hospitals, financial institutions, NGOs and growing businesses</span></p>
     </div>
   </section>
 
   <!-- WHO WE HELP -->
-  <section id="sectors" class="scroll-mt-28 py-[clamp(64px,8vw,112px)]">
+  <section id="sectors" class="scroll-mt-20 bg-white py-[clamp(72px,9vw,128px)]">
     <div class="wrap">
-      <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
-        <div><p class="text-xs font-semibold tracking-[.2em] text-violet uppercase">Who we help</p><h2 class="h2 m-0 mt-2 max-w-[18ch]">Built around the action that matters to you.</h2></div>
-      </div>
-      <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-        {sectors.map((s) => (
-          <li><a href={s.href} class="group flex h-full flex-col rounded-[20px] bg-white p-5 ring-1 ring-line transition hover:-translate-y-0.5 hover:ring-violet">
-            <span class="text-lg font-semibold text-ink">{s.org}</span>
-            <span class="mt-2 flex-1 text-[15px] leading-relaxed text-muted">{s.action}</span>
-            <span class="mt-4 text-sm font-semibold text-violet">See how <span aria-hidden="true" class="inline-block transition group-hover:translate-x-0.5">→</span></span>
-          </a></li>
+      <p class={eyebrow}><span class={sq}></span>Who we help</p>
+      <h2 class={h2}>Built around the action that matters to you<span class={dot}>.</span></h2>
+      <ul class="mt-10 border-t border-ink/80">
+        {sectors.map((s, i) => (
+          <li class="border-b border-ink/20">
+            <a href={s.href} class="group grid grid-cols-[48px_1fr_auto] items-baseline gap-4 py-6 text-ink hover:text-ink sm:grid-cols-[48px_1fr_1fr_auto]">
+              <span class="text-[11px] font-semibold text-violet">{String(i + 1).padStart(2, '0')}</span>
+              <span class="text-[clamp(24px,2.6vw,34px)] leading-none font-medium tracking-[-0.03em]">{s.t}</span>
+              <span class="hidden text-[15px] text-muted sm:block">{s.d}</span>
+              <span aria-hidden="true" class="text-xl text-violet transition group-hover:translate-x-1">→</span>
+            </a>
+          </li>
         ))}
       </ul>
     </div>
   </section>
 
-  <!-- BOOKING -->
-  <BookingSection covers={callCovers} />
-
-  <script>
-    // Underline the menu item for the section currently in view.
-    const links = [...document.querySelectorAll<HTMLAnchorElement>('a[data-spy]')];
-    const ids = [...new Set(links.map((a) => a.dataset.spy!))];
-    const sections = ids.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
-    const setActive = (id: string | null) => links.forEach((a) => (a.dataset.spy === id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
-    const update = () => {
-      const line = window.innerHeight * 0.35;
-      let current: string | null = null;
-      for (const s of sections) if (s.getBoundingClientRect().top <= line) current = s.id;
-      const last = sections[sections.length - 1];
-      if (last && last.getBoundingClientRect().bottom < line) current = null;
-      setActive(current);
-    };
-    addEventListener('scroll', update, { passive: true });
-    addEventListener('hashchange', update);
-    update();
-  </script>
+  <BookingSection covers={covers} subject="Website planning call request (golive.co.ke)" />
 </Base>
