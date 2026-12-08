@@ -20,6 +20,8 @@ const fan = ['ankole-grill', 'ol-pejeta', 'ebee', 'mahindra-kenya', 'afex-hub', 
 const work = ['ebee', 'mahindra-kenya', 'afex-hub', 'ankole-grill', 'ol-pejeta', 'dynamic-people']
   .map((s) => withImg.find((c) => c.slug === s)).filter(Boolean) as typeof cases;
 const results = cases.filter((c) => c.metricN);
+const statement = "We're a Nairobi team who build websites for schools, hospitals, banks and NGOs. Every site is connected to a CRM in your name, so no enquiry goes unanswered.";
+const talk = "let's talk".split('');
 const CTA = 'Book a planning call';
 
 const nav = [
@@ -99,7 +101,7 @@ const callCovers = [
     <nav aria-label="Main" class="mx-auto flex max-w-[1080px] items-center justify-between gap-3 rounded-2xl bg-white/90 px-3 py-2 shadow-[0_1px_2px_rgba(4,2,26,.06),0_0_0_1px_var(--color-line)] backdrop-blur">
       <a href="/" class="flex items-center" aria-label="Golive Interactive home"><img src="/brand/golive-logo.svg" alt="Golive Interactive" class="h-7 w-auto" width="120" height="28" /></a>
       <ul class="hidden items-center gap-6 text-[14px] font-medium md:flex">
-        {nav.map((n) => <li><a href={n.href} class="text-ink/80 hover:text-violet">{n.label}</a></li>)}
+        {nav.map((n) => <li><a href={n.href} class="gl-ul text-ink/80 hover:text-violet">{n.label}</a></li>)}
       </ul>
       <a href="#book" data-cta="nav" class="rounded-xl bg-ink px-4 py-2.5 text-[14px] font-semibold text-white hover:bg-violet hover:text-white">{CTA}</a>
     </nav>
@@ -108,17 +110,17 @@ const callCovers = [
   <!-- HERO -->
   <section class="overflow-hidden pt-[clamp(48px,7vw,88px)]">
     <div class="wrap text-center">
-      <div class="mx-auto inline-flex max-w-full items-center justify-center gap-x-3 gap-y-1.5 rounded-full bg-white py-1.5 pr-4 pl-1.5 text-[13px] font-medium shadow-[0_1px_2px_rgba(4,2,26,.06),0_0_0_1px_var(--color-line)]">
+      <div class="gl-in-fade mx-auto inline-flex max-w-full items-center justify-center gap-x-3 gap-y-1.5 rounded-full bg-white py-1.5 pr-4 pl-1.5 text-[13px] font-medium shadow-[0_1px_2px_rgba(4,2,26,.06),0_0_0_1px_var(--color-line)]">
         <span class="flex -space-x-2" aria-hidden="true">
-          {logos.slice(0, 4).map((l) => <span class="grid size-8 place-items-center overflow-hidden rounded-full bg-white ring-2 ring-white shadow-[0_0_0_1px_var(--color-line)]"><img src={asset(l.file)} alt="" class="max-h-5 max-w-6 object-contain" loading="eager" /></span>)}
+          {logos.slice(0, 4).map((l, i) => <span style={`--pd:${120 + i * 60}ms`} class="gl-pop grid size-8 place-items-center overflow-hidden rounded-full bg-white ring-2 ring-white shadow-[0_0_0_1px_var(--color-line)]"><img src={asset(l.file)} alt="" class="max-h-5 max-w-6 object-contain" loading="eager" /></span>)}
         </span>
         <span><span class="hidden sm:inline">Web studio in Kenya </span><span class="sm:hidden">Kenya, </span>since 2012<span class="hidden md:inline"> · Serving US, UK and India</span></span>
         <span class="hidden h-4 w-px bg-line sm:block" aria-hidden="true"></span>
         <span class="inline-flex items-center gap-2"><span class="gl-live relative grid size-4 place-items-center rounded-full bg-[#12a150]/15" aria-hidden="true"><span class="size-2 rounded-full bg-[#12a150]"></span></span>{SPOTS.n} spots open in {SPOTS.month}</span>
       </div>
-      <h1 data-reveal class="mx-auto mt-6 max-w-[15ch] text-[clamp(42px,7vw,84px)] leading-[1.02] font-medium tracking-[-0.045em]">We build websites that turn interest into <span class="text-violet">action</span></h1>
-      <p class="mx-auto mt-5 max-w-[56ch] text-[clamp(16px,1.6vw,19px)] leading-relaxed text-muted">For schools, hospitals, financial institutions and NGOs. Every enquiry reaches a named person, every result is counted, and everything is owned by you.</p>
-      <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
+      <h1 class="gl-in-blur mx-auto mt-6 max-w-[15ch] text-[clamp(42px,7vw,84px)] leading-[1.02] font-medium tracking-[-0.045em]">We build websites that turn interest into <span class="text-violet">action</span></h1>
+      <p style="--bd:100ms" class="gl-in-blur mx-auto mt-5 max-w-[56ch] text-[clamp(16px,1.6vw,19px)] leading-relaxed text-muted">For schools, hospitals, financial institutions and NGOs. Every enquiry reaches a named person, every result is counted, and everything is owned by you.</p>
+      <div style="--bd:250ms" class="gl-in-blur mt-7 flex flex-wrap items-center justify-center gap-3">
         <span class="relative">
           <span class="gl-note pointer-events-none absolute top-1/2 right-full mr-2 hidden -translate-y-1/2 items-center sm:flex" aria-hidden="true">
             <span class="-rotate-6 text-right text-[25px] leading-[1.05] whitespace-nowrap text-violet">free 30 minute call,<br />no pitch</span>
@@ -131,11 +133,11 @@ const callCovers = [
       <p class="mt-3 font-[Reenie_Beanie] text-[22px] text-violet sm:hidden">free 30 minute call, no pitch</p>
     </div>
     <!-- fanned work: cards fan in, follow the pointer and lift with their key result on hover -->
-    <div class="gl-fanbox relative mx-auto mt-10 h-[clamp(260px,32vw,390px)] max-w-[1300px]">
+    <div class="gl-fanbox relative mx-auto mt-10 h-[clamp(290px,34vw,440px)] max-w-[1300px]">
       {fan.map((c, i) => {
-        const mid = (fan.length - 1) / 2, o = i - mid;
-        return <div class="gl-fan absolute top-0 left-1/2 w-[clamp(150px,20vw,260px)]"
-          style={`--tx: calc(-50% + ${o * 15}vw); --ty: ${Math.abs(o) * Math.abs(o) * 14}px; --r: ${o * 6}deg; --d: ${Math.abs(o) * 90}ms; --depth: ${(1.6 - Math.abs(o) * 0.35).toFixed(2)}; z-index:${10 - Math.abs(o)}`}>
+        const o = i - (fan.length - 1) / 2;
+        return <div class="gl-fan absolute top-0 left-1/2 w-[clamp(140px,17vw,236px)]" style={`--o:${o}; --a:${Math.abs(o)}; z-index:${10 - Math.abs(o)}`}>
+          <div class="gl-spread" data-o={o}>
           <figure class="gl-card relative m-0 overflow-hidden rounded-[18px] bg-white p-1.5 shadow-[0_18px_40px_-12px_rgba(4,2,26,.25)]">
             <img src={asset(c.img!)} alt={`${c.client} website`} class="aspect-[4/5] w-full rounded-[13px] object-cover" loading={i === 3 ? 'eager' : 'lazy'} />
             <figcaption class="gl-stat absolute inset-x-3 bottom-3 rounded-[12px] bg-white/95 px-3 py-2 text-left shadow-[0_6px_18px_-6px_rgba(4,2,26,.3)] backdrop-blur">
@@ -145,6 +147,7 @@ const callCovers = [
               <span class="gl-stat-c mt-1 block text-[11px] font-semibold text-muted">{c.client} · {c.sector}</span>
             </figcaption>
           </figure>
+          </div>
         </div>;
       })}
     </div>
@@ -152,7 +155,7 @@ const callCovers = [
     <div class="wrap mt-6 flex items-center gap-8 border-y border-line py-5">
       <p class="hidden flex-none text-[13px] font-medium text-muted sm:block"><span class="text-violet">★★★★★</span> Trusted by institutions since 2012</p>
       <div class="gl-logos relative min-w-0 flex-1 overflow-hidden">
-        <div class="gl-logos-track flex w-max items-center gap-14">
+        <div class="gl-logos-track flex w-max items-center gap-14" data-marquee>
           {[...logos, ...logos].map((l, i) => <img src={asset(l.file)} alt={i < logos.length ? l.name : ''} aria-hidden={i >= logos.length ? 'true' : undefined} class="h-9 w-auto flex-none" loading="lazy" width={l.width} height={l.height} />)}
         </div>
       </div>
@@ -162,8 +165,8 @@ const callCovers = [
   <!-- INTRO STATEMENT -->
   <section class="section">
     <div class="wrap">
-      <p data-reveal class="max-w-[30ch] text-[clamp(26px,3.6vw,44px)] leading-[1.2] font-medium tracking-[-0.03em]">
-        <span class="text-ink/35">We're a Nairobi team who build websites for</span> schools, hospitals, banks and NGOs. <span class="text-ink/35">Every site is connected to a CRM in your name, so</span> no enquiry goes unanswered.
+      <p class="gl-words max-w-[30ch] text-[clamp(26px,3.6vw,44px)] leading-[1.2] font-medium tracking-[-0.03em]">
+        {statement.split(' ').map((w) => <><span class="gl-w">{w}</span>{' '}</>)}
       </p>
     </div>
   </section>
@@ -172,7 +175,7 @@ const callCovers = [
   <section id="work" class="scroll-mt-24 pb-[clamp(72px,9vw,120px)]">
     <div class="wrap">
       <div class="mb-10 flex items-end justify-between gap-4">
-        <h2 data-reveal class="h2 m-0"><span class="text-violet" aria-hidden="true">☞</span> Recent work</h2>
+        <h2 class="h2 m-0"><span class="text-violet" aria-hidden="true">☞</span> Recent work</h2>
         <a href="/classic#work" class="rounded-xl bg-white px-4 py-2 text-[14px] font-semibold text-ink shadow-[0_0_0_1px_var(--color-line)]">All projects</a>
       </div>
       <ul data-reveal class="grid gap-x-8 gap-y-10 md:grid-cols-2">
@@ -194,7 +197,7 @@ const callCovers = [
   <section id="services" class="scroll-mt-24 section bg-white">
     <div class="wrap">
       <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
-        <h2 data-reveal class="h2 m-0"><span class="text-violet" aria-hidden="true">☞</span> What we do</h2>
+        <h2 class="h2 m-0"><span class="text-violet" aria-hidden="true">☞</span> What we do</h2>
         <p class="max-w-[38ch] text-[15px] text-muted">Six services, one team. Each one belongs to a package, so you always know what you are getting.</p>
       </div>
       <ul data-reveal class="border-t border-line">
@@ -214,7 +217,7 @@ const callCovers = [
   <section class="section">
     <div class="wrap">
       <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
-        <h2 data-reveal class="h2 m-0"><span class="text-violet" aria-hidden="true">☞</span> The tools we build with</h2>
+        <h2 class="h2 m-0"><span class="text-violet" aria-hidden="true">☞</span> The tools we build with</h2>
         <p class="max-w-[38ch] text-[15px] text-muted">Every account is set up in your name, so nothing is locked to us.</p>
       </div>
     </div>
@@ -236,13 +239,13 @@ const callCovers = [
   <section id="process" class="scroll-mt-24 section bg-white">
     <div class="wrap">
       <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
-        <h2 data-reveal class="h2 m-0"><span class="text-violet" aria-hidden="true">☞</span> Six weeks, plan to launch</h2>
+        <h2 class="h2 m-0"><span class="text-violet" aria-hidden="true">☞</span> Six weeks, plan to launch</h2>
         <p class="max-w-[38ch] text-[15px] text-muted">The same four steps on every project, with a review with you at the end of each.</p>
       </div>
-      <ol data-reveal class="grid gap-8 border-t border-line pt-8 sm:grid-cols-2 lg:grid-cols-4">
+      <ol class="grid gap-8 border-t border-line pt-8 sm:grid-cols-2 lg:grid-cols-4">
         {steps.map((s) => (
           <li>
-            <p class:list={['text-[clamp(56px,7vw,88px)] leading-none font-medium tracking-[-0.05em]', s.hot ? 'text-violet' : 'text-ink']}>{s.n}</p>
+            <p class:list={['gl-num text-[clamp(56px,7vw,88px)] leading-none font-medium tracking-[-0.05em]', s.hot ? 'gl-hot' : 'text-ink']}>{s.n}</p>
             <h3 class="mt-4 text-lg font-semibold">{s.t}</h3>
             <p class="mt-2 text-[15px] leading-relaxed text-muted">{s.d}</p>
             <p class="mt-3 text-[13px] font-semibold text-violet">{s.w}</p>
@@ -271,18 +274,21 @@ const callCovers = [
 
   <!-- RESULTS MARQUEE -->
   <section aria-label="Results" class="overflow-hidden border-y border-line bg-white py-5">
-    <div class="gl-marquee flex w-max gap-10">
-      {[...results, ...results].map((c) => (
-        <p class="flex items-center gap-3 whitespace-nowrap text-[17px]"><b class="font-semibold">{c.metricN}</b><span class="text-muted">{c.metricL?.toLowerCase()} · {c.client}</span><span class="size-1.5 rounded-full bg-violet" aria-hidden="true"></span></p>
-      ))}
-    </div>
+    {[0, 1].map((row) => {
+      const list = row ? [...results].reverse() : results;
+      return <div class:list={['gl-marquee flex w-max gap-10', row === 1 && 'gl-rev mt-3']} aria-hidden={row === 1 ? 'true' : undefined}>
+        {[...list, ...list].map((c) => (
+          <p class="flex items-center gap-3 whitespace-nowrap text-[17px]"><b class="font-semibold">{c.metricN}</b><span class="text-muted">{c.metricL?.toLowerCase()} · {c.client}</span><span class="size-1.5 rounded-full bg-violet" aria-hidden="true"></span></p>
+        ))}
+      </div>;
+    })}
   </section>
 
   <!-- PACKAGES -->
   <section id="packages" class="scroll-mt-24 section">
     <div class="wrap">
       <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
-        <h2 data-reveal class="h2 m-0"><span class="text-violet" aria-hidden="true">☞</span> Choose your package</h2>
+        <h2 class="h2 m-0"><span class="text-violet" aria-hidden="true">☞</span> Choose your package</h2>
         <p class="max-w-[38ch] text-[15px] text-muted">Every package is scoped and fixed in writing after your free planning call. No hourly bills.</p>
       </div>
       <ul data-reveal class="grid gap-4 lg:grid-cols-3">
@@ -333,55 +339,139 @@ const callCovers = [
   <section class="pt-[clamp(48px,7vw,96px)] text-center">
     <div class="wrap">
       <p class="font-serif text-[clamp(18px,2vw,24px)] text-violet italic">we reply within one working day</p>
-      <p class="text-[clamp(84px,17vw,230px)] leading-[.9] font-medium tracking-[-0.06em]" aria-hidden="true">let's talk</p>
+      <p class="gl-talk text-[clamp(84px,17vw,230px)] leading-[.9] font-medium tracking-[-0.06em]" aria-label="let's talk">{talk.map((ch, i) => <span class="gl-ch" aria-hidden="true"><span style={`--ld:${50 + i * 40}ms`}>{ch === ' ' ? '\u00a0' : ch}</span></span>)}</p>
       <p class="mt-4 text-[17px] text-muted">Tell us about your organisation on a free 30-minute planning call.</p>
     </div>
   </section>
   <BookingSection covers={callCovers} />
 
   <script>
-    // Reveal sections and their items as they scroll into view (Framer-style), skipped when reduced motion is on.
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    // Motion matched to the Hatch reference (measured values). All of it is skipped when reduced motion is on.
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduce) {
       document.documentElement.classList.add('gl-js');
-      document.querySelectorAll('[data-reveal]').forEach((el) => el.querySelectorAll(':scope > li').forEach((li, i) => li.style.setProperty('--i', String(i))));
-      const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
-      document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
-      // Hero cards drift towards the pointer, nearer cards more (Framer-style depth).
-      const box = document.querySelector('.gl-fanbox');
-      if (box && matchMedia('(pointer: fine)').matches) {
-        addEventListener('pointermove', (e) => {
-          box.style.setProperty('--mx', ((e.clientX / innerWidth) * 2 - 1).toFixed(3));
-          box.style.setProperty('--my', ((e.clientY / innerHeight) * 2 - 1).toFixed(3));
-        }, { passive: true });
-      }
+      const once = (els: Iterable<Element>, cb: (el: Element) => void, margin = '0px 0px -10% 0px') => {
+        const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { cb(e.target); io.unobserve(e.target); } }), { rootMargin: margin });
+        for (const el of els) io.observe(el);
+      };
+      // Section headings: blur(6px) → 0 with opacity, 600ms. Lists: rise 18px, staggered.
+      document.querySelectorAll('[data-reveal]').forEach((el) => el.querySelectorAll(':scope > li').forEach((li, i) => (li as HTMLElement).style.setProperty('--i', String(i))));
+      once(document.querySelectorAll('h2.h2, [data-reveal], .gl-num, .gl-talk'), (el) => el.classList.add('is-in'));
+
+      // Statement: words light up one by one as the block moves from 56% of the viewport to near the top.
+      const words = document.querySelector('.gl-words');
+      const ws = words ? [...words.querySelectorAll<HTMLElement>('.gl-w')] : [];
+
+      // Hero fan: cards gather and straighten as you scroll (spring-smoothed). Per 100px of scroll.
+      const spreads = [...document.querySelectorAll<HTMLElement>('.gl-spread')];
+      // Hero client logos: steady drift left to right, faster while the page is scrolling.
+      const track = document.querySelector<HTMLElement>('[data-marquee]');
+      let cur = scrollY, last = scrollY, x = 0, boost = 0, t0 = performance.now();
+      const tick = (now: number) => {
+        const dt = Math.min(64, now - t0) / 1000; t0 = now;
+        const y = scrollY;
+        cur += (Math.min(y, 900) - cur) * 0.12;
+        const k = cur / 100;
+        for (const el of spreads) {
+          const o = Number(el.dataset.o), a = Math.abs(o), sg = Math.sign(o);
+          el.style.transform = `translate3d(${(-sg * 3.62 * a * k).toFixed(2)}px, ${((-3.9 + 1.4 * a) * k).toFixed(2)}px, 0) rotate(${(-0.223 * o * k).toFixed(3)}deg)`;
+        }
+        if (ws.length) {
+          const top = words!.getBoundingClientRect().top, vh = innerHeight;
+          const p = Math.max(0, Math.min(1, (vh * 0.56 - top) / (vh * 0.56 - 37)));
+          const lit = Math.round(p * ws.length);
+          ws.forEach((w, i) => w.classList.toggle('on', i < lit));
+        }
+        if (track) {
+          const half = track.scrollWidth / 2;
+          boost = boost * 0.92 + Math.abs(y - last) * 0.6;
+          x = (x + (half / 45) * dt + boost * dt * 4) % half;
+          track.style.transform = `translate3d(${(x - half).toFixed(1)}px,0,0)`;
+        }
+        last = y;
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+
+      // Results ticker: 20px a second, two rows in opposite directions.
+      document.querySelectorAll<HTMLElement>('.gl-marquee').forEach((m) => { m.style.animationDuration = `${(m.scrollWidth / 2) / 20}s`; });
     }
   </script>
   <style>
-    .gl-fan { transform: translateX(var(--tx)) translateY(var(--ty)) rotate(var(--r)); transition: transform .5s cubic-bezier(.2,.7,.2,1); animation: gl-fan-in 1s cubic-bezier(.2,.7,.2,1) both; animation-delay: var(--d); }
+    /* Easing measured on the reference: "out" = cubic-bezier(0.2,0,0,1); "expo" = cubic-bezier(0.16,1,0.3,1). */
+    .gl-in-blur { animation: gl-blur .6s cubic-bezier(.2,0,0,1) both; animation-delay: var(--bd, 0ms); }
+    .gl-in-fade { animation: gl-op .7s cubic-bezier(.2,0,0,1) 50ms both; }
+    .gl-pop { animation: gl-op .4s ease both, gl-scale .6s cubic-bezier(.16,1,.3,1) both; animation-delay: var(--pd); }
+    @keyframes gl-blur { from { filter: blur(6px); opacity: .001; } to { filter: blur(0); opacity: 1; } }
+    @keyframes gl-op { from { opacity: .001; } }
+    @keyframes gl-scale { from { transform: scale(.5); } }
+
+    /* Hero fan: arc of 7 cards, 198px apart, dropping 30 + 15.556·i² px, rotated 5.333° per step.
+       Entrance from far right (1140px, 200px), 1400ms expo, centre first then outwards. */
+    .gl-fanbox { --step: min(198px, 15.2vw); }
+    .gl-fan {
+      transform: translateX(calc(-50% + var(--o) * var(--step))) translateY(calc(var(--step) * (30 + 15.556 * var(--a) * var(--a)) / 198)) rotate(calc(var(--o) * 5.333deg));
+      animation: gl-fan-in 1.4s cubic-bezier(.16,1,.3,1) both, gl-op .7s ease .39s both;
+      animation-delay: calc(150ms + var(--a) * 80ms), 390ms;
+    }
+    @keyframes gl-fan-in { from { transform: translateX(calc(-50% + 1140px)) translateY(200px) rotate(calc(var(--o) * 2deg)) scale(.9); } }
     .gl-fan:hover { z-index: 30 !important; }
-    .gl-card { transform: translate(calc(var(--mx, 0) * var(--depth) * 14px), calc(var(--my, 0) * var(--depth) * 8px)); transition: transform .6s cubic-bezier(.2,.7,.2,1), box-shadow .4s ease; will-change: transform; }
-    .gl-fan:hover .gl-card { transform: translateY(-22px) rotate(calc(var(--r) * -1)) scale(1.07); box-shadow: 0 30px 60px -18px rgba(4,2,26,.4); }
-    .gl-stat { transition: transform .45s cubic-bezier(.2,.7,.2,1); }
+    .gl-spread { will-change: transform; }
+    .gl-card { transition: transform .6s cubic-bezier(.16,1,.3,1), box-shadow .4s ease; }
+    .gl-fan:hover .gl-card { transform: translateY(-22px) rotate(calc(var(--o) * -5.333deg)) scale(1.07); box-shadow: 0 30px 60px -18px rgba(4,2,26,.4); }
     .gl-stat-l, .gl-stat-c { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .gl-stat-c { max-height: 0; opacity: 0; transition: max-height .4s ease, opacity .3s ease; }
     .gl-fan:hover .gl-stat-c { max-height: 2.6em; opacity: 1; }
-    .gl-live::before { content: ''; position: absolute; inset: 0; border-radius: 999px; background: #12a150; opacity: .35; animation: gl-ping 2s cubic-bezier(0,0,.2,1) infinite; }
-    @keyframes gl-ping { 75%, 100% { transform: scale(1.9); opacity: 0; } }
-    @keyframes gl-fan-in { from { transform: translateX(-50%) translateY(60px) rotate(0deg); opacity: 0; } }
-    [data-reveal] > li { transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); transition-delay: calc(var(--i, 0) * 70ms); }
-    html.gl-js [data-reveal]:not(ul):not(ol) { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
-    html.gl-js [data-reveal]:is(ul, ol) > li { opacity: 0; transform: translateY(24px); }
+
+    /* Live dot: ping every 1800ms to 2.7× */
+    .gl-live::before { content: ''; position: absolute; inset: 0; border-radius: 999px; background: #12a150; animation: gl-ping 1.8s cubic-bezier(0,0,.2,1) infinite; }
+    @keyframes gl-ping { 0% { transform: scale(1); opacity: .6; } 75%, 100% { transform: scale(2.7); opacity: 0; } }
+
+    /* Statement words: 0.16 → 1, 250ms linear each */
+    html.gl-js .gl-w { opacity: .16; transition: opacity .25s linear; }
+    html.gl-js .gl-w.on { opacity: 1; }
+
+    /* Headings blur in; blocks and list items rise 18px */
+    html.gl-js h2.h2 { filter: blur(6px); opacity: .001; transition: filter .6s cubic-bezier(.2,0,0,1), opacity .6s cubic-bezier(.2,0,0,1); }
+    html.gl-js h2.h2.is-in { filter: none; opacity: 1; }
+    [data-reveal] > li { transition: opacity .6s cubic-bezier(.2,0,0,1), transform .6s cubic-bezier(.2,0,0,1); transition-delay: calc(var(--i, 0) * 70ms); }
+    html.gl-js [data-reveal]:not(ul):not(ol) { opacity: 0; transform: translateY(18px); transition: opacity .6s cubic-bezier(.2,0,0,1), transform .6s cubic-bezier(.2,0,0,1); }
+    html.gl-js [data-reveal]:is(ul, ol) > li { opacity: 0; transform: translateY(18px); }
     html.gl-js [data-reveal].is-in, html.gl-js [data-reveal].is-in > li { opacity: 1; transform: none; }
-    #work li img, #packages > .wrap > ul > li { transition: transform .4s cubic-bezier(.2,.7,.2,1); }
+
+    /* Process numbers: opacity .3 → 1 (600ms), rise 20px (900ms expo); the last step turns violet */
+    html.gl-js .gl-num { opacity: .3; transform: translateY(20px); transition: opacity .6s ease, transform .9s cubic-bezier(.16,1,.3,1), color .5s ease; }
+    html.gl-js .gl-num.is-in { opacity: 1; transform: none; }
+    .gl-hot { color: var(--color-violet); }
+    html.gl-js .gl-hot { color: var(--color-ink); }
+    html.gl-js .gl-hot.is-in { color: var(--color-violet); transition-delay: 0s, 0s, .9s; }
+
+    /* "let's talk": each letter rises out of a mask, 1100ms expo */
+    .gl-ch { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; }
+    .gl-ch > span { display: inline-block; }
+    html.gl-js .gl-ch > span { transform: translateY(105%); transition: transform 1.1s cubic-bezier(.16,1,.3,1); transition-delay: var(--ld); }
+    html.gl-js .gl-talk.is-in .gl-ch > span { transform: none; }
+
+    /* Menu: underline draws in from the left */
+    .gl-ul { background: linear-gradient(currentColor, currentColor) left bottom / 0% 1px no-repeat; padding-bottom: 2px; transition: background-size .35s cubic-bezier(.2,0,0,1), color .2s ease; }
+    .gl-ul:hover { background-size: 100% 1px; }
+
+    #work li img, #packages > .wrap > ul > li { transition: transform .4s cubic-bezier(.16,1,.3,1); }
     #work li:hover img { transform: scale(1.03); }
     #packages > .wrap > ul > li:hover { transform: translateY(-6px); }
-    @media (prefers-reduced-motion: reduce) { .gl-fan { animation: none; } .gl-card { transform: none !important; } .gl-live::before, .gl-logos-track { animation: none; } html.gl-js [data-reveal], html.gl-js [data-reveal] > li { opacity: 1 !important; transform: none !important; } }
+
     .gl-logos { mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
-    .gl-logos-track { animation: gl-ltr 45s linear infinite; }
+    .gl-logos-track:not([data-marquee]) { animation: gl-ltr 60s linear infinite; }
     .gl-logos:hover .gl-logos-track { animation-play-state: paused; }
     @keyframes gl-ltr { from { transform: translateX(-50%); } to { transform: translateX(0); } }
     .gl-note { font-family: 'Reenie Beanie', cursive; }
-    .gl-marquee { animation: gl-marq 40s linear infinite; }
+    .gl-marquee { animation: gl-marq 140s linear infinite; }
+    .gl-marquee.gl-rev { animation-direction: reverse; }
     @keyframes gl-marq { to { transform: translateX(-50%); } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .gl-in-blur, .gl-in-fade, .gl-pop, .gl-fan, .gl-live::before, .gl-logos-track, .gl-marquee { animation: none !important; }
+      .gl-card, .gl-spread { transform: none !important; }
+    }
   </style>
 </Base>
