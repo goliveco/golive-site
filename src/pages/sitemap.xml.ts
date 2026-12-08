@@ -1,0 +1,10 @@
+import { LANGS, homePath } from '../i18n/home';
+const SITE = 'https://golive.co.ke';
+const sectors = ['education', 'healthcare', 'financial-institutions', 'ngo', 'business'];
+export const GET = () => {
+  const alt = LANGS.map((l) => `<xhtml:link rel="alternate" hreflang="${l}" href="${SITE}${homePath(l)}"/>`).join('') + `<xhtml:link rel="alternate" hreflang="x-default" href="${SITE}/"/>`;
+  const homes = LANGS.map((l) => `<url><loc>${SITE}${homePath(l)}</loc>${alt}<changefreq>weekly</changefreq><priority>${l === 'en' ? '1.0' : '0.8'}</priority></url>`);
+  const pages = [...sectors.map((s) => `<url><loc>${SITE}/${s}</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>`), `<url><loc>${SITE}/privacy</loc><priority>0.2</priority></url>`];
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${[...homes, ...pages].join('')}</urlset>\n`;
+  return new Response(xml, { headers: { 'Content-Type': 'application/xml; charset=utf-8' } });
+};
