@@ -30,6 +30,7 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title}</title>
   <meta name="description" content={description} />
+  <meta name="msvalidate.01" content="B0E4052A62460DD0EF6252AC105BA9D6" />
   <link rel="canonical" href={canonical} />
   {alternates && LANGS.map((l) => <link rel="alternate" hreflang={l} href={new URL(homePath(l), Astro.site)} />)}
   {alternates && <link rel="alternate" hreflang="x-default" href={new URL('/', Astro.site)} />}
