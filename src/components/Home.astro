@@ -27,10 +27,8 @@ const t = home[lang];
 const hp = homePath(lang);
 const CTA = t.cta;
 const statement = t.statement;
-// The first sentence is the promise (shown large); the rest says how we make sure it happens.
-const cut = statement.indexOf('. ') + 1;
-const statementLead = cut > 0 ? statement.slice(0, cut) : statement;
-const statementRest = cut > 0 ? statement.slice(cut).trim() : '';
+// Line 1 is the proof (shown large); line 2 says what that means for the reader.
+const [statementLead, statementRest = ''] = statement.split('\n');
 const talk = t.talk.word.split('');
 const caseOf = (c: { slug: string; sector: string; metricL?: string }) => t.cases[c.slug] ?? { sector: c.sector, metric: c.metricL?.toLowerCase() };
 const nav = [

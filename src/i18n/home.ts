@@ -52,7 +52,7 @@ const en: HomeDict = {
   note: ['free 30 minute call,', 'no pitch'],
   seeWork: 'See our work',
   trusted: 'Trusted by institutions since 2012',
-  statement: 'More enquiries, bookings and donations, not just a better-looking website. Before we build, we agree the one result your site must deliver. Every site is connected to a CRM in your name, so no enquiry goes unanswered, and every month we report what it brought in. Over 600 websites since 2012.',
+  statement: '2,030 vendor registrations. 457 donations. 286 consultation requests in one season.\nThat\'s what our websites are built for. One partner from first visit to booked meeting. Owned by you.',
   cases: {
     'ankole-grill': { sector: "Hospitality", metric: "increase in reservations", pill: "Reservations up 31%" },
     'ol-pejeta': { sector: "Conservation", metric: "increase in shop visits", pill: "Shop visits up 39%" },
@@ -153,7 +153,7 @@ const sw: HomeDict = {
   note: ['simu ya bure ya dakika 30,', 'bila kushawishiwa'],
   seeWork: 'Tazama kazi yetu',
   trusted: 'Tunaaminiwa na taasisi tangu 2012',
-  statement: 'Maulizo, uhifadhi na michango zaidi, si tovuti nzuri tu. Kabla ya kujenga, tunakubaliana matokeo moja ambayo tovuti yako lazima ilete. Kila tovuti imeunganishwa na CRM kwa jina lako, ili hakuna ulizo linalobaki bila kujibiwa, na kila mwezi tunaripoti ilicholeta. Zaidi ya tovuti 600 tangu 2012.',
+  statement: 'Usajili 2,030 wa wauzaji. Michango 457. Maombi 286 ya ushauri katika msimu mmoja.\nHivyo ndivyo tovuti zetu zinavyojengwa kufanya. Mshirika mmoja kutoka ziara ya kwanza hadi mkutano uliohifadhiwa. Mali yako.',
   cases: {
     'ankole-grill': { sector: "Ukarimu", metric: "ongezeko la uhifadhi", pill: "Uhifadhi juu kwa 31%" },
     'ol-pejeta': { sector: "Uhifadhi wa mazingira", metric: "ongezeko la ziara za duka", pill: "Ziara za duka juu kwa 39%" },
@@ -254,7 +254,7 @@ const fr: HomeDict = {
   note: ['appel gratuit de 30 minutes,', 'sans discours commercial'],
   seeWork: 'Voir nos réalisations',
   trusted: 'La confiance des institutions depuis 2012',
-  statement: 'Plus de demandes, de réservations et de dons, pas seulement un plus beau site. Avant de construire, nous fixons avec vous le résultat que votre site doit produire. Chaque site est relié à un CRM à votre nom, pour qu’aucune demande ne reste sans réponse, et chaque mois nous vous montrons ce qu’il a rapporté. Plus de 600 sites depuis 2012.',
+  statement: '2 030 inscriptions de fournisseurs. 457 dons. 286 demandes de consultation en une saison.\nVoilà ce pour quoi nos sites sont faits. Un seul partenaire, de la première visite au rendez-vous réservé. Et tout vous appartient.',
   cases: {
     'ankole-grill': { sector: "Restauration", metric: "de réservations en plus", pill: "Réservations +31 %" },
     'ol-pejeta': { sector: "Conservation", metric: "de visites en boutique en plus", pill: "Visites en boutique +39 %" },
@@ -355,7 +355,7 @@ const es: HomeDict = {
   note: ['llamada gratis de 30 minutos,', 'sin venta'],
   seeWork: 'Ver proyectos',
   trusted: 'La confianza de instituciones desde 2012',
-  statement: 'Más consultas, reservas y donaciones, no solo un sitio más bonito. Antes de construir, acordamos el resultado que tu sitio debe lograr. Cada sitio está conectado a un CRM a tu nombre, para que ninguna consulta quede sin respuesta, y cada mes te mostramos lo que ha generado. Más de 600 sitios desde 2012.',
+  statement: '2.030 registros de proveedores. 457 donaciones. 286 solicitudes de consulta en una temporada.\nPara eso construimos nuestros sitios. Un solo socio, desde la primera visita hasta la reunión reservada. Todo es tuyo.',
   cases: {
     'ankole-grill': { sector: "Hostelería", metric: "más reservas", pill: "Reservas +31 %" },
     'ol-pejeta': { sector: "Conservación", metric: "más visitas a la tienda", pill: "Visitas a la tienda +39 %" },
@@ -457,7 +457,7 @@ const de: HomeDict = {
   note: ['kostenloses 30-Minuten-Gespräch,', 'ohne Verkaufsdruck'],
   seeWork: 'Unsere Projekte',
   trusted: 'Institutionen vertrauen uns seit 2012',
-  statement: 'Mehr Anfragen, Buchungen und Spenden, nicht nur eine schönere Website. Bevor wir bauen, legen wir mit Ihnen das eine Ergebnis fest, das Ihre Website liefern muss. Jede Website ist mit einem CRM auf Ihren Namen verbunden, damit keine Anfrage unbeantwortet bleibt, und jeden Monat berichten wir, was sie gebracht hat. Über 600 Websites seit 2012.',
+  statement: '2.030 Lieferantenregistrierungen. 457 Spenden. 286 Beratungsanfragen in einer Saison.\nDafür bauen wir unsere Websites. Ein Partner vom ersten Besuch bis zum gebuchten Termin. Alles gehört Ihnen.',
   cases: {
     'ankole-grill': { sector: "Gastronomie", metric: "mehr Reservierungen", pill: "Reservierungen +31 %" },
     'ol-pejeta': { sector: "Naturschutz", metric: "mehr Shop-Besuche", pill: "Shop-Besuche +39 %" },
@@ -558,7 +558,7 @@ const pl: HomeDict = {
   note: ['bezpłatna 30-minutowa rozmowa,', 'bez sprzedawania'],
   seeWork: 'Zobacz realizacje',
   trusted: 'Zaufanie instytucji od 2012 roku',
-  statement: 'Więcej zapytań, rezerwacji i darowizn, a nie tylko ładniejsza strona. Zanim zaczniemy, ustalamy jeden wynik, który Twoja strona ma przynosić. Każda strona jest połączona z CRM na Twoje nazwisko, więc żadne zapytanie nie zostaje bez odpowiedzi, a co miesiąc raportujemy, co przyniosła. Ponad 600 stron od 2012 roku.',
+  statement: '2030 rejestracji dostawców. 457 darowizn. 286 zapytań o konsultację w jednym sezonie.\nDo tego służą nasze strony. Jeden partner od pierwszej wizyty do umówionego spotkania. Wszystko należy do Ciebie.',
   cases: {
     'ankole-grill': { sector: "Gastronomia", metric: "więcej rezerwacji", pill: "Rezerwacje +31%" },
     'ol-pejeta': { sector: "Ochrona przyrody", metric: "więcej wizyt w sklepie", pill: "Wizyty w sklepie +39%" },
