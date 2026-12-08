@@ -39,6 +39,8 @@ const link = 'text-ink hover:text-violet';
           {sectors.map((n) => <li><a href={n.href} class={link}>{n.label}</a></li>)}
           <li class="pt-3"><a href={about.href} class={link}>{about.label}</a></li>
           <li><a href={bookHref} class={link}>{u.contact}</a></li>
+          <li><a href="/blog" class={link}>{u.blog}</a></li>
+          <li><a href="/careers" class={link}>{u.careers}</a></li>
         </ul>
       </nav>
     )}

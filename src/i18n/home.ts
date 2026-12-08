@@ -54,7 +54,7 @@ const en: HomeDict = {
   trusted: 'Trusted by institutions since 2012',
   statement: "We're a Nairobi team who build websites for schools, hospitals, banks and NGOs. Every site is connected to a CRM in your name, so no enquiry goes unanswered.",
   cases: {
-    'ankole-grill': { sector: 'Hospitality', metric: 'reservations in the highest month', pill: '1,733 reservations in a month' },
+    'ankole-grill': { sector: 'Hospitality', metric: 'increase in reservations and interactions', pill: 'Reservations and interactions up 43%' },
     'ol-pejeta': { sector: 'Conservation', metric: 'experience bookings, average per month', pill: '1,240 bookings a month' },
     'ebee': { sector: 'E-mobility', metric: 'test-ride requests in six months', pill: '740 test-ride requests' },
     'mahindra-kenya': { sector: 'Automotive', metric: 'qualified vehicle enquiries in one quarter', pill: '413 qualified enquiries' },
@@ -152,7 +152,7 @@ const sw: HomeDict = {
   trusted: 'Tunaaminiwa na taasisi tangu 2012',
   statement: 'Sisi ni timu ya Nairobi tunayojenga tovuti za shule, hospitali, benki na NGO. Kila tovuti imeunganishwa na CRM kwa jina lako, ili hakuna ulizo linalobaki bila kujibiwa.',
   cases: {
-    'ankole-grill': { sector: 'Ukarimu', metric: 'uhifadhi wa meza katika mwezi wa juu zaidi', pill: 'Uhifadhi 1,733 kwa mwezi' },
+    'ankole-grill': { sector: 'Ukarimu', metric: 'ongezeko la uhifadhi na mawasiliano', pill: 'Uhifadhi na mawasiliano juu kwa 43%' },
     'ol-pejeta': { sector: 'Uhifadhi wa mazingira', metric: 'uhifadhi wa matukio, wastani kwa mwezi', pill: 'Uhifadhi 1,240 kwa mwezi' },
     'ebee': { sector: 'Usafiri wa umeme', metric: 'maombi ya kujaribu kuendesha ndani ya miezi sita', pill: 'Maombi 740 ya kujaribu' },
     'mahindra-kenya': { sector: 'Magari', metric: 'maulizo ya magari yaliyohitimu katika robo moja', pill: 'Maulizo 413 yaliyohitimu' },
@@ -250,7 +250,7 @@ const fr: HomeDict = {
   trusted: 'La confiance des institutions depuis 2012',
   statement: 'Nous sommes une équipe basée à Nairobi qui crée des sites web pour les écoles, hôpitaux, banques et ONG. Chaque site est relié à un CRM à votre nom, pour qu’aucune demande ne reste sans réponse.',
   cases: {
-    'ankole-grill': { sector: 'Restauration', metric: 'réservations sur le meilleur mois', pill: '1 733 réservations en un mois' },
+    'ankole-grill': { sector: 'Restauration', metric: 'de réservations et d’interactions en plus', pill: 'Réservations et interactions +43 %' },
     'ol-pejeta': { sector: 'Conservation', metric: 'réservations d’expériences, moyenne mensuelle', pill: '1 240 réservations par mois' },
     'ebee': { sector: 'Mobilité électrique', metric: 'demandes d’essai en six mois', pill: '740 demandes d’essai' },
     'mahindra-kenya': { sector: 'Automobile', metric: 'demandes qualifiées en un trimestre', pill: '413 demandes qualifiées' },
@@ -348,7 +348,7 @@ const es: HomeDict = {
   trusted: 'La confianza de instituciones desde 2012',
   statement: 'Somos un equipo de Nairobi que crea sitios web para escuelas, hospitales, bancos y ONG. Cada sitio está conectado a un CRM a tu nombre, para que ninguna consulta quede sin respuesta.',
   cases: {
-    'ankole-grill': { sector: 'Hostelería', metric: 'reservas en el mejor mes', pill: '1.733 reservas en un mes' },
+    'ankole-grill': { sector: 'Hostelería', metric: 'más reservas e interacciones', pill: 'Reservas e interacciones +43 %' },
     'ol-pejeta': { sector: 'Conservación', metric: 'reservas de experiencias, media mensual', pill: '1.240 reservas al mes' },
     'ebee': { sector: 'Movilidad eléctrica', metric: 'solicitudes de prueba en seis meses', pill: '740 solicitudes de prueba' },
     'mahindra-kenya': { sector: 'Automoción', metric: 'consultas cualificadas en un trimestre', pill: '413 consultas cualificadas' },
@@ -447,7 +447,7 @@ const de: HomeDict = {
   trusted: 'Institutionen vertrauen uns seit 2012',
   statement: 'Wir sind ein Team aus Nairobi und bauen Websites für Schulen, Krankenhäuser, Banken und NGOs. Jede Website ist mit einem CRM auf Ihren Namen verbunden, damit keine Anfrage unbeantwortet bleibt.',
   cases: {
-    'ankole-grill': { sector: 'Gastronomie', metric: 'Reservierungen im stärksten Monat', pill: '1.733 Reservierungen in einem Monat' },
+    'ankole-grill': { sector: 'Gastronomie', metric: 'mehr Reservierungen und Interaktionen', pill: 'Reservierungen und Interaktionen +43 %' },
     'ol-pejeta': { sector: 'Naturschutz', metric: 'Erlebnisbuchungen, Durchschnitt pro Monat', pill: '1.240 Buchungen pro Monat' },
     'ebee': { sector: 'E-Mobilität', metric: 'Probefahrt-Anfragen in sechs Monaten', pill: '740 Probefahrt-Anfragen' },
     'mahindra-kenya': { sector: 'Automobil', metric: 'qualifizierte Fahrzeuganfragen in einem Quartal', pill: '413 qualifizierte Anfragen' },
@@ -545,7 +545,7 @@ const pl: HomeDict = {
   trusted: 'Zaufanie instytucji od 2012 roku',
   statement: 'Jesteśmy zespołem z Nairobi, który tworzy strony dla szkół, szpitali, banków i organizacji pozarządowych. Każda strona jest połączona z CRM na Twoje nazwisko, więc żadne zapytanie nie zostaje bez odpowiedzi.',
   cases: {
-    'ankole-grill': { sector: 'Gastronomia', metric: 'rezerwacji w najlepszym miesiącu', pill: '1733 rezerwacje w miesiąc' },
+    'ankole-grill': { sector: 'Gastronomia', metric: 'więcej rezerwacji i interakcji', pill: 'Rezerwacje i interakcje +43%' },
     'ol-pejeta': { sector: 'Ochrona przyrody', metric: 'rezerwacji atrakcji, średnio miesięcznie', pill: '1240 rezerwacji miesięcznie' },
     'ebee': { sector: 'E-mobilność', metric: 'zgłoszeń na jazdę próbną w sześć miesięcy', pill: '740 zgłoszeń na jazdę próbną' },
     'mahindra-kenya': { sector: 'Motoryzacja', metric: 'kwalifikowanych zapytań w jeden kwartał', pill: '413 kwalifikowanych zapytań' },

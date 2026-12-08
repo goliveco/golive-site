@@ -1,0 +1,29 @@
+---
+/** Blog: practical articles for schools, hospitals, financial institutions and NGOs. Posts live in src/blog/*.md. */
+import Base from '../../layouts/Base.astro';
+const posts = Object.entries(import.meta.glob('../../blog/*.md', { eager: true }))
+  .map(([path, m]: [string, any]) => ({ slug: path.split('/').pop()!.replace(/\.md$/, ''), ...m.frontmatter }))
+  .sort((a, b) => String(b.date).localeCompare(String(a.date)) || a.title.localeCompare(b.title));
+const fmt = (d: string) => new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(d));
+---
+<Base title="Blog | Golive Interactive" description="Practical thinking on websites, enquiries and trust for schools, hospitals, financial institutions and NGOs.">
+  <section class="section">
+    <div class="wrap">
+      <p class="eyebrow">Golive blog</p>
+      <h1 class="max-w-[18ch] text-[clamp(38px,5.4vw,64px)] leading-[1.04] font-medium tracking-[-0.04em]">Thinking that helps you get found, trusted and chosen</h1>
+      <p class="lead mt-5">Practical articles for schools, hospitals, financial institutions and NGOs, based on research and on what we see in our clients' results.</p>
+      <ul class="mt-12 grid gap-4 md:grid-cols-2">
+        {posts.map((p) => (
+          <li>
+            <a href={`/blog/${p.slug}`} class="group flex h-full flex-col rounded-[22px] bg-white p-7 text-ink shadow-[0_0_0_1px_var(--color-line)] transition hover:-translate-y-1 hover:text-ink hover:shadow-[0_0_0_1px_var(--color-violet)]">
+              <span class="text-[13px] font-semibold text-violet">{p.tag}</span>
+              <span class="mt-3 text-[clamp(20px,2vw,25px)] leading-snug font-medium tracking-[-0.02em] group-hover:text-violet">{p.title}</span>
+              <span class="mt-3 flex-1 text-[15px] leading-relaxed text-muted">{p.description}</span>
+              <span class="mt-5 text-[13px] text-muted">{fmt(p.date)} · {p.minutes} min read</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>
