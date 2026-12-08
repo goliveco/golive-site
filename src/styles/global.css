@@ -82,3 +82,4 @@ html.dark :is(.bg-violet, .btn-dark, .gl-btn) { color: #fff; }
 html.dark .gl-sweep { background: #f1effa; }
 html.dark .gl-btn:hover { color: var(--color-ink); }
 html.dark .gl-link { color: #f1effa; }
+html.dark .bg-lilac { color: #14075a; }
