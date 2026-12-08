@@ -5,13 +5,14 @@ import LetsTalk from '../components/LetsTalk.astro';
 import { getSite } from '../content';
 const site = await getSite();
 const apply = `mailto:${site.email}?subject=${encodeURIComponent('Careers: application')}`;
+const applyRole = `mailto:${site.email}?subject=${encodeURIComponent('Careers: Product Designer')}`;
 const ways = [
   ['Senior people, real work', 'You work directly with clients and own your part of the project from plan to launch.'],
   ['Results you can see', 'Every site is measured by the enquiries and bookings it brings, so you see what your work changed.'],
   ['People decide', 'AI speeds up research and first drafts. The judgment, the design and the decisions are yours.'],
   ['Fully remote', 'Every role is remote. Work from wherever you do your best work, with the team and clients on calls and shared tools.'],
 ];
-const people = ['Designers who think about the user first', 'Developers who care about speed and accessibility', 'Writers and strategists who make complex things clear', 'Marketers who measure what matters', 'Account people who keep clients informed'];
+const people = ['Developers who care about speed and accessibility', 'Writers and strategists who make complex things clear', 'Marketers who measure what matters', 'Account people who keep clients informed'];
 ---
 <Base title="Careers | Golive Interactive" description="Work with Golive Interactive, a Nairobi web studio building websites that turn interest into action for schools, hospitals, financial institutions and NGOs.">
   <section class="pt-[clamp(40px,6vw,80px)]">
@@ -19,7 +20,7 @@ const people = ['Designers who think about the user first', 'Developers who care
       <div>
         <h1 class="text-[clamp(38px,5.6vw,68px)] leading-[1.03] font-medium tracking-[-0.045em]">Work on websites that change what happens next</h1>
         <p class="mt-5 max-w-[46ch] text-[17px] leading-relaxed text-muted">We are a small, fully remote team, based in Nairobi, that has built websites since 2012 for schools, hospitals, financial institutions and NGOs. Senior people do the work, every result is counted, and everything we build belongs to the client.</p>
-        <a href={apply} data-cta="careers_hero" class="mt-7 inline-flex rounded-xl bg-violet px-5 py-3 text-[15px] font-semibold text-white hover:bg-night hover:text-white">Send your CV</a>
+        <a href="#roles" class="mt-7 inline-flex rounded-xl bg-violet px-5 py-3 text-[15px] font-semibold text-white hover:bg-night hover:text-white">See the open role</a>
       </div>
       <div class="grid grid-cols-2 gap-3">
         <div class="overflow-hidden rounded-[22px] bg-white p-1.5 shadow-[0_0_0_1px_var(--color-line)]"><img src="/images/team-measure-1200.webp" alt="The Golive team reviewing results" class="aspect-[4/5] w-full rounded-[17px] object-cover" /></div>
@@ -37,19 +38,27 @@ const people = ['Designers who think about the user first', 'Developers who care
     </div>
   </section>
 
-  <section class="section bg-white">
+  <section id="roles" class="section scroll-mt-24 bg-white">
     <div class="wrap max-w-[960px]">
       <h2 class="h2">Open roles</h2>
-      <p class="text-[16px] text-muted">We are not advertising any positions right now. We are always glad to hear from good people and keep every application on file for when a role opens.</p>
+      <p class="text-[16px] text-muted">One role is open right now. If it isn't you, we are still glad to hear from good people and keep every application on file.</p>
       <ul class="mt-8 border-t border-line">
+        <li class="flex flex-wrap items-center justify-between gap-4 border-b border-line py-6">
+          <div class="max-w-[60ch]">
+            <p class="text-[22px] font-medium tracking-[-0.02em]">Product Designer</p>
+            <p class="mt-1 text-[15px] leading-relaxed text-muted">Design websites and digital products for schools, hospitals, financial institutions and NGOs, from page structure to final designs for phone and desktop, working directly with clients and our developers.</p>
+            <p class="mt-2 text-[14px] text-muted">Remote</p>
+          </div>
+          <a href={applyRole} data-cta="careers_apply_product_designer" class="rounded-xl bg-violet px-5 py-3 text-[15px] font-semibold text-white hover:bg-night hover:text-white">Apply</a>
+        </li>
+      </ul>
+      <h3 class="mt-12 text-lg font-semibold">Not the right role? Send an open application</h3>
+      <ul class="mt-4 border-t border-line">
         {people.map((r) => (
-          <li class="flex flex-wrap items-center justify-between gap-3 border-b border-line py-5">
-            <div><p class="text-[18px] font-medium">{r}</p><p class="text-[14px] text-muted">Remote · Open application</p></div>
-            <a href={apply} class="rounded-xl bg-white px-4 py-2 text-[14px] font-semibold text-ink shadow-[0_0_0_1px_var(--color-line)] hover:text-violet">Apply</a>
-          </li>
+          <li class="flex items-center gap-3 border-b border-line py-3 text-[15px]"><span class="size-1.5 rounded-full bg-violet" aria-hidden="true"></span>{r}</li>
         ))}
       </ul>
-      <p class="mt-6 text-[15px] text-muted">Email your CV and two or three pieces of work you are proud of to <a href={apply}>{site.email}</a>, with "Careers" in the subject line.</p>
+      <p class="mt-6 text-[15px] text-muted">Email your CV and two or three pieces of work you are proud of to <a href={apply}>{site.email}</a>, with the role or "Careers" in the subject line.</p>
     </div>
   </section>
   <LetsTalk />
