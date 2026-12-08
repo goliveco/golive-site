@@ -27,6 +27,10 @@ const t = home[lang];
 const hp = homePath(lang);
 const CTA = t.cta;
 const statement = t.statement;
+// The first sentence is the promise (shown large); the rest says how we make sure it happens.
+const cut = statement.indexOf('. ') + 1;
+const statementLead = cut > 0 ? statement.slice(0, cut) : statement;
+const statementRest = cut > 0 ? statement.slice(cut).trim() : '';
 const talk = t.talk.word.split('');
 const caseOf = (c: { slug: string; sector: string; metricL?: string }) => t.cases[c.slug] ?? { sector: c.sector, metric: c.metricL?.toLowerCase() };
 const nav = [
@@ -110,8 +114,9 @@ const callCovers = t.booking.covers;
   <section class="section">
     <div class="wrap">
       <p class="gl-words max-w-[30ch] text-[clamp(26px,3.6vw,44px)] leading-[1.2] font-medium tracking-[-0.03em]">
-        {statement.split(' ').map((w) => <><span class="gl-w">{w}</span>{' '}</>)}
+        {statementLead.split(' ').map((w) => <><span class="gl-w">{w}</span>{' '}</>)}
       </p>
+      {statementRest && <p class="mt-6 max-w-[52ch] text-[clamp(18px,1.6vw,22px)] leading-relaxed text-muted">{statementRest}</p>}
     </div>
   </section>
 

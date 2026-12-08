@@ -52,7 +52,7 @@ const en: HomeDict = {
   note: ['free 30 minute call,', 'no pitch'],
   seeWork: 'See our work',
   trusted: 'Trusted by institutions since 2012',
-  statement: 'Since 2012, our Nairobi team has helped schools, hospitals, banks and NGOs turn visitors into enquiries, bookings and donations. Every site is connected to a CRM in your name, so no enquiry goes unanswered.',
+  statement: 'More enquiries, bookings and donations, not just a better-looking website. Before we build, we agree the one result your site must deliver. Every site is connected to a CRM in your name, so no enquiry goes unanswered, and every month we report what it brought in. Over 600 websites since 2012.',
   cases: {
     'ankole-grill': { sector: "Hospitality", metric: "increase in reservations", pill: "Reservations up 31%" },
     'ol-pejeta': { sector: "Conservation", metric: "increase in shop visits", pill: "Shop visits up 39%" },
@@ -153,7 +153,7 @@ const sw: HomeDict = {
   note: ['simu ya bure ya dakika 30,', 'bila kushawishiwa'],
   seeWork: 'Tazama kazi yetu',
   trusted: 'Tunaaminiwa na taasisi tangu 2012',
-  statement: 'Tangu 2012, timu yetu ya Nairobi imesaidia shule, hospitali, benki na NGO kugeuza wageni kuwa maulizo, uhifadhi na michango. Kila tovuti imeunganishwa na CRM kwa jina lako, ili hakuna ulizo linalobaki bila kujibiwa.',
+  statement: 'Maulizo, uhifadhi na michango zaidi, si tovuti nzuri tu. Kabla ya kujenga, tunakubaliana matokeo moja ambayo tovuti yako lazima ilete. Kila tovuti imeunganishwa na CRM kwa jina lako, ili hakuna ulizo linalobaki bila kujibiwa, na kila mwezi tunaripoti ilicholeta. Zaidi ya tovuti 600 tangu 2012.',
   cases: {
     'ankole-grill': { sector: "Ukarimu", metric: "ongezeko la uhifadhi", pill: "Uhifadhi juu kwa 31%" },
     'ol-pejeta': { sector: "Uhifadhi wa mazingira", metric: "ongezeko la ziara za duka", pill: "Ziara za duka juu kwa 39%" },
@@ -254,7 +254,7 @@ const fr: HomeDict = {
   note: ['appel gratuit de 30 minutes,', 'sans discours commercial'],
   seeWork: 'Voir nos réalisations',
   trusted: 'La confiance des institutions depuis 2012',
-  statement: 'Depuis 2012, notre équipe de Nairobi aide écoles, hôpitaux, banques et ONG à transformer leurs visiteurs en demandes, réservations et dons. Chaque site est relié à un CRM à votre nom, pour qu’aucune demande ne reste sans réponse.',
+  statement: 'Plus de demandes, de réservations et de dons, pas seulement un plus beau site. Avant de construire, nous fixons avec vous le résultat que votre site doit produire. Chaque site est relié à un CRM à votre nom, pour qu’aucune demande ne reste sans réponse, et chaque mois nous vous montrons ce qu’il a rapporté. Plus de 600 sites depuis 2012.',
   cases: {
     'ankole-grill': { sector: "Restauration", metric: "de réservations en plus", pill: "Réservations +31 %" },
     'ol-pejeta': { sector: "Conservation", metric: "de visites en boutique en plus", pill: "Visites en boutique +39 %" },
@@ -355,7 +355,7 @@ const es: HomeDict = {
   note: ['llamada gratis de 30 minutos,', 'sin venta'],
   seeWork: 'Ver proyectos',
   trusted: 'La confianza de instituciones desde 2012',
-  statement: 'Desde 2012, nuestro equipo de Nairobi ayuda a escuelas, hospitales, bancos y ONG a convertir visitantes en consultas, reservas y donaciones. Cada sitio está conectado a un CRM a tu nombre, para que ninguna consulta quede sin respuesta.',
+  statement: 'Más consultas, reservas y donaciones, no solo un sitio más bonito. Antes de construir, acordamos el resultado que tu sitio debe lograr. Cada sitio está conectado a un CRM a tu nombre, para que ninguna consulta quede sin respuesta, y cada mes te mostramos lo que ha generado. Más de 600 sitios desde 2012.',
   cases: {
     'ankole-grill': { sector: "Hostelería", metric: "más reservas", pill: "Reservas +31 %" },
     'ol-pejeta': { sector: "Conservación", metric: "más visitas a la tienda", pill: "Visitas a la tienda +39 %" },
@@ -457,7 +457,7 @@ const de: HomeDict = {
   note: ['kostenloses 30-Minuten-Gespräch,', 'ohne Verkaufsdruck'],
   seeWork: 'Unsere Projekte',
   trusted: 'Institutionen vertrauen uns seit 2012',
-  statement: 'Seit 2012 hilft unser Team in Nairobi Schulen, Krankenhäusern, Banken und NGOs, Besucher in Anfragen, Buchungen und Spenden zu verwandeln. Jede Website ist mit einem CRM auf Ihren Namen verbunden, damit keine Anfrage unbeantwortet bleibt.',
+  statement: 'Mehr Anfragen, Buchungen und Spenden, nicht nur eine schönere Website. Bevor wir bauen, legen wir mit Ihnen das eine Ergebnis fest, das Ihre Website liefern muss. Jede Website ist mit einem CRM auf Ihren Namen verbunden, damit keine Anfrage unbeantwortet bleibt, und jeden Monat berichten wir, was sie gebracht hat. Über 600 Websites seit 2012.',
   cases: {
     'ankole-grill': { sector: "Gastronomie", metric: "mehr Reservierungen", pill: "Reservierungen +31 %" },
     'ol-pejeta': { sector: "Naturschutz", metric: "mehr Shop-Besuche", pill: "Shop-Besuche +39 %" },
@@ -558,7 +558,7 @@ const pl: HomeDict = {
   note: ['bezpłatna 30-minutowa rozmowa,', 'bez sprzedawania'],
   seeWork: 'Zobacz realizacje',
   trusted: 'Zaufanie instytucji od 2012 roku',
-  statement: 'Od 2012 roku nasz zespół z Nairobi pomaga szkołom, szpitalom, bankom i organizacjom pozarządowym zamieniać odwiedzających w zapytania, rezerwacje i darowizny. Każda strona jest połączona z CRM na Twoje nazwisko, więc żadne zapytanie nie zostaje bez odpowiedzi.',
+  statement: 'Więcej zapytań, rezerwacji i darowizn, a nie tylko ładniejsza strona. Zanim zaczniemy, ustalamy jeden wynik, który Twoja strona ma przynosić. Każda strona jest połączona z CRM na Twoje nazwisko, więc żadne zapytanie nie zostaje bez odpowiedzi, a co miesiąc raportujemy, co przyniosła. Ponad 600 stron od 2012 roku.',
   cases: {
     'ankole-grill': { sector: "Gastronomia", metric: "więcej rezerwacji", pill: "Rezerwacje +31%" },
     'ol-pejeta': { sector: "Ochrona przyrody", metric: "więcej wizyt w sklepie", pill: "Wizyty w sklepie +39%" },
