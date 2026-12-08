@@ -12,12 +12,12 @@ const site = await getSite();
 const social = (site as { social?: Record<string, string> }).social ?? {};
 const agency = [
   { href: '/', label: 'Home' },
-  { href: '/#services', label: 'Services' },
   { href: '/#work', label: 'Work' },
-  { href: '/#clients', label: 'Clients' },
-  { href: '/#how', label: 'How it works' },
-  { href: '/#engage', label: 'Ways to work' },
-  { href: '/#faq', label: 'FAQs' },
+  { href: '/#services', label: 'Services' },
+  { href: '/#packages', label: 'Packages' },
+  { href: '/#process', label: 'Process' },
+  { href: '/#questions', label: 'FAQs' },
+  { href: '/#book', label: 'Book a planning call' },
 ];
 const sectors = [
   { href: '/education', label: 'Education' },

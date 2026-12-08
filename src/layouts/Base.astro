@@ -13,9 +13,10 @@ const allowIndex = import.meta.env.PUBLIC_ALLOW_INDEX === 'true';
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const nav = [
   { href: '/#work', label: 'Work' },
-  { href: '/#engage', label: 'How we work' },
-  { href: '/#why', label: 'Why Golive' },
-  { href: '/#sectors', label: 'Who we help' },
+  { href: '/#services', label: 'Services' },
+  { href: '/#packages', label: 'Packages' },
+  { href: '/#process', label: 'Process' },
+  { href: '/#questions', label: 'FAQs' },
 ];
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 ---
