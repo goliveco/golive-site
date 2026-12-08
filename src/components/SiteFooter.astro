@@ -15,7 +15,7 @@ const bookHref = Astro.props.bookHref ?? `${hp}#book`;
 const site = await getSite();
 const social = (site as { social?: Record<string, string> }).social ?? {};
 const sectors = ['/education', '/healthcare', '/financial-institutions', '/ngo', '/business'].map((href, i) => ({ href, label: u.sectors[i] }));
-const about = { href: `${hp}#about`, label: u.about };
+const about = { href: '/about', label: u.about };
 const head = 'mb-5 text-[15px] text-muted';
 const link = 'text-ink hover:text-violet';
 ---
@@ -38,7 +38,7 @@ const link = 'text-ink hover:text-violet';
         <ul class="space-y-3 text-[17px]">
           {sectors.map((n) => <li><a href={n.href} class={link}>{n.label}</a></li>)}
           <li class="pt-3"><a href={about.href} class={link}>{about.label}</a></li>
-          <li><a href={bookHref} class={link}>{u.contact}</a></li>
+          <li><a href="/contact" class={link}>{u.contact}</a></li>
           <li><a href="/blog" class={link}>{u.blog}</a></li>
           <li><a href="/careers" class={link}>{u.careers}</a></li>
         </ul>

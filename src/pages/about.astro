@@ -1,0 +1,110 @@
+---
+/** About: after the Hatch template's About page, with Golive's own story, people and results. */
+import Base from '../layouts/Base.astro';
+import LetsTalk from '../components/LetsTalk.astro';
+import { getCases, getSite } from '../content';
+const site = await getSite();
+const results = (await getCases()).filter((c) => c.metricN);
+const ways = [
+  ['01', 'One partner for the whole journey', 'Plan, design, build, campaigns and care from one senior team, so nothing gets lost between agencies.'],
+  ['02', 'Owned by you', 'Your domain, website, CRM, ad accounts and data are set up in your name from day one.'],
+  ['03', 'Proven to action', 'Every site is measured by the enquiries, bookings and meetings it brings, and reported to you monthly.'],
+];
+const people = [
+  ['Lincoln Kamwaro Wangai', 'Co-founder · Strategy and creative direction'],
+  ['Patricia Wanjira Warui', 'Co-founder · Client relationships'],
+];
+const initials = (n: string) => n.split(' ').map((p) => p[0]).slice(0, 2).join('');
+---
+<Base title="About | Golive Interactive" description="Golive Interactive is a Nairobi web studio, founded in 2012, that builds websites for schools, hospitals, financial institutions and NGOs that turn interest into action.">
+  <!-- HERO -->
+  <section class="pt-[clamp(40px,6vw,80px)]">
+    <div class="wrap text-center">
+      <h1 class="mx-auto max-w-[17ch] text-[clamp(38px,6vw,76px)] leading-[1.03] font-medium tracking-[-0.045em]">A Nairobi studio for institutions that need <span class="text-violet">enquiries</span>, not just a website</h1>
+      <p class="mx-auto mt-5 max-w-[58ch] text-[clamp(16px,1.6vw,19px)] leading-relaxed text-muted">Since 2012 we have designed and built websites for schools, hospitals, financial institutions and NGOs. Every site is connected to a CRM in your name, every result is counted, and a senior team looks after it from plan to launch and beyond.</p>
+      <div class="mt-7 flex flex-wrap justify-center gap-3">
+        <a href="/#book" data-cta="about_hero" class="rounded-xl bg-violet px-5 py-3 text-[15px] font-semibold text-white hover:bg-night hover:text-white">Book a planning call</a>
+        <a href="/#work" class="rounded-xl bg-white px-5 py-3 text-[15px] font-semibold text-ink shadow-[0_0_0_1px_var(--color-line)] hover:text-violet">See our work</a>
+      </div>
+    </div>
+    <div class="wrap mt-12 grid gap-3 sm:grid-cols-3">
+      {['/images/team-measure-1200.webp', '/images/hero-nairobi-1671.webp', '/images/case-mahindra-kenya-1400.webp'].map((src, i) => (
+        <div class:list={['overflow-hidden rounded-[22px] bg-white p-1.5 shadow-[0_0_0_1px_var(--color-line)]', i === 1 && 'sm:-translate-y-6']}>
+          <img src={src} alt={['The Golive team reviewing results', 'Nairobi, where Golive is based', 'A Golive website for Mahindra Kenya'][i]} class="aspect-[4/5] w-full rounded-[17px] object-cover" loading={i === 0 ? 'eager' : 'lazy'} />
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- STORY + STATS -->
+  <section class="section">
+    <div class="wrap grid gap-10 lg:grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)]">
+      <div>
+        <h2 class="h2">Why we started Golive</h2>
+        <p class="font-serif text-[19px] text-violet italic">est. 2012, Nairobi</p>
+      </div>
+      <div class="space-y-4 text-[17px] leading-relaxed text-muted">
+        <p>Golive Interactive was founded in Nairobi in 2012 by Lincoln Kamwaro Wangai and Patricia Wanjira Warui. Too many organisations were paying for websites that looked fine but quietly lost the people who visited them: forms that reached nobody, no follow-up, and no way to tell what was working.</p>
+        <p>So we build the whole path from interest to action: a website planned around the questions your audience asks, enquiries that reach a named person, follow-up through a CRM in your name, and a monthly report that shows what it brought in. AI speeds up our research and first drafts; people make every decision.</p>
+      </div>
+    </div>
+    <div class="wrap mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-[22px] bg-line shadow-[0_0_0_1px_var(--color-line)] lg:grid-cols-4">
+      {[['2012', 'Founded in Nairobi'], [String(site.offices.length), 'Countries with a Golive office'], ['2,030', 'Vendor registrations for Oppenhaus'], ['617', 'Shop visits for eBee Africa']].map(([n, l]) => (
+        <div class="bg-white p-7"><p class="text-[clamp(36px,4.4vw,56px)] leading-none font-medium tracking-[-0.04em]">{n}</p><p class="mt-3 text-[14px] text-muted">{l}</p></div>
+      ))}
+    </div>
+  </section>
+
+  <!-- HOW WE WORK -->
+  <section class="section bg-white">
+    <div class="wrap">
+      <h2 class="h2 mb-10">How we work</h2>
+      <ol class="grid gap-4 md:grid-cols-3">
+        {ways.map(([n, t, d]) => (
+          <li class="rounded-[22px] bg-paper p-7 shadow-[0_0_0_1px_var(--color-line)]">
+            <p class="text-[44px] leading-none font-medium tracking-[-0.05em] text-violet">{n}</p>
+            <h3 class="mt-5 text-lg font-semibold">{t}</h3>
+            <p class="mt-2 text-[15px] leading-relaxed text-muted">{d}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- PEOPLE -->
+  <section class="section">
+    <div class="wrap">
+      <div class="mb-10 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h2 class="h2 m-0">The people who'll build your site</h2>
+          <p class="mt-3 max-w-[48ch] text-[16px] text-muted">A director is on your first call, and senior people plan, design and build every site.</p>
+        </div>
+        <a href="/careers" class="rounded-xl bg-white px-4 py-2.5 text-[14px] font-semibold text-ink shadow-[0_0_0_1px_var(--color-line)] hover:text-violet">Join the team</a>
+      </div>
+      <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {people.map(([n, r]) => (
+          <li class="rounded-[22px] bg-white p-2 shadow-[0_0_0_1px_var(--color-line)]">
+            <div class="grid aspect-[4/5] place-items-center rounded-[17px] bg-mist text-[56px] font-medium tracking-[-0.04em] text-violet" aria-hidden="true">{initials(n)}</div>
+            <div class="px-3 pt-3 pb-2"><p class="font-semibold">{n}</p><p class="text-[14px] text-muted">{r}</p></div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section aria-label="Client results" class="overflow-hidden border-y border-line bg-white py-5">
+    <div class="gl-marq flex w-max gap-10">
+      {[...results, ...results].map((c, i) => (
+        <p class="flex items-center gap-3 whitespace-nowrap text-[17px]" aria-hidden={i >= results.length ? 'true' : undefined}><b class="font-semibold">{c.metricN}</b><span class="text-muted">{c.metricL?.toLowerCase()} · {c.client}</span><span class="size-1.5 rounded-full bg-violet" aria-hidden="true"></span></p>
+      ))}
+    </div>
+  </section>
+
+  <LetsTalk />
+</Base>
+<style>
+  .gl-marq { animation: gl-marq 140s linear infinite; }
+  @keyframes gl-marq { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .gl-marq { animation: none; } }
+</style>

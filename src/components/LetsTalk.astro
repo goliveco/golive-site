@@ -1,0 +1,14 @@
+---
+/** Closing "let's talk" band used on inner pages (About, Contact, Careers), after the Hatch pages. */
+interface Props { href?: string }
+const { href = '/#book' } = Astro.props;
+---
+<section class="pt-[clamp(48px,7vw,96px)] pb-[clamp(56px,8vw,112px)] text-center">
+  <div class="wrap">
+    <p class="font-serif text-[clamp(18px,2vw,24px)] text-violet italic">we reply within one working day</p>
+    <p class="text-[clamp(84px,17vw,230px)] leading-[.9] font-medium tracking-[-0.06em]" aria-hidden="true">let's talk</p>
+    <h2 class="sr-only">Let's talk</h2>
+    <p class="mt-4 text-[17px] text-muted">Tell us about your organisation on a free 30-minute planning call.</p>
+    <a href={href} data-cta="lets_talk" class="mt-6 inline-flex rounded-xl bg-violet px-6 py-3 text-[15px] font-semibold text-white hover:bg-night hover:text-white">Book a planning call</a>
+  </div>
+</section>

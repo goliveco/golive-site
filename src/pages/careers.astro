@@ -1,26 +1,55 @@
 ---
+/** Careers: after the Hatch template's Careers page. No open roles at the moment; CVs welcome. */
 import Base from '../layouts/Base.astro';
+import LetsTalk from '../components/LetsTalk.astro';
 import { getSite } from '../content';
 const site = await getSite();
-const roles = ['Designers who think about the user first', 'Developers who care about speed and accessibility', 'Writers and strategists who make complex things clear', 'Marketers who measure what matters', 'Account people who keep clients informed'];
+const apply = `mailto:${site.email}?subject=${encodeURIComponent('Careers: application')}`;
+const ways = [
+  ['Senior people, real work', 'You work directly with clients and own your part of the project from plan to launch.'],
+  ['Results you can see', 'Every site is measured by the enquiries and bookings it brings, so you see what your work changed.'],
+  ['People decide', 'AI speeds up research and first drafts. The judgment, the design and the decisions are yours.'],
+];
+const people = ['Designers who think about the user first', 'Developers who care about speed and accessibility', 'Writers and strategists who make complex things clear', 'Marketers who measure what matters', 'Account people who keep clients informed'];
 ---
 <Base title="Careers | Golive Interactive" description="Work with Golive Interactive, a Nairobi web studio building websites that turn interest into action for schools, hospitals, financial institutions and NGOs.">
-  <section class="section">
-    <div class="wrap max-w-[860px]">
-      <p class="eyebrow">Careers</p>
-      <h1 class="text-[clamp(38px,5.4vw,64px)] leading-[1.04] font-medium tracking-[-0.04em]">Work with Golive</h1>
-      <p class="lead mt-5">We are a small Nairobi team that has built websites since 2012 for schools, hospitals, financial institutions and NGOs. Senior people do the work, every result is counted, and everything we build belongs to the client.</p>
-      <div class="mt-10 rounded-[22px] bg-white p-7 shadow-[0_0_0_1px_var(--color-line)]">
-        <h2 class="text-[22px] font-medium tracking-[-0.02em]">No open roles right now</h2>
-        <p class="mt-2 text-[16px] leading-relaxed text-muted">We are not advertising any positions at the moment. We are always glad to hear from good people, and we keep every application on file for when a role opens.</p>
+  <section class="pt-[clamp(40px,6vw,80px)]">
+    <div class="wrap grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+      <div>
+        <h1 class="text-[clamp(38px,5.6vw,68px)] leading-[1.03] font-medium tracking-[-0.045em]">Work on websites that change what happens next</h1>
+        <p class="mt-5 max-w-[46ch] text-[17px] leading-relaxed text-muted">We are a small Nairobi team that has built websites since 2012 for schools, hospitals, financial institutions and NGOs. Senior people do the work, every result is counted, and everything we build belongs to the client.</p>
+        <a href={apply} data-cta="careers_hero" class="mt-7 inline-flex rounded-xl bg-violet px-5 py-3 text-[15px] font-semibold text-white hover:bg-night hover:text-white">Send your CV</a>
       </div>
-      <h2 class="mt-12 text-[24px] font-medium tracking-[-0.02em]">People we like to hear from</h2>
-      <ul class="mt-4 border-t border-line">
-        {roles.map((r) => <li class="flex items-center gap-3 border-b border-line py-3 text-[16px]"><span class="size-1.5 rounded-full bg-violet" aria-hidden="true"></span>{r}</li>)}
-      </ul>
-      <h2 class="mt-12 text-[24px] font-medium tracking-[-0.02em]">How to apply</h2>
-      <p class="mt-3 text-[16px] leading-relaxed text-muted">Email your CV and two or three pieces of work you are proud of to <a href={`mailto:${site.email}?subject=${encodeURIComponent('Careers: application')}`}>{site.email}</a>, with "Careers" in the subject line. Tell us in a few sentences what you would like to work on.</p>
-      <a href={`mailto:${site.email}?subject=${encodeURIComponent('Careers: application')}`} data-cta="careers_apply" class="btn-dark mt-6">Send your CV</a>
+      <div class="grid grid-cols-2 gap-3">
+        <div class="overflow-hidden rounded-[22px] bg-white p-1.5 shadow-[0_0_0_1px_var(--color-line)]"><img src="/images/team-measure-1200.webp" alt="The Golive team reviewing results" class="aspect-[4/5] w-full rounded-[17px] object-cover" /></div>
+        <div class="translate-y-8 overflow-hidden rounded-[22px] bg-white p-1.5 shadow-[0_0_0_1px_var(--color-line)]"><img src="/images/hero-nairobi-1671.webp" alt="Nairobi, where Golive is based" class="aspect-[4/5] w-full rounded-[17px] object-cover" /></div>
+      </div>
     </div>
   </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2 class="h2 mb-10">What working here looks like</h2>
+      <ul class="grid gap-4 md:grid-cols-3">
+        {ways.map(([t, d]) => <li class="rounded-[22px] bg-white p-7 shadow-[0_0_0_1px_var(--color-line)]"><h3 class="text-lg font-semibold">{t}</h3><p class="mt-2 text-[15px] leading-relaxed text-muted">{d}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section bg-white">
+    <div class="wrap max-w-[960px]">
+      <h2 class="h2">Open roles</h2>
+      <p class="text-[16px] text-muted">We are not advertising any positions right now. We are always glad to hear from good people and keep every application on file for when a role opens.</p>
+      <ul class="mt-8 border-t border-line">
+        {people.map((r) => (
+          <li class="flex flex-wrap items-center justify-between gap-3 border-b border-line py-5">
+            <div><p class="text-[18px] font-medium">{r}</p><p class="text-[14px] text-muted">Nairobi or remote · Open application</p></div>
+            <a href={apply} class="rounded-xl bg-white px-4 py-2 text-[14px] font-semibold text-ink shadow-[0_0_0_1px_var(--color-line)] hover:text-violet">Apply</a>
+          </li>
+        ))}
+      </ul>
+      <p class="mt-6 text-[15px] text-muted">Email your CV and two or three pieces of work you are proud of to <a href={apply}>{site.email}</a>, with "Careers" in the subject line.</p>
+    </div>
+  </section>
+  <LetsTalk />
 </Base>

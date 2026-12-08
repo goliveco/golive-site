@@ -1,0 +1,91 @@
+---
+/** Contact: after the Hatch template's Contact page. Messages go to info@ by FormSubmit, copied to the directors. */
+import Base from '../layouts/Base.astro';
+import LetsTalk from '../components/LetsTalk.astro';
+import { getSite } from '../content';
+import { WA } from '../lib';
+const site = await getSite();
+const needs = ['A new website', 'A redesign', 'Campaigns and booked meetings (Sales Pipeline)', 'Website care', 'A tender or RFP', 'Something else'];
+const field = 'min-h-12 w-full rounded-xl border border-line bg-white px-3.5 text-[15px] text-ink focus:border-violet focus:outline-none';
+---
+<Base title="Contact | Golive Interactive" description="Tell us about your website. Email, call or WhatsApp Golive Interactive in Nairobi, or send a message and we reply within one working day.">
+  <section class="section pt-[clamp(40px,6vw,80px)]">
+    <div class="wrap grid gap-12 lg:grid-cols-[minmax(0,.9fr)_minmax(0,1.1fr)]">
+      <div>
+        <h1 class="text-[clamp(38px,5.6vw,68px)] leading-[1.03] font-medium tracking-[-0.045em]">Tell us about your website</h1>
+        <p class="mt-5 max-w-[42ch] text-[17px] leading-relaxed text-muted">Whether you need a new website, more enquiries from the one you have, or a partner for a tender, start here. Every message gets a reply within one working day.</p>
+        <dl class="mt-8 divide-y divide-line border-y border-line text-[16px]">
+          <div class="flex justify-between gap-4 py-3.5"><dt class="text-muted">Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
+          <div class="flex justify-between gap-4 py-3.5"><dt class="text-muted">Phone</dt><dd class="text-right">{site.phones.map((p) => <a href={`tel:${p.replace(/\s/g, '')}`} class="block text-ink hover:text-violet">{p}</a>)}</dd></div>
+          <div class="flex justify-between gap-4 py-3.5"><dt class="text-muted">WhatsApp</dt><dd><a href={WA} rel="noopener">{site.phones[0]}</a></dd></div>
+          <div class="flex justify-between gap-4 py-3.5"><dt class="text-muted">Studio</dt><dd class="text-right">{site.offices[0].lines.map((l) => <span class="block">{l}</span>)}</dd></div>
+          <div class="flex justify-between gap-4 py-3.5"><dt class="text-muted">Hours</dt><dd>Monday to Friday, 9am to 5pm EAT</dd></div>
+        </dl>
+        <div class="mt-8 flex items-center gap-4 rounded-[20px] bg-white p-5 shadow-[0_0_0_1px_var(--color-line)]">
+          <span class="grid size-14 flex-none place-items-center rounded-full bg-mist text-lg font-semibold text-violet" aria-hidden="true">LK</span>
+          <div><p class="font-semibold">Your first call is with Lincoln</p><p class="text-[14px] text-muted">Lincoln Kamwaro Wangai, co-founder, strategy and creative direction</p></div>
+        </div>
+      </div>
+
+      <div class="rounded-[26px] bg-white p-[clamp(20px,3vw,36px)] shadow-[0_0_0_1px_var(--color-line)]">
+        <form data-contact-form class="grid gap-4 sm:grid-cols-2" novalidate>
+          <input type="hidden" name="_subject" value="New message from golive.co.ke/contact" />
+          <input type="hidden" name="_template" value="table" />
+          <input type="hidden" name="_captcha" value="false" />
+          <input type="hidden" name="_cc" value={(site.leadRecipients?.cc ?? []).join(',')} />
+          <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+          <div><label for="c-name" class="mb-1.5 block text-sm font-semibold">Name</label><input id="c-name" name="Name" required autocomplete="name" class={field} /></div>
+          <div><label for="c-email" class="mb-1.5 block text-sm font-semibold">Work email</label><input id="c-email" name="email" type="email" required autocomplete="email" class={field} /></div>
+          <div><label for="c-org" class="mb-1.5 block text-sm font-semibold">Organisation</label><input id="c-org" name="Organisation" required autocomplete="organization" class={field} /></div>
+          <div><label for="c-site" class="mb-1.5 block text-sm font-semibold">Current website <span class="font-normal text-muted">(optional)</span></label><input id="c-site" name="Website" inputmode="url" placeholder="yourorganisation.co.ke" class={field} /></div>
+          <fieldset class="sm:col-span-2">
+            <legend class="mb-2 text-sm font-semibold">What do you need?</legend>
+            <div class="flex flex-wrap gap-2">
+              {needs.map((n, i) => (
+                <label class="cursor-pointer">
+                  <input type="radio" name="Need" value={n} class="peer sr-only" checked={i === 0} />
+                  <span class="inline-flex min-h-10 items-center rounded-full border border-line px-4 text-[14px] font-medium text-ink peer-checked:border-violet peer-checked:bg-violet peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-violet">{n}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+          <div class="sm:col-span-2"><label for="c-msg" class="mb-1.5 block text-sm font-semibold">Tell us about your project</label><textarea id="c-msg" name="Message" rows="5" required class={`${field} py-3`}></textarea></div>
+          <p data-contact-error role="alert" class="hidden text-sm text-[#b42318] sm:col-span-2"></p>
+          <div class="flex flex-col gap-3 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
+            <p class="text-xs text-muted">We reply within one working day. No newsletters unless you ask. <a href="/privacy">Privacy notice</a>.</p>
+            <button type="submit" class="btn-dark min-h-12 cursor-pointer justify-center px-7">Send message</button>
+          </div>
+        </form>
+        <div data-contact-done hidden role="status" class="py-10 text-center">
+          <p class="text-2xl font-semibold">Thanks. Your message is with our team.</p>
+          <p class="mt-2 text-muted">We will reply by email within one working day.</p>
+          <a href="/#book" class="btn-dark mt-6">Book a planning call</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <LetsTalk />
+</Base>
+<script is:inline define:vars={{ to: site.email }}>
+(function () {
+  var form = document.querySelector('[data-contact-form]'); if (!form) return;
+  var err = document.querySelector('[data-contact-error]');
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var v = function (n) { return (form.elements[n].value || '').trim(); };
+    var problem = !v('Name') ? 'Please add your name.' : !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('email')) ? 'Please add a valid email so we can reply.' : !v('Organisation') ? 'Please add your organisation.' : !v('Message') ? 'Please tell us a little about your project.' : '';
+    if (problem) { err.textContent = problem; err.classList.remove('hidden'); return; }
+    err.classList.add('hidden');
+    var btn = form.querySelector('button[type=submit]'); btn.disabled = true; btn.textContent = 'Sending…';
+    try {
+      var r = await fetch('https://formsubmit.co/ajax/' + to, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
+      var body = await r.json().catch(function () { return {}; });
+      if (!r.ok || String(body.success) === 'false') throw new Error('send');
+      form.hidden = true; document.querySelector('[data-contact-done]').hidden = false;
+      if (window.golive) window.golive.track('enquiry_submitted', { form: 'contact' });
+    } catch (x) {
+      err.textContent = 'Sorry, that did not send. Please email ' + to + '.'; err.classList.remove('hidden');
+    } finally { btn.disabled = false; btn.textContent = 'Send message'; }
+  });
+})();
+</script>
