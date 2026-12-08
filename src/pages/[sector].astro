@@ -1,8 +1,8 @@
 ---
 /**
  * Sector landing pages: /education, /healthcare, /financial-institutions, /ngo, /business.
- * One story from problem to solution: hook → problem → solution (the journey) → how we build it →
- * proof → outcomes → how to start → questions → book. Copy: sectors.json + sectors-extracted.json.
+ * Problem–Agitate–Solve: hook → problem → what the gaps cost → solution (journey) → what the website includes →
+ * proof → packages → questions → book. Sticky booking button on mobile. Copy: sectors.json + sectors-extracted.json.
  * One call to action everywhere: Book a planning call. No prices.
  */
 import Base from '../layouts/Base.astro';
@@ -22,6 +22,22 @@ const d = data[key as keyof typeof data];
 const img = (s: string) => asset(s.replace(/^\.\/assets\//, ''));
 const cta = 'Book a planning call';
 const label = 'mb-3 text-xs font-semibold tracking-[.2em] uppercase';
+// Agitate step: what slow replies and slow pages cost, in each sector's words (research cited on the page).
+const agitate: Record<string, { h: string; enquiries: string; actions: string; lose: string }> = {
+  education: { h: 'Every hour an enquiry waits, an applicant chooses another school.', enquiries: 'student and parent enquiries', actions: 'applications', lose: 'a student who enrols somewhere else' },
+  healthcare: { h: 'Every hour a request waits, a patient books somewhere else.', enquiries: 'appointment requests', actions: 'confirmed appointments', lose: 'a patient who goes to another clinic' },
+  'financial-institutions': { h: 'Every hour an enquiry waits, a customer opens an account elsewhere.', enquiries: 'customer and member enquiries', actions: 'consultations or applications', lose: 'a customer who signs with another bank or SACCO' },
+  ngo: { h: 'Every hour an enquiry waits, a donor gives elsewhere.', enquiries: 'donor and partner enquiries', actions: 'gifts or partnerships', lose: 'a supporter who gives to another cause' },
+  business: { h: 'Every hour an enquiry waits, a buyer calls a competitor.', enquiries: 'buyer enquiries', actions: 'quotes, demos or sales', lose: 'a buyer who goes to a competitor' },
+};
+const ag = agitate[key] ?? agitate.business;
+const research = [
+  { n: '7×', l: 'more likely to qualify an enquiry when you reply within an hour rather than an hour later; 60× more likely than replying after a day.', src: 'Harvard Business Review, 2011', href: 'https://scholarsarchive.byu.edu/facpub/9711' },
+  { n: '42 hrs', l: 'was the average time companies took to reply to an online enquiry.', src: 'Harvard Business Review, 2011', href: 'https://scholarsarchive.byu.edu/facpub/9711' },
+  { n: '53%', l: 'of mobile visits are likely to be abandoned when a page takes longer than three seconds to load.', src: 'Google', href: 'https://blog.google/products/admanager/the-need-for-mobile-speed/' },
+];
+const faqPick: Record<string, number[]> = { healthcare: [0, 2, 3, 5] };
+const faqs = (faqPick[key] ?? [0, 1, 2, 5]).map((i) => d.faqs[i]).filter(Boolean);
 const sectorName: Record<string, string> = { ngo: 'NGO or charity', education: 'Education', healthcare: 'Hospital or clinic', 'financial-institutions': 'Bank, SACCO or insurer', business: 'Business' };
 ---
 <Base title={m.title} description={m.description} minimal ctaHref="#book" ctaLabel={cta}>
@@ -64,21 +80,54 @@ const sectorName: Record<string, string> = { ngo: 'NGO or charity', education: '
     </div>
   </section>
 
-  <!-- 3 · THE SOLUTION: one journey -->
-  <section id="solution" class="scroll-mt-24 bg-night py-[clamp(64px,8vw,112px)] text-white">
+  <!-- 3 · AGITATE: what the gaps cost -->
+  <section id="cost" class="scroll-mt-24 p-2 sm:p-3">
+    <div class="rounded-[22px] bg-ink py-[clamp(56px,7vw,96px)] text-white sm:rounded-[30px]">
+      <div class="wrap">
+        <p class:list={[label, 'text-lilac']}>What the gaps cost you</p>
+        <h2 class="h2 max-w-[22ch] text-white">{ag.h}</h2>
+        <div class="mt-10 grid gap-4 md:grid-cols-3">
+          {research.map((r) => (
+            <article class="rounded-[20px] bg-white/[.06] p-6 ring-1 ring-white/10">
+              <p class="text-[clamp(44px,4.6vw,64px)] leading-none font-medium tracking-[-0.04em]">{r.n}</p>
+              <p class="mt-3 text-[15px] leading-relaxed text-white/75">{r.l}</p>
+              <a href={r.href} rel="noopener" class="mt-4 inline-block text-xs font-semibold tracking-[.1em] text-lilac uppercase hover:text-white">Source: {r.src}</a>
+            </article>
+          ))}
+        </div>
+        <div class="mt-10 grid gap-6 border-t border-white/15 pt-8 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
+          <div>
+            <p class="text-lg font-medium">Three questions worth asking this week:</p>
+            <ol class="mt-3 flex flex-col gap-2 text-[15px] text-white/80">
+              <li>1. How many {ag.enquiries} came in last month?</li>
+              <li>2. How many got a reply the same day?</li>
+              <li>3. How many became {ag.actions}?</li>
+            </ol>
+          </div>
+          <div>
+            <p class="text-[15px] text-white/75">Each gap is {ag.lose}. We work through these numbers with you on the planning call.</p>
+            <a href="#book" data-cta={`${key}_cost`} class="btn-light mt-5">Book a planning call</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · THE SOLUTION: one journey -->
+  <section id="solution" class="scroll-mt-24 bg-white py-[clamp(64px,8vw,112px)] text-ink">
     <div class="wrap">
-      <p class:list={[label, 'text-lilac']}>The solution · {m.path}</p>
-      <h2 class="h2 max-w-[22ch] text-white">{m.pathH}</h2>
-      <p class="mt-2 mb-10 max-w-[38em] text-white/75">One partner for the whole journey. Owned by you. We build every step, run it with your team, and you keep the website, the CRM and the data.</p>
+      <p class:list={[label, 'text-violet']}>The solution · {m.path}</p>
+      <h2 class="h2 max-w-[22ch] text-ink">{m.pathH}</h2>
+      <p class="mt-2 mb-10 max-w-[38em] text-muted">One partner for the whole journey. Owned by you. We build every step, run it with your team, and you keep the website, the CRM and the data.</p>
       <ol class="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
         {d.stages.map((s) => (
-          <li class="flex flex-col rounded-[22px] bg-white/[.06] p-6 ring-1 ring-white/10">
-            <p class="text-sm font-semibold text-lilac">{s.n}</p>
+          <li class="flex flex-col rounded-[22px] bg-paper p-6 ring-1 ring-line">
+            <p class="text-sm font-semibold text-violet">{s.n}</p>
             <h3 class="mt-1 text-2xl font-medium tracking-[-0.02em]">{s.t}</h3>
-            <p class="mt-2 text-[15px] leading-relaxed text-white/75">{s.s}</p>
-            <p class="mt-4 rounded-xl bg-white/[.07] p-3 text-[15px] font-medium text-white">{s.promise}</p>
-            <ul class="mt-4 flex flex-col gap-2 text-[14px] text-white/75">
-              {s.items.map((it) => <li class="flex gap-2"><span aria-hidden="true" class="text-lilac">✓</span>{it}</li>)}
+            <p class="mt-2 text-[15px] leading-relaxed text-muted">{s.s}</p>
+            <p class="mt-4 rounded-xl bg-mist p-3 text-[15px] font-medium text-night">{s.promise}</p>
+            <ul class="mt-4 flex flex-col gap-2 text-[14px] text-muted">
+              {s.items.map((it) => <li class="flex gap-2"><span aria-hidden="true" class="text-violet">✓</span>{it}</li>)}
             </ul>
           </li>
         ))}
@@ -86,21 +135,11 @@ const sectorName: Record<string, string> = { ngo: 'NGO or charity', education: '
     </div>
   </section>
 
-  <!-- 4 · HOW WE BUILD IT -->
+  <!-- 5 · WHAT YOUR WEBSITE INCLUDES (part of the solution) -->
   <section id="includes" class="scroll-mt-24 py-[clamp(64px,8vw,112px)]">
     <div class="wrap">
-      <p class:list={[label, 'text-violet']}>How we build it</p>
+      <p class:list={[label, 'text-violet']}>What your website includes</p>
       <h2 class="h2 max-w-[22ch]">{m.strategy}</h2>
-      <div class="mt-8 mb-14 grid grid-cols-[repeat(auto-fit,minmax(min(100%,240px),1fr))] gap-4">
-        {d.pillars.map((p) => (
-          <article class="rounded-[20px] bg-white p-6 ring-1 ring-line">
-            <span class="mb-4 grid size-10 place-items-center rounded-full bg-mist text-sm font-semibold text-night">{p.n}</span>
-            <h3 class="mb-1.5 text-lg font-semibold">{p.t}</h3>
-            <p class="text-[15px] leading-relaxed text-muted">{p.d}</p>
-          </article>
-        ))}
-      </div>
-      <h3 class="text-2xl font-medium tracking-[-0.02em]">What your new website includes</h3>
       <p class="lead mb-8">{m.includesLead}</p>
       <div class="grid gap-4 md:grid-cols-3">
         {d.includes.map((g) => (
@@ -115,7 +154,7 @@ const sectorName: Record<string, string> = { ngo: 'NGO or charity', education: '
     </div>
   </section>
 
-  <!-- 5 · PROOF -->
+  <!-- 6 · PROOF -->
   <section id="work" class="scroll-mt-24 bg-white py-[clamp(64px,8vw,112px)]">
     <div class="wrap">
       <p class:list={[label, 'text-violet']}>Proof</p>
@@ -136,62 +175,19 @@ const sectorName: Record<string, string> = { ngo: 'NGO or charity', education: '
     </div>
   </section>
 
-  <!-- 6 · OUTCOMES -->
-  <section id="outcomes" class="scroll-mt-24 py-[clamp(64px,8vw,112px)]">
-    <div class="wrap">
-      <p class:list={[label, 'text-violet']}>What changes</p>
-      <h2 class="h2 max-w-[22ch]">{m.benefits}</h2>
-      <div class="mt-8 grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-4">
-        {d.benefits.map((b) => (
-          <article class="flex gap-4 rounded-[20px] bg-white p-6 ring-1 ring-line">
-            <span class="grid size-10 flex-none place-items-center rounded-full bg-violet text-sm font-semibold text-white">{b.n}</span>
-            <div>
-              <h3 class="mb-1 text-lg font-semibold">{b.t}</h3>
-              <p class="text-[15px] leading-relaxed text-muted">{b.d}</p>
-            </div>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
   <!-- 7 · WHAT YOU GET: Plan, Build, Grow deliverables -->
-  <WaysToWork id="what-you-get" tone="white" eyebrow="What you get" ctaId={`${key}_ways`} sector={key}
+  <WaysToWork id="what-you-get" tone="paper" eyebrow="What you get" ctaId={`${key}_ways`} sector={key}
     title="Start with a plan. Then choose your package." />
 
-  <!-- 8 · HOW TO START -->
-  <section id="start" class="scroll-mt-24 py-[clamp(64px,8vw,112px)]">
-    <div class="wrap">
-      <div class="mx-auto mb-10 max-w-[720px] text-center">
-        <p class:list={[label, 'text-violet']}>How to start</p>
-        <h2 class="h2">Start with a free planning call.</h2>
-        <p class="lead mx-auto">Leave with a recommended scope and a clear plan. Build it with us, with another partner, or not at all.</p>
-      </div>
-      <ol class="grid gap-4 md:grid-cols-3">
-        {d.steps.map((s) => (
-          <li class="rounded-[22px] bg-white p-6 ring-1 ring-line">
-            <div class="mb-4 flex items-center justify-between">
-              <span class="grid size-10 place-items-center rounded-full bg-night text-sm font-semibold text-white">{s.n}</span>
-              <span class="rounded-full bg-mist px-3 py-1 text-xs font-semibold text-night">{s.time}</span>
-            </div>
-            <h3 class="mb-1.5 text-lg font-semibold">{s.t}</h3>
-            <p class="text-[15px] leading-relaxed text-muted">{s.d}</p>
-          </li>
-        ))}
-      </ol>
-      <div class="mt-8 text-center"><a href="#book" data-cta={`${key}_start`} class="btn-dark">{cta}</a></div>
-    </div>
-  </section>
-
-  <!-- 9 · QUESTIONS -->
-  <section id="faq" class="scroll-mt-24 py-[clamp(64px,8vw,112px)]">
+  <!-- 8 · QUESTIONS -->
+  <section id="faq" class="scroll-mt-24 bg-white py-[clamp(64px,8vw,112px)]">
     <div class="wrap grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
       <div>
         <h2 class="h2">Common questions</h2>
         <p class="lead">Fair questions, straight answers. Need more? <a href={WA} rel="noopener">Ask on WhatsApp</a>.</p>
       </div>
       <div class="flex flex-col gap-2.5">
-        {d.faqs.map((f) => (
+        {faqs.map((f) => (
           <details class="group rounded-[16px] border border-line bg-white">
             <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-5 py-3 font-medium [&::-webkit-details-marker]:hidden">
               {f.q}
@@ -204,7 +200,7 @@ const sectorName: Record<string, string> = { ngo: 'NGO or charity', education: '
     </div>
   </section>
 
-  <!-- 10 · BOOK -->
+  <!-- 9 · BOOK -->
   <BookingSection
     title="Book your website planning call"
     intro="A free 30-minute call on Google Meet with Lincoln. We look at your current website before we speak. You get:"
@@ -212,4 +208,20 @@ const sectorName: Record<string, string> = { ngo: 'NGO or charity', education: '
     subject={`Website planning call request (golive.co.ke/${key})`}
     sector={sectorName[key] ?? ''}
   />
+  <!-- Mobile: a sticky booking button once the visitor has scrolled past the hero -->
+  <div data-sticky-cta class="pointer-events-none fixed inset-x-0 bottom-0 z-30 translate-y-full p-3 pr-[76px] transition-transform duration-300 data-[show]:pointer-events-auto data-[show]:translate-y-0 md:hidden">
+    <a href="#book" data-cta={`${key}_sticky`} class="btn-dark w-full justify-center shadow-[0_10px_30px_-10px_rgba(20,7,90,.6)]">{cta}</a>
+  </div>
+  <script is:inline>
+    (function () {
+      var bar = document.querySelector('[data-sticky-cta]'); var book = document.getElementById('book');
+      if (!bar) return;
+      function update() {
+        var past = window.scrollY > window.innerHeight * 0.8;
+        var atBook = book && book.getBoundingClientRect().top < window.innerHeight;
+        if (past && !atBook) bar.setAttribute('data-show', ''); else bar.removeAttribute('data-show');
+      }
+      addEventListener('scroll', update, { passive: true }); update();
+    })();
+  </script>
 </Base>
