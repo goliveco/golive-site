@@ -23,7 +23,7 @@ const site = await getSite();
 const bookingUrl = (import.meta.env.PUBLIC_BOOKING_URL as string | undefined)?.trim() || '';
 const steps = u.section.steps;
 ---
-<section id="book" class="scroll-mt-28 p-2 sm:p-3">
+<section class="p-2 sm:p-3">
   <div class="relative overflow-hidden rounded-[22px] bg-ink px-[clamp(12px,4vw,48px)] py-[clamp(48px,7vw,96px)] text-white sm:rounded-[30px]">
     <div aria-hidden="true" class="absolute -top-1/3 left-1/4 aspect-square w-[70%] rounded-full bg-[radial-gradient(closest-side,rgba(111,42,232,.55),transparent)]"></div>
     <div class="relative mx-auto max-w-[1040px]">
@@ -46,7 +46,7 @@ const steps = u.section.steps;
         </ol>
       </div>
 
-      <div class="mt-10">
+      <div id="book" class="mt-10 scroll-mt-[92px]">
         <BookingPicker client:visible email={site.email} cc={site.leadRecipients?.cc ?? []} subject={subject} sector={sector} bookingUrl={bookingUrl || undefined} lang={lang} />
       </div>
 

@@ -3,7 +3,7 @@ import { ui } from '../../i18n/ui';
 import { LANG_NAMES, type Lang } from '../../i18n/home';
 
 /**
- * Website planning call booking card: month calendar, time slots, then contact details.
+ * Website planning call booking card, on one screen: day (month grid, or a day strip on phones), time and details, one button.
  *
  * Availability rules mirror the Google Calendar booking page ("Website planning call"):
  * Monday to Friday, 9:00–17:00 East Africa Time (UTC+3, no daylight saving), 30-minute calls,
@@ -25,7 +25,7 @@ type Props = {
   lang?: Lang;
 };
 
-type Step = 'pick' | 'details' | 'sent';
+type Step = 'form' | 'sent';
 type Errors = Partial<Record<'Name' | 'Email' | 'Organisation', string>>;
 
 declare global {
@@ -74,7 +74,7 @@ export default function BookingPicker({ email, cc, subject, sector = '', host = 
   const [view, setView] = useState({ y: today.y, m: today.m });
   const [day, setDay] = useState<Ymd | null>(null);
   const [slot, setSlot] = useState<number | null>(null);
-  const [step, setStep] = useState<Step>('pick');
+  const [step, setStep] = useState<Step>('form');
   const [sending, setSending] = useState(false);
   const [failed, setFailed] = useState(false);
   const [errors, setErrors] = useState<Errors>({});
@@ -88,8 +88,7 @@ export default function BookingPicker({ email, cc, subject, sector = '', host = 
     try { setTz(Intl.DateTimeFormat().resolvedOptions().timeZone || 'Africa/Nairobi'); } catch { /* keep EAT */ }
   }, []);
   useEffect(() => {
-    if (step === 'details') document.getElementById('bp-name')?.focus();
-    else if (step === 'sent') heading.current?.focus();
+    if (step === 'sent') heading.current?.focus();
   }, [step]);
 
   // First day with a free slot: preselect it so visitors see times straight away.
@@ -169,169 +168,165 @@ export default function BookingPicker({ email, cc, subject, sector = '', host = 
     }
   }
 
-  const field = 'min-h-12 w-full rounded-xl border bg-white px-3.5 text-[15px] text-ink';
+  const field = 'h-11 w-full rounded-xl border bg-white px-3.5 text-[15px] text-ink';
   const border = (n: keyof Errors) => (errors[n] ? 'border-[#b42318]' : 'border-line');
-  const err = (n: keyof Errors) => errors[n] && <p id={`bp-${n}-err`} className="mt-1 text-sm text-[#b42318]">{errors[n]}</p>;
+  const err = (n: keyof Errors) => errors[n] && <p id={`bp-${n}-err`} className="mt-1 text-xs text-[#b42318]">{errors[n]}</p>;
   const a11y = (n: keyof Errors) => ({ 'aria-invalid': !!errors[n] || undefined, 'aria-describedby': errors[n] ? `bp-${n}-err` : undefined });
+  const lab = 'mb-1 block text-[13px] font-semibold';
+  const pad = 'px-[clamp(16px,2.6vw,24px)]';
+
+  // Next free days, for the compact day strip on phones (the month grid is too tall for one screen there).
+  const strip = useMemo(() => {
+    const out: Ymd[] = [];
+    for (let i = 0; i <= AHEAD_DAYS && out.length < 10; i++) {
+      const d = ymdOf(new Date(Date.UTC(today.y, today.m, today.d) + i * DAY));
+      if (slotsFor(d, now).length) out.push(d);
+    }
+    return out;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [now]);
+  const short = (c: Ymd) => new Intl.DateTimeFormat(w.locale, { weekday: 'short', day: 'numeric', timeZone: 'UTC' }).format(new Date(Date.UTC(c.y, c.m, c.d)));
 
   return (
     <div className="overflow-hidden rounded-[24px] bg-white text-ink shadow-[0_30px_80px_-40px_rgba(4,2,26,.6)]">
       {/* Header */}
-      <div className="flex items-center gap-4 border-b border-line px-[clamp(18px,3vw,28px)] py-5">
-        <span aria-hidden="true" className="grid size-12 flex-none place-items-center rounded-full border border-line">
-          <svg viewBox="0 0 24 24" className="size-6 text-ink" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
+      <div className={`flex items-center gap-3.5 border-b border-line ${pad} py-3.5`}>
+        <span aria-hidden="true" className="grid size-10 flex-none place-items-center rounded-full border border-line">
+          <svg viewBox="0 0 24 24" className="size-5 text-ink" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
         </span>
         <div className="min-w-0">
-          <h3 ref={heading} tabIndex={-1} className="text-[17px] font-semibold outline-none">
-            {step === 'pick' ? w.titlePick : step === 'details' ? w.titleDetails : w.titleSent}
-          </h3>
-          <p className="text-[15px] text-muted">{w.meta(host)}</p>
+          <h3 ref={heading} tabIndex={-1} className="text-[16px] font-semibold outline-none">{step === 'sent' ? w.titleSent : w.titlePick}</h3>
+          <p className="truncate text-sm text-muted">{w.meta(host)}</p>
         </div>
-        <ol aria-label={w.stepsLabel} className="ml-auto hidden items-center gap-2 text-xs font-semibold sm:flex">
-          {w.steps.map((s, i) => {
-            const at = ['pick', 'details', 'sent'].indexOf(step);
-            return (
-              <li key={s} aria-current={at === i ? 'step' : undefined}
-                className={`rounded-full px-3 py-1 ${i <= at ? 'bg-violet text-white' : 'bg-mist text-night'}`}>{i + 1}. {s}</li>
-            );
-          })}
-        </ol>
       </div>
 
-      {step === 'pick' && (
-        <div className="grid md:grid-cols-[1.15fr_1fr]">
-          {/* Calendar */}
-          <div className="px-[clamp(14px,3vw,28px)] py-6 md:border-r md:border-line">
-            <div className="mb-4 flex items-center justify-between">
-              <button type="button" onClick={() => moveMonth(-1)} disabled={firstMonth} aria-label={w.prev}
-                className="grid size-11 cursor-pointer place-items-center rounded-full text-muted hover:bg-mist disabled:cursor-default disabled:opacity-30">‹</button>
-              <p className="text-[17px] font-semibold" aria-live="polite">{monthLabel}</p>
-              <button type="button" onClick={() => moveMonth(1)} disabled={lastMonth} aria-label={w.next}
-                className="grid size-11 cursor-pointer place-items-center rounded-full text-muted hover:bg-mist disabled:cursor-default disabled:opacity-30">›</button>
-            </div>
-            <div className="grid grid-cols-7 gap-y-1 text-center">
-              {w.week.map((x) => <div key={x} aria-hidden="true" className="pb-2 text-sm text-muted">{x}</div>)}
-              {cells.map((c, i) => {
-                if (!c) return <div key={`e${i}`} />;
-                const free = slotsFor(c, now).length > 0;
-                const selected = day && key(day) === key(c);
-                const isToday = key(c) === key(today);
-                return (
-                  <div key={key(c)} className="grid place-items-center py-0.5">
-                    <button type="button" disabled={!free} onClick={() => pickDay(c)} aria-pressed={!!selected}
-                      aria-label={`${dayName(c.y, c.m, c.d)}${free ? '' : w.unavailable}`}
-                      className={`grid size-10 place-items-center rounded-full text-[15px] transition sm:size-11
-                        ${selected ? 'bg-violet font-semibold text-white' : free ? 'cursor-pointer bg-mist/70 font-medium text-night hover:bg-violet hover:text-white' : 'text-muted/40'}
-                        ${isToday && !selected ? 'ring-1 ring-violet/40' : ''}`}>
-                      {c.d}
-                    </button>
-                  </div>
-                );
-              })}
-            </div>
-            <p className="mt-4 text-sm text-muted">{w.hours}</p>
-          </div>
-
-          {/* Times */}
-          <div className="px-[clamp(14px,3vw,28px)] py-6">
-            <p className="mb-1 text-[15px] font-semibold">{day ? dayName(day.y, day.m, day.d) : w.chooseDay}</p>
-            <p className="mb-4 text-sm text-muted">{w.times}{tz !== 'Africa/Nairobi' ? ` · ${w.yourTz}: ${tz.replace(/_/g, ' ')}` : ''}</p>
-            {day && slots.length > 0 ? (
-              <div className="grid max-h-[340px] grid-cols-2 gap-2 overflow-y-auto pr-1 sm:grid-cols-3 md:grid-cols-2 lg:grid-cols-3" role="group" aria-label={w.available}>
-                {slots.map((t) => (
-                  <button key={t} type="button" aria-pressed={slot === t} onClick={() => setSlot(t)}
-                    className={`min-h-11 cursor-pointer rounded-xl border text-[15px] font-medium transition
-                      ${slot === t ? 'border-violet bg-violet text-white' : 'border-line bg-white text-ink hover:border-violet hover:text-violet'}`}>
-                    {time(t)}
-                  </button>
-                ))}
-              </div>
-            ) : (
-              <p className="rounded-xl bg-paper p-4 text-[15px] text-muted">{w.pickDay}</p>
-            )}
-          </div>
-        </div>
-      )}
-
-      {step === 'details' && slot !== null && (
-        <form id="bp-form" action={`https://formsubmit.co/${email}`} method="POST" onSubmit={onSubmit} onFocus={onStart} noValidate
-          className="grid gap-4 px-[clamp(18px,3vw,28px)] py-6 sm:grid-cols-2">
-          <input type="hidden" name="_subject" value={`[Golive lead] ${subject ?? 'Website planning call request'}: ${summary}`} />
-          <input type="hidden" name="_cc" value={cc.join(',')} />
-          <input type="hidden" name="_template" value="table" />
-          <input type="hidden" name="Language" value={language} />
-          <input type="text" name="_honey" className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
-          <input type="hidden" name="Requested time (EAT)" value={summary ?? ''} />
-          {abroad && <input type="hidden" name="Requested time (visitor)" value={`${time(slot, tz)} ${tz}`} />}
-          {['lead_ref', 'utm_source', 'utm_medium', 'utm_campaign', 'landing_page', 'referrer'].map((k) => (
-            <input key={k} type="hidden" name={k} value={attr[k] ?? ''} />
-          ))}
-          <div>
-            <label htmlFor="bp-name" className="mb-1.5 block text-sm font-semibold">{w.name}</label>
-            <input id="bp-name" name="Name" autoComplete="name" className={`${field} ${border('Name')}`} {...a11y('Name')} />
-            {err('Name')}
-          </div>
-          <div>
-            <label htmlFor="bp-email" className="mb-1.5 block text-sm font-semibold">{w.email}</label>
-            <input id="bp-email" name="Email" type="email" autoComplete="email" className={`${field} ${border('Email')}`} {...a11y('Email')} />
-            {err('Email')}
-          </div>
-          <div>
-            <label htmlFor="bp-org" className="mb-1.5 block text-sm font-semibold">{w.org}</label>
-            <input id="bp-org" name="Organisation" autoComplete="organization" className={`${field} ${border('Organisation')}`} {...a11y('Organisation')} />
-            {err('Organisation')}
-          </div>
-          {sector && <input type="hidden" name="Sector" value={sector} />}
-          <div>
-            <label htmlFor="bp-phone" className="mb-1.5 block text-sm font-semibold">{w.phone} <span className="font-normal text-muted">{w.optional}</span></label>
-            <input id="bp-phone" name="Phone" type="tel" autoComplete="tel" className={`${field} border-line`} />
-          </div>
-          <div>
-            <label htmlFor="bp-site" className="mb-1.5 block text-sm font-semibold">{w.site} <span className="font-normal text-muted">{w.optional}</span></label>
-            <input id="bp-site" name="Website" type="text" inputMode="url" autoComplete="url" placeholder="yourorganisation.co.ke" className={`${field} border-line`} />
-          </div>
-          <p className="text-xs text-muted sm:col-span-2">{w.privacy} <a href="/privacy">{w.privacyLink}</a>.</p>
-          <p role="alert" className="text-sm text-[#b42318] empty:hidden sm:col-span-2">
-            {failed && w.failed(email)}
-          </p>
-        </form>
-      )}
-
-      {step === 'sent' && slot !== null && (
-        <div role="status" className="px-[clamp(18px,3vw,28px)] py-8">
+      {step === 'sent' && slot !== null ? (
+        <div role="status" className={`${pad} py-8`}>
           <p className="text-2xl font-semibold">{w.thanks}</p>
           <p className="mt-2 max-w-[34em] text-muted">
             {host} {w.confirm[0]} <strong className="text-ink">{summary}</strong> {w.confirm[1]}
           </p>
           {attr.lead_ref && <p className="mt-3 text-sm text-muted">{w.ref} <strong className="text-ink">{attr.lead_ref}</strong></p>}
         </div>
-      )}
+      ) : (
+        <form id="bp-form" action={`https://formsubmit.co/${email}`} method="POST" onSubmit={onSubmit} onFocus={onStart} noValidate>
+          <input type="hidden" name="_subject" value={`[Golive lead] ${subject ?? 'Website planning call request'}: ${summary}`} />
+          <input type="hidden" name="_cc" value={cc.join(',')} />
+          <input type="hidden" name="_template" value="table" />
+          <input type="hidden" name="Language" value={language} />
+          <input type="text" name="_honey" className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+          <input type="hidden" name="Requested time (EAT)" value={summary ?? ''} />
+          {abroad && slot !== null && <input type="hidden" name="Requested time (visitor)" value={`${time(slot, tz)} ${tz}`} />}
+          {sector && <input type="hidden" name="Sector" value={sector} />}
+          {['lead_ref', 'utm_source', 'utm_medium', 'utm_campaign', 'landing_page', 'referrer'].map((k) => (
+            <input key={k} type="hidden" name={k} value={attr[k] ?? ''} />
+          ))}
 
-      {/* Footer: summary and actions */}
-      {step !== 'sent' && (
-        <div className="flex flex-col gap-4 border-t border-line px-[clamp(18px,3vw,28px)] py-5 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-[15px] text-muted" aria-live="polite">
-            {summary ? <>{w.call} <span className="font-medium text-ink">{summary}</span>{abroad && slot !== null && <> ({time(slot, tz)} {w.yourTime})</>}</> : w.chooseDayTime}
-          </p>
-          <div className="flex gap-3">
-            {step === 'details' && (
-              <button key="back" type="button" onClick={() => { setErrors({}); setStep('pick'); }} className="btn min-h-12 cursor-pointer border border-line bg-white px-6 text-ink hover:border-ink">{w.back}</button>
-            )}
-            {step === 'pick' ? (
-              <button key="continue" type="button" disabled={slot === null} data-cta="booking_time_chosen"
-                onClick={() => setStep('details')} className="btn-dark min-h-12 cursor-pointer px-7 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-y-0">{w.cont}</button>
-            ) : (
-              <button key="submit" type="submit" form="bp-form" disabled={sending} data-cta="booking_submit"
-                className="btn-dark min-h-12 cursor-pointer px-7 disabled:opacity-60">{sending ? w.sending : w.request}</button>
-            )}
+          <div className="grid md:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
+            {/* Day: month grid on tablet and desktop */}
+            <div className={`hidden ${pad} py-4 md:block md:border-r md:border-line`}>
+              <div className="mb-2 flex items-center justify-between rounded-full bg-paper p-1">
+                <button type="button" onClick={() => moveMonth(-1)} disabled={firstMonth} aria-label={w.prev}
+                  className="grid size-8 cursor-pointer place-items-center rounded-full bg-white text-ink shadow-sm disabled:cursor-default disabled:opacity-30">‹</button>
+                <p className="text-[15px] font-medium" aria-live="polite">{monthLabel}</p>
+                <button type="button" onClick={() => moveMonth(1)} disabled={lastMonth} aria-label={w.next}
+                  className="grid size-8 cursor-pointer place-items-center rounded-full bg-white text-ink shadow-sm disabled:cursor-default disabled:opacity-30">›</button>
+              </div>
+              <div className="grid grid-cols-7 text-center">
+                {w.week.map((x) => <div key={x} aria-hidden="true" className="py-1.5 text-xs text-muted uppercase">{x.slice(0, 2)}</div>)}
+                {cells.map((c, i) => {
+                  if (!c) return <div key={`e${i}`} />;
+                  const free = slotsFor(c, now).length > 0;
+                  const selected = day && key(day) === key(c);
+                  const isToday = key(c) === key(today);
+                  return (
+                    <div key={key(c)} className="grid place-items-center py-[3px]">
+                      <button type="button" disabled={!free} onClick={() => pickDay(c)} aria-pressed={!!selected}
+                        aria-label={`${dayName(c.y, c.m, c.d)}${free ? '' : w.unavailable}`}
+                        className={`grid size-9 place-items-center rounded-full text-[14px] transition
+                          ${selected ? 'bg-violet font-semibold text-white' : free ? 'cursor-pointer font-medium text-night hover:bg-mist' : 'text-muted/40'}
+                          ${isToday && !selected ? 'ring-1 ring-violet/40' : ''}`}>
+                        {c.d}
+                      </button>
+                    </div>
+                  );
+                })}
+              </div>
+              <p className="mt-2 text-xs text-muted">{w.hours}</p>
+            </div>
+
+            {/* Time and details */}
+            <div className={`flex min-w-0 flex-col gap-3 ${pad} py-4`}>
+              {/* Day strip on phones */}
+              <div className="md:hidden">
+                <p className={lab}>{w.chooseDay}</p>
+                <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1" role="group" aria-label={w.chooseDay}>
+                  {strip.map((c) => {
+                    const selected = day && key(day) === key(c);
+                    return (
+                      <button key={key(c)} type="button" onClick={() => pickDay(c)} aria-pressed={!!selected} aria-label={dayName(c.y, c.m, c.d)}
+                        className={`h-10 flex-none cursor-pointer rounded-xl border px-3 text-sm font-medium whitespace-nowrap ${selected ? 'border-violet bg-violet text-white' : 'border-line bg-white text-ink'}`}>
+                        {short(c)}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div>
+                <label htmlFor="bp-time" className={lab}>{w.available} <span className="font-normal text-muted">· EAT{tz !== 'Africa/Nairobi' ? ` (${w.yourTz}: ${tz.replace(/_/g, ' ')})` : ''}</span></label>
+                <div className="grid overflow-hidden rounded-xl border border-line md:grid-cols-[1.2fr_1fr]">
+                  <p className="hidden h-11 items-center md:flex truncate border-r border-line px-3.5 text-[15px]">{day ? dayName(day.y, day.m, day.d) : w.chooseDay}</p>
+                  <select id="bp-time" value={slot ?? ''} onChange={(e) => setSlot(Number(e.target.value))} disabled={!slots.length}
+                    className="h-11 w-full cursor-pointer bg-white px-3 text-[15px] text-ink">
+                    {slots.map((t) => <option key={t} value={t}>{time(t)}{abroad ? ` (${time(t, tz)})` : ''}</option>)}
+                  </select>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label htmlFor="bp-name" className={lab}>{w.name}</label>
+                  <input id="bp-name" name="Name" autoComplete="name" className={`${field} ${border('Name')}`} {...a11y('Name')} />
+                  {err('Name')}
+                </div>
+                <div>
+                  <label htmlFor="bp-org" className={lab}>{w.org}</label>
+                  <input id="bp-org" name="Organisation" autoComplete="organization" className={`${field} ${border('Organisation')}`} {...a11y('Organisation')} />
+                  {err('Organisation')}
+                </div>
+              </div>
+              <div>
+                <label htmlFor="bp-email" className={lab}>{w.email}</label>
+                <input id="bp-email" name="Email" type="email" autoComplete="email" className={`${field} ${border('Email')}`} {...a11y('Email')} />
+                {err('Email')}
+              </div>
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label htmlFor="bp-phone" className={lab}>{w.phone} <span className="hidden font-normal text-muted sm:inline">{w.optional}</span></label>
+                  <input id="bp-phone" name="Phone" type="tel" autoComplete="tel" className={`${field} border-line`} />
+                </div>
+                <div>
+                  <label htmlFor="bp-site" className={lab}>{w.site} <span className="hidden font-normal text-muted sm:inline">{w.optional}</span></label>
+                  <input id="bp-site" name="Website" type="text" inputMode="url" autoComplete="url" placeholder="yourorganisation.co.ke" className={`${field} border-line`} />
+                </div>
+              </div>
+              <p role="alert" className="text-sm text-[#b42318] empty:hidden">{failed && w.failed(email)}</p>
+            </div>
           </div>
-        </div>
-      )}
 
-      {bookingUrl && step === 'pick' && (
-        <p className="border-t border-line bg-paper px-[clamp(18px,3vw,28px)] py-3 text-sm text-muted">
-          {w.google} <a href={bookingUrl} target="_blank" rel="noopener" data-cta="booking_open">{w.googleLink}</a>
-        </p>
+          {/* Footer: summary and one action */}
+          <div className={`flex flex-col gap-3 border-t border-line ${pad} py-3.5 sm:flex-row sm:items-center sm:justify-between`}>
+            <div className="min-w-0">
+              <p className="text-sm text-muted" aria-live="polite">
+                {summary ? <>{w.call} <span className="font-medium text-ink">{summary}</span></> : w.chooseDayTime}
+              </p>
+              <p className="hidden text-xs text-muted sm:block">{w.privacy} <a href="/privacy">{w.privacyLink}</a></p>
+            </div>
+            <button type="submit" disabled={sending || slot === null} data-cta="booking_submit"
+              className="btn-dark min-h-11 w-full flex-none cursor-pointer px-7 sm:w-auto disabled:cursor-not-allowed disabled:opacity-50">{sending ? w.sending : w.request}</button>
+          </div>
+        </form>
       )}
     </div>
   );
