@@ -47,7 +47,7 @@ const steps = u.section.steps;
       </div>
 
       <div class="mt-10">
-        <BookingPicker client:visible email={site.email} cc={site.leadRecipients?.cc ?? []} subject={subject} sector={sector} bookingUrl={bookingUrl || undefined} w={u.booking} language={LANG_NAMES[lang]} />
+        <BookingPicker client:visible email={site.email} cc={site.leadRecipients?.cc ?? []} subject={subject} sector={sector} bookingUrl={bookingUrl || undefined} lang={lang} />
       </div>
 
       <div class="mt-6 grid gap-3 px-2 sm:grid-cols-[1fr_auto] sm:items-center">

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
-import { ui, SECTOR_VALUES, type BookingWords } from '../../i18n/ui';
+import { ui } from '../../i18n/ui';
+import { LANG_NAMES, type Lang } from '../../i18n/home';
 
 /**
  * Website planning call booking card: month calendar, time slots, then contact details.
@@ -20,9 +21,8 @@ type Props = {
   sector?: string;
   host?: string;
   bookingUrl?: string;
-  /** Interface words; English when not given. The team always receives English field names and sector values. */
-  w?: BookingWords;
-  language?: string;
+  /** Site language. Only a plain string crosses into the island (functions cannot be serialised); words are looked up here. */
+  lang?: Lang;
 };
 
 type Step = 'pick' | 'details' | 'sent';
@@ -65,7 +65,9 @@ const fmt = (t: number, opts: Intl.DateTimeFormatOptions, tz = 'Africa/Nairobi')
 const time = (t: number, tz?: string) => fmt(t, { hour: 'numeric', minute: '2-digit', hour12: true }, tz).replace(' ', '').toLowerCase();
 const longDate = (t: number) => fmt(t, { weekday: 'long', day: 'numeric', month: 'long' });
 
-export default function BookingPicker({ email, cc, subject, sector = '', host = 'Lincoln', bookingUrl, w = ui.en.booking, language = 'English' }: Props) {
+export default function BookingPicker({ email, cc, subject, sector = '', host = 'Lincoln', bookingUrl, lang = 'en' }: Props) {
+  const w = (ui[lang] ?? ui.en).booking;
+  const language = LANG_NAMES[lang] ?? 'English';
   const dayName = (y: number, m: number, d: number) => new Intl.DateTimeFormat(w.locale, { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(Date.UTC(y, m, d)));
   const [now] = useState(() => Date.now());
   const today = ymdOf(eatNow());
@@ -85,13 +87,17 @@ export default function BookingPicker({ email, cc, subject, sector = '', host = 
     setAttr(window.golive?.attribution() ?? {});
     try { setTz(Intl.DateTimeFormat().resolvedOptions().timeZone || 'Africa/Nairobi'); } catch { /* keep EAT */ }
   }, []);
-  useEffect(() => { if (step !== 'pick') heading.current?.focus(); }, [step]);
+  useEffect(() => {
+    if (step === 'details') document.getElementById('bp-name')?.focus();
+    else if (step === 'sent') heading.current?.focus();
+  }, [step]);
 
   // First day with a free slot: preselect it so visitors see times straight away.
   useEffect(() => {
     for (let i = 0; i <= AHEAD_DAYS; i++) {
       const d = ymdOf(new Date(Date.UTC(today.y, today.m, today.d) + i * DAY));
-      if (slotsFor(d, now).length) { setDay(d); setView({ y: d.y, m: d.m }); break; }
+      const free = slotsFor(d, now);
+      if (free.length) { setDay(d); setSlot(free[0]); setView({ y: d.y, m: d.m }); break; }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -118,7 +124,7 @@ export default function BookingPicker({ email, cc, subject, sector = '', host = 
 
   function pickDay(d: Ymd) {
     setDay(d);
-    setSlot(null);
+    setSlot(slotsFor(d, now)[0] ?? null); // first free time preselected, one tap less
     window.golive?.track('booking_day_selected', { form: 'planning_call' });
   }
 
@@ -275,20 +281,14 @@ export default function BookingPicker({ email, cc, subject, sector = '', host = 
             <input id="bp-org" name="Organisation" autoComplete="organization" className={`${field} ${border('Organisation')}`} {...a11y('Organisation')} />
             {err('Organisation')}
           </div>
-          <div>
-            <label htmlFor="bp-sector" className="mb-1.5 block text-sm font-semibold">{w.sector}</label>
-            <select id="bp-sector" name="Sector" defaultValue={sector} className={`${field} border-line`}>
-              <option value="">{w.choose}</option>
-              {SECTOR_VALUES.map((s, i) => <option key={s} value={s}>{w.sectors[i]}</option>)}
-            </select>
-          </div>
+          {sector && <input type="hidden" name="Sector" value={sector} />}
           <div>
             <label htmlFor="bp-phone" className="mb-1.5 block text-sm font-semibold">{w.phone} <span className="font-normal text-muted">{w.optional}</span></label>
             <input id="bp-phone" name="Phone" type="tel" autoComplete="tel" className={`${field} border-line`} />
           </div>
           <div>
             <label htmlFor="bp-site" className="mb-1.5 block text-sm font-semibold">{w.site} <span className="font-normal text-muted">{w.optional}</span></label>
-            <input id="bp-site" name="Website" type="url" inputMode="url" placeholder="https://" className={`${field} border-line`} />
+            <input id="bp-site" name="Website" type="text" inputMode="url" autoComplete="url" placeholder="yourorganisation.co.ke" className={`${field} border-line`} />
           </div>
           <p className="text-xs text-muted sm:col-span-2">{w.privacy} <a href="/privacy">{w.privacyLink}</a>.</p>
           <p role="alert" className="text-sm text-[#b42318] empty:hidden sm:col-span-2">
