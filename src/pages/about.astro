@@ -48,11 +48,11 @@ const initials = (n: string) => n.split(' ').map((p) => p[0]).slice(0, 2).join('
         <p>So we build the whole path from interest to action: a website planned around the questions your audience asks, enquiries that reach a named person, follow-up through a CRM in your name, and a monthly report that shows what it brought in. AI speeds up our research and first drafts; people make every decision.</p>
       </div>
     </div>
-    <div class="wrap mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-[22px] bg-line shadow-[0_0_0_1px_var(--color-line)] lg:grid-cols-4">
+    <div class="wrap mt-12"><div class="grid grid-cols-2 gap-px overflow-hidden rounded-[22px] bg-line shadow-[0_0_0_1px_var(--color-line)] lg:grid-cols-4">
       {[['2012', 'Founded in Nairobi'], [String(site.offices.length), 'Countries with a Golive office'], ['2,030', 'Vendor registrations for Oppenhaus'], ['617', 'Shop visits for eBee Africa']].map(([n, l]) => (
         <div class="bg-white p-7"><p class="text-[clamp(36px,4.4vw,56px)] leading-none font-medium tracking-[-0.04em]">{n}</p><p class="mt-3 text-[14px] text-muted">{l}</p></div>
       ))}
-    </div>
+    </div></div>
   </section>
 
   <!-- HOW WE WORK -->
