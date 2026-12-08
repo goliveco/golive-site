@@ -10,6 +10,7 @@ import BookingSection from '../components/BookingSection.astro';
 import Faq from '../components/Faq.astro';
 import { asset } from '../lib';
 import '@fontsource/reenie-beanie/400.css';
+import * as si from 'simple-icons';
 
 const cases = await getCases();
 const logos = await getClientLogos();
@@ -38,11 +39,18 @@ const services = [
   { n: '06', t: 'Website care', d: 'Updates, security, backups and monthly checks, so your site keeps bringing in enquiries.', tag: 'Care' },
 ];
 
-const tools = [
-  ['Astro', 'Fast websites'], ['WordPress', 'Easy editing'], ['Sanity', 'Content you edit'], ['HubSpot', 'CRM in your name'],
-  ['Google Analytics', 'Traffic and actions'], ['Search Console', 'Google rankings'], ['Google Ads', 'Search campaigns'], ['Meta Ads', 'Social campaigns'],
-  ['Mailchimp', 'Email follow-up'], ['Google Calendar', 'Booked meetings'], ['Cloudflare', 'Hosting and security'], ['WhatsApp', 'Quick replies'],
-];
+// Tool logos in full brand colour (Simple Icons, CC0). Mailchimp uses its dark brand colour so it reads on white.
+const tools: { t: string; d: string; icon: { path: string; hex: string } }[] = [
+  ['Astro', 'Fast websites', si.siAstro], ['WordPress', 'Easy editing', si.siWordpress], ['Sanity', 'Content you edit', si.siSanity],
+  ['HubSpot', 'CRM in your name', si.siHubspot], ['Google Analytics', 'Traffic and actions', si.siGoogleanalytics],
+  ['Search Console', 'Google rankings', si.siGooglesearchconsole], ['Google Ads', 'Search campaigns', si.siGoogleads],
+  ['Meta Ads', 'Social campaigns', si.siMeta], ['Mailchimp', 'Email follow-up', { ...si.siMailchimp, hex: '241C15' }],
+  ['Google Calendar', 'Booked meetings', si.siGooglecalendar], ['Cloudflare', 'Hosting and security', si.siCloudflare],
+  ['WhatsApp', 'Quick replies', si.siWhatsapp],
+].map(([t, d, icon]) => ({ t, d, icon })) as any;
+
+// Availability shown in the hero pill. Update each month.
+const SPOTS = { n: 4, month: 'January' };
 
 const steps = [
   { n: '01', t: 'Plan', d: 'A free 30-minute planning call, then a short workshop on your audience, your offer and the action you need. You get a page plan and a clear scope.', w: 'Week 1' },
@@ -100,9 +108,14 @@ const callCovers = [
   <!-- HERO -->
   <section class="overflow-hidden pt-[clamp(48px,7vw,88px)]">
     <div class="wrap text-center">
-      <p class="mx-auto inline-flex items-center gap-2 rounded-full bg-white px-3 py-1.5 text-[13px] font-medium shadow-[0_0_0_1px_var(--color-line)]">
-        <span class="size-2 rounded-full bg-[#12a150]" aria-hidden="true"></span>Web studio in Kenya since 2012 · Serving US, UK and India
-      </p>
+      <div class="mx-auto inline-flex max-w-full items-center justify-center gap-x-3 gap-y-1.5 rounded-full bg-white py-1.5 pr-4 pl-1.5 text-[13px] font-medium shadow-[0_1px_2px_rgba(4,2,26,.06),0_0_0_1px_var(--color-line)]">
+        <span class="flex -space-x-2" aria-hidden="true">
+          {logos.slice(0, 4).map((l) => <span class="grid size-8 place-items-center overflow-hidden rounded-full bg-white ring-2 ring-white shadow-[0_0_0_1px_var(--color-line)]"><img src={asset(l.file)} alt="" class="max-h-5 max-w-6 object-contain" loading="eager" /></span>)}
+        </span>
+        <span><span class="hidden sm:inline">Web studio in Kenya </span><span class="sm:hidden">Kenya, </span>since 2012<span class="hidden md:inline"> · Serving US, UK and India</span></span>
+        <span class="hidden h-4 w-px bg-line sm:block" aria-hidden="true"></span>
+        <span class="inline-flex items-center gap-2"><span class="gl-live relative grid size-4 place-items-center rounded-full bg-[#12a150]/15" aria-hidden="true"><span class="size-2 rounded-full bg-[#12a150]"></span></span>{SPOTS.n} spots open in {SPOTS.month}</span>
+      </div>
       <h1 data-reveal class="mx-auto mt-6 max-w-[15ch] text-[clamp(42px,7vw,84px)] leading-[1.02] font-medium tracking-[-0.045em]">We build websites that turn interest into <span class="text-violet">action</span></h1>
       <p class="mx-auto mt-5 max-w-[56ch] text-[clamp(16px,1.6vw,19px)] leading-relaxed text-muted">For schools, hospitals, financial institutions and NGOs. Every enquiry reaches a named person, every result is counted, and everything is owned by you.</p>
       <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
@@ -117,13 +130,21 @@ const callCovers = [
       </div>
       <p class="mt-3 font-[Reenie_Beanie] text-[22px] text-violet sm:hidden">free 30 minute call, no pitch</p>
     </div>
-    <!-- fanned work -->
-    <div class="relative mx-auto mt-10 h-[clamp(220px,30vw,360px)] max-w-[1300px]" aria-hidden="true">
+    <!-- fanned work: cards fan in, follow the pointer and lift with their key result on hover -->
+    <div class="gl-fanbox relative mx-auto mt-10 h-[clamp(260px,32vw,390px)] max-w-[1300px]">
       {fan.map((c, i) => {
         const mid = (fan.length - 1) / 2, o = i - mid;
-        return <div class="gl-fan absolute top-0 left-1/2 w-[clamp(150px,20vw,260px)] overflow-hidden rounded-[18px] bg-white p-1.5 shadow-[0_18px_40px_-12px_rgba(4,2,26,.25)]"
-          style={`--tx: calc(-50% + ${o * 15}vw); --ty: ${Math.abs(o) * Math.abs(o) * 14}px; --r: ${o * 6}deg; --d: ${Math.abs(o) * 90}ms; z-index:${10 - Math.abs(o)}`}>
-          <img src={asset(c.img!)} alt="" class="aspect-[4/5] w-full rounded-[13px] object-cover" loading={i === 3 ? 'eager' : 'lazy'} />
+        return <div class="gl-fan absolute top-0 left-1/2 w-[clamp(150px,20vw,260px)]"
+          style={`--tx: calc(-50% + ${o * 15}vw); --ty: ${Math.abs(o) * Math.abs(o) * 14}px; --r: ${o * 6}deg; --d: ${Math.abs(o) * 90}ms; --depth: ${(1.6 - Math.abs(o) * 0.35).toFixed(2)}; z-index:${10 - Math.abs(o)}`}>
+          <figure class="gl-card relative m-0 overflow-hidden rounded-[18px] bg-white p-1.5 shadow-[0_18px_40px_-12px_rgba(4,2,26,.25)]">
+            <img src={asset(c.img!)} alt={`${c.client} website`} class="aspect-[4/5] w-full rounded-[13px] object-cover" loading={i === 3 ? 'eager' : 'lazy'} />
+            <figcaption class="gl-stat absolute inset-x-3 bottom-3 rounded-[12px] bg-white/95 px-3 py-2 text-left shadow-[0_6px_18px_-6px_rgba(4,2,26,.3)] backdrop-blur">
+              {c.metricN
+                ? <><span class="block text-[clamp(18px,2vw,26px)] leading-none font-semibold tracking-[-0.03em] text-violet">{c.metricN}</span><span class="gl-stat-l mt-1 block text-[11px] leading-snug text-ink/75">{c.metricL}</span></>
+                : <span class="block text-[13px] font-semibold">{c.client}</span>}
+              <span class="gl-stat-c mt-1 block text-[11px] font-semibold text-muted">{c.client} · {c.sector}</span>
+            </figcaption>
+          </figure>
         </div>;
       })}
     </div>
@@ -132,7 +153,7 @@ const callCovers = [
       <p class="hidden flex-none text-[13px] font-medium text-muted sm:block"><span class="text-violet">★★★★★</span> Trusted by institutions since 2012</p>
       <div class="gl-logos relative min-w-0 flex-1 overflow-hidden">
         <div class="gl-logos-track flex w-max items-center gap-14">
-          {[...logos, ...logos].map((l, i) => <img src={asset(l.file)} alt={i < logos.length ? l.name : ''} aria-hidden={i >= logos.length ? 'true' : undefined} class="h-9 w-auto flex-none opacity-70 grayscale" loading="lazy" width={l.width} height={l.height} />)}
+          {[...logos, ...logos].map((l, i) => <img src={asset(l.file)} alt={i < logos.length ? l.name : ''} aria-hidden={i >= logos.length ? 'true' : undefined} class="h-9 w-auto flex-none" loading="lazy" width={l.width} height={l.height} />)}
         </div>
       </div>
     </div>
@@ -196,9 +217,16 @@ const callCovers = [
         <h2 data-reveal class="h2 m-0"><span class="text-violet" aria-hidden="true">☞</span> The tools we build with</h2>
         <p class="max-w-[38ch] text-[15px] text-muted">Every account is set up in your name, so nothing is locked to us.</p>
       </div>
-      <ul data-reveal class="grid grid-cols-2 gap-2 rounded-[22px] bg-fog p-2 sm:grid-cols-3 lg:grid-cols-6">
-        {tools.map(([t, d]) => (
-          <li class="rounded-[16px] bg-white p-4"><span class="grid size-8 place-items-center rounded-lg bg-mist text-[13px] font-bold text-violet">{t[0]}</span><p class="mt-3 text-[14px] font-semibold">{t}</p><p class="text-[12px] text-muted">{d}</p></li>
+    </div>
+    <div class="gl-logos mt-2 overflow-hidden" data-reveal>
+      <ul class="gl-logos-track flex w-max gap-3 py-2" style="animation-duration:60s">
+        {[...tools, ...tools].map((x, i) => (
+          <li class="flex w-[220px] flex-none items-center gap-3 rounded-[16px] bg-white p-4 shadow-[0_0_0_1px_var(--color-line)]" aria-hidden={i >= tools.length ? 'true' : undefined}>
+            <span class="grid size-11 flex-none place-items-center rounded-xl" style={`background:#${x.icon.hex}14`}>
+              <svg viewBox="0 0 24 24" class="size-6" fill={`#${x.icon.hex}`} aria-hidden="true"><path d={x.icon.path} /></svg>
+            </span>
+            <span><span class="block text-[14px] font-semibold">{x.t}</span><span class="block text-[12px] text-muted">{x.d}</span></span>
+          </li>
         ))}
       </ul>
     </div>
@@ -318,11 +346,27 @@ const callCovers = [
       document.querySelectorAll('[data-reveal]').forEach((el) => el.querySelectorAll(':scope > li').forEach((li, i) => li.style.setProperty('--i', String(i))));
       const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
       document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
+      // Hero cards drift towards the pointer, nearer cards more (Framer-style depth).
+      const box = document.querySelector('.gl-fanbox');
+      if (box && matchMedia('(pointer: fine)').matches) {
+        addEventListener('pointermove', (e) => {
+          box.style.setProperty('--mx', ((e.clientX / innerWidth) * 2 - 1).toFixed(3));
+          box.style.setProperty('--my', ((e.clientY / innerHeight) * 2 - 1).toFixed(3));
+        }, { passive: true });
+      }
     }
   </script>
   <style>
     .gl-fan { transform: translateX(var(--tx)) translateY(var(--ty)) rotate(var(--r)); transition: transform .5s cubic-bezier(.2,.7,.2,1); animation: gl-fan-in 1s cubic-bezier(.2,.7,.2,1) both; animation-delay: var(--d); }
-    .gl-fan:hover { transform: translateX(var(--tx)) translateY(calc(var(--ty) - 14px)) rotate(var(--r)) scale(1.03); }
+    .gl-fan:hover { z-index: 30 !important; }
+    .gl-card { transform: translate(calc(var(--mx, 0) * var(--depth) * 14px), calc(var(--my, 0) * var(--depth) * 8px)); transition: transform .6s cubic-bezier(.2,.7,.2,1), box-shadow .4s ease; will-change: transform; }
+    .gl-fan:hover .gl-card { transform: translateY(-22px) rotate(calc(var(--r) * -1)) scale(1.07); box-shadow: 0 30px 60px -18px rgba(4,2,26,.4); }
+    .gl-stat { transition: transform .45s cubic-bezier(.2,.7,.2,1); }
+    .gl-stat-l, .gl-stat-c { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .gl-stat-c { max-height: 0; opacity: 0; transition: max-height .4s ease, opacity .3s ease; }
+    .gl-fan:hover .gl-stat-c { max-height: 2.6em; opacity: 1; }
+    .gl-live::before { content: ''; position: absolute; inset: 0; border-radius: 999px; background: #12a150; opacity: .35; animation: gl-ping 2s cubic-bezier(0,0,.2,1) infinite; }
+    @keyframes gl-ping { 75%, 100% { transform: scale(1.9); opacity: 0; } }
     @keyframes gl-fan-in { from { transform: translateX(-50%) translateY(60px) rotate(0deg); opacity: 0; } }
     [data-reveal] > li { transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); transition-delay: calc(var(--i, 0) * 70ms); }
     html.gl-js [data-reveal]:not(ul):not(ol) { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
@@ -331,7 +375,7 @@ const callCovers = [
     #work li img, #packages > .wrap > ul > li { transition: transform .4s cubic-bezier(.2,.7,.2,1); }
     #work li:hover img { transform: scale(1.03); }
     #packages > .wrap > ul > li:hover { transform: translateY(-6px); }
-    @media (prefers-reduced-motion: reduce) { .gl-fan { animation: none; } html.gl-js [data-reveal], html.gl-js [data-reveal] > li { opacity: 1 !important; transform: none !important; } }
+    @media (prefers-reduced-motion: reduce) { .gl-fan { animation: none; } .gl-card { transform: none !important; } .gl-live::before, .gl-logos-track { animation: none; } html.gl-js [data-reveal], html.gl-js [data-reveal] > li { opacity: 1 !important; transform: none !important; } }
     .gl-logos { mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
     .gl-logos-track { animation: gl-ltr 45s linear infinite; }
     .gl-logos:hover .gl-logos-track { animation-play-state: paused; }
