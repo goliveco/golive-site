@@ -24,6 +24,22 @@ const statement = "We're a Nairobi team who build websites for schools, hospital
 const talk = "let's talk".split('');
 const CTA = 'Book a planning call';
 
+// Short hover stat per hero card: same real figures as the case studies, shortened to fit the pill.
+const pillText: Record<string, string> = {
+  'ankole-grill': '1,733 reservations in a month',
+  'ol-pejeta': '1,240 bookings a month',
+  'ebee': '740 test-ride requests',
+  'mahindra-kenya': '413 qualified enquiries',
+  'afex-hub': '286 consultation enquiries',
+  'dynamic-people': '192 consultation requests',
+};
+const sectorLinks = [
+  { href: '/education', label: 'Schools and universities' },
+  { href: '/healthcare', label: 'Hospitals and clinics' },
+  { href: '/financial-institutions', label: 'Financial institutions' },
+  { href: '/ngo', label: 'NGOs and foundations' },
+  { href: '/business', label: 'Businesses' },
+];
 const nav = [
   { href: '#work', label: 'Work' },
   { href: '#services', label: 'Services' },
@@ -96,14 +112,28 @@ const callCovers = [
 ];
 ---
 <Base header={false} title="Golive Interactive | Websites that turn interest into action" description="Golive designs and builds websites for schools, hospitals, financial institutions and NGOs that turn interest into enquiries, bookings and meetings. Since 2012.">
-  <!-- FLOATING MENU -->
-  <header class="sticky top-3 z-40 px-3">
-    <nav aria-label="Main" class="mx-auto flex max-w-[1080px] items-center justify-between gap-3 rounded-2xl bg-white/90 px-3 py-2 shadow-[0_1px_2px_rgba(4,2,26,.06),0_0_0_1px_var(--color-line)] backdrop-blur">
+  <!-- FLOATING MENU (matched to the Hatch header: glass bar, underline slide, Sectors dropdown, sweep button) -->
+  <header class="sticky top-[14px] z-40 px-3">
+    <nav aria-label="Main" class="gl-bar mx-auto flex h-[62px] max-w-[1180px] items-center justify-between gap-3 rounded-[16px] pr-[8px] pl-5">
       <a href="/" class="flex items-center" aria-label="Golive Interactive home"><img src="/brand/golive-logo.svg" alt="Golive Interactive" class="h-7 w-auto" width="120" height="28" /></a>
-      <ul class="hidden items-center gap-6 text-[14px] font-medium md:flex">
-        {nav.map((n) => <li><a href={n.href} class="gl-ul text-ink/80 hover:text-violet">{n.label}</a></li>)}
+      <ul class="hidden items-center gap-7 text-[15px] font-medium lg:flex">
+        {nav.map((n) => <li><a href={n.href} class="gl-link"><span>{n.label}</span><span class="gl-uclip" aria-hidden="true"><span class="gl-uline"></span></span></a></li>)}
+        <li class="gl-dd relative">
+          <button type="button" class="gl-link gl-dd-btn inline-flex items-center gap-1" aria-expanded="false" aria-controls="gl-sectors">
+            <span>Sectors</span>
+            <svg class="gl-chev size-3.5" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 5.5 7 9l3.5-3.5" /></svg>
+          </button>
+          <div id="gl-sectors" class="gl-dd-panel absolute top-full left-1/2 pt-3">
+            <ul class="w-[230px] rounded-[14px] bg-white p-2 text-[14px] shadow-[0_1px_2px_rgba(4,2,26,.05),0_16px_40px_-16px_rgba(4,2,26,.28),0_0_0_1px_var(--color-line)]">
+              {sectorLinks.map((x) => <li><a href={x.href} class="block rounded-[10px] px-3 py-2.5 text-ink hover:bg-mist hover:text-violet">{x.label}</a></li>)}
+            </ul>
+          </div>
+        </li>
       </ul>
-      <a href="#book" data-cta="nav" class="rounded-xl bg-ink px-4 py-2.5 text-[14px] font-semibold text-white hover:bg-violet hover:text-white">{CTA}</a>
+      <a href="#book" data-cta="nav" class="gl-btn relative inline-flex h-[46px] items-center overflow-hidden rounded-[10px] bg-violet px-[22px] text-[15px] font-semibold text-white hover:text-white">
+        <span class="gl-sweep" aria-hidden="true"></span>
+        <span class="gl-lclip relative block h-[20px] overflow-hidden"><span class="gl-lab block leading-[20px]">{CTA}</span><span class="gl-lab block leading-[20px]" aria-hidden="true">{CTA}</span></span>
+      </a>
     </nav>
   </header>
 
@@ -129,7 +159,7 @@ const callCovers = [
       </div>
       <p class="mt-3 font-[Reenie_Beanie] text-[22px] text-violet sm:hidden">free 30 minute call, no pitch</p>
     </div>
-    <!-- fanned work: cards fan in, follow the pointer and lift with their key result on hover -->
+    <!-- fanned work: cards fan in, lift on hover and show their key result in a pill -->
     <div class="gl-fanbox relative mx-auto mt-10 h-[clamp(290px,34vw,440px)] max-w-[1300px]">
       {fan.map((c, i) => {
         const o = i - (fan.length - 1) / 2;
@@ -137,12 +167,7 @@ const callCovers = [
           <div class="gl-spread" data-o={o}>
           <figure class="gl-card relative m-0 overflow-hidden rounded-[18px] bg-white p-1.5 shadow-[0_18px_40px_-12px_rgba(4,2,26,.25)]">
             <img src={asset(c.img!)} alt={`${c.client} website`} class="aspect-[4/5] w-full rounded-[13px] object-cover" loading={i === 3 ? 'eager' : 'lazy'} />
-            <figcaption class="gl-stat absolute inset-x-3 bottom-3 rounded-[12px] bg-white/95 px-3 py-2 text-left shadow-[0_6px_18px_-6px_rgba(4,2,26,.3)] backdrop-blur">
-              {c.metricN
-                ? <><span class="block text-[clamp(18px,2vw,26px)] leading-none font-semibold tracking-[-0.03em] text-violet">{c.metricN}</span><span class="gl-stat-l mt-1 block text-[11px] leading-snug text-ink/75">{c.metricL}</span></>
-                : <span class="block text-[13px] font-semibold">{c.client}</span>}
-              <span class="gl-stat-c mt-1 block text-[11px] font-semibold text-muted">{c.client} · {c.sector}</span>
-            </figcaption>
+            <figcaption class="gl-pill absolute bottom-3 left-3 rounded-full bg-[#161616] px-[11px] py-[7px] text-[clamp(11px,1vw,14px)] leading-none font-medium whitespace-nowrap text-white">{pillText[c.slug] ?? `${c.client} · ${c.sector}`}</figcaption>
           </figure>
           </div>
         </div>;
@@ -344,6 +369,14 @@ const callCovers = [
 
   <script>
     // Motion matched to the Hatch reference (measured values). All of it is skipped when reduced motion is on.
+    // Sectors dropdown: opens on hover, and on click or keyboard for touch and screen readers.
+    document.querySelectorAll<HTMLElement>('.gl-dd').forEach((dd) => {
+      const btn = dd.querySelector<HTMLButtonElement>('.gl-dd-btn')!;
+      const set = (v: boolean) => { dd.classList.toggle('open', v); btn.setAttribute('aria-expanded', String(v)); };
+      btn.addEventListener('click', () => set(!dd.classList.contains('open')));
+      document.addEventListener('click', (e) => { if (!dd.contains(e.target as Node)) set(false); });
+      dd.addEventListener('keydown', (e) => { if (e.key === 'Escape') { set(false); btn.focus(); } });
+    });
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!reduce) {
       document.documentElement.classList.add('gl-js');
@@ -395,6 +428,23 @@ const callCovers = [
     }
   </script>
   <style>
+    /* Header, matched to Hatch: white 86% glass with 16px blur, 16px radius, soft two-layer shadow */
+    .gl-bar { background: rgba(255,255,255,.86); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: 0 1px 2px rgba(4,2,26,.05), 0 12px 32px -16px rgba(4,2,26,.14); }
+    .gl-link { position: relative; display: inline-flex; padding: 8px 0; color: var(--color-ink); background: none; border: 0; font: inherit; cursor: pointer; }
+    .gl-uclip { position: absolute; left: 0; right: 0; bottom: 7px; height: 1px; overflow: hidden; }
+    .gl-uline { position: absolute; inset: 0; background: currentColor; transform: translateX(-101%); transition: transform .25s cubic-bezier(.2,0,0,1); }
+    .gl-link:hover .gl-uline, .gl-link:focus-visible .gl-uline { transform: none; transition-duration: .28s; }
+    .gl-chev { transition: transform .3s cubic-bezier(.2,0,0,1); }
+    .gl-dd-panel { transform: translate(-50%, -6px) scale(.98); transform-origin: top center; opacity: 0; visibility: hidden; transition: opacity .2s ease, transform .25s cubic-bezier(.2,0,0,1), visibility 0s linear .25s; }
+    .gl-dd:hover .gl-dd-panel, .gl-dd.open .gl-dd-panel { transform: translate(-50%, 0) scale(1); opacity: 1; visibility: visible; transition-delay: 0s; }
+    .gl-dd:hover .gl-chev, .gl-dd.open .gl-chev { transform: rotate(180deg); }
+    /* Button: a dark pill sweeps up from below (600ms in, 480ms out) while the label rolls up 20px */
+    .gl-sweep { position: absolute; left: -27%; top: calc(100% + 10px); width: 155%; height: 360px; border-radius: 999px; background: var(--color-ink); transition: transform .48s cubic-bezier(.2,0,0,1); }
+    .gl-btn:hover .gl-sweep { transform: translateY(-156px); transition-duration: .6s; }
+    .gl-lab { transition: transform .25s cubic-bezier(.2,0,0,1); }
+    .gl-btn:hover .gl-lab { transform: translateY(-20px); transition-duration: .4s; }
+    .gl-btn:focus-visible { outline: none; box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--color-violet); }
+    @media (prefers-reduced-motion: reduce) { .gl-uline, .gl-chev, .gl-dd-panel, .gl-sweep, .gl-lab { transition: none !important; } }
     /* Easing measured on the reference: "out" = cubic-bezier(0.2,0,0,1); "expo" = cubic-bezier(0.16,1,0.3,1). */
     .gl-in-blur { animation: gl-blur .6s cubic-bezier(.2,0,0,1) both; animation-delay: var(--bd, 0ms); }
     .gl-in-fade { animation: gl-op .7s cubic-bezier(.2,0,0,1) 50ms both; }
@@ -416,9 +466,10 @@ const callCovers = [
     .gl-spread { will-change: transform; }
     .gl-card { transition: transform .6s cubic-bezier(.16,1,.3,1), box-shadow .4s ease; }
     .gl-fan:hover .gl-card { transform: translateY(-22px) rotate(calc(var(--o) * -5.333deg)) scale(1.07); box-shadow: 0 30px 60px -18px rgba(4,2,26,.4); }
-    .gl-stat-l, .gl-stat-c { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-    .gl-stat-c { max-height: 0; opacity: 0; transition: max-height .4s ease, opacity .3s ease; }
-    .gl-fan:hover .gl-stat-c { max-height: 2.6em; opacity: 1; }
+    /* Hover stat pill, matched to Hatch: #161616, 999px radius, 7px 11px, rises 6px and fades in (enter ~400ms, leave 200ms) */
+    .gl-pill { opacity: 0; transform: translateY(6px); transition: opacity .2s ease, transform .2s ease; pointer-events: none; }
+    .gl-fan:hover .gl-pill, .gl-card:focus-within .gl-pill { opacity: 1; transform: none; transition: opacity .4s cubic-bezier(.16,1,.3,1), transform .4s cubic-bezier(.16,1,.3,1); }
+    @media (hover: none) { .gl-pill { opacity: 1; transform: none; } }
 
     /* Live dot: ping every 1800ms to 2.7× */
     .gl-live::before { content: ''; position: absolute; inset: 0; border-radius: 999px; background: #12a150; animation: gl-ping 1.8s cubic-bezier(0,0,.2,1) infinite; }
