@@ -26,7 +26,7 @@ const graph = [
   {
     '@type': ['Organization', 'ProfessionalService'], '@id': ORG,
     name: 'Golive Interactive', legalName: 'Golive Interactive Limited', alternateName: 'Golive', url: 'https://golive.co.ke/',
-    logo: { '@type': 'ImageObject', url: 'https://golive.co.ke/brand/golive-logo.svg' }, image: 'https://golive.co.ke/images/team-measure-1200.webp',
+    logo: { '@type': 'ImageObject', url: 'https://golive.co.ke/brand/golive-logo.png' }, image: 'https://golive.co.ke/images/team-measure-1200.webp',
     slogan: site.tagline, foundingDate: '2012', email: site.email, telephone: site.phones[0],
     description: 'Nairobi web studio that has designed and built over 600 websites in more than 12 years for schools, hospitals, financial institutions and NGOs, connecting each site to a CRM owned by the client so enquiries become bookings and meetings. One partner for the whole journey. Owned by you.',
     founder: [
@@ -77,13 +77,15 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
   <meta property="og:url" content={canonical} />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
-  <meta property="og:image" content={new URL(asset('share.png'), Astro.site)} />
+  <meta property="og:image" content={new URL('/brand/share.png', Astro.site)} />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content={title} />
   <meta name="twitter:description" content={description} />
   <meta name="content-source" content={contentSource()} />
   {!allowIndex && <meta name="robots" content="noindex, nofollow" />}
-  <link rel="icon" href={asset('logo-icon-color-sm.png')} />
+  <link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/brand/icon-192.png" />
+  <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
   <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" />
   <script is:inline>

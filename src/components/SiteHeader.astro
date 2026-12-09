@@ -22,7 +22,7 @@ const nav = [
   <header class="fixed inset-x-0 top-[14px] z-40 px-3">
     <!-- fixed (not sticky) so the menu stays on screen all the way down, footer included -->
     <nav aria-label={t.nav.main} class="gl-bar mx-auto flex h-[62px] max-w-[1180px] items-center justify-between gap-3 rounded-[16px] pr-[8px] pl-5">
-      <a href={hp} class="flex items-center" aria-label={t.nav.home}><img src="/brand/golive-logo.svg" alt="Golive Interactive" class="gl-logo-l h-7 w-auto" width="120" height="28" /><img src="/brand/golive-logo-white.svg" alt="" aria-hidden="true" class="gl-logo-d h-7 w-auto" width="120" height="28" /></a>
+      <a href={hp} class="flex items-center" aria-label={t.nav.home}><img src="/brand/golive-logo.svg" alt="Golive Interactive" class="gl-logo-l h-8 w-auto sm:h-9" width="138" height="36" /><img src="/brand/golive-logo-white.svg" alt="" aria-hidden="true" class="gl-logo-d h-8 w-auto sm:h-9" width="138" height="36" /></a>
       <ul class="hidden items-center gap-7 text-[15px] font-medium lg:flex">
         {nav.map((n) => <li><a href={n.href} class="gl-link"><span>{n.label}</span><span class="gl-uclip" aria-hidden="true"><span class="gl-uline"></span></span></a></li>)}
       </ul>
