@@ -1,12 +1,104 @@
 {
   "redirects": [
-    { "source": "/classic", "destination": "/", "permanent": true },
-    { "source": "/test", "destination": "/", "permanent": true },
-    { "source": "/services", "destination": "/#services", "permanent": true },
-    { "source": "/services/:path*", "destination": "/#services", "permanent": true },
-    { "source": "/work", "destination": "/#work", "permanent": true },
-    { "source": "/work/:path*", "destination": "/#work", "permanent": true },
-    { "source": "/about-us", "destination": "/about", "permanent": true },
-    { "source": "/contact-us", "destination": "/contact", "permanent": true }
+    {
+      "source": "/classic",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/test",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/services",
+      "destination": "/#services",
+      "permanent": true
+    },
+    {
+      "source": "/services/:path*",
+      "destination": "/#services",
+      "permanent": true
+    },
+    {
+      "source": "/work",
+      "destination": "/#work",
+      "permanent": true
+    },
+    {
+      "source": "/work/:path*",
+      "destination": "/#work",
+      "permanent": true
+    },
+    {
+      "source": "/about-us",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/contact-us",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/contact-us/",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/about-us/",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/works",
+      "destination": "/#work",
+      "permanent": true
+    },
+    {
+      "source": "/works/:path*",
+      "destination": "/#work",
+      "permanent": true
+    },
+    {
+      "source": "/expertise",
+      "destination": "/#services",
+      "permanent": true
+    },
+    {
+      "source": "/expertise/:path*",
+      "destination": "/#services",
+      "permanent": true
+    },
+    {
+      "source": "/expertise-detailed",
+      "destination": "/#services",
+      "permanent": true
+    },
+    {
+      "source": "/expertise-detailed/:path*",
+      "destination": "/#services",
+      "permanent": true
+    },
+    {
+      "source": "/modern-approaches-for-business-growth",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/modern-approaches-for-business-growth/",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/services/",
+      "destination": "/#services",
+      "permanent": true
+    },
+    {
+      "source": "/work/",
+      "destination": "/#work",
+      "permanent": true
+    }
   ]
 }
