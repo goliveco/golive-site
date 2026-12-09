@@ -6,7 +6,8 @@
  *   form_start         { form, lead_ref }          first interaction with the discovery form
  *   enquiry_submitted  { form, lead_ref, ...utm }  the form provider accepted the enquiry (HTTP 2xx)
  *   planning_call_booked { form, lead_ref, page }  the booking card sent a planning call request (GA4 key event;
- *                      also the Google Ads conversion when PUBLIC_GADS_CONVERSION is set)
+ *                      also the Google Ads conversion when PUBLIC_GADS_CONVERSION is set, and Meta "Schedule"
+ *                      when the visitor allowed Marketing cookies)
  * Booking confirmation and qualification happen outside the site (calendar / CRM) and are
  * not recorded here. See README "Booking path and events".
  *
@@ -50,6 +51,9 @@
       if (w.GL_ADS_CONVERSION && typeof w.gtag === 'function') {
         w.gtag('event', 'conversion', { send_to: w.GL_ADS_CONVERSION, transaction_id: ref });
       }
+      // Meta Pixel "Schedule" (only present if the visitor allowed Marketing cookies). eventID lets Meta
+      // deduplicate against a future Conversions API event for the same booking.
+      if (typeof w.fbq === 'function') w.fbq('track', 'Schedule', { content_name: 'Planning call' }, { eventID: ref });
     }
   }
 

@@ -60,7 +60,7 @@
     },
     {
       "name": "Meta Pixel",
-      "purpose": "Measures campaigns on Facebook and Instagram.",
+      "purpose": "Measures campaigns on Facebook and Instagram, including planning call bookings. It loads only if you allow Marketing cookies.",
       "cat": "Marketing",
       "k": "mk"
     },

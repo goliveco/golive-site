@@ -57,6 +57,12 @@ With the link set, `#book` shows the booking calendar (embedded, plus an "Open t
 and the request form moves into a "No suitable time?" fallback. Without it, only the request form shows.
 `PUBLIC_BOOKING_URL=pending` shows a labelled placeholder for previews.
 
+### Meta Pixel
+
+Pixel/dataset `300526877225469` ("Golive", business portfolio Golive Interactive) is set in `site.json` (`metaPixel`).
+It loads only after the visitor allows **Marketing** cookies (revoked again if they withdraw), sends `PageView`, and sends
+`Schedule` with `eventID` = `lead_ref` when `planning_call_booked` fires.
+
 ### Google Ads conversion
 
 Set `PUBLIC_GADS_CONVERSION=AW-<conversion id>/<label>` in Vercel (Production) and redeploy. The site then loads the
