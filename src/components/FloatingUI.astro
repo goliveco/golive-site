@@ -20,6 +20,8 @@ const site = await getSite();
 const ga4 = (site as { ga4?: string }).ga4 || siteJson.ga4 || '';
 // Google Ads "Planning call booked" conversion, as "AW-<id>/<label>" (Vercel env PUBLIC_GADS_CONVERSION). Empty = off.
 const adsConversion = ((import.meta.env.PUBLIC_GADS_CONVERSION as string | undefined) ?? '').trim();
+// Meta Pixel (dataset "Golive", business portfolio Golive Interactive). Loads only with Marketing consent.
+const metaPixel = (site as { metaPixel?: string }).metaPixel || (siteJson as { metaPixel?: string }).metaPixel || '';
 const adsId = /^AW-\d+\/[\w-]+$/.test(adsConversion) ? adsConversion.split('/')[0] : '';
 const categories = privacy.cookieCategories.map((c) => ({ key: c.k, title: c.title, desc: c.desc }));
 const services = privacy.cookieServices;
@@ -197,7 +199,7 @@ import { LEAD_URL } from '../lib';
 })();
 </script>
 
-<script is:inline define:vars={{ ga4, adsId, adsConversion: adsId ? adsConversion : '' }}>
+<script is:inline define:vars={{ ga4, adsId, adsConversion: adsId ? adsConversion : '', metaPixel }}>
 (function () {
   var KEY = 'golive-consent';
   var banner = document.querySelector('[data-consent]');
@@ -239,8 +241,22 @@ import { LEAD_URL } from '../lib';
   }
   // Read by analytics.js when a planning call is booked.
   window.GL_ADS_CONVERSION = adsConversion;
+  // Meta Pixel: nothing loads and nothing is sent to Meta until the visitor allows Marketing cookies.
+  var pixelLoaded = false;
+  function pixel(on) {
+    if (!metaPixel) return;
+    if (!on) { if (pixelLoaded && window.fbq) window.fbq('consent', 'revoke'); return; }
+    if (pixelLoaded) { window.fbq('consent', 'grant'); return; }
+    pixelLoaded = true;
+    !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+      if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = []; t = b.createElement(e); t.async = !0;
+      t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s); }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+    window.fbq('init', metaPixel);
+    window.fbq('track', 'PageView');
+  }
   function apply(c) {
     var g = function (v) { return v ? 'granted' : 'denied'; };
+    pixel(!!c.marketing);
     window.gtag && window.gtag('consent', 'update', {
       analytics_storage: g(c.analytics), ad_storage: g(c.marketing), ad_user_data: g(c.marketing), ad_personalization: g(c.marketing),
     });
