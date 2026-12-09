@@ -18,6 +18,9 @@ const c = ui[lang].chat, k = ui[lang].cookie, cta = home[lang].cta, book = `${ho
 const site = await getSite();
 // The GA4 id lives in site.json; the Sanity site document has no ga4 field, so fall back to the JSON.
 const ga4 = (site as { ga4?: string }).ga4 || siteJson.ga4 || '';
+// Google Ads "Planning call booked" conversion, as "AW-<id>/<label>" (Vercel env PUBLIC_GADS_CONVERSION). Empty = off.
+const adsConversion = ((import.meta.env.PUBLIC_GADS_CONVERSION as string | undefined) ?? '').trim();
+const adsId = /^AW-\d+\/[\w-]+$/.test(adsConversion) ? adsConversion.split('/')[0] : '';
 const categories = privacy.cookieCategories.map((c) => ({ key: c.k, title: c.title, desc: c.desc }));
 const services = privacy.cookieServices;
 import { LEAD_URL } from '../lib';
@@ -194,7 +197,7 @@ import { LEAD_URL } from '../lib';
 })();
 </script>
 
-<script is:inline define:vars={{ ga4 }}>
+<script is:inline define:vars={{ ga4, adsId, adsConversion: adsId ? adsConversion : '' }}>
 (function () {
   var KEY = 'golive-consent';
   var banner = document.querySelector('[data-consent]');
@@ -232,7 +235,10 @@ import { LEAD_URL } from '../lib';
     document.head.appendChild(s);
     window.gtag('js', new Date());
     window.gtag('config', ga4);
+    if (adsId) window.gtag('config', adsId);
   }
+  // Read by analytics.js when a planning call is booked.
+  window.GL_ADS_CONVERSION = adsConversion;
   function apply(c) {
     var g = function (v) { return v ? 'granted' : 'denied'; };
     window.gtag && window.gtag('consent', 'update', {

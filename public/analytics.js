@@ -5,6 +5,8 @@
  *   cta_click          { cta }                     any element with data-cta
  *   form_start         { form, lead_ref }          first interaction with the discovery form
  *   enquiry_submitted  { form, lead_ref, ...utm }  the form provider accepted the enquiry (HTTP 2xx)
+ *   planning_call_booked { form, lead_ref, page }  the booking card sent a planning call request (GA4 key event;
+ *                      also the Google Ads conversion when PUBLIC_GADS_CONVERSION is set)
  * Booking confirmation and qualification happen outside the site (calendar / CRM) and are
  * not recorded here. See README "Booking path and events".
  *
@@ -39,6 +41,16 @@
     w.dataLayer.push(Object.assign({ event: event }, data || {}));
     // Also send to GA4 via gtag. Nothing leaves the page until analytics consent loads gtag.js.
     if (typeof w.gtag === 'function') w.gtag('event', event, data || {});
+    // A planning call request that the booking card sent successfully counts as "Planning call booked":
+    // a GA4 event (marked as a key event in GA4) and, when configured, the Google Ads conversion.
+    // lead_ref is the transaction_id so Google Ads counts each booking once.
+    if (event === 'enquiry_submitted' && data && data.form === 'planning_call') {
+      var ref = data.lead_ref || '';
+      track('planning_call_booked', { form: 'planning_call', lead_ref: ref, page: location.pathname }, 'booked-' + ref);
+      if (w.GL_ADS_CONVERSION && typeof w.gtag === 'function') {
+        w.gtag('event', 'conversion', { send_to: w.GL_ADS_CONVERSION, transaction_id: ref });
+      }
+    }
   }
 
   w.golive = { attribution: function () { return Object.assign({}, attr); }, track: track };
