@@ -57,6 +57,13 @@ With the link set, `#book` shows the booking calendar (embedded, plus an "Open t
 and the request form moves into a "No suitable time?" fallback. Without it, only the request form shows.
 `PUBLIC_BOOKING_URL=pending` shows a labelled placeholder for previews.
 
+### Google Ads conversion
+
+Set `PUBLIC_GADS_CONVERSION=AW-<conversion id>/<label>` in Vercel (Production) and redeploy. The site then loads the
+Ads tag next to GA4 and sends a `conversion` (with `transaction_id` = `lead_ref`) when `planning_call_booked` fires.
+Consent mode applies: without marketing consent Google gets a cookieless ping only. Bookings made directly on the
+Google Calendar page cannot be seen by the site, so they are not counted.
+
 Bookings land in the Golive calendar; Google sends the confirmation and reminder emails. The site cannot see
 which slot was booked, so record confirmed bookings in the CRM.
 
@@ -77,6 +84,7 @@ which slot was booked, so record confirmed bookings in the CRM.
 | `cta_click` `{cta}` | Any element with `data-cta` is clicked | Yes |
 | `form_start` `{form, lead_ref}` | First focus in the discovery form | Yes |
 | `enquiry_submitted` `{form, lead_ref, utm_*}` | FormSubmit accepted the request (2xx); once per `lead_ref` | Yes |
+| `planning_call_booked` `{form, lead_ref, page}` | The booking card sent a planning call request (fires with `enquiry_submitted`, form `planning_call`). Mark as a **key event** in GA4. Also sends the Google Ads conversion when `PUBLIC_GADS_CONVERSION` is set | Yes |
 | Booking confirmed | Call time agreed | **No** — happens by email/calendar; record in CRM against `lead_ref` |
 | Qualified | Team marks the lead as qualified | **No** — CRM; qualification definition still to agree |
 
