@@ -10,7 +10,7 @@ const { Content, frontmatter: f } = m;
 const date = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(f.date));
 const url = `https://golive.co.ke/blog/${Astro.params.slug}`;
 const ld = { '@context': 'https://schema.org', '@graph': [
-  { '@type': 'BlogPosting', '@id': `${url}#article`, mainEntityOfPage: url, url, headline: f.title, description: f.description, datePublished: f.date, dateModified: f.updated ?? f.date, inLanguage: 'en-GB', image: 'https://golive.co.ke/assets/share.png', articleSection: f.tag, author: { '@id': 'https://golive.co.ke/#org' }, publisher: { '@id': 'https://golive.co.ke/#org' } },
+  { '@type': 'BlogPosting', '@id': `${url}#article`, mainEntityOfPage: url, url, headline: f.title, description: f.description, datePublished: f.date, dateModified: f.updated ?? f.date, inLanguage: 'en-GB', image: 'https://golive.co.ke/brand/share.png', articleSection: f.tag, author: { '@id': 'https://golive.co.ke/#org' }, publisher: { '@id': 'https://golive.co.ke/#org' } },
   { '@type': 'BreadcrumbList', itemListElement: [ { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://golive.co.ke/' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://golive.co.ke/blog' }, { '@type': 'ListItem', position: 3, name: f.title, item: url } ] },
 ] };
 // Long headlines get cut in search results; drop the brand suffix when the headline alone is long.
