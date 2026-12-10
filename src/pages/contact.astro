@@ -80,13 +80,20 @@ import { LEAD_URL } from '../lib';
     var btn = form.querySelector('button[type=submit]'); btn.disabled = true; btn.textContent = 'Sending…';
     try {
       var fd = new FormData(form); var at = (window.golive && window.golive.attribution()) || {}; Object.keys(at).forEach(function (k) { if (at[k]) fd.append(k, at[k]); }); fd.append('_form', 'contact');
-      var r = await fetch(leadUrl, { method: 'POST', body: new URLSearchParams(fd) });
-      var body = await r.json().catch(function () { return {}; });
-      if (!r.ok || body.success !== true) throw new Error('send');
+      var o = {}; fd.forEach(function (v, k) { o[k] = String(v); });
+      if (window.golive && window.golive.sendLead) { await window.golive.sendLead(leadUrl, o); }
+      else {
+        var r = await fetch(leadUrl, { method: 'POST', body: new URLSearchParams(o) });
+        var body = await r.json().catch(function () { return {}; });
+        if (!r.ok || body.success !== true) throw new Error('send');
+      }
       form.hidden = true; document.querySelector('[data-contact-done]').hidden = false;
       if (window.golive) window.golive.track('enquiry_submitted', { form: 'contact' });
     } catch (x) {
-      err.textContent = 'Sorry, that did not send. Please email ' + to + '.'; err.classList.remove('hidden');
+      err.textContent = 'Sorry, that did not send. Please email ';
+      var mail = document.createElement('a'); mail.className = 'font-semibold underline'; mail.textContent = to;
+      mail.href = 'mailto:' + to + '?subject=' + encodeURIComponent('[Golive lead] Website enquiry') + '&body=' + encodeURIComponent(v('Message') + '\n\n' + v('Name') + ', ' + v('Organisation') + '\n' + v('email'));
+      err.append(mail, '.'); err.classList.remove('hidden');
     } finally { btn.disabled = false; btn.textContent = 'Send message'; }
   });
 })();

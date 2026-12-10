@@ -6,7 +6,7 @@ type Errors = Partial<Record<string, string>>;
 
 declare global {
   interface Window {
-    golive?: { attribution: () => Record<string, string>; track: (e: string, d?: object, once?: string) => void };
+    golive?: { attribution: () => Record<string, string>; track: (e: string, d?: object, once?: string) => void; sendLead?: (url: string, fields: Record<string, string>) => Promise<unknown> };
   }
 }
 
