@@ -73,6 +73,26 @@ Google Calendar page cannot be seen by the site, so they are not counted.
 Bookings land in the Golive calendar; Google sends the confirmation and reminder emails. The site cannot see
 which slot was booked, so record confirmed bookings in the CRM.
 
+### Lead capture: how no lead is lost (Dec 2026)
+
+Every form (booking card on the landing pages, chat bubble, /contact) posts to the Google Apps Script lead
+endpoint (`scripts/lead-endpoint.gs`, URL in `src/lib.ts`) through `window.golive.sendLead` in `public/analytics.js`.
+
+- **On the page:** each send has a submission id (`_sid`). A failed send is retried twice (10 s timeout each). If it
+  still fails, the lead is kept in an on-device outbox (localStorage, up to 7 days), resent on the visitor's next page
+  view and by `sendBeacon` when they leave, and the form shows email / WhatsApp / Google Calendar fallbacks.
+- **At the endpoint:** saving to the Sheet and emailing the team are independent; either one is enough for a success.
+  Repeats of the same `_sid` are ignored (6 h). A filled spam trap goes to a "Spam check" tab, never deleted.
+  Every row keeps `utm_*`, `gclid`/`gbraid`/`wbraid`, landing page, `lead_ref` and an "Ad click" flag.
+- **Follow-up:** `dailyLeadCheck` (8 AM Nairobi) emails the directors any lead without a Status.
+  `syncCalendarBookings` (hourly) copies direct Google Calendar bookings into the Sheet.
+  Confirmation emails to visitors are off until `SEND_CONFIRMATION=yes` is set (needs director approval).
+- **Ad source:** utm/gclid are kept for the visit; with Marketing consent they are also kept 30 days so a later
+  enquiry still links to the ad. Optional second Google Ads conversion for chat/contact:
+  `PUBLIC_GADS_ENQUIRY_CONVERSION=AW-<id>/<label>`.
+- **After changing the .gs file:** paste it into the Apps Script project (info@golive.co.ke), Deploy > Manage
+  deployments > Edit > New version (same URL), run `setup()` once, then `testLead()`.
+
 ### Booking path and events
 
 1. Every "Book a website discovery call" / "Book a discovery call" link goes to `#book` on the homepage.

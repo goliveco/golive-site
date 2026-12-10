@@ -10,7 +10,7 @@ import { sendLead } from '../../lib';
  * Monday to Friday, 9:00–17:00 East Africa Time (UTC+3, no daylight saving), 30-minute calls,
  * at least 24 hours' notice, up to 60 days ahead.
  *
- * Today this sends a booking request (FormSubmit → info@golive.co.ke, cc the directors) and the team
+ * Today this sends a booking request (lead endpoint → "Golive website leads" Sheet + email to info@golive.co.ke, cc the directors) and the team
  * confirms with a Calendar invite. To book instantly against real free/busy times, add an API that
  * returns busy ranges and creates the event, then pass `busyUrl` / `bookUrl`.
  */
@@ -31,7 +31,7 @@ type Errors = Partial<Record<'Name' | 'Email' | 'Organisation', string>>;
 
 declare global {
   interface Window {
-    golive?: { attribution: () => Record<string, string>; track: (e: string, d?: object, once?: string) => void };
+    golive?: { attribution: () => Record<string, string>; track: (e: string, d?: object, once?: string) => void; sendLead?: (url: string, fields: Record<string, string>) => Promise<unknown> };
   }
 }
 
@@ -157,8 +157,12 @@ export default function BookingPicker({ email, cc, subject, sector = '', host = 
     setSending(true);
     setFailed(false);
     try {
-      await sendLead(new FormData(form));
-      const { lead_ref, utm_source, utm_medium, utm_campaign } = attr;
+      // Fill ad-source fields at send time too, in case this card loaded before analytics.js (e.g. a visit straight to #book).
+      const fd = new FormData(form);
+      const now = window.golive?.attribution() ?? {};
+      Object.entries(now).forEach(([k, v]) => { if (v && !fd.get(k)) fd.set(k, v); });
+      await sendLead(fd);
+      const { lead_ref, utm_source, utm_medium, utm_campaign } = { ...now, ...attr };
       window.golive?.track('enquiry_submitted', { form: 'planning_call', lead_ref, utm_source, utm_medium, utm_campaign }, `sent-${lead_ref}`);
       setStep('sent');
     } catch {
