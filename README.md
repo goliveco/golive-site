@@ -128,5 +128,5 @@ into `src/pages` to restore them.
 ### Required fields, auto-reply and follow-up (Dec 2026, endpoint version 3)
 - Every field on the booking card, chat and contact form is required and checked (`src/validate.ts`; the same rules run in `scripts/lead-endpoint.gs`). Website can be "No website yet".
 - A submission that fails the server check goes to the "Needs check" tab, still alerts the team ("[Incomplete]"), and gets no auto-reply.
-- Every accepted lead gets a branded auto-reply (SEND_CONFIRMATION=yes), Status "New", an Owner (LEAD_OWNER) and "Reply due" (REPLY_SLA_HOURS working hours, default 4).
-- `followUpCheck` (hourly) reminds the owner at "Reply due" and escalates to both directors one working day later. Setting Status stamps "First reply at"; "Contacted" sets "Next follow-up" two working days on. `dailyLeadCheck` (8 AM) sends one digest.
+- Every accepted lead gets a branded auto-reply (SEND_CONFIRMATION=yes), Status "New", an Owner (LEAD_OWNER) and "Reply due" (REPLY_SLA_HOURS working hours, default 1; working hours Mon-Sat 7 AM-7 PM EAT).
+- `followUpCheck` (hourly) reminds the owner at "Reply due" and escalates to both directors 3 working hours later. Setting Status stamps "First reply at"; "Contacted" sets "Next follow-up" two working days on. `dailyLeadCheck` (8 AM) sends one digest.

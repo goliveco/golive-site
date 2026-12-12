@@ -15,9 +15,9 @@
  *   - Every field is checked here too (same rules as the site). A submission that fails goes to a "Needs check" tab, is
  *     still emailed to the team (subject starts "[Incomplete]"), and gets no auto-reply.
  *   - Follow-up (version 3): each new lead gets Status "New", an Owner (script property LEAD_OWNER) and a "Reply due"
- *     time (REPLY_SLA_HOURS working hours, default 4; working hours Mon-Fri 9:00-17:00 EAT).
+ *     time (REPLY_SLA_HOURS working hours, default 1; working hours Mon-Sat 7:00-19:00 EAT).
  *     followUpCheck() (hourly) reminds the owner when a lead passes "Reply due" still "New", and escalates to both
- *     directors one working day later. Setting Status stamps "First reply at" and, for "Contacted", a "Next follow-up"
+ *     directors 3 working hours later. Setting Status stamps "First reply at" and, for "Contacted", a "Next follow-up"
  *     two working days on. dailyLeadCheck() (8 AM Nairobi) sends one digest: overdue leads and follow-ups due today.
  *   - Auto-reply: every accepted submission gets a branded confirmation with its reference and a booking link
  *     (script property SEND_CONFIRMATION = yes).
@@ -34,7 +34,7 @@
  *   BOOKING_TITLE         words in the booking event title (default: "Website planning call")
  *   SEND_CONFIRMATION     "yes" to email visitors a confirmation (default: off)
  *   LEAD_OWNER            email of the person who replies to new leads (default: info@golive.co.ke)
- *   REPLY_SLA_HOURS       working hours to the first reply (default: 4)
+ *   REPLY_SLA_HOURS       working hours to the first reply (default: 1)
  *   BOOKING_LINK          booking link in the auto-reply (default: https://golive.co.ke/#book)
  */
 var TO = 'info@golive.co.ke';
@@ -71,20 +71,23 @@ function problems_(form, v) {
   return out;
 }
 
-/** Adds working hours (Mon-Fri 9:00-17:00 Nairobi, UTC+3 all year) to a date. */
+/** Adds working hours (Mon-Sat 7:00-19:00 Nairobi, UTC+3 all year: the Volume, Value, Velocity reply window) to a date. */
 function addWorkingHours_(from, hours) {
   var EAT = 3 * 3600000, t = from.getTime() + EAT, left = hours * 60; // minutes, in "EAT clock" time
   for (var guard = 0; guard < 2000 && left > 0; guard++) {
     var d = new Date(t), day = d.getUTCDay(), mins = d.getUTCHours() * 60 + d.getUTCMinutes();
-    if (day === 0 || day === 6 || mins >= 17 * 60) { t = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + 1, 9); continue; }
-    if (mins < 9 * 60) { t = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), 9); continue; }
-    var step = Math.min(left, 17 * 60 - mins);
+    if (day === 0 || mins >= CLOSE_H * 60) { t = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + 1, OPEN_H); continue; }
+    if (mins < OPEN_H * 60) { t = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), OPEN_H); continue; }
+    var step = Math.min(left, CLOSE_H * 60 - mins);
     t += step * 60000; left -= step;
   }
   return new Date(t - EAT);
 }
+var OPEN_H = 7, CLOSE_H = 19; // working day, EAT
+var ESCALATE_AFTER_H = 3; // working hours after the reply was due
+var NEXT_FOLLOW_UP_H = 24; // two working days
 function owner_() { return props_().getProperty('LEAD_OWNER') || TO; }
-function slaHours_() { return Number(props_().getProperty('REPLY_SLA_HOURS')) || 4; }
+function slaHours_() { return Number(props_().getProperty('REPLY_SLA_HOURS')) || 1; }
 function isTest_(name) { return /^test/i.test(String(name).trim()); }
 
 function props_() { return PropertiesService.getScriptProperties(); }
@@ -238,7 +241,7 @@ function confirm_(v) {
     var intro = when
       ? p('Thank you for requesting a website planning call for <strong>' + esc_(when) + '</strong>. We will confirm the time with a calendar invite within one working day. If that time no longer suits you, simply reply to this email and we will find another.') +
         p('To make the 30 minutes count, it helps to have to hand: your current website (if you have one), who you most want to reach, and what you want them to do: enquire, book, apply, register or donate.')
-      : p('Thank you for getting in touch with Golive Interactive. Your message is with our team and you will hear from us within one working day (Monday to Friday, 9am to 5pm East Africa Time).') +
+      : p('Thank you for getting in touch with Golive Interactive. Your message is with our team and you will usually hear from us within the hour (Monday to Saturday, 7am to 7pm East Africa Time).') +
         p('If you would like to move faster, book a 30-minute website planning call. We look at how your website turns visitors into enquiries, bookings or donations, and what would make the biggest difference.') +
         btn(book, 'Book a planning call');
     var html = '<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.55;color:#14111f;max-width:560px">' +
@@ -273,7 +276,7 @@ function line_(x) {
 function isOpen_(x) { return OPEN_STATUSES.indexOf(String(x.Status).trim()) > -1 && !isTest_(x.Name); }
 function dueOf_(x) { return x['Reply due'] instanceof Date ? x['Reply due'] : (x.Received instanceof Date ? addWorkingHours_(x.Received, slaHours_()) : null); }
 
-/** Hourly: remind the owner when a new lead passes its reply time, and escalate to both directors one working day later. */
+/** Hourly: remind the owner when a new lead passes its reply time, and escalate to both directors 3 working hours later. */
 function followUpCheck() {
   var L = leads_(), now = new Date(), url = book_().getUrl();
   L.rows.forEach(function (x) {
@@ -283,11 +286,11 @@ function followUpCheck() {
     if (!x['Reminder sent']) {
       MailApp.sendEmail({ to: x.Owner || owner_(), name: 'Golive website', subject: '[Golive leads] Reply due: ' + String(x.Name).trim() + (x.Organisation ? ', ' + String(x.Organisation).trim() : ''),
         htmlBody: '<p>This lead was due a reply by ' + Utilities.formatDate(due, 'Africa/Nairobi', 'EEE d MMM, HH:mm') + ' EAT and is still "New":</p><ul>' + line_(x) + '</ul>' +
-          '<p>Reply to them (email or WhatsApp), then set Status in <a href="' + url + '">the Sheet</a>: Contacted, Call booked, Not a fit or Spam. If nobody replies within one more working day, this goes to both directors.</p>' });
+          '<p>Reply to them (email or WhatsApp), then set Status in <a href="' + url + '">the Sheet</a>: Contacted, Call booked, Not a fit or Spam. If there is still no reply ' + ESCALATE_AFTER_H + ' working hours after it was due, this goes to both directors.</p>' });
       setCell_('Leads', x._row, 'Reminder sent', now);
-    } else if (!x.Escalated && now >= addWorkingHours_(due, 8)) {
+    } else if (!x.Escalated && now >= addWorkingHours_(due, ESCALATE_AFTER_H)) {
       MailApp.sendEmail({ to: TO, cc: CC, name: 'Golive website', subject: '[ESCALATION] Lead not answered: ' + String(x.Name).trim(),
-        htmlBody: '<p>This website lead has had no reply for more than one working day after it was due (owner reminded ' + Utilities.formatDate(new Date(x['Reminder sent']), 'Africa/Nairobi', 'EEE d MMM, HH:mm') + ' EAT):</p><ul>' + line_(x) + '</ul>' +
+        htmlBody: '<p>This website lead has had no reply for more than ' + ESCALATE_AFTER_H + ' working hours after it was due (owner reminded ' + Utilities.formatDate(new Date(x['Reminder sent']), 'Africa/Nairobi', 'EEE d MMM, HH:mm') + ' EAT):</p><ul>' + line_(x) + '</ul>' +
           '<p>Please pick an owner and reply today, then set Status in <a href="' + url + '">the Sheet</a>.</p>' });
       setCell_('Leads', x._row, 'Escalated', now);
     }
@@ -320,7 +323,7 @@ function onLeadEdit(e) {
     var row = e.range.getRow(), val = String(e.value || '').trim(), now = new Date();
     var cell = function (n) { return sh.getRange(row, t.cols.indexOf(n) + 1); };
     if (val && val !== 'New' && !cell('First reply at').getValue()) cell('First reply at').setValue(now);
-    if (['Contacted', 'Call booked', 'Proposal sent'].indexOf(val) > -1) cell('Next follow-up').setValue(addWorkingHours_(now, 16));
+    if (['Contacted', 'Call booked', 'Proposal sent'].indexOf(val) > -1) cell('Next follow-up').setValue(addWorkingHours_(now, NEXT_FOLLOW_UP_H));
     if (['Won', 'Not a fit', 'Spam', 'No response'].indexOf(val) > -1) cell('Next follow-up').clearContent();
   } catch (err) { console.error('onLeadEdit: ' + err); }
 }
