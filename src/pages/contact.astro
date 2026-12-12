@@ -8,6 +8,7 @@ const site = await getSite();
 const needs = ['A new website', 'A redesign', 'Campaigns and booked meetings (Sales Pipeline)', 'Website care', 'A tender or RFP', 'Something else'];
 const field = 'min-h-12 w-full rounded-xl border border-line bg-white px-3.5 text-[15px] text-ink focus:border-violet focus:outline-none';
 import { LEAD_URL } from '../lib';
+import { RULES, MIN_ORG, MIN_MESSAGE, NO_SITE } from '../validate';
 ---
 <Base title="Contact | Golive Interactive" description="Tell us about your website. Email, call or WhatsApp Golive Interactive in Nairobi, or send a message and we reply within one working day.">
   <section class="section pt-[clamp(40px,6vw,80px)]">
@@ -38,7 +39,9 @@ import { LEAD_URL } from '../lib';
           <div><label for="c-name" class="mb-1.5 block text-sm font-semibold">Name</label><input id="c-name" name="Name" required autocomplete="name" class={field} /></div>
           <div><label for="c-email" class="mb-1.5 block text-sm font-semibold">Work email</label><input id="c-email" name="email" type="email" required autocomplete="email" class={field} /></div>
           <div><label for="c-org" class="mb-1.5 block text-sm font-semibold">Organisation</label><input id="c-org" name="Organisation" required autocomplete="organization" class={field} /></div>
-          <div><label for="c-site" class="mb-1.5 block text-sm font-semibold">Current website <span class="font-normal text-muted">(optional)</span></label><input id="c-site" name="Website" inputmode="url" placeholder="yourorganisation.co.ke" class={field} /></div>
+          <div><label for="c-phone" class="mb-1.5 block text-sm font-semibold">Phone or WhatsApp</label><input id="c-phone" name="Phone" type="tel" required autocomplete="tel" placeholder="07XX XXX XXX" class={field} /></div>
+          <div class="sm:col-span-2"><label for="c-site" class="mb-1.5 block text-sm font-semibold">Current website</label><input id="c-site" name="Website" inputmode="url" required placeholder="yourorganisation.co.ke" class={`${field} disabled:bg-paper disabled:text-muted`} />
+            <label class="mt-1.5 flex cursor-pointer items-center gap-2 text-xs text-muted"><input type="checkbox" data-no-site class="size-4 accent-violet" /> No website yet</label></div>
           <fieldset class="sm:col-span-2">
             <legend class="mb-2 text-sm font-semibold">What do you need?</legend>
             <div class="flex flex-wrap gap-2">
@@ -67,19 +70,29 @@ import { LEAD_URL } from '../lib';
   </section>
   <LetsTalk />
 </Base>
-<script is:inline define:vars={{ leadUrl: LEAD_URL, to: site.email }}>
+<script is:inline define:vars={{ leadUrl: LEAD_URL, to: site.email, rx: RULES, minOrg: MIN_ORG, minMsg: MIN_MESSAGE, noSiteValue: NO_SITE }}>
 (function () {
   var form = document.querySelector('[data-contact-form]'); if (!form) return;
   var err = document.querySelector('[data-contact-error]');
+  var noSite = form.querySelector('[data-no-site]');
+  noSite.addEventListener('change', function () { form.elements.Website.disabled = noSite.checked; if (noSite.checked) form.elements.Website.removeAttribute('aria-invalid'); });
   form.addEventListener('submit', async function (e) {
     e.preventDefault();
     var v = function (n) { return (form.elements[n].value || '').trim(); };
-    var problem = !v('Name') ? 'Please add your name.' : !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('email')) ? 'Please add a valid email so we can reply.' : !v('Organisation') ? 'Please add your organisation.' : !v('Message') ? 'Please tell us a little about your project.' : '';
-    if (problem) { err.textContent = problem; err.classList.remove('hidden'); return; }
+    // Every field is required and checked (same rules as the booking card, the chat and the lead endpoint).
+    var org = v('Organisation'), phone = v('Phone').replace(/[\s().-]/g, '');
+    var bad = !new RegExp(rx.name, 'u').test(v('Name')) ? ['Name', 'Please add your full name.']
+      : !new RegExp(rx.email).test(v('email')) ? ['email', 'Please add a valid email so we can reply.']
+      : (org.length < minOrg || !/\p{L}/u.test(org) || new RegExp(rx.orgJunk, 'i').test(org)) ? ['Organisation', 'Please add the name of your organisation.']
+      : !new RegExp(rx.phone).test(phone) ? ['Phone', 'Please add a phone or WhatsApp number (with the country code if you are outside Kenya).']
+      : (!noSite.checked && !new RegExp(rx.site, 'i').test(v('Website'))) ? ['Website', 'Please add your website address, for example yourorganisation.co.ke, or tick "No website yet".']
+      : v('Message').length < minMsg ? ['Message', 'Please tell us a little more about your project.'] : null;
+    form.querySelectorAll('[aria-invalid]').forEach(function (el) { el.removeAttribute('aria-invalid'); });
+    if (bad) { err.textContent = bad[1]; err.classList.remove('hidden'); form.elements[bad[0]].setAttribute('aria-invalid', 'true'); form.elements[bad[0]].focus(); return; }
     err.classList.add('hidden');
     var btn = form.querySelector('button[type=submit]'); btn.disabled = true; btn.textContent = 'Sending…';
     try {
-      var fd = new FormData(form); var at = (window.golive && window.golive.attribution()) || {}; Object.keys(at).forEach(function (k) { if (at[k]) fd.append(k, at[k]); }); fd.append('_form', 'contact');
+      var fd = new FormData(form); fd.set('Phone', phone); if (noSite.checked) fd.set('Website', noSiteValue); var at = (window.golive && window.golive.attribution()) || {}; Object.keys(at).forEach(function (k) { if (at[k]) fd.append(k, at[k]); }); fd.append('_form', 'contact');
       var o = {}; fd.forEach(function (v, k) { o[k] = String(v); });
       if (window.golive && window.golive.sendLead) { await window.golive.sendLead(leadUrl, o); }
       else {
