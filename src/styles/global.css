@@ -83,3 +83,6 @@ html.dark .gl-sweep { background: #f1effa; }
 html.dark .gl-btn:hover { color: var(--color-ink); }
 html.dark .gl-link { color: #f1effa; }
 html.dark .bg-lilac { color: #14075a; }
+
+/* Lead forms: a field that failed its check. */
+[aria-invalid="true"] { border-color: #b42318; }

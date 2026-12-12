@@ -14,7 +14,7 @@ import { ui } from '../i18n/ui';
 import { home, homePath, type Lang } from '../i18n/home';
 interface Props { lang?: Lang }
 const { lang = 'en' } = Astro.props;
-const c = ui[lang].chat, k = ui[lang].cookie, cta = home[lang].cta, book = `${homePath(lang)}#book`;
+const c = ui[lang].chat, b = ui[lang].booking, k = ui[lang].cookie, cta = home[lang].cta, book = `${homePath(lang)}#book`;
 const site = await getSite();
 // The GA4 id lives in site.json; the Sanity site document has no ga4 field, so fall back to the JSON.
 const ga4 = (site as { ga4?: string }).ga4 || siteJson.ga4 || '';
@@ -29,6 +29,7 @@ const adsId = validAds(adsConversion) ? adsConversion.split('/')[0] : validAds(a
 const categories = privacy.cookieCategories.map((c) => ({ key: c.k, title: c.title, desc: c.desc }));
 const services = privacy.cookieServices;
 import { LEAD_URL, WA } from '../lib';
+import { RULES, MIN_ORG, MIN_MESSAGE } from '../validate';
 ---
 <div class="pointer-events-none fixed right-4 bottom-4 z-40 flex flex-col items-end gap-3 sm:right-6 sm:bottom-6">
   <button type="button" data-top aria-label={c.top}
@@ -69,6 +70,10 @@ import { LEAD_URL, WA } from '../lib';
               <input id="chat-name" name="Name" required autocomplete="name" placeholder={c.name} class="min-h-11 rounded-xl border border-line px-3.5 text-[15px] focus:border-violet focus:outline-none" />
               <label class="sr-only" for="chat-email">{c.email}</label>
               <input id="chat-email" name="email" type="email" required autocomplete="email" placeholder={c.email} class="min-h-11 rounded-xl border border-line px-3.5 text-[15px] focus:border-violet focus:outline-none" />
+              <label class="sr-only" for="chat-org">{b.org}</label>
+              <input id="chat-org" name="Organisation" required autocomplete="organization" placeholder={b.org} class="min-h-11 rounded-xl border border-line px-3.5 text-[15px] focus:border-violet focus:outline-none" />
+              <label class="sr-only" for="chat-phone">{b.phone}</label>
+              <input id="chat-phone" name="Phone" type="tel" required autocomplete="tel" placeholder={b.phone} class="min-h-11 rounded-xl border border-line px-3.5 text-[15px] focus:border-violet focus:outline-none" />
             </div>
             <p data-chat-error class="hidden text-sm text-[#b42318]" role="alert"></p>
             <button type="submit" class="btn-dark min-h-11 w-full justify-center text-sm" data-label={c.send}>{c.send}</button>
@@ -160,7 +165,7 @@ import { LEAD_URL, WA } from '../lib';
   </div>
 </div>
 
-<script is:inline define:vars={{ leadUrl: LEAD_URL, chatTo: site.email, wa_: WA, t: { errMsg: c.errMsg, errName: c.errName, errEmail: c.errEmail, sending: c.sending, send: c.send, failed: c.failed } }}>
+<script is:inline define:vars={{ leadUrl: LEAD_URL, chatTo: site.email, wa_: WA, rx: RULES, minOrg: MIN_ORG, minMsg: MIN_MESSAGE, t: { errMsg: c.errMsg, errName: c.errName, errEmail: c.errEmail, errOrg: b.errOrg, errPhone: b.errPhone, sending: c.sending, send: c.send, failed: c.failed } }}>
 (function () {
   var panel = document.querySelector('[data-chat-panel]');
   var toggle = document.querySelector('[data-chat-toggle]');
@@ -188,9 +193,13 @@ import { LEAD_URL, WA } from '../lib';
   panel.querySelectorAll('[data-chat-link]').forEach(function (a) { a.addEventListener('click', function () { setOpen(false); }); });
   form.addEventListener('submit', async function (e) {
     e.preventDefault();
-    var msg = form.Message.value.trim(), name = form.Name.value.trim(), email = form.email.value.trim();
-    var problem = !msg ? t.errMsg : !name ? t.errName : !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) ? t.errEmail : '';
-    if (problem) { err.textContent = problem; err.classList.remove('hidden'); return; }
+    var msg = form.Message.value.trim(), name = form.Name.value.trim(), email = form.email.value.trim(), org = form.Organisation.value.trim(), phone = form.Phone.value.replace(/[\s().-]/g, '');
+    // Every field is required and checked (same rules as the booking card and the lead endpoint).
+    var bad = msg.length < minMsg ? ['Message', t.errMsg] : !new RegExp(rx.name, 'u').test(name) ? ['Name', t.errName] : !new RegExp(rx.email).test(email) ? ['email', t.errEmail]
+      : (org.length < minOrg || !/\p{L}/u.test(org) || new RegExp(rx.orgJunk, 'i').test(org)) ? ['Organisation', t.errOrg] : !new RegExp(rx.phone).test(phone) ? ['Phone', t.errPhone] : null;
+    form.querySelectorAll('[aria-invalid]').forEach(function (el) { el.removeAttribute('aria-invalid'); });
+    if (bad) { err.textContent = bad[1]; err.classList.remove('hidden'); form.elements[bad[0]].setAttribute('aria-invalid', 'true'); form.elements[bad[0]].focus(); return; }
+    form.Phone.value = phone;
     err.classList.add('hidden');
     form.querySelector('[data-chat-page]').value = location.pathname;
     var btn = form.querySelector('button[type=submit]'); btn.disabled = true; btn.textContent = t.sending;
@@ -204,7 +213,7 @@ import { LEAD_URL, WA } from '../lib';
       // Not delivered after retries (it stays queued on this device and is resent later). Offer ways that do not need our server.
       err.textContent = t.failed;
       var mail = document.createElement('a');
-      mail.href = 'mailto:' + chatTo + '?subject=' + encodeURIComponent('[Golive lead] Website chat message') + '&body=' + encodeURIComponent(msg + '\n\n' + name + '\n' + email);
+      mail.href = 'mailto:' + chatTo + '?subject=' + encodeURIComponent('[Golive lead] Website chat message') + '&body=' + encodeURIComponent(msg + '\n\n' + name + ', ' + org + '\n' + email + ' / ' + phone);
       mail.textContent = chatTo; mail.className = 'font-semibold underline';
       var wa = document.createElement('a');
       wa.href = wa_ + '?text=' + encodeURIComponent(msg + ' (' + name + ')'); wa.rel = 'noopener'; wa.textContent = 'WhatsApp'; wa.className = 'font-semibold underline';

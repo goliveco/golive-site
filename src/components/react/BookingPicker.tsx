@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { ui } from '../../i18n/ui';
 import { LANG_NAMES, type Lang } from '../../i18n/home';
 import { sendLead } from '../../lib';
+import { valid, cleanPhone, NO_SITE } from '../../validate';
 
 /**
  * Website planning call booking card, on one screen: day (month grid, or a day strip on phones), time and details, one button.
@@ -27,7 +28,7 @@ type Props = {
 };
 
 type Step = 'form' | 'sent';
-type Errors = Partial<Record<'Name' | 'Email' | 'Organisation', string>>;
+type Errors = Partial<Record<'Name' | 'Email' | 'Organisation' | 'Phone' | 'Website', string>>;
 
 declare global {
   interface Window {
@@ -82,6 +83,7 @@ export default function BookingPicker({ email, cc, subject, sector = '', host = 
   const [errors, setErrors] = useState<Errors>({});
   const [attr, setAttr] = useState<Record<string, string>>({});
   const [tz, setTz] = useState('Africa/Nairobi');
+  const [noSite, setNoSite] = useState(false);
   const started = useRef(false);
   const heading = useRef<HTMLHeadingElement>(null);
 
@@ -138,9 +140,12 @@ export default function BookingPicker({ email, cc, subject, sector = '', host = 
   function validate(f: HTMLFormElement): Errors {
     const v = (n: string) => ((f.elements.namedItem(n) as HTMLInputElement | null)?.value ?? '').trim();
     const e: Errors = {};
-    if (!v('Name')) e.Name = w.errName;
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('Email'))) e.Email = w.errEmail;
-    if (!v('Organisation')) e.Organisation = w.errOrg;
+    // Every field is required (Dec 2026): leads need a real name, organisation, email and phone to be followed up.
+    if (!valid.name(v('Name'))) e.Name = w.errName;
+    if (!valid.org(v('Organisation'))) e.Organisation = w.errOrg;
+    if (!valid.email(v('Email'))) e.Email = w.errEmail;
+    if (!valid.phone(v('Phone'))) e.Phone = w.errPhone;
+    if (!noSite && !valid.site(v('Website'))) e.Website = w.errSite;
     return e;
   }
 
@@ -159,6 +164,8 @@ export default function BookingPicker({ email, cc, subject, sector = '', host = 
     try {
       // Fill ad-source fields at send time too, in case this card loaded before analytics.js (e.g. a visit straight to #book).
       const fd = new FormData(form);
+      fd.set('Phone', cleanPhone(String(fd.get('Phone') ?? '')));
+      if (noSite) fd.set('Website', NO_SITE);
       const now = window.golive?.attribution() ?? {};
       Object.entries(now).forEach(([k, v]) => { if (v && !fd.get(k)) fd.set(k, v); });
       await sendLead(fd);
@@ -180,7 +187,7 @@ export default function BookingPicker({ email, cc, subject, sector = '', host = 
   const field = 'h-11 w-full rounded-xl border bg-white px-3.5 text-[15px] text-ink';
   const border = (n: keyof Errors) => (errors[n] ? 'border-[#b42318]' : 'border-line');
   const err = (n: keyof Errors) => errors[n] && <p id={`bp-${n}-err`} className="mt-1 text-xs text-[#b42318]">{errors[n]}</p>;
-  const a11y = (n: keyof Errors) => ({ 'aria-invalid': !!errors[n] || undefined, 'aria-describedby': errors[n] ? `bp-${n}-err` : undefined });
+  const a11y = (n: keyof Errors) => ({ 'aria-required': true, 'aria-invalid': !!errors[n] || undefined, 'aria-describedby': errors[n] ? `bp-${n}-err` : undefined });
   const lab = 'mb-1 block text-[13px] font-semibold';
   const pad = 'px-[clamp(16px,2.6vw,24px)]';
 
@@ -312,12 +319,19 @@ export default function BookingPicker({ email, cc, subject, sector = '', host = 
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label htmlFor="bp-phone" className={lab}>{w.phone} <span className="hidden font-normal text-muted sm:inline">{w.optional}</span></label>
-                  <input id="bp-phone" name="Phone" type="tel" autoComplete="tel" className={`${field} border-line`} />
+                  <label htmlFor="bp-phone" className={lab}>{w.phone}</label>
+                  <input id="bp-phone" name="Phone" type="tel" autoComplete="tel" placeholder="07XX XXX XXX" className={`${field} ${border('Phone')}`} {...a11y('Phone')} />
+                  {err('Phone')}
                 </div>
                 <div>
-                  <label htmlFor="bp-site" className={lab}>{w.site} <span className="hidden font-normal text-muted sm:inline">{w.optional}</span></label>
-                  <input id="bp-site" name="Website" type="text" inputMode="url" autoComplete="url" placeholder="yourorganisation.co.ke" className={`${field} border-line`} />
+                  <label htmlFor="bp-site" className={lab}>{w.site}</label>
+                  <input id="bp-site" name="Website" type="text" inputMode="url" autoComplete="url" placeholder="yourorganisation.co.ke" disabled={noSite}
+                    className={`${field} ${border('Website')} disabled:bg-paper disabled:text-muted`} {...a11y('Website')} />
+                  <label className="mt-1.5 flex cursor-pointer items-center gap-2 text-xs text-muted">
+                    <input type="checkbox" checked={noSite} onChange={(e) => { setNoSite(e.target.checked); setErrors((x) => ({ ...x, Website: undefined })); }} className="size-4 accent-violet" />
+                    {w.noSite}
+                  </label>
+                  {err('Website')}
                 </div>
               </div>
               {failed && (
