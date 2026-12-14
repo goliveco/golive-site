@@ -12,7 +12,7 @@ export interface BookingWords {
   hours: string; chooseDay: string; times: string; yourTz: string; available: string; pickDay: string;
   name: string; email: string; org: string; sector: string; choose: string; phone: string; site: string; optional: string;
   privacy: string; privacyLink: string;
-  errName: string; errEmail: string; errOrg: string; failed: (email: string) => string;
+  errName: string; errEmail: string; errOrg: string; errPhone: string; errSite: string; noSite: string; failed: (email: string) => string;
   thanks: string; confirm: [string, string]; ref: string;
   call: string; yourTime: string; chooseDayTime: string;
   back: string; cont: string; sending: string; request: string;
@@ -40,7 +40,7 @@ const en: UiWords = {
     times: 'Times in East Africa Time (Nairobi)', yourTz: 'your time zone', available: 'Available times', pickDay: 'Pick a highlighted day to see times.',
     name: 'Name', email: 'Email for the invite', org: 'Organisation', sector: 'Sector', choose: 'Choose one', phone: 'Phone or WhatsApp', site: 'Current website', optional: '(optional)',
     privacy: 'We use these details only to arrange and prepare for the call.', privacyLink: 'Privacy notice',
-    errName: 'Enter your name.', errEmail: 'Enter an email we can send the invite to.', errOrg: 'Enter your organisation.',
+    errName: 'Enter your name.', errEmail: 'Enter an email we can send the invite to.', errOrg: 'Enter your organisation.', errPhone: 'Enter a phone or WhatsApp number (add the country code if you are outside Kenya).', errSite: 'Enter your website address, for example yourorganisation.co.ke, or tick "No website yet".', noSite: 'No website yet',
     failed: (e) => `That didn’t send. Please try again, or email ${e}.`,
     thanks: 'Thanks. Your time is requested.', confirm: ['will confirm', 'with a Google Calendar invite and Meet link within one working day.'], ref: 'Your reference:',
     call: 'Call:', yourTime: 'your time', chooseDayTime: 'Choose a day and time.',
@@ -63,7 +63,7 @@ const sw: UiWords = {
     times: 'Saa za Afrika Mashariki (Nairobi)', yourTz: 'saa za eneo lako', available: 'Muda unaopatikana', pickDay: 'Chagua siku iliyoangaziwa kuona muda.',
     name: 'Jina', email: 'Barua pepe ya mwaliko', org: 'Shirika', sector: 'Sekta', choose: 'Chagua moja', phone: 'Simu au WhatsApp', site: 'Tovuti ya sasa', optional: '(si lazima)',
     privacy: 'Tunatumia maelezo haya kupanga na kujiandaa kwa simu tu.', privacyLink: 'Taarifa ya faragha',
-    errName: 'Andika jina lako.', errEmail: 'Andika barua pepe tunayoweza kutuma mwaliko.', errOrg: 'Andika jina la shirika lako.',
+    errName: 'Andika jina lako.', errEmail: 'Andika barua pepe tunayoweza kutuma mwaliko.', errOrg: 'Andika jina la shirika lako.', errPhone: 'Andika nambari ya simu au WhatsApp (ongeza msimbo wa nchi ikiwa uko nje ya Kenya).', errSite: 'Andika anwani ya tovuti yako, mfano shirikalako.co.ke, au weka alama "Hatuna tovuti bado".', noSite: 'Hatuna tovuti bado',
     failed: (e) => `Haikutumwa. Tafadhali jaribu tena, au tuma barua pepe kwa ${e}.`,
     thanks: 'Asante. Muda wako umeombwa.', confirm: ['atathibitisha', 'kwa mwaliko wa Google Calendar na kiungo cha Meet ndani ya siku moja ya kazi.'], ref: 'Nambari yako ya kumbukumbu:',
     call: 'Simu:', yourTime: 'saa zako', chooseDayTime: 'Chagua siku na muda.',
@@ -86,7 +86,7 @@ const fr: UiWords = {
     times: 'Heures d’Afrique de l’Est (Nairobi)', yourTz: 'votre fuseau horaire', available: 'Créneaux disponibles', pickDay: 'Choisissez un jour en surbrillance pour voir les créneaux.',
     name: 'Nom', email: 'E-mail pour l’invitation', org: 'Organisation', sector: 'Secteur', choose: 'Choisir', phone: 'Téléphone ou WhatsApp', site: 'Site actuel', optional: '(facultatif)',
     privacy: 'Nous utilisons ces informations uniquement pour organiser et préparer l’appel.', privacyLink: 'Politique de confidentialité',
-    errName: 'Indiquez votre nom.', errEmail: 'Indiquez un e-mail pour recevoir l’invitation.', errOrg: 'Indiquez votre organisation.',
+    errName: 'Indiquez votre nom.', errEmail: 'Indiquez un e-mail pour recevoir l’invitation.', errOrg: 'Indiquez votre organisation.', errPhone: 'Indiquez un numéro de téléphone ou WhatsApp (avec l’indicatif du pays hors du Kenya).', errSite: 'Indiquez l’adresse de votre site, par exemple votreorganisation.org, ou cochez « Pas encore de site ».', noSite: 'Pas encore de site',
     failed: (e) => `L’envoi a échoué. Réessayez ou écrivez à ${e}.`,
     thanks: 'Merci. Votre créneau est demandé.', confirm: ['confirmera', 'avec une invitation Google Agenda et un lien Meet sous un jour ouvré.'], ref: 'Votre référence :',
     call: 'Appel :', yourTime: 'votre heure', chooseDayTime: 'Choisissez un jour et une heure.',
@@ -109,7 +109,7 @@ const es: UiWords = {
     times: 'Horas de África Oriental (Nairobi)', yourTz: 'tu zona horaria', available: 'Horas disponibles', pickDay: 'Elige un día resaltado para ver las horas.',
     name: 'Nombre', email: 'Correo para la invitación', org: 'Organización', sector: 'Sector', choose: 'Elige uno', phone: 'Teléfono o WhatsApp', site: 'Sitio web actual', optional: '(opcional)',
     privacy: 'Usamos estos datos solo para organizar y preparar la llamada.', privacyLink: 'Aviso de privacidad',
-    errName: 'Escribe tu nombre.', errEmail: 'Escribe un correo al que enviar la invitación.', errOrg: 'Escribe tu organización.',
+    errName: 'Escribe tu nombre.', errEmail: 'Escribe un correo al que enviar la invitación.', errOrg: 'Escribe tu organización.', errPhone: 'Escribe un teléfono o WhatsApp (con el prefijo del país si no estás en Kenia).', errSite: 'Escribe la dirección de tu web, por ejemplo tuorganizacion.org, o marca «Aún no tenemos web».', noSite: 'Aún no tenemos web',
     failed: (e) => `No se pudo enviar. Inténtalo de nuevo o escribe a ${e}.`,
     thanks: 'Gracias. Tu hora está solicitada.', confirm: ['confirmará', 'con una invitación de Google Calendar y un enlace de Meet en un día hábil.'], ref: 'Tu referencia:',
     call: 'Llamada:', yourTime: 'tu hora', chooseDayTime: 'Elige un día y una hora.',
@@ -132,7 +132,7 @@ const de: UiWords = {
     times: 'Zeiten in ostafrikanischer Zeit (Nairobi)', yourTz: 'Ihre Zeitzone', available: 'Verfügbare Zeiten', pickDay: 'Wählen Sie einen markierten Tag, um Zeiten zu sehen.',
     name: 'Name', email: 'E-Mail für die Einladung', org: 'Organisation', sector: 'Branche', choose: 'Bitte wählen', phone: 'Telefon oder WhatsApp', site: 'Aktuelle Website', optional: '(optional)',
     privacy: 'Wir nutzen diese Angaben nur, um das Gespräch zu planen und vorzubereiten.', privacyLink: 'Datenschutzhinweis',
-    errName: 'Bitte geben Sie Ihren Namen ein.', errEmail: 'Bitte geben Sie eine E-Mail für die Einladung ein.', errOrg: 'Bitte geben Sie Ihre Organisation ein.',
+    errName: 'Bitte geben Sie Ihren Namen ein.', errEmail: 'Bitte geben Sie eine E-Mail für die Einladung ein.', errOrg: 'Bitte geben Sie Ihre Organisation ein.', errPhone: 'Bitte geben Sie eine Telefon- oder WhatsApp-Nummer an (außerhalb Kenias mit Ländervorwahl).', errSite: 'Bitte geben Sie Ihre Website-Adresse an, z. B. ihre-organisation.de, oder wählen Sie „Noch keine Website“.', noSite: 'Noch keine Website',
     failed: (e) => `Das hat nicht geklappt. Bitte versuchen Sie es erneut oder schreiben Sie an ${e}.`,
     thanks: 'Danke. Ihr Termin ist angefragt.', confirm: ['bestätigt', 'innerhalb eines Werktags mit einer Google-Kalender-Einladung und einem Meet-Link.'], ref: 'Ihre Referenz:',
     call: 'Gespräch:', yourTime: 'Ihre Zeit', chooseDayTime: 'Wählen Sie Tag und Uhrzeit.',
@@ -155,7 +155,7 @@ const pl: UiWords = {
     times: 'Godziny czasu wschodnioafrykańskiego (Nairobi)', yourTz: 'Twoja strefa czasowa', available: 'Dostępne godziny', pickDay: 'Wybierz wyróżniony dzień, aby zobaczyć godziny.',
     name: 'Imię i nazwisko', email: 'E-mail do zaproszenia', org: 'Organizacja', sector: 'Sektor', choose: 'Wybierz', phone: 'Telefon lub WhatsApp', site: 'Obecna strona', optional: '(opcjonalnie)',
     privacy: 'Używamy tych danych wyłącznie do umówienia i przygotowania rozmowy.', privacyLink: 'Informacja o prywatności',
-    errName: 'Podaj imię i nazwisko.', errEmail: 'Podaj e-mail, na który wyślemy zaproszenie.', errOrg: 'Podaj nazwę organizacji.',
+    errName: 'Podaj imię i nazwisko.', errEmail: 'Podaj e-mail, na który wyślemy zaproszenie.', errOrg: 'Podaj nazwę organizacji.', errPhone: 'Podaj numer telefonu lub WhatsApp (z numerem kierunkowym kraju spoza Kenii).', errSite: 'Podaj adres strony, np. twojaorganizacja.pl, lub zaznacz „Nie mamy jeszcze strony”.', noSite: 'Nie mamy jeszcze strony',
     failed: (e) => `Nie udało się wysłać. Spróbuj ponownie lub napisz na ${e}.`,
     thanks: 'Dziękujemy. Termin został zgłoszony.', confirm: ['potwierdzi', 'zaproszeniem Google Calendar z linkiem do Meet w ciągu jednego dnia roboczego.'], ref: 'Twój numer referencyjny:',
     call: 'Rozmowa:', yourTime: 'Twój czas', chooseDayTime: 'Wybierz dzień i godzinę.',

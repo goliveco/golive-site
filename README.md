@@ -57,8 +57,41 @@ With the link set, `#book` shows the booking calendar (embedded, plus an "Open t
 and the request form moves into a "No suitable time?" fallback. Without it, only the request form shows.
 `PUBLIC_BOOKING_URL=pending` shows a labelled placeholder for previews.
 
+### Meta Pixel
+
+Pixel/dataset `300526877225469` ("Golive", business portfolio Golive Interactive) is set in `site.json` (`metaPixel`).
+It loads only after the visitor allows **Marketing** cookies (revoked again if they withdraw), sends `PageView`, and sends
+`Schedule` with `eventID` = `lead_ref` when `planning_call_booked` fires.
+
+### Google Ads conversion
+
+Set `PUBLIC_GADS_CONVERSION=AW-<conversion id>/<label>` in Vercel (Production) and redeploy. The site then loads the
+Ads tag next to GA4 and sends a `conversion` (with `transaction_id` = `lead_ref`) when `planning_call_booked` fires.
+Consent mode applies: without marketing consent Google gets a cookieless ping only. Bookings made directly on the
+Google Calendar page cannot be seen by the site, so they are not counted.
+
 Bookings land in the Golive calendar; Google sends the confirmation and reminder emails. The site cannot see
 which slot was booked, so record confirmed bookings in the CRM.
+
+### Lead capture: how no lead is lost (Dec 2026)
+
+Every form (booking card on the landing pages, chat bubble, /contact) posts to the Google Apps Script lead
+endpoint (`scripts/lead-endpoint.gs`, URL in `src/lib.ts`) through `window.golive.sendLead` in `public/analytics.js`.
+
+- **On the page:** each send has a submission id (`_sid`). A failed send is retried twice (10 s timeout each). If it
+  still fails, the lead is kept in an on-device outbox (localStorage, up to 7 days), resent on the visitor's next page
+  view and by `sendBeacon` when they leave, and the form shows email / WhatsApp / Google Calendar fallbacks.
+- **At the endpoint:** saving to the Sheet and emailing the team are independent; either one is enough for a success.
+  Repeats of the same `_sid` are ignored (6 h). A filled spam trap goes to a "Spam check" tab, never deleted.
+  Every row keeps `utm_*`, `gclid`/`gbraid`/`wbraid`, landing page, `lead_ref` and an "Ad click" flag.
+- **Follow-up:** `dailyLeadCheck` (8 AM Nairobi) emails the directors any lead without a Status.
+  `syncCalendarBookings` (hourly) copies direct Google Calendar bookings into the Sheet.
+  Confirmation emails to visitors are off until `SEND_CONFIRMATION=yes` is set (needs director approval).
+- **Ad source:** utm/gclid are kept for the visit; with Marketing consent they are also kept 30 days so a later
+  enquiry still links to the ad. Optional second Google Ads conversion for chat/contact:
+  `PUBLIC_GADS_ENQUIRY_CONVERSION=AW-<id>/<label>`.
+- **After changing the .gs file:** paste it into the Apps Script project (info@golive.co.ke), Deploy > Manage
+  deployments > Edit > New version (same URL), run `setup()` once, then `testLead()`.
 
 ### Booking path and events
 
@@ -77,6 +110,7 @@ which slot was booked, so record confirmed bookings in the CRM.
 | `cta_click` `{cta}` | Any element with `data-cta` is clicked | Yes |
 | `form_start` `{form, lead_ref}` | First focus in the discovery form | Yes |
 | `enquiry_submitted` `{form, lead_ref, utm_*}` | FormSubmit accepted the request (2xx); once per `lead_ref` | Yes |
+| `planning_call_booked` `{form, lead_ref, page}` | The booking card sent a planning call request (fires with `enquiry_submitted`, form `planning_call`). Mark as a **key event** in GA4. Also sends the Google Ads conversion when `PUBLIC_GADS_CONVERSION` is set | Yes |
 | Booking confirmed | Call time agreed | **No** — happens by email/calendar; record in CRM against `lead_ref` |
 | Qualified | Team marks the lead as qualified | **No** — CRM; qualification definition still to agree |
 
@@ -90,3 +124,9 @@ The site has five pages: `/` (home), `/ngo`, `/education`, `/financial-instituti
 `src/content/data/sectors.json` (headings) and `sectors-extracted.json` (generated from the Claude Design landing pages).
 The old About, Contact, Services and Work pages are archived in `src/_archive/pages` (not built); move them back
 into `src/pages` to restore them.
+
+### Required fields, auto-reply and follow-up (Dec 2026, endpoint version 3)
+- Every field on the booking card, chat and contact form is required and checked (`src/validate.ts`; the same rules run in `scripts/lead-endpoint.gs`). Website can be "No website yet".
+- A submission that fails the server check goes to the "Needs check" tab, still alerts the team ("[Incomplete]"), and gets no auto-reply.
+- Every accepted lead gets a branded auto-reply (SEND_CONFIRMATION=yes), Status "New", an Owner (LEAD_OWNER) and "Reply due" (REPLY_SLA_HOURS working hours, default 1; working hours Mon-Sat 7 AM-7 PM EAT).
+- `followUpCheck` (hourly) reminds the owner at "Reply due" and escalates to both directors 3 working hours later. Setting Status stamps "First reply at"; "Contacted" sets "Next follow-up" two working days on. `dailyLeadCheck` (8 AM) sends one digest.
