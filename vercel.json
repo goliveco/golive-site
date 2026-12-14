@@ -269,6 +269,56 @@
       "source": "/project/:path*",
       "destination": "/#work",
       "permanent": true
+    },
+    {
+      "source": "/expertise/",
+      "destination": "/#services",
+      "permanent": true
+    },
+    {
+      "source": "/expertise/:path*/",
+      "destination": "/#services",
+      "permanent": true
+    },
+    {
+      "source": "/expertise-detailed/",
+      "destination": "/#services",
+      "permanent": true
+    },
+    {
+      "source": "/expertise-detailed/:path*/",
+      "destination": "/#services",
+      "permanent": true
+    },
+    {
+      "source": "/services/:path*/",
+      "destination": "/#services",
+      "permanent": true
+    },
+    {
+      "source": "/works/",
+      "destination": "/#work",
+      "permanent": true
+    },
+    {
+      "source": "/works/:path*/",
+      "destination": "/#work",
+      "permanent": true
+    },
+    {
+      "source": "/work/:path*/",
+      "destination": "/#work",
+      "permanent": true
+    },
+    {
+      "source": "/project/",
+      "destination": "/#work",
+      "permanent": true
+    },
+    {
+      "source": "/project/:path*/",
+      "destination": "/#work",
+      "permanent": true
     }
   ]
 }
