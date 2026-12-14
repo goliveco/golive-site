@@ -99,6 +99,176 @@
       "source": "/work/",
       "destination": "/#work",
       "permanent": true
+    },
+    {
+      "source": "/essential-tools-for-growing-your-digital-presence",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/essential-tools-for-growing-your-digital-presence/",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/essential-tools-for-growing-your-digital-presence/feed",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/essential-tools-for-growing-your-digital-presence/feed/",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/10-key-points-to-drive-growth-in-2024",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/10-key-points-to-drive-growth-in-2024/",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/10-key-points-to-drive-growth-in-2024/feed",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/10-key-points-to-drive-growth-in-2024/feed/",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/mistakes-to-avoid-in-modern-business-design",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/mistakes-to-avoid-in-modern-business-design/",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/mistakes-to-avoid-in-modern-business-design/feed",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/mistakes-to-avoid-in-modern-business-design/feed/",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/trends-shaping-the-future-of-digital-design",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/trends-shaping-the-future-of-digital-design/",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/trends-shaping-the-future-of-digital-design/feed",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/trends-shaping-the-future-of-digital-design/feed/",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/modern-approaches-for-business-growth-2",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/modern-approaches-for-business-growth-2/",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/modern-approaches-for-business-growth-2/feed",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/modern-approaches-for-business-growth-2/feed/",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/unlocking-the-future-of-digital-design-trends",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/unlocking-the-future-of-digital-design-trends/",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/unlocking-the-future-of-digital-design-trends/feed",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/unlocking-the-future-of-digital-design-trends/feed/",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/innovative-techniques-in-user-centered-design",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/innovative-techniques-in-user-centered-design/",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/innovative-techniques-in-user-centered-design/feed",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/innovative-techniques-in-user-centered-design/feed/",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/top-principles-of-user-centered-design-today",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/top-principles-of-user-centered-design-today/",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/top-principles-of-user-centered-design-today/feed",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/top-principles-of-user-centered-design-today/feed/",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/project",
+      "destination": "/#work",
+      "permanent": true
+    },
+    {
+      "source": "/project/:path*",
+      "destination": "/#work",
+      "permanent": true
     }
   ]
 }
