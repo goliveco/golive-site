@@ -1,8 +1,8 @@
 ---
 /**
  * Floating controls and cookie consent.
- * - Bottom right: scroll to top (after scrolling) and the chat panel (messages go to info@ by FormSubmit).
- * - Bottom left: cookie button that reopens consent settings.
+ * - Bottom right: quick booking card (calendar button: next 5 call days, hands the chosen day to the booking card) above back to top.
+ * - Bottom left: chat panel (WhatsApp, LinkedIn, a message form that goes to the lead endpoint, book a call) above the cookie button.
  * - Consent banner on first visit. GA4 loads only after analytics consent (Consent Mode v2 defaults
  *   are set to denied in Base.astro before anything else runs). Choice kept in localStorage.
  */
@@ -10,7 +10,7 @@ import { getSite } from '../content';
 import privacy from '../content/data/privacy.json';
 import siteJson from '../content/data/site.json';
 import { asset } from '../lib';
-import { ui } from '../i18n/ui';
+import { ui, floatWords } from '../i18n/ui';
 import { home, homePath, type Lang } from '../i18n/home';
 interface Props { lang?: Lang }
 const { lang = 'en' } = Astro.props;
@@ -28,33 +28,102 @@ const validAds = (v: string) => /^AW-\d+\/[\w-]+$/.test(v);
 const adsId = validAds(adsConversion) ? adsConversion.split('/')[0] : validAds(adsEnquiry) ? adsEnquiry.split('/')[0] : '';
 const categories = privacy.cookieCategories.map((c) => ({ key: c.k, title: c.title, desc: c.desc }));
 const services = privacy.cookieServices;
-import { LEAD_URL, WA } from '../lib';
+import { LEAD_URL, WA, SPOTS } from '../lib';
+const f = floatWords[lang];
+const linkedin = (siteJson as { social?: { linkedin?: string } }).social?.linkedin || 'https://ke.linkedin.com/company/golive-interactive';
+// "4 spots open in January 2027" until the date in SPOTS passes (checked at build time and again in the browser).
+const spotsEnd = Date.parse(`${SPOTS.until}T23:59:59+03:00`);
+const spotsText = Date.now() <= spotsEnd ? home[lang].pill.spots(SPOTS.n, home[lang].pill.month) : '';
 import { RULES, MIN_ORG, MIN_MESSAGE } from '../validate';
 ---
+<!-- Bottom right: quick booking (calendar) above back-to-top. Bottom left: chat above cookie settings. -->
 <div class="pointer-events-none fixed right-4 bottom-4 z-40 flex flex-col items-end gap-3 sm:right-6 sm:bottom-6">
+  <div class="pointer-events-auto relative" data-fw="book">
+    <div id="book-panel" data-fw-panel role="dialog" aria-modal="false" aria-labelledby="book-title" inert
+      class="fw-panel fw-from-right absolute right-0 bottom-[calc(100%+12px)] w-[min(92vw,370px)] overflow-hidden rounded-[22px] bg-white text-ink shadow-[0_30px_80px_-30px_rgba(20,7,90,.55)] ring-1 ring-line">
+      <div class="p-5 sm:p-6">
+        <div class="fw-item flex items-start justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span class="relative flex-none">
+              <img src="/images/lincoln-kamwaro-wangai-400.webp" alt="" width="48" height="48" loading="lazy" class="size-12 rounded-full object-cover ring-2 ring-mist" />
+              <span data-fw-dot class="absolute -top-0.5 -right-0.5 size-3.5 rounded-full bg-[#9a96ad] ring-2 ring-white"></span>
+            </span>
+            <div class="leading-tight">
+              <p class="font-semibold">Lincoln Kamwaro</p>
+              <p class="text-sm text-muted">{f.role}</p>
+              <p data-fw-status class="mt-0.5 text-xs text-muted" data-online={f.online} data-away={f.away}>{f.away}</p>
+            </div>
+          </div>
+          <button type="button" data-fw-close aria-label={f.qClose} class="grid size-9 flex-none cursor-pointer place-items-center rounded-full text-muted hover:bg-mist hover:text-ink">
+            <svg aria-hidden="true" viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+        <p id="book-title" class="fw-item mt-4 text-[17px] font-semibold">{f.qTitle}</p>
+        <p class="fw-item mt-1.5 text-[15px] leading-relaxed text-muted">{f.qDesc}</p>
+        {spotsText && (
+          <div data-fw-spots={spotsEnd} class="fw-item fw-spots relative mt-4 flex items-center gap-2.5 overflow-hidden rounded-xl bg-paper px-4 py-3 text-sm font-medium ring-1 ring-line">
+            <span class="gl-live relative grid size-4 flex-none place-items-center rounded-full bg-[#12a150]/15" aria-hidden="true"><span class="size-2 rounded-full bg-[#12a150]"></span></span>{spotsText}
+          </div>
+        )}
+        <p class="fw-item mt-4 text-[13px] font-semibold" id="book-pick">{f.pick}</p>
+        <div data-fw-days role="radiogroup" aria-labelledby="book-pick" class="fw-item mt-2 grid grid-cols-5 gap-2"></div>
+        <a href={book} data-fw-go data-cta="float_book_go" class="fw-item btn-dark mt-4 min-h-12 w-full justify-center gap-2 text-[15px]">
+          <svg aria-hidden="true" viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>{f.qCta}
+        </a>
+        <p class="fw-item mt-3 text-center text-xs text-muted">{f.hours}</p>
+      </div>
+    </div>
+    <span data-fw-teaser aria-hidden="true" class="fw-teaser pointer-events-none absolute top-1/2 right-[calc(100%+12px)] -translate-y-1/2 rounded-full bg-white px-4 py-2 text-sm font-semibold whitespace-nowrap text-ink shadow-lg ring-1 ring-line">{f.teaser}</span>
+    <button type="button" data-fw-toggle aria-controls="book-panel" aria-expanded="false" aria-label={f.qOpen} data-cta="float_book"
+      class="fw-toggle fw-pulse relative grid size-12 cursor-pointer place-items-center rounded-full bg-violet text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-night sm:size-14">
+      <svg data-fw-icon aria-hidden="true" viewBox="0 0 24 24" class="size-6 sm:size-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 17.5h.01M12 17.5h.01"/></svg>
+      <svg data-fw-x aria-hidden="true" viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+  </div>
   <button type="button" data-top aria-label={c.top}
     class="group pointer-events-auto invisible relative grid size-12 translate-y-2 cursor-pointer place-items-center rounded-full bg-ink text-white opacity-0 shadow-lg transition hover:-translate-y-0.5 hover:bg-night data-[show]:visible data-[show]:translate-y-0 data-[show]:opacity-100 sm:size-14">
     <!-- violet ring fills as the page is read -->
     <svg aria-hidden="true" viewBox="0 0 48 48" class="absolute inset-0 size-full -rotate-90"><circle cx="24" cy="24" r="22" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="2.5" /><circle data-top-ring cx="24" cy="24" r="22" fill="none" stroke="#a78bfa" stroke-width="2.5" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" /></svg>
     <svg aria-hidden="true" viewBox="0 0 24 24" class="relative size-5 transition-transform group-hover:-translate-y-0.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
   </button>
-  <div class="pointer-events-auto relative">
-    <div id="chat-panel" data-chat-panel role="dialog" aria-modal="false" aria-labelledby="chat-title" hidden
-      class="absolute right-0 bottom-[calc(100%+12px)] w-[min(92vw,360px)] overflow-hidden rounded-[22px] bg-white text-ink shadow-[0_30px_80px_-30px_rgba(20,7,90,.55)] ring-1 ring-line">
-      <div class="flex items-start justify-between gap-3 bg-ink px-5 py-4 text-white">
-        <div>
-          <p id="chat-title" class="font-semibold">{c.title}</p>
-          <p class="text-sm text-white/75">{c.reply}</p>
+</div>
+
+<div class="pointer-events-none fixed bottom-4 left-4 z-40 flex flex-col items-start gap-3 sm:bottom-6 sm:left-6">
+  <div class="pointer-events-auto relative" data-fw="chat">
+    <div id="chat-panel" data-fw-panel data-chat-panel role="dialog" aria-modal="false" aria-labelledby="chat-title" inert
+      class="fw-panel fw-from-left absolute bottom-[calc(100%+12px)] left-0 w-[min(92vw,370px)] overflow-hidden rounded-[22px] bg-white text-ink shadow-[0_30px_80px_-30px_rgba(20,7,90,.55)] ring-1 ring-line">
+      <div class="p-5 sm:p-6">
+        <div class="fw-item flex items-start justify-between gap-3">
+          <span class="grid size-12 place-items-center rounded-2xl bg-ink shadow-md"><img src={asset('logo-icon-color-sm.png')} alt="" width="28" height="28" class="size-7 object-contain" /></span>
+          <button type="button" data-fw-close data-chat-close aria-label={c.close} class="grid size-9 cursor-pointer place-items-center rounded-full text-muted hover:bg-mist hover:text-ink">
+            <svg aria-hidden="true" viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
         </div>
-        <button type="button" data-chat-close aria-label={c.close} class="grid size-9 cursor-pointer place-items-center rounded-full text-xl leading-none text-white/80 hover:bg-white/10 hover:text-white">×</button>
-      </div>
-      <div class="p-5">
-        <div data-chat-start>
-          <p class="rounded-2xl rounded-tl-sm bg-mist px-4 py-3 text-[15px]">{c.hi}</p>
-          <div class="mt-3 flex flex-wrap gap-2">
-            <a href={book} data-chat-link data-cta="chat_book" class="rounded-full border border-line px-3.5 py-2 text-sm font-medium text-ink hover:border-violet hover:text-violet">{cta}</a>
-            <a href={`mailto:${site.email}?subject=${encodeURIComponent('Tender / RFP for Golive Interactive')}`} data-cta="chat_tender" class="rounded-full border border-line px-3.5 py-2 text-sm font-medium text-ink hover:border-violet hover:text-violet">{c.tender}</a>
+        <div data-chat-menu>
+          <p id="chat-title" class="fw-item mt-4 text-[20px] font-semibold tracking-[-0.01em]">{f.chatTitle}</p>
+          <p class="fw-item mt-1 text-[15px] text-muted">{f.chatSub}</p>
+          <div class="mt-4 grid gap-2.5">
+            <a href={`${WA}?text=${encodeURIComponent(f.waText)}`} target="_blank" rel="noopener" data-cta="chat_whatsapp" class="fw-item fw-opt">
+              <svg aria-hidden="true" viewBox="0 0 24 24" class="size-6 flex-none text-[#25d366]" fill="currentColor"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.98L2 22l5.17-1.5A9.9 9.9 0 1 0 12.04 2zm0 18.1a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3.07.9.9-3-.2-.31a8.2 8.2 0 1 1 6.87 3.74zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.22-.08-.39-.12-.55.13-.16.24-.63.8-.78.96-.14.17-.29.19-.53.06a6.7 6.7 0 0 1-3.32-2.9c-.25-.43.25-.4.72-1.33.08-.16.04-.3-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.3 2.74 2.74 0 0 0-.86 2.04 4.76 4.76 0 0 0 1 2.53 10.9 10.9 0 0 0 4.18 3.69c1.55.67 2.16.73 2.94.61.47-.07 1.46-.6 1.66-1.17.2-.58.2-1.07.15-1.17-.06-.1-.22-.17-.47-.29z"/></svg>
+              <span class="flex-1">{f.wa}</span><span aria-hidden="true" class="fw-arrow">↗</span>
+            </a>
+            <a href={linkedin} target="_blank" rel="noopener" data-cta="chat_linkedin" class="fw-item fw-opt">
+              <svg aria-hidden="true" viewBox="0 0 24 24" class="size-6 flex-none text-[#0a66c2]" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05a3.75 3.75 0 0 1 3.37-1.85c3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+              <span class="flex-1">{f.li}</span><span aria-hidden="true" class="fw-arrow">↗</span>
+            </a>
+            <button type="button" data-chat-write data-cta="chat_write" class="fw-item fw-opt cursor-pointer text-left">
+              <svg aria-hidden="true" viewBox="0 0 24 24" class="size-6 flex-none text-violet" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg>
+              <span class="flex-1">{f.write}</span><span aria-hidden="true" class="fw-arrow">→</span>
+            </button>
           </div>
+          <button type="button" data-chat-book data-cta="chat_book" class="fw-item btn-dark mt-4 min-h-12 w-full cursor-pointer justify-center gap-2 rounded-full text-[15px]">
+            <svg aria-hidden="true" viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>{f.book}
+          </button>
+          <p class="fw-item mt-3 text-center text-xs text-muted">{c.reply} <a href={`mailto:${site.email}?subject=${encodeURIComponent('Tender / RFP for Golive Interactive')}`} data-cta="chat_tender" class="font-medium text-ink underline underline-offset-2 hover:text-violet">{c.tender}</a></p>
+        </div>
+        <div data-chat-start hidden>
+          <button type="button" data-chat-back class="mt-3 inline-flex cursor-pointer items-center gap-1 text-sm font-medium text-muted hover:text-ink"><span aria-hidden="true">←</span> {f.back}</button>
+          <p class="mt-2 rounded-2xl rounded-tl-sm bg-mist px-4 py-3 text-[15px]">{c.hi}</p>
           <form data-chat-form class="mt-4 grid gap-2.5" novalidate>
             <input type="hidden" name="_subject" value="[Golive lead] Chat message from golive.co.ke" />
             <input type="hidden" name="_template" value="table" />
@@ -80,23 +149,63 @@ import { RULES, MIN_ORG, MIN_MESSAGE } from '../validate';
           </form>
         </div>
         <div data-chat-done hidden>
-          <p class="rounded-2xl rounded-tl-sm bg-mist px-4 py-3 text-[15px]">{c.thanks}</p>
-          <a href={book} data-chat-link class="btn-dark mt-4 min-h-11 w-full justify-center text-sm">{cta}</a>
+          <p class="mt-4 rounded-2xl rounded-tl-sm bg-mist px-4 py-3 text-[15px]">{c.thanks}</p>
+          <button type="button" data-chat-book class="btn-dark mt-4 min-h-11 w-full cursor-pointer justify-center text-sm">{cta}</button>
         </div>
       </div>
     </div>
-    <button type="button" data-chat-toggle aria-controls="chat-panel" aria-expanded="false" aria-label={c.open} data-cta="float_chat"
-      class="grid size-12 cursor-pointer place-items-center rounded-full bg-violet text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-night sm:size-14">
-      <svg data-chat-icon aria-hidden="true" viewBox="0 0 24 24" class="size-6 sm:size-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg>
-      <svg data-chat-x hidden aria-hidden="true" viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    <button type="button" data-fw-toggle data-chat-toggle aria-controls="chat-panel" aria-expanded="false" aria-label={c.open} data-cta="float_chat"
+      class="fw-toggle relative grid size-12 cursor-pointer place-items-center rounded-full bg-ink text-white shadow-lg ring-1 ring-white/20 transition hover:-translate-y-0.5 hover:bg-night sm:size-14">
+      <svg data-fw-icon aria-hidden="true" viewBox="0 0 24 24" class="size-6 sm:size-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg>
+      <svg data-fw-x aria-hidden="true" viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
   </div>
+  <button type="button" data-consent-open aria-label="Cookie settings"
+    class="pointer-events-auto grid size-12 cursor-pointer place-items-center rounded-full bg-white shadow-lg ring-1 ring-line transition hover:-translate-y-0.5 sm:size-14">
+    <img src={asset('logo-icon-color-sm.png')} alt="" width="28" height="28" class="size-6 object-contain sm:size-7" />
+  </button>
 </div>
 
-<button type="button" data-consent-open aria-label="Cookie settings"
-  class="fixed bottom-4 left-4 z-40 grid size-12 cursor-pointer place-items-center rounded-full bg-white shadow-lg ring-1 ring-line transition hover:-translate-y-0.5 sm:bottom-6 sm:left-6 sm:size-14">
-  <img src={asset('logo-icon-color-sm.png')} alt="" width="28" height="28" class="size-6 object-contain sm:size-7" />
-</button>
+<style is:global>
+  /* Floating widgets: panels grow out of their button's corner with a soft spring; contents rise in one after another. */
+  .fw-panel { visibility: hidden; opacity: 0; transform: translateY(14px) scale(.94); transition: opacity .22s ease, transform .32s cubic-bezier(.2,.9,.3,1.15), visibility 0s linear .32s; }
+  .fw-from-right { transform-origin: bottom right; }
+  .fw-from-left { transform-origin: bottom left; }
+  [data-fw][data-open] .fw-panel { visibility: visible; opacity: 1; transform: none; transition: opacity .22s ease, transform .38s cubic-bezier(.2,.9,.3,1.15), visibility 0s; }
+  .fw-item { opacity: 0; transform: translateY(8px); transition: opacity .25s ease, transform .35s cubic-bezier(.2,.9,.3,1.1); }
+  [data-fw][data-open] .fw-item { opacity: 1; transform: none; }
+  [data-fw][data-open] .fw-item:nth-child(1) { transition-delay: .04s } [data-fw][data-open] .fw-item:nth-child(2) { transition-delay: .08s }
+  [data-fw][data-open] .fw-item:nth-child(3) { transition-delay: .12s } [data-fw][data-open] .fw-item:nth-child(4) { transition-delay: .16s }
+  [data-fw][data-open] .fw-item:nth-child(5) { transition-delay: .2s } [data-fw][data-open] .fw-item:nth-child(6) { transition-delay: .24s }
+  [data-fw][data-open] .fw-item:nth-child(n+7) { transition-delay: .28s }
+  /* Toggle: the icon spins out and the close/collapse icon spins in. */
+  .fw-toggle svg { position: absolute; transition: transform .35s cubic-bezier(.2,.9,.3,1.2), opacity .2s ease; }
+  .fw-toggle [data-fw-x] { opacity: 0; transform: rotate(-90deg) scale(.5); }
+  [data-fw][data-open] .fw-toggle [data-fw-icon] { opacity: 0; transform: rotate(90deg) scale(.5); }
+  [data-fw][data-open] .fw-toggle [data-fw-x] { opacity: 1; transform: none; }
+  /* Options and day chips. */
+  .fw-opt { display: flex; align-items: center; gap: .85rem; min-height: 3.25rem; padding: .7rem 1rem; border-radius: 1rem; background: var(--color-paper); box-shadow: inset 0 0 0 1px var(--color-line); font-weight: 500; color: var(--color-ink); transition: box-shadow .2s, background .2s, transform .2s; }
+  .fw-opt:hover { background: #fff; box-shadow: inset 0 0 0 1px var(--color-violet); transform: translateY(-1px); }
+  .fw-arrow { color: var(--color-muted); transition: transform .2s, color .2s; }
+  .fw-opt:hover .fw-arrow { color: var(--color-violet); transform: translate(2px,-2px); }
+  .fw-day { display: grid; place-items: center; gap: .1rem; min-height: 3.6rem; border-radius: .9rem; background: #fff; box-shadow: inset 0 0 0 1px var(--color-line); font-size: .95rem; line-height: 1.15; cursor: pointer; transition: box-shadow .15s, transform .15s; color: var(--color-ink); }
+  .fw-day:hover { transform: translateY(-1px); box-shadow: inset 0 0 0 1px var(--color-muted); }
+  .fw-day[aria-checked=true] { box-shadow: inset 0 0 0 2px var(--color-ink); font-weight: 600; }
+  .fw-day span { font-size: .8rem; color: var(--color-muted); font-weight: 500; }
+  /* A thin bar sweeps along the spots line, like a live indicator. */
+  .fw-spots::before { content: ''; position: absolute; inset: 0 auto auto 0; height: 3px; width: 100%; background: linear-gradient(90deg, var(--color-violet), #a78bfa); transform-origin: left; animation: fw-bar 6s linear infinite; }
+  @keyframes fw-bar { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+  /* Booking button: a soft ring pulses until the visitor has opened it once. */
+  .fw-pulse::after { content: ''; position: absolute; inset: 0; border-radius: 9999px; box-shadow: 0 0 0 0 rgba(111,42,232,.55); animation: fw-ring 2.4s cubic-bezier(.2,.6,.4,1) infinite; }
+  @keyframes fw-ring { 0% { box-shadow: 0 0 0 0 rgba(111,42,232,.5); } 70%, 100% { box-shadow: 0 0 0 16px rgba(111,42,232,0); } }
+  [data-fw][data-open] .fw-pulse::after { animation: none; }
+  .fw-teaser { opacity: 0; transform: translate(10px,-50%) scale(.96); transition: opacity .3s ease, transform .4s cubic-bezier(.2,.9,.3,1.2); }
+  .fw-teaser[data-show] { opacity: 1; transform: translate(0,-50%); }
+  @media (prefers-reduced-motion: reduce) {
+    .fw-panel, .fw-item, .fw-toggle svg, .fw-teaser { transition-duration: 0s !important; transition-delay: 0s !important; }
+    .fw-pulse::after, .fw-spots::before { animation: none; }
+  }
+</style>
 
 <!-- Cookie notice (first visit) -->
 <div data-consent hidden role="region" aria-label={k.label}
@@ -165,11 +274,120 @@ import { RULES, MIN_ORG, MIN_MESSAGE } from '../validate';
   </div>
 </div>
 
-<script is:inline define:vars={{ leadUrl: LEAD_URL, chatTo: site.email, wa_: WA, rx: RULES, minOrg: MIN_ORG, minMsg: MIN_MESSAGE, t: { errMsg: c.errMsg, errName: c.errName, errEmail: c.errEmail, errOrg: b.errOrg, errPhone: b.errPhone, sending: c.sending, send: c.send, failed: c.failed } }}>
+<script is:inline define:vars={{ leadUrl: LEAD_URL, chatTo: site.email, wa_: WA, rx: RULES, minOrg: MIN_ORG, minMsg: MIN_MESSAGE, bookHref: book, locale: b.locale, t: { errMsg: c.errMsg, errName: c.errName, errEmail: c.errEmail, errOrg: b.errOrg, errPhone: b.errPhone, sending: c.sending, send: c.send, failed: c.failed, online: f.online, away: f.away } }}>
 (function () {
-  var panel = document.querySelector('[data-chat-panel]');
-  var toggle = document.querySelector('[data-chat-toggle]');
-  if (!panel || !toggle) return;
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var roots = { book: document.querySelector('[data-fw=book]'), chat: document.querySelector('[data-fw=chat]') };
+  if (!roots.book || !roots.chat) return;
+  function isOpen(name) { return roots[name].hasAttribute('data-open'); }
+  // One panel at a time (they would overlap on phones).
+  function setOpen(name, open, focusIn) {
+    var root = roots[name], panel = root.querySelector('[data-fw-panel]'), toggle = root.querySelector('[data-fw-toggle]');
+    if (open) { Object.keys(roots).forEach(function (n) { if (n !== name && isOpen(n)) setOpen(n, false); }); }
+    root.toggleAttribute('data-open', open);
+    if (open) panel.removeAttribute('inert'); else panel.setAttribute('inert', '');
+    toggle.setAttribute('aria-expanded', String(open));
+    if (open) {
+      if (name === 'book') { try { localStorage.setItem('golive-fw-seen', '1'); } catch (e) {} toggle.classList.remove('fw-pulse'); hideTeaser(); }
+      if (window.golive) window.golive.track(name === 'book' ? 'quick_booking_opened' : 'chat_opened', {});
+      if (focusIn !== false) setTimeout(function () { var el = panel.querySelector('[data-fw-close]'); if (el) el.focus({ preventScroll: true }); }, reduce ? 0 : 120);
+    }
+  }
+  Object.keys(roots).forEach(function (name) {
+    var root = roots[name];
+    root.querySelector('[data-fw-toggle]').addEventListener('click', function () { setOpen(name, !isOpen(name)); });
+    root.querySelector('[data-fw-close]').addEventListener('click', function () { setOpen(name, false); root.querySelector('[data-fw-toggle]').focus(); });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    Object.keys(roots).forEach(function (n) { if (isOpen(n)) { setOpen(n, false); roots[n].querySelector('[data-fw-toggle]').focus(); } });
+  });
+  document.addEventListener('click', function (e) {
+    Object.keys(roots).forEach(function (n) { if (isOpen(n) && !roots[n].contains(e.target)) setOpen(n, false); });
+  });
+  // Other parts of the page can open the booking card.
+  document.addEventListener('golive:quick-book', function () { setOpen('book', true); });
+
+  /* ---------- Quick booking card ---------- */
+  // Same rules as the booking card (BookingPicker): Mon–Fri, 9:00–17:00 EAT, 30-minute calls, 24 hours' notice.
+  var EAT = 3, H = 3600000, DAY = 86400000, now = Date.now();
+  var eat = new Date(now + EAT * H);
+  var hasSlot = function (y, m, d) {
+    var wd = (new Date(Date.UTC(y, m, d)).getUTCDay() + 6) % 7;
+    if (wd > 4) return false;
+    var lastStart = Date.UTC(y, m, d, 16, 30) - EAT * H; // 4:30pm EAT
+    return lastStart >= now + 24 * H;
+  };
+  var days = [];
+  for (var i = 0; i < 30 && days.length < 5; i++) {
+    var x = new Date(Date.UTC(eat.getUTCFullYear(), eat.getUTCMonth(), eat.getUTCDate()) + i * DAY);
+    if (hasSlot(x.getUTCFullYear(), x.getUTCMonth(), x.getUTCDate())) days.push({ y: x.getUTCFullYear(), m: x.getUTCMonth(), d: x.getUTCDate() });
+  }
+  var strip = roots.book.querySelector('[data-fw-days]');
+  var chosen = days[0];
+  var wdFmt = new Intl.DateTimeFormat(locale, { weekday: 'short', timeZone: 'UTC' });
+  var longFmt = new Intl.DateTimeFormat(locale, { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
+  days.forEach(function (day, idx) {
+    var dt = new Date(Date.UTC(day.y, day.m, day.d));
+    var btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'fw-day'; btn.setAttribute('role', 'radio');
+    btn.setAttribute('aria-checked', idx === 0 ? 'true' : 'false'); btn.tabIndex = idx === 0 ? 0 : -1;
+    btn.setAttribute('aria-label', longFmt.format(dt));
+    btn.innerHTML = '<span>' + wdFmt.format(dt).replace('.', '') + '</span>' + day.d;
+    btn.addEventListener('click', function () { pick(idx); });
+    btn.addEventListener('keydown', function (e) {
+      var k = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0;
+      if (!k) return; e.preventDefault(); var n = (idx + k + days.length) % days.length; pick(n); strip.children[n].focus();
+    });
+    strip.appendChild(btn);
+  });
+  function pick(idx) {
+    chosen = days[idx];
+    Array.prototype.forEach.call(strip.children, function (b, j) { b.setAttribute('aria-checked', j === idx ? 'true' : 'false'); b.tabIndex = j === idx ? 0 : -1; });
+  }
+  // "Choose a time": hand the day to the booking card on this page, or carry it to the home page's card.
+  roots.book.querySelector('[data-fw-go]').addEventListener('click', function (e) {
+    if (!chosen) return;
+    try { sessionStorage.setItem('golive-book-day', JSON.stringify(chosen)); } catch (x) {}
+    if (window.golive) window.golive.track('quick_booking_day', { day: chosen.y + '-' + (chosen.m + 1) + '-' + chosen.d });
+    var target = document.getElementById('book');
+    if (target) {
+      e.preventDefault();
+      setOpen('book', false, false);
+      document.dispatchEvent(new CustomEvent('golive:book-day', { detail: chosen }));
+      target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    }
+  });
+  // Live status: green during Lincoln's call hours (weekdays 9–5 EAT).
+  var wdNow = (eat.getUTCDay() + 6) % 7, hr = eat.getUTCHours();
+  var on = wdNow < 5 && hr >= 9 && hr < 17;
+  var dot = roots.book.querySelector('[data-fw-dot]'), status = roots.book.querySelector('[data-fw-status]');
+  if (on) { dot.style.background = '#12a150'; status.textContent = t.online; status.style.color = '#12a150'; }
+  // Teaser label next to the button: once per visit, after 8 seconds, for first-time visitors.
+  var teaser = roots.book.querySelector('[data-fw-teaser]'), teaseTimer;
+  function hideTeaser() { teaser.removeAttribute('data-show'); clearTimeout(teaseTimer); }
+  var seen = false; try { seen = !!localStorage.getItem('golive-fw-seen') || !!sessionStorage.getItem('golive-fw-teased'); } catch (e) {}
+  if (seen) roots.book.querySelector('[data-fw-toggle]').classList.remove('fw-pulse');
+  else setTimeout(function () {
+    var banner = document.querySelector('[data-consent]');
+    if (isOpen('book') || isOpen('chat') || (banner && !banner.hidden)) return;
+    teaser.setAttribute('data-show', '');
+    try { sessionStorage.setItem('golive-fw-teased', '1'); } catch (e) {}
+    teaseTimer = setTimeout(hideTeaser, 6000);
+  }, 8000);
+
+  var spots = roots.book.querySelector('[data-fw-spots]');
+  if (spots && now > Number(spots.getAttribute('data-fw-spots'))) spots.remove();
+
+  /* ---------- Chat ---------- */
+  var panel = roots.chat.querySelector('[data-chat-panel]');
+  var menu = panel.querySelector('[data-chat-menu]'), start = panel.querySelector('[data-chat-start]'), done = panel.querySelector('[data-chat-done]');
+  panel.querySelector('[data-chat-write]').addEventListener('click', function () { menu.hidden = true; start.hidden = false; panel.querySelector('textarea').focus(); });
+  panel.querySelector('[data-chat-back]').addEventListener('click', function () { start.hidden = true; menu.hidden = false; panel.querySelector('[data-chat-write]').focus(); });
+  panel.querySelectorAll('[data-chat-book]').forEach(function (btn) { btn.addEventListener('click', function () { setOpen('book', true); }); });
+  panel.querySelectorAll('a[data-cta=chat_whatsapp], a[data-cta=chat_linkedin]').forEach(function (a) {
+    a.addEventListener('click', function () { if (window.golive) window.golive.track(a.getAttribute('data-cta'), { page: location.pathname }); });
+  });
   // Retries, de-duplication and the on-device outbox live in public/analytics.js (window.golive.sendLead).
   function sendLead(fd) {
     var o = {}; fd.forEach(function (v, k) { o[k] = String(v); });
@@ -180,17 +398,6 @@ import { RULES, MIN_ORG, MIN_MESSAGE } from '../validate';
   }
   var form = panel.querySelector('[data-chat-form]');
   var err = panel.querySelector('[data-chat-error]');
-  function setOpen(open) {
-    panel.hidden = !open;
-    toggle.setAttribute('aria-expanded', String(open));
-    toggle.querySelector('[data-chat-icon]').hidden = open;
-    toggle.querySelector('[data-chat-x]').hidden = !open;
-    if (open) { var f = panel.querySelector('textarea'); if (f && panel.querySelector('[data-chat-done]').hidden) f.focus(); if (window.golive) window.golive.track('chat_opened', {}); }
-  }
-  toggle.addEventListener('click', function () { setOpen(panel.hidden); });
-  panel.querySelector('[data-chat-close]').addEventListener('click', function () { setOpen(false); toggle.focus(); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) { setOpen(false); toggle.focus(); } });
-  panel.querySelectorAll('[data-chat-link]').forEach(function (a) { a.addEventListener('click', function () { setOpen(false); }); });
   form.addEventListener('submit', async function (e) {
     e.preventDefault();
     var msg = form.Message.value.trim(), name = form.Name.value.trim(), email = form.email.value.trim(), org = form.Organisation.value.trim(), phone = form.Phone.value.replace(/[\s().-]/g, '');
@@ -206,8 +413,8 @@ import { RULES, MIN_ORG, MIN_MESSAGE } from '../validate';
     try {
       var fd = new FormData(form); var at = (window.golive && window.golive.attribution()) || {}; Object.keys(at).forEach(function (k) { if (at[k]) fd.append(k, at[k]); }); fd.append('_form', 'chat');
       await sendLead(fd);
-      panel.querySelector('[data-chat-start]').hidden = true;
-      panel.querySelector('[data-chat-done]').hidden = false;
+      start.hidden = true;
+      done.hidden = false;
       if (window.golive) window.golive.track('chat_message_sent', { page: location.pathname });
     } catch (x) {
       // Not delivered after retries (it stays queued on this device and is resent later). Offer ways that do not need our server.

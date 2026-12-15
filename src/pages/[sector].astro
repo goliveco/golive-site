@@ -235,7 +235,7 @@ const sectorName: Record<string, string> = { ngo: 'NGO or charity', education: '
     sector={sectorName[key] ?? ''}
   />
   <!-- Mobile: a sticky booking button once the visitor has scrolled past the hero -->
-  <div data-sticky-cta class="pointer-events-none fixed inset-x-0 bottom-0 z-30 translate-y-full p-3 pr-[76px] transition-transform duration-300 data-[show]:pointer-events-auto data-[show]:translate-y-0 md:hidden">
+  <div data-sticky-cta class="pointer-events-none fixed inset-x-0 bottom-0 z-30 translate-y-full px-[76px] py-3 transition-transform duration-300 data-[show]:pointer-events-auto data-[show]:translate-y-0 md:hidden">
     <a href="#book" data-cta={`${key}_sticky`} class="btn-dark w-full justify-center shadow-[0_10px_30px_-10px_rgba(20,7,90,.6)]">{cta}</a>
   </div>
   <script is:inline>

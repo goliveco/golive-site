@@ -8,7 +8,7 @@ import { getCases, getClientLogos } from '../content';
 import Base from '../layouts/Base.astro';
 import BookingSection from '../components/BookingSection.astro';
 import Faq from '../components/Faq.astro';
-import { asset } from '../lib';
+import { asset, SPOTS as SPOTS_OPEN } from '../lib';
 import '@fontsource/reenie-beanie/400.css';
 import * as si from 'simple-icons';
 import { home, homePath, LANGS, LANG_NAMES, LANG_CODE, type Lang } from '../i18n/home';
@@ -49,7 +49,7 @@ const toolRows = [
 ].map((row) => row.map(([name, icon]: any) => ({ t: name as string, d: t.tools.d[name as string] ?? '', icon: icon as { path: string; hex: string }, mono: parseInt((icon as { hex: string }).hex, 16) < 0x30_30_30 })));
 
 // Availability shown in the hero pill. Update each month.
-const SPOTS = { n: 4, month: t.pill.month };
+const SPOTS = { n: SPOTS_OPEN.n, month: t.pill.month };
 
 const steps = t.process.steps.map((x, i) => ({ ...x, n: String(i + 1).padStart(2, '0'), hot: i === 3 }));
 const packageNames = ['Golive Connect', 'Golive Sales Pipeline', 'Golive Care'];
