@@ -169,3 +169,55 @@ const pl: UiWords = {
 };
 
 export const ui: Record<Lang, UiWords> = { en, sw, fr, es, de, pl };
+
+/** Floating chat (bottom left) and quick booking card (bottom right), see FloatingUI.astro. */
+export interface FloatWords {
+  chatTitle: string; chatSub: string; wa: string; li: string; write: string; back: string; waText: string; book: string;
+  role: string; online: string; away: string;
+  qTitle: string; qDesc: string; pick: string; qCta: string; qOpen: string; qClose: string; teaser: string; hours: string;
+}
+
+export const floatWords: Record<Lang, FloatWords> = {
+  en: {
+    chatTitle: 'Chat with our team', chatSub: 'Pick how you’d like to reach us.', wa: 'Chat on WhatsApp', li: 'Message us on LinkedIn', write: 'Send us a message', back: 'Back',
+    waText: 'Hi Golive, I’d like to talk about a website.', book: 'Book a planning call',
+    role: 'Director, Creative & Technology', online: 'Available now', away: 'Replies within one working day',
+    qTitle: 'Free website planning call', qDesc: 'A free 30-minute call on Google Meet. We look at your current website before we speak, then agree the next steps with you.',
+    pick: 'Pick a day', qCta: 'Choose a time', qOpen: 'Book a planning call', qClose: 'Close booking', teaser: 'Free planning call', hours: 'Weekdays, 9am to 5pm East Africa Time.',
+  },
+  sw: {
+    chatTitle: 'Ongea na timu yetu', chatSub: 'Chagua njia ya kutufikia.', wa: 'Ongea kwenye WhatsApp', li: 'Tutumie ujumbe LinkedIn', write: 'Tutumie ujumbe', back: 'Rudi',
+    waText: 'Habari Golive, ningependa kuzungumza kuhusu tovuti.', book: 'Panga simu ya mipango',
+    role: 'Mkurugenzi, Ubunifu na Teknolojia', online: 'Yupo sasa', away: 'Anajibu ndani ya siku moja ya kazi',
+    qTitle: 'Simu ya bure ya mipango ya tovuti', qDesc: 'Simu ya bure ya dakika 30 kwenye Google Meet. Tunaangalia tovuti yako ya sasa kabla ya kuzungumza, kisha tunakubaliana hatua zinazofuata.',
+    pick: 'Chagua siku', qCta: 'Chagua muda', qOpen: 'Panga simu ya mipango', qClose: 'Funga', teaser: 'Simu ya bure ya mipango', hours: 'Siku za kazi, saa 3 asubuhi hadi saa 11 jioni (EAT).',
+  },
+  fr: {
+    chatTitle: 'Discuter avec notre équipe', chatSub: 'Choisissez comment nous joindre.', wa: 'Discuter sur WhatsApp', li: 'Nous écrire sur LinkedIn', write: 'Nous envoyer un message', back: 'Retour',
+    waText: 'Bonjour Golive, j’aimerais parler d’un site web.', book: 'Réserver un appel',
+    role: 'Directeur, Création et Technologie', online: 'Disponible', away: 'Réponse sous un jour ouvré',
+    qTitle: 'Appel de planification gratuit', qDesc: 'Un appel gratuit de 30 minutes sur Google Meet. Nous regardons votre site actuel avant l’appel, puis nous convenons ensemble des prochaines étapes.',
+    pick: 'Choisissez un jour', qCta: 'Choisir un horaire', qOpen: 'Réserver un appel', qClose: 'Fermer', teaser: 'Appel gratuit', hours: 'En semaine, de 9 h à 17 h, heure d’Afrique de l’Est.',
+  },
+  es: {
+    chatTitle: 'Habla con nuestro equipo', chatSub: 'Elige cómo contactarnos.', wa: 'Chatear por WhatsApp', li: 'Escríbenos en LinkedIn', write: 'Envíanos un mensaje', back: 'Volver',
+    waText: 'Hola Golive, me gustaría hablar de una web.', book: 'Reservar una llamada',
+    role: 'Director, Creatividad y Tecnología', online: 'Disponible ahora', away: 'Responde en un día laborable',
+    qTitle: 'Llamada de planificación gratuita', qDesc: 'Una llamada gratuita de 30 minutos por Google Meet. Revisamos tu web actual antes de hablar y acordamos contigo los siguientes pasos.',
+    pick: 'Elige un día', qCta: 'Elegir hora', qOpen: 'Reservar una llamada', qClose: 'Cerrar', teaser: 'Llamada gratuita', hours: 'Días laborables, de 9:00 a 17:00, hora de África Oriental.',
+  },
+  de: {
+    chatTitle: 'Chat mit unserem Team', chatSub: 'Wählen Sie, wie Sie uns erreichen.', wa: 'Per WhatsApp chatten', li: 'Auf LinkedIn schreiben', write: 'Nachricht senden', back: 'Zurück',
+    waText: 'Hallo Golive, ich möchte über eine Website sprechen.', book: 'Planungsgespräch buchen',
+    role: 'Direktor, Kreation und Technologie', online: 'Jetzt erreichbar', away: 'Antwort innerhalb eines Werktags',
+    qTitle: 'Kostenloses Planungsgespräch', qDesc: 'Ein kostenloses 30-minütiges Gespräch über Google Meet. Wir sehen uns Ihre aktuelle Website vorher an und vereinbaren dann mit Ihnen die nächsten Schritte.',
+    pick: 'Tag wählen', qCta: 'Uhrzeit wählen', qOpen: 'Planungsgespräch buchen', qClose: 'Schließen', teaser: 'Kostenloses Gespräch', hours: 'Werktags, 9 bis 17 Uhr ostafrikanischer Zeit.',
+  },
+  pl: {
+    chatTitle: 'Napisz do naszego zespołu', chatSub: 'Wybierz, jak chcesz się z nami skontaktować.', wa: 'Czat na WhatsApp', li: 'Napisz na LinkedIn', write: 'Wyślij wiadomość', back: 'Wstecz',
+    waText: 'Dzień dobry, chciałbym porozmawiać o stronie internetowej.', book: 'Umów rozmowę',
+    role: 'Dyrektor ds. kreacji i technologii', online: 'Dostępny teraz', away: 'Odpowiedź w ciągu dnia roboczego',
+    qTitle: 'Bezpłatna rozmowa planistyczna', qDesc: 'Bezpłatna 30-minutowa rozmowa przez Google Meet. Przed rozmową przeglądamy Twoją obecną stronę, a potem wspólnie ustalamy kolejne kroki.',
+    pick: 'Wybierz dzień', qCta: 'Wybierz godzinę', qOpen: 'Umów rozmowę', qClose: 'Zamknij', teaser: 'Bezpłatna rozmowa', hours: 'Dni robocze, 9:00–17:00 czasu wschodnioafrykańskiego.',
+  },
+};

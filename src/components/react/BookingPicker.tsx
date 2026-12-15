@@ -95,13 +95,29 @@ export default function BookingPicker({ email, cc, subject, sector = '', host = 
     if (step === 'sent') heading.current?.focus();
   }, [step]);
 
-  // First day with a free slot: preselect it so visitors see times straight away.
+  // A day chosen on the floating quick booking card (FloatingUI.astro) wins; it arrives in sessionStorage
+  // (from another page, or before this card hydrated) or as a `golive:book-day` event (card already on screen).
   useEffect(() => {
+    const use = (d: unknown) => {
+      const v = d as Ymd | null;
+      if (!v || typeof v.y !== 'number' || typeof v.m !== 'number' || typeof v.d !== 'number') return false;
+      const free = slotsFor(v, now);
+      if (!free.length) return false;
+      setDay(v); setSlot(free[0]); setView({ y: v.y, m: v.m });
+      try { sessionStorage.removeItem('golive-book-day'); } catch { /* private mode */ }
+      return true;
+    };
+    const on = (e: Event) => { use((e as CustomEvent).detail); };
+    document.addEventListener('golive:book-day', on);
+    let stored: unknown = null;
+    try { stored = JSON.parse(sessionStorage.getItem('golive-book-day') || 'null'); } catch { /* ignore */ }
+    if (use(stored)) return () => document.removeEventListener('golive:book-day', on);
     for (let i = 0; i <= AHEAD_DAYS; i++) {
       const d = ymdOf(new Date(Date.UTC(today.y, today.m, today.d) + i * DAY));
       const free = slotsFor(d, now);
       if (free.length) { setDay(d); setSlot(free[0]); setView({ y: d.y, m: d.m }); break; }
     }
+    return () => document.removeEventListener('golive:book-day', on);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 

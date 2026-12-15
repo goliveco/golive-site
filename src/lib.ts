@@ -7,6 +7,8 @@ export const asset = (file: string) => {
   return local.has(name) ? `/assets/${name}` : `https://golive.co.ke/assets/${name}`;
 };
 export const WA = 'https://wa.me/254720975909';
+/** Open spots for new website projects, shown on the home pill and the quick booking card. Hidden after `until` (EAT, inclusive). */
+export const SPOTS = { n: 4, until: '2027-01-31' };
 
 /** Website lead endpoint: Google Apps Script web app owned by info@golive.co.ke (scripts/lead-endpoint.gs).
  *  Emails each lead to info@ (cc Patricia and Lincoln) and logs it in the "Golive website leads" Google Sheet. */
