@@ -20,7 +20,7 @@ const logos = await getClientLogos();
 const withImg = cases.filter((c) => c.img);
 const fan = ['ankole-grill', 'ol-pejeta', 'ebee', 'mahindra-kenya', 'afex-hub', 'dynamic-people', 'lanterns-for-light']
   .map((s) => withImg.find((c) => c.slug === s)).filter(Boolean) as typeof cases;
-const work = ['ebee', 'mahindra-kenya', 'afex-hub', 'ankole-grill', 'ol-pejeta', 'dynamic-people']
+const work = ['ebee', 'lanterns-for-light', 'afex-hub', 'ankole-grill', 'ol-pejeta', 'dynamic-people']
   .map((s) => withImg.find((c) => c.slug === s)).filter(Boolean) as typeof cases;
 const results = cases.filter((c) => c.metricN);
 const t = home[lang];
