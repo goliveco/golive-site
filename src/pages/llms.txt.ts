@@ -82,7 +82,6 @@ ${posts.map((p) => `- [${p.title}](${SITE}/blog/${p.slug}): ${p.description}`).j
 - [About Golive](${SITE}/about)
 - [Contact](${SITE}/contact)
 - [Blog](${SITE}/blog)
-- [Careers](${SITE}/careers)
 
 ## Languages
 
