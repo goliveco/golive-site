@@ -43,18 +43,18 @@ export interface HomeDict {
 const en: HomeDict = {
   meta: {
     title: 'Golive Interactive | Be found, be answered, be booked',
-    description: 'Golive helps schools, hospitals, financial institutions and NGOs get found on Google and AI assistants, answer every enquiry and book more meetings, with websites and CRM owned by you. Since 2012.',
+    description: 'Golive helps schools, hospitals, financial institutions and NGOs get found on Google and AI assistants, answer every enquiry and book more meetings, with websites and CRM owned by you. Free 30-minute check with a director.',
   },
   cta: 'Get your free check',
   nav: { work: 'Work', services: 'What we do', packages: 'Services', process: 'Process', faqs: 'FAQs', sectors: 'Sectors', main: 'Main', home: 'Golive Interactive home', language: 'Language', theme: 'Switch light or dark mode', dark: 'Dark mode', light: 'Light mode' },
   sectorLinks: ['Schools and universities', 'Hospitals and clinics', 'Financial institutions', 'NGOs and foundations', 'Businesses'],
-  pill: { studio: 'Nairobi growth studio ', short: 'Growth studio ', since: 'since 2012', serving: ' · Serving East Africa, the UK and the US', spots: (n, m) => `${n} spots open in ${m}`, month: 'January 2027' },
+  pill: { studio: 'Nairobi growth studio', short: 'Growth studio', since: '', serving: ' · Serving East Africa, the UK and the US', spots: (n, m) => `${n} spots open in ${m}`, month: 'January 2027' },
   h1: ['Be found. Be answered.', 'Be booked.'],
-  lead: 'For schools, hospitals, financial institutions and NGOs. We help Google and AI assistants point people to you, make sure every enquiry reaches a named person, and fill your calendar with meetings. Everything is owned by you.',
-  note: ['free 30 minute check,', 'no pitch'],
+  lead: 'For CEOs, managing directors and owners who spend on marketing but can’t see what it brings in. We make sure Google and AI assistants point people to you, every enquiry is answered, and qualified meetings land in your calendar. Everything is owned by you.',
+  note: ['free 30 minute check', 'with a director'],
   seeWork: 'See our work',
-  trusted: 'Trusted by institutions since 2012',
-  statement: '2,030 vendor registrations. 457 donations. 103 booked consultations.\nThat\'s what we build for: being found, answering every enquiry and filling your calendar. One partner from first search to booked meeting. Owned by you.',
+  trusted: 'Trusted by schools, hospitals and NGOs',
+  statement: '2,030 vendor registrations. 457 donations. 103 booked consultations.\nAs a leader you need one answer: is our marketing bringing in business? We make it show up where you can check it, in enquiries answered and meetings in your calendar. One partner from first search to booked meeting. Owned by you.',
   cases: {
     'ankole-grill': { sector: "Hospitality", metric: "increase in reservations", pill: "Reservations up 31%" },
     'ol-pejeta': { sector: "Conservation", metric: "increase in shop visits", pill: "Shop visits up 39%" },
@@ -80,7 +80,7 @@ const en: HomeDict = {
     ],
   },
   tools: {
-    title: 'Set up in your name', sub: 'Tools you already know, in accounts you own, so nothing is locked to us.',
+    title: 'The tools we build with', sub: 'Every account is set up in your name, so nothing is locked to us.',
     d: { 'Astro': 'Fast websites', 'Next.js': 'Web apps', 'React': 'Interactive features', 'WordPress': 'Easy editing', 'Webflow': 'Visual builds', 'Framer': 'Quick launches', 'Drupal': 'Large, complex sites', 'Shopify': 'Online stores', 'Sanity': 'Content you edit', 'HubSpot': 'CRM in your name', 'Mailchimp': 'Email follow-up', 'WhatsApp': 'Quick replies', 'Google Calendar': 'Booked meetings', 'Zapier': 'Connected tools', 'Figma': 'Design and prototypes', 'GitHub': 'Code in your name', 'Google Analytics': 'Traffic and actions', 'Search Console': 'Google rankings', 'Google Ads': 'Search campaigns', 'Meta Ads': 'Social campaigns', 'Cloudflare': 'Hosting and security', 'Vercel': 'Previews and hosting', 'Netlify': 'Demo sites', 'Supabase': 'Databases' },
   },
   process: {
@@ -94,8 +94,8 @@ const en: HomeDict = {
   },
   team: {
     title: 'One team for the whole journey',
-    lead: 'Golive has helped organisations turn interest into action since 2012. Lincoln Kamwaro Wangai leads strategy and creative direction, and Patricia Wanjira Warui leads the client relationship. AI does the repeatable work. A named Golive expert signs off every step.',
-    bullets: ['A director is on your first call', 'Senior people plan, design and build your site', 'One owner for every step, no handoffs between agencies', 'You get a direct line, not a ticket queue'],
+    lead: 'Golive is run by its two directors. Lincoln Kamwaro Wangai leads strategy and creative direction, and Patricia Wanjira Warui leads the client relationship. AI does the repeatable work. A named Golive expert signs off every step.',
+    bullets: ['A director is on your first call', 'Monthly reporting your board can read: enquiries, meetings and cost per meeting', 'One owner for every step, no handoffs between agencies', 'You get a direct line, not a ticket queue'],
     alt: 'The Golive team reviewing results',
   },
   resultsLabel: 'Results',
@@ -134,7 +134,7 @@ const en: HomeDict = {
   faq: {
     title: 'FAQs', sub: 'Still unsure? Ask us on your free check.',
     items: [
-      { q: 'Who do you work with?', a: 'Schools and universities, hospitals and clinics, banks, SACCOs and insurers, NGOs and growing businesses across East Africa and beyond.' },
+      { q: 'Who do you work with?', a: 'CEOs, managing directors, business owners and leadership teams of schools and universities, hospitals and clinics, banks, SACCOs and insurers, NGOs and growing businesses across East Africa, the UK and the US. You get one partner, a director on every first call, and results you can check yourself.' },
       { q: 'How long does a website take?', a: 'Most Connect projects go live in five to six weeks, with a first live part within 14 days of sign-off.' },
       { q: 'How much does a website cost?', a: 'It depends on what the site needs to do. We agree the service, the scope and the outcomes on your free check, then send a fixed proposal in writing.' },
       { q: 'Who owns the website?', a: 'You do. Your domain, website, CRM, ad accounts and data are set up in your name from day one.' },
@@ -146,7 +146,7 @@ const en: HomeDict = {
   talk: { note: 'we reply within one working day', word: "let's talk", sub: 'Tell us about your organisation on a free 30-minute check.' },
   booking: {
     title: 'Book your free enquiry and AI visibility check',
-    intro: 'A free 30-minute call on Google Meet with Lincoln. Before we speak, we look at your website and at what Google and AI assistants say about you. You get:',
+    intro: 'A free 30-minute call on Google Meet with a director. Before we speak, we look at your website and at what Google and AI assistants say about you. You get:',
     covers: ['What Google, ChatGPT and Gemini say about you today', 'Where enquiries leak between your website and your team', 'Which service fits: Connect, Sales Pipeline or Care', 'What to fix first'],
   },
 };
