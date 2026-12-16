@@ -52,7 +52,7 @@ export const GET = () => {
 - [NGO websites](${SITE}/ngo): NGOs and charities that need donations, partners and volunteers.
 - [Business websites](${SITE}/business): companies that need quote requests, demos and sales meetings.
 
-## Packages
+## Services
 
 ${packages}
 
