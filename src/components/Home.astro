@@ -1,7 +1,7 @@
 ---
 /**
  * Homepage v2: a fresh layout in General Sans, after the structure of the free "Hatch" Framer template
- * (floating menu, split hero with a real client site and the enquiry trail, numbered services, four-step process, package cards, questions, big call to action).
+ * (floating menu, fanned work hero, numbered services, four-step process, package cards, questions, big call to action).
  * Golive's own logo, colours, words, clients and results throughout. Value, never prices.
  */
 import { getCases, getClientLogos } from '../content';
@@ -18,16 +18,11 @@ const { lang = 'en' } = Astro.props;
 const cases = await getCases();
 const logos = await getClientLogos();
 const withImg = cases.filter((c) => c.img);
+const fan = ['ankole-grill', 'ol-pejeta', 'ebee', 'mahindra-kenya', 'afex-hub', 'dynamic-people', 'lanterns-for-light']
+  .map((s) => withImg.find((c) => c.slug === s)).filter(Boolean) as typeof cases;
 const work = ['ebee', 'lanterns-for-light', 'afex-hub', 'ankole-grill', 'ol-pejeta', 'dynamic-people']
   .map((s) => withImg.find((c) => c.slug === s)).filter(Boolean) as typeof cases;
 const results = cases.filter((c) => c.metricN);
-// Hero visual: one real client site plus the enquiry trail from the lead copy (English only until translated).
-const heroCase = withImg.find((c) => c.slug === 'afex-hub') ?? work[0];
-const flow = lang === 'en' ? { label: 'How an enquiry moves', steps: [
-  { t: 'New enquiry', d: 'Website form, logged in your CRM' },
-  { t: 'Sent to a named person', d: 'With a reminder until it is answered' },
-  { t: 'Planning call booked', d: 'In your calendar, counted in your report' },
-] } : null;
 const t = home[lang];
 const hp = homePath(lang);
 const CTA = t.cta;
@@ -67,55 +62,44 @@ const callCovers = t.booking.covers;
   <script type="application/ld+json" slot="head" set:html={JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: lang, mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) })} />
 
   <!-- HERO -->
-  <section class="overflow-hidden pt-[clamp(40px,6vw,80px)]">
-    <div class="wrap grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-16">
-      <!-- Text: left aligned, one primary and one secondary action -->
-      <div>
-        <div class="gl-in-fade inline-flex max-w-full flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-muted">
-          <span>{t.pill.studio}{t.pill.since}</span>
-          <span class="h-3 w-px bg-line" aria-hidden="true"></span>
-          <span class="inline-flex items-center gap-2"><span class="size-2 rounded-full bg-[#12a150]" aria-hidden="true"></span>{t.pill.spots(SPOTS.n, SPOTS.month)}</span>
-        </div>
-        <h1 class="gl-in-blur mt-5 max-w-[14ch] text-[clamp(40px,5.4vw,72px)] leading-[1.04] font-medium tracking-[-0.03em]">{t.h1[0]} <span class="text-violet">{t.h1[1]}</span></h1>
-        <p style="--bd:100ms" class="gl-in-blur mt-6 max-w-[36rem] text-[clamp(17px,1.4vw,19px)] leading-[1.6] text-muted">{t.lead}</p>
-        <div style="--bd:200ms" class="gl-in-blur mt-8 flex flex-wrap items-center gap-3">
-          <a href="#book" data-cta="hero" class="inline-flex h-12 items-center rounded-[10px] bg-violet px-5 text-[15px] font-medium text-white transition-colors duration-150 hover:bg-night hover:text-white">{CTA}</a>
-          <a href="#work" class="inline-flex h-12 items-center rounded-[10px] bg-white px-5 text-[15px] font-medium text-ink shadow-[0_0_0_1px_var(--color-line)] transition-colors duration-150 hover:bg-fog">{t.seeWork}</a>
-        </div>
-        <p class="gl-note mt-4 flex items-center gap-2 text-[24px] leading-none text-violet" aria-hidden="true">
-          <svg class="h-6 w-9 flex-none -scale-y-100 rotate-[200deg]" viewBox="0 0 56 36" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 30c10 3 18 1 24-8s12-14 26-14" /><path d="M44 2l8 6-8 6" /></svg>
-          <span class="-rotate-2">{t.note[0]} {t.note[1]}</span>
-        </p>
+  <section class="overflow-hidden pt-[clamp(48px,7vw,88px)]">
+    <div class="wrap text-center">
+      <div class="gl-in-fade mx-auto inline-flex max-w-full items-center justify-center gap-x-3 gap-y-1.5 rounded-full bg-white py-2 pr-4 pl-4 text-[13px] font-medium shadow-[0_1px_2px_rgba(4,2,26,.06),0_0_0_1px_var(--color-line)]">
+        <span><span class="hidden sm:inline">{t.pill.studio}</span><span class="sm:hidden">{t.pill.short}</span>{t.pill.since}<span class="hidden md:inline">{t.pill.serving}</span></span>
+        <span class="hidden h-4 w-px bg-line sm:block" aria-hidden="true"></span>
+        <span class="inline-flex items-center gap-2"><span class="gl-live relative grid size-4 place-items-center rounded-full bg-[#12a150]/15" aria-hidden="true"><span class="size-2 rounded-full bg-[#12a150]"></span></span>{t.pill.spots(SPOTS.n, SPOTS.month)}</span>
       </div>
-      <!-- Visual: one real client site, with the enquiry trail the copy promises -->
-      <div style="--bd:250ms" class="gl-in-blur relative sm:pb-10 lg:pb-0">
-        {heroCase && (
-          <figure class="m-0 overflow-hidden rounded-[20px] bg-white p-2 shadow-[0_0_0_1px_var(--color-line),0_24px_48px_-24px_rgba(0,0,0,.18)]">
-            <div class="flex items-center gap-1.5 px-2 pt-1 pb-2" aria-hidden="true"><span class="size-2.5 rounded-full bg-line"></span><span class="size-2.5 rounded-full bg-line"></span><span class="size-2.5 rounded-full bg-line"></span></div>
-            <img src={asset(heroCase.img!)} alt={t.work.alt(heroCase.client)} class="aspect-[5/4] w-full rounded-[12px] object-cover object-top" loading="eager" fetchpriority="high" />
-            <figcaption class="flex items-baseline justify-between gap-4 px-2 pt-3 pb-1 text-[14px]">
-              <span class="font-medium">{heroCase.client}</span>
-              {heroCase.metricN && <span class="tabular-nums"><span class="font-medium">{heroCase.metricN}</span> <span class="text-muted">{caseOf(heroCase).metric}</span></span>}
-            </figcaption>
+      <h1 class="gl-in-blur mx-auto mt-6 max-w-[16ch] text-[clamp(38px,6.6vw,84px)] leading-[1.02] font-medium tracking-[-0.045em]">{t.h1[0]} <span class="text-violet">{t.h1[1]}</span></h1>
+      <p style="--bd:100ms" class="gl-in-blur mx-auto mt-5 max-w-[56ch] text-[clamp(16px,1.6vw,19px)] leading-relaxed text-muted">{t.lead}</p>
+      <div style="--bd:250ms" class="gl-in-blur mt-7 flex flex-wrap items-center justify-center gap-3">
+        <span class="relative">
+          <span class="gl-note pointer-events-none absolute top-1/2 right-full mr-2 hidden -translate-y-1/2 items-center sm:flex" aria-hidden="true">
+            <span class="-rotate-6 text-right text-[25px] leading-[1.05] whitespace-nowrap text-violet">{t.note[0]}<br />{t.note[1]}</span>
+            <svg class="ml-1 mt-5 h-9 w-14 flex-none text-violet" viewBox="0 0 56 36" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 30c10 3 18 1 24-8s12-14 26-14" /><path d="M44 2l8 6-8 6" /></svg>
+          </span>
+          <a href="#book" data-cta="hero" class="inline-block rounded-xl bg-violet px-5 py-3 text-[15px] font-semibold text-white hover:bg-night hover:text-white">{CTA}</a>
+        </span>
+        <a href="#work" class="rounded-xl bg-white px-5 py-3 text-[15px] font-semibold text-ink shadow-[0_0_0_1px_var(--color-line)] hover:text-violet">{t.seeWork}</a>
+      </div>
+      <p class="mt-3 font-[Reenie_Beanie] text-[22px] text-violet sm:hidden">{t.note[0]} {t.note[1]}</p>
+    </div>
+    <!-- fanned work: cards fan in, lift on hover and show their key result in a pill -->
+    <div class="gl-fanbox relative mx-auto mt-10 h-[clamp(290px,34vw,440px)] max-w-[1300px]">
+      {fan.map((c, i) => {
+        const o = i - (fan.length - 1) / 2;
+        return <div class="gl-fan absolute top-0 left-1/2 w-[clamp(140px,17vw,236px)]" style={`--o:${o}; --a:${Math.abs(o)}; z-index:${10 - Math.abs(o)}`}>
+          <div class="gl-spread" data-o={o}>
+          <figure class="gl-card relative m-0 overflow-hidden rounded-[18px] bg-white p-1.5 shadow-[0_18px_40px_-12px_rgba(4,2,26,.25)]">
+            <img src={asset(c.img!)} alt={t.work.alt(c.client)} class="aspect-[4/5] w-full rounded-[13px] object-cover" loading={i === 3 ? 'eager' : 'lazy'} />
+            <figcaption class="gl-pill absolute bottom-3 left-3 rounded-full bg-[#161616] px-[11px] py-[7px] text-[clamp(11px,1vw,14px)] leading-none font-medium whitespace-nowrap text-white">{caseOf(c).pill ?? `${c.client} · ${caseOf(c).sector}`}</figcaption>
           </figure>
-        )}
-        {flow && (
-          <ol class="relative mt-3 w-full rounded-[16px] sm:absolute sm:bottom-0 sm:left-[-24px] sm:mt-0 sm:w-[300px] bg-white p-2 text-[14px] shadow-[0_0_0_1px_var(--color-line),0_16px_40px_-16px_rgba(0,0,0,.25)] lg:bottom-16 lg:left-[-48px]" aria-label={flow.label}>
-            {flow.steps.map((st, i) => (
-              <li class:list={['flex items-center gap-3 rounded-[8px] px-3 py-2', i === flow.steps.length - 1 && 'bg-fog']}>
-                <span class:list={['grid size-6 flex-none place-items-center rounded-full', i === flow.steps.length - 1 ? 'bg-violet text-white' : 'bg-fog text-muted']} aria-hidden="true">
-                  <svg viewBox="0 0 24 24" class="size-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
-                </span>
-                <span class="min-w-0 flex-1"><span class="block font-medium">{st.t}</span><span class="block text-[12px] text-muted">{st.d}</span></span>
-              </li>
-            ))}
-          </ol>
-        )}
-      </div>
+          </div>
+        </div>;
+      })}
     </div>
     <!-- proof strip: client logos scrolling left to right -->
     <div class="wrap mt-6 flex items-center gap-8 border-y border-line py-5">
-      <p class="hidden flex-none text-[13px] font-medium text-muted sm:block">{t.trusted}</p>
+      <p class="hidden flex-none text-[13px] font-medium text-muted sm:block"><span class="text-violet">★★★★★</span> {t.trusted}</p>
       <div class="gl-logos relative min-w-0 flex-1 overflow-hidden">
         <div class="gl-logos-track flex w-max items-center gap-14" data-marquee>
           {[...logos, ...logos].map((l, i) => <img src={asset(l.file)} alt={i < logos.length ? l.name : ''} aria-hidden={i >= logos.length ? 'true' : undefined} class="h-9 w-auto flex-none" loading="lazy" width={l.width} height={l.height} />)}
@@ -138,15 +122,15 @@ const callCovers = t.booking.covers;
   <section id="work" class="scroll-mt-24 pb-[clamp(72px,9vw,120px)]">
     <div class="wrap">
       <div class="mb-10 flex items-end justify-between gap-4">
-        <h2 class="h2 m-0">{t.work.title}</h2>
+        <h2 class="h2 m-0"><span class="text-violet" aria-hidden="true">☞</span> {t.work.title}</h2>
       </div>
       <ul data-reveal class="grid gap-x-8 gap-y-10 md:grid-cols-2">
         {work.map((c, i) => (
           <li class:list={[i % 2 === 1 && 'md:mt-16']}>
-            <div class="overflow-hidden rounded-[20px] bg-white p-2 shadow-[0_0_0_1px_var(--color-line)]"><img src={asset(c.img!)} alt={t.work.alt(c.client)} class="aspect-[4/3] w-full rounded-[12px] object-cover" loading="lazy" /></div>
+            <div class="overflow-hidden rounded-[22px] bg-white p-2 shadow-[0_0_0_1px_var(--color-line)]"><img src={asset(c.img!)} alt={t.work.alt(c.client)} class="aspect-[4/3] w-full rounded-[16px] object-cover" loading="lazy" /></div>
             <div class="mt-3 flex items-baseline justify-between gap-4">
-              <h3 class="text-lg font-medium">{c.client}</h3>
-              {c.metricN && <p class="text-right text-[14px] tabular-nums"><span class="font-medium">{c.metricN}</span> <span class="text-muted">{caseOf(c).metric}</span></p>}
+              <h3 class="text-lg font-semibold">{c.client}</h3>
+              {c.metricN && <p class="text-right text-[13px] font-semibold text-violet">{c.metricN} {caseOf(c).metric}</p>}
             </div>
             <p class="mt-1 text-[14px] text-muted">{caseOf(c).sector}</p>
           </li>
@@ -159,16 +143,16 @@ const callCovers = t.booking.covers;
   <section id="services" class="scroll-mt-24 section bg-white">
     <div class="wrap">
       <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
-        <h2 class="h2 m-0">{t.services.title}</h2>
+        <h2 class="h2 m-0"><span class="text-violet" aria-hidden="true">☞</span> {t.services.title}</h2>
         <p class="max-w-[38ch] text-[15px] text-muted">{t.services.sub}</p>
       </div>
       <ul data-reveal class="border-t border-line">
         {services.map((s) => (
           <li class="grid grid-cols-[2.5rem_1fr] items-baseline gap-x-6 gap-y-2 border-b border-line py-6 md:grid-cols-[3rem_minmax(0,1.1fr)_minmax(0,1fr)_9rem]">
-            <span class="text-[13px] text-muted tabular-nums">{s.n}</span>
-            <h3 class="text-[clamp(22px,2.4vw,28px)] font-medium tracking-[-0.01em]">{s.t}</h3>
+            <span class="text-[13px] text-muted">{s.n}</span>
+            <h3 class="text-[clamp(22px,2.4vw,30px)] font-medium tracking-[-0.02em]">{s.t}</h3>
             <p class="col-start-2 text-[15px] leading-relaxed text-muted md:col-start-auto">{s.d}</p>
-            <p class="col-start-2 text-[13px] text-muted md:col-start-auto md:text-right">{s.tag}</p>
+            <p class="col-start-2 text-[13px] font-semibold text-violet md:col-start-auto md:text-right">{s.tag}</p>
           </li>
         ))}
       </ul>
@@ -179,19 +163,25 @@ const callCovers = t.booking.covers;
   <section class="section">
     <div class="wrap">
       <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
-        <h2 class="h2 m-0">{t.tools.title}</h2>
+        <h2 class="h2 m-0"><span class="text-violet" aria-hidden="true">☞</span> {t.tools.title}</h2>
         <p class="max-w-[38ch] text-[15px] text-muted">{t.tools.sub}</p>
       </div>
     </div>
-    <div class="wrap">
-      <ul data-reveal class="grid grid-cols-2 gap-px overflow-hidden rounded-[16px] bg-line shadow-[0_0_0_1px_var(--color-line)] sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
-        {toolRows.flat().map((x) => (
-          <li class="gl-tool flex items-center gap-3 bg-white px-4 py-4" style={`--brand:#${x.icon.hex}`}>
-            <svg viewBox="0 0 24 24" class:list={['size-5 flex-none', x.mono && 'gl-mono']} aria-hidden="true"><path d={x.icon.path} /></svg>
-            <span class="min-w-0"><span class="block text-[14px] font-medium">{x.t}</span><span class="block truncate text-[12px] text-muted">{x.d}</span></span>
-          </li>
-        ))}
-      </ul>
+    <div class="mt-2 flex flex-col gap-3" data-reveal>
+      {toolRows.map((row, r) => (
+        <div class="gl-logos overflow-hidden">
+          <ul class:list={['gl-logos-track gl-tools flex w-max gap-3 py-1', r === 1 && 'gl-rtl']} style={`animation-duration:${60 + r * 8}s`}>
+            {[...row, ...row].map((x, i) => (
+              <li class="flex w-[220px] flex-none items-center gap-3 rounded-[16px] bg-white p-4 shadow-[0_0_0_1px_var(--color-line)]" aria-hidden={i >= row.length ? 'true' : undefined}>
+                <span class="grid size-11 flex-none place-items-center rounded-xl" style={`background:#${x.icon.hex}14`}>
+                  <svg viewBox="0 0 24 24" class:list={['size-6', x.mono && 'gl-mono']} fill={`#${x.icon.hex}`} aria-hidden="true"><path d={x.icon.path} /></svg>
+                </span>
+                <span><span class="block text-[14px] font-semibold">{x.t}</span><span class="block text-[12px] text-muted">{x.d}</span></span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
     </div>
   </section>
 
@@ -199,16 +189,16 @@ const callCovers = t.booking.covers;
   <section id="process" class="scroll-mt-24 section bg-white">
     <div class="wrap">
       <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
-        <h2 class="h2 m-0">{t.process.title}</h2>
+        <h2 class="h2 m-0"><span class="text-violet" aria-hidden="true">☞</span> {t.process.title}</h2>
         <p class="max-w-[38ch] text-[15px] text-muted">{t.process.sub}</p>
       </div>
       <ol class="grid gap-8 border-t border-line pt-8 sm:grid-cols-2 lg:grid-cols-4">
         {steps.map((s) => (
           <li>
-            <p class:list={['gl-num text-[clamp(56px,7vw,88px)] leading-none font-medium tracking-[-0.03em] tabular-nums', s.hot ? 'gl-hot' : 'text-ink']}>{s.n}</p>
-            <h3 class="mt-4 text-lg font-medium">{s.t}</h3>
+            <p class:list={['gl-num text-[clamp(56px,7vw,88px)] leading-none font-medium tracking-[-0.05em]', s.hot ? 'gl-hot' : 'text-ink']}>{s.n}</p>
+            <h3 class="mt-4 text-lg font-semibold">{s.t}</h3>
             <p class="mt-2 text-[15px] leading-relaxed text-muted">{s.d}</p>
-            <p class="mt-3 text-[13px] text-muted tabular-nums">{s.w}</p>
+            <p class="mt-3 text-[13px] font-semibold text-violet">{s.w}</p>
           </li>
         ))}
       </ol>
@@ -218,64 +208,60 @@ const callCovers = t.booking.covers;
   <!-- TEAM / ABOUT US -->
   <section id="about" class="scroll-mt-24 section">
     <div class="wrap grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
-      <div class="overflow-hidden rounded-[20px] bg-white p-2 shadow-[0_0_0_1px_var(--color-line)]"><img src="/images/team-measure-1200.webp" alt={t.team.alt} class="aspect-[4/3] w-full rounded-[12px] object-cover" loading="lazy" /></div>
+      <div class="overflow-hidden rounded-[24px] bg-white p-2 shadow-[0_0_0_1px_var(--color-line)]"><img src="/images/team-measure-1200.webp" alt={t.team.alt} class="aspect-[4/3] w-full rounded-[18px] object-cover" loading="lazy" /></div>
       <div>
-        <h2 class="h2">{t.team.title}</h2>
+        <h2 class="h2"><span class="text-violet" aria-hidden="true">☞</span> {t.team.title}</h2>
         <p class="lead">{t.team.lead}</p>
         <ul class="mt-6 border-t border-line">
           {t.team.bullets.map((t) => (
-            <li class="flex items-center gap-3 border-b border-line py-3 text-[15px]"><span class="size-1.5 rounded-full bg-muted/50" aria-hidden="true"></span>{t}</li>
+            <li class="flex items-center gap-3 border-b border-line py-3 text-[15px]"><span class="size-1.5 rounded-full bg-violet" aria-hidden="true"></span>{t}</li>
           ))}
         </ul>
-        <a href="#book" data-cta="team" class="mt-6 inline-flex h-12 items-center rounded-[10px] bg-violet px-5 text-[15px] font-medium text-white transition-colors duration-150 hover:bg-night hover:text-white">{CTA}</a>
+        <a href="#book" data-cta="team" class="mt-6 inline-flex rounded-xl bg-violet px-5 py-3 text-[15px] font-semibold text-white hover:bg-night hover:text-white">{CTA} →</a>
       </div>
     </div>
   </section>
 
-  <!-- RESULTS: real case figures, set large and still, so they can be read -->
-  <section aria-label={t.resultsLabel} class="border-y border-line bg-white py-12">
-    <ul data-reveal class="wrap grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-3 lg:grid-cols-6">
-      {results.slice(0, 6).map((c) => (
-        <li>
-          <p class="text-[clamp(32px,3.2vw,44px)] leading-none font-medium tracking-[-0.02em] tabular-nums">{c.metricN}</p>
-          <p class="mt-3 text-[14px] leading-snug text-muted">{caseOf(c).metric}</p>
-          <p class="mt-1 text-[13px] text-muted">{c.client}</p>
-        </li>
+  <!-- RESULTS MARQUEE -->
+  <section aria-label={t.resultsLabel} class="overflow-hidden border-y border-line bg-white py-5">
+    <div class="gl-marquee flex w-max gap-10">
+      {[...results, ...results].map((c, i) => (
+        <p class="flex items-center gap-3 whitespace-nowrap text-[17px]" aria-hidden={i >= results.length ? 'true' : undefined}><b class="font-semibold">{c.metricN}</b><span class="text-muted">{caseOf(c).metric} · {c.client}</span><span class="size-1.5 rounded-full bg-violet" aria-hidden="true"></span></p>
       ))}
-    </ul>
+    </div>
   </section>
 
   <!-- PACKAGES: Hostinger-style pricing grid. Aligned rows (subgrid), roomy cards, CTA above the list. Value, never prices. -->
   <section id="packages" class="scroll-mt-24 section">
     <div class="wrap">
       <div class="mx-auto mb-12 max-w-[720px] text-center lg:mb-16">
-        <h2 class="h2 m-0">{t.packages.title}</h2>
+        <h2 class="h2 m-0"><span class="text-violet" aria-hidden="true">☞</span> {t.packages.title}</h2>
         <p class="mx-auto mt-4 max-w-[46ch] text-[16px] leading-relaxed text-muted">{t.packages.sub}</p>
       </div>
       <ul data-reveal class="grid gap-6 lg:grid-cols-3 lg:gap-8">
         {packages.map((p) => (
-          <li class:list={['grid grid-rows-[auto_auto_auto_1fr] rounded-[20px] p-8 lg:row-span-4 lg:grid-rows-subgrid lg:gap-0 lg:p-10', p.dark ? 'bg-ink text-white shadow-[0_8px_24px_rgba(0,0,0,.12)]' : 'bg-white shadow-[0_0_0_1px_var(--color-line)]']}>
+          <li class:list={['grid grid-rows-[auto_auto_auto_1fr] rounded-[28px] p-8 lg:row-span-4 lg:grid-rows-subgrid lg:gap-0 lg:p-10', p.dark ? 'bg-[linear-gradient(180deg,var(--color-night)_0%,var(--color-ink)_55%)] text-white shadow-[0_24px_60px_-24px_rgba(20,7,90,.55)]' : 'bg-white shadow-[0_0_0_1px_var(--color-line)]']}>
             <div>
-              <span class:list={['inline-flex rounded-md px-2 py-1 text-[12px] font-medium', p.dark ? 'bg-white/10 text-white/80' : 'bg-fog text-muted']}>{p.label}</span>
-              <h3 class="mt-5 text-[24px] font-medium tracking-[-0.01em]">{p.name}</h3>
+              <span class:list={['inline-flex rounded-full px-3 py-1 text-[13px] font-semibold', p.dark ? 'bg-white/10 text-lilac' : 'bg-mist text-violet']}>{p.label}</span>
+              <h3 class="mt-5 text-[24px] font-semibold tracking-[-0.01em]">{p.name}</h3>
             </div>
             <p class:list={['mt-3 text-[16px] leading-relaxed', p.dark ? 'text-white/75' : 'text-muted']}>{p.for}</p>
             <div class="mt-8">
-              <a href="#book" data-cta={`pkg_${p.name}`} class:list={['flex h-12 items-center justify-center rounded-[10px] px-5 text-[15px] font-medium transition-colors duration-150', p.dark ? 'bg-violet text-white hover:bg-white hover:text-ink' : 'bg-white text-ink shadow-[0_0_0_1px_var(--color-line)] hover:bg-fog']}>{CTA}</a>
+              <a href="#book" data-cta={`pkg_${p.name}`} class:list={['block rounded-xl px-5 py-4 text-center text-[16px] font-semibold transition-colors', p.dark ? 'bg-violet text-white hover:bg-white hover:text-ink' : 'bg-white text-violet shadow-[0_0_0_1.5px_var(--color-violet)] hover:bg-violet hover:text-white']}>{CTA}</a>
             </div>
-            <ul class:list={['mt-8 flex flex-col gap-3 border-t pt-8 text-[15px]', p.dark ? 'border-white/15' : 'border-line']}>
-              {p.items.map((t) => <li class="flex items-start gap-3"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class:list={['mt-0.5 size-[18px] flex-none', p.dark ? 'text-white/60' : 'text-muted']}><path d="M20 6 9 17l-5-5" /></svg><span>{t}</span></li>)}
+            <ul class:list={['mt-8 flex flex-col gap-4 border-t pt-8 text-[16px]', p.dark ? 'border-white/15' : 'border-line']}>
+              {p.items.map((t) => <li class="flex items-start gap-3"><span aria-hidden="true" class:list={['mt-0.5 flex-none', p.dark ? 'text-lilac' : 'text-violet']}>✓</span><span>{t}</span></li>)}
             </ul>
           </li>
         ))}
       </ul>
       {t.charge && (
-        <div data-reveal class="mt-12 rounded-[20px] bg-white p-8 shadow-[0_0_0_1px_var(--color-line)] lg:mt-16 lg:p-10">
-          <h3 class="text-[24px] font-medium tracking-[-0.01em]">{t.charge.title}</h3>
+        <div data-reveal class="mt-12 rounded-[28px] bg-mist p-8 lg:mt-16 lg:p-10">
+          <h3 class="text-[24px] font-semibold tracking-[-0.01em]">{t.charge.title}</h3>
           <p class="mt-3 max-w-[64ch] text-[16px] leading-relaxed text-muted">{t.charge.sub}</p>
           <ol class="mt-8 grid gap-6 md:grid-cols-3 md:gap-8">
             {t.charge.steps.map((st, i) => (
-              <li class="border-t border-line pt-4"><p class="text-[13px] text-muted tabular-nums">{String(i + 1).padStart(2, '0')}</p><h4 class="mt-1 font-medium">{st.t}</h4><p class="mt-1 text-[15px] leading-relaxed text-muted">{st.d}</p></li>
+              <li class="border-t border-line pt-4"><p class="text-[13px] font-semibold text-violet">{String(i + 1).padStart(2, '0')}</p><h4 class="mt-1 font-semibold">{st.t}</h4><p class="mt-1 text-[15px] leading-relaxed text-muted">{st.d}</p></li>
             ))}
           </ol>
           <p class="mt-6 text-[14px] text-muted">{t.charge.note}</p>
@@ -287,9 +273,9 @@ const callCovers = t.booking.covers;
   <!-- INCLUDED -->
   <section class="section bg-white">
     <div class="wrap">
-      <h2 class="h2 mb-8">{t.included.title}</h2>
+      <h2 class="h2 mb-8"><span class="text-violet" aria-hidden="true">☞</span> {t.included.title}</h2>
       <ul data-reveal class="grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
-        {included.map(([t, d]) => <li class="border-t border-line pt-4"><h3 class="font-medium">{t}</h3><p class="mt-1 text-[15px] text-muted">{d}</p></li>)}
+        {included.map(([t, d]) => <li class="border-t border-line pt-4"><h3 class="font-semibold">{t}</h3><p class="mt-1 text-[15px] text-muted">{d}</p></li>)}
       </ul>
     </div>
   </section>
@@ -298,9 +284,9 @@ const callCovers = t.booking.covers;
   <section id="questions" class="scroll-mt-24 section">
     <div class="wrap grid gap-10 lg:grid-cols-[minmax(0,.7fr)_minmax(0,1.3fr)]">
       <div>
-        <h2 class="h2">{t.faq.title}</h2>
+        <h2 class="h2"><span class="text-violet" aria-hidden="true">☞</span> {t.faq.title}</h2>
         <p class="text-[15px] text-muted">{t.faq.sub}</p>
-        <a href="#book" data-cta="faq" class="mt-5 inline-flex h-10 items-center rounded-[10px] bg-white px-4 text-[14px] font-medium text-ink shadow-[0_0_0_1px_var(--color-line)] transition-colors duration-150 hover:bg-fog">{CTA}</a>
+        <a href="#book" data-cta="faq" class="mt-5 inline-flex rounded-xl bg-white px-4 py-2.5 text-[14px] font-semibold text-ink shadow-[0_0_0_1px_var(--color-line)]">{CTA}</a>
       </div>
       <Faq items={faq} />
     </div>
@@ -309,8 +295,8 @@ const callCovers = t.booking.covers;
   <!-- LET'S TALK -->
   <section class="pt-[clamp(48px,7vw,96px)] text-center">
     <div class="wrap">
-      <p class="text-[15px] text-muted">{t.talk.note}</p>
-      <p class="gl-talk leading-[.9] font-medium tracking-[-0.04em] whitespace-nowrap" style={`font-size:min(${(170 / Math.max(10, talk.length)).toFixed(1)}vw, ${Math.round(2300 / Math.max(10, talk.length))}px)`} aria-label={t.talk.word}>{talk.map((ch, i) => <span class="gl-ch" aria-hidden="true"><span style={`--ld:${50 + i * 40}ms`}>{ch === ' ' ? '\u00a0' : ch}</span></span>)}</p>
+      <p class="font-serif text-[clamp(18px,2vw,24px)] text-violet italic">{t.talk.note}</p>
+      <p class="gl-talk leading-[.9] font-medium tracking-[-0.06em] whitespace-nowrap" style={`font-size:min(${(170 / Math.max(10, talk.length)).toFixed(1)}vw, ${Math.round(2300 / Math.max(10, talk.length))}px)`} aria-label={t.talk.word}>{talk.map((ch, i) => <span class="gl-ch" aria-hidden="true"><span style={`--ld:${50 + i * 40}ms`}>{ch === ' ' ? '\u00a0' : ch}</span></span>)}</p>
       <p class="mt-4 text-[17px] text-muted">{t.talk.sub}</p>
     </div>
   </section>
@@ -333,12 +319,20 @@ const callCovers = t.booking.covers;
       const words = document.querySelector('.gl-words');
       const ws = words ? [...words.querySelectorAll<HTMLElement>('.gl-w')] : [];
 
+      // Hero fan: cards gather and straighten as you scroll (spring-smoothed). Per 100px of scroll.
+      const spreads = [...document.querySelectorAll<HTMLElement>('.gl-spread')];
       // Hero client logos: steady drift left to right, faster while the page is scrolling.
       const track = document.querySelector<HTMLElement>('[data-marquee]');
-      let last = scrollY, x = 0, boost = 0, t0 = performance.now();
+      let cur = scrollY, last = scrollY, x = 0, boost = 0, t0 = performance.now();
       const tick = (now: number) => {
         const dt = Math.min(64, now - t0) / 1000; t0 = now;
         const y = scrollY;
+        cur += (Math.min(y, 900) - cur) * 0.12;
+        const k = cur / 100;
+        for (const el of spreads) {
+          const o = Number(el.dataset.o), a = Math.abs(o), sg = Math.sign(o);
+          el.style.transform = `translate3d(${(-sg * 3.62 * a * k).toFixed(2)}px, ${((-3.9 + 1.4 * a) * k).toFixed(2)}px, 0) rotate(${(-0.223 * o * k).toFixed(3)}deg)`;
+        }
         if (ws.length) {
           const top = words!.getBoundingClientRect().top, vh = innerHeight;
           const p = Math.max(0, Math.min(1, (vh * 0.56 - top) / (vh * 0.56 - 37)));
@@ -347,7 +341,8 @@ const callCovers = t.booking.covers;
         }
         if (track) {
           const half = track.scrollWidth / 2;
-          x = (x + (half / 45) * dt) % half;
+          boost = boost * 0.92 + Math.abs(y - last) * 0.6;
+          x = (x + (half / 45) * dt + boost * dt * 4) % half;
           track.style.transform = `translate3d(${(x - half).toFixed(1)}px,0,0)`;
         }
         last = y;
@@ -355,35 +350,59 @@ const callCovers = t.booking.covers;
       };
       requestAnimationFrame(tick);
 
+      // Results ticker: 20px a second, two rows in opposite directions.
+      document.querySelectorAll<HTMLElement>('.gl-marquee').forEach((m) => { m.style.animationDuration = `${(m.scrollWidth / 2) / 20}s`; });
     }
   </script>
   <style>
-    /* One easing curve across the page (unslop tokens): cubic-bezier(.22,1,.36,1). Entrances 400ms, hovers 150ms. */
-    .gl-in-blur { animation: gl-rise .4s cubic-bezier(.22,1,.36,1) both; animation-delay: var(--bd, 0ms); }
-    .gl-in-fade { animation: gl-op .4s cubic-bezier(.22,1,.36,1) 50ms both; }
+    /* Easing measured on the reference: "out" = cubic-bezier(0.2,0,0,1); "expo" = cubic-bezier(0.16,1,0.3,1). */
+    .gl-in-blur { animation: gl-blur .6s cubic-bezier(.2,0,0,1) both; animation-delay: var(--bd, 0ms); }
+    .gl-in-fade { animation: gl-op .7s cubic-bezier(.2,0,0,1) 50ms both; }
     .gl-pop { animation: gl-op .4s ease both, gl-scale .6s cubic-bezier(.16,1,.3,1) both; animation-delay: var(--pd); }
-    @keyframes gl-rise { from { opacity: .001; transform: translateY(8px); } }
+    @keyframes gl-blur { from { filter: blur(6px); opacity: .001; } to { filter: blur(0); opacity: 1; } }
     @keyframes gl-op { from { opacity: .001; } }
     @keyframes gl-scale { from { transform: scale(.5); } }
+
+    /* Hero fan: arc of 7 cards, 198px apart, dropping 30 + 15.556·i² px, rotated 5.333° per step.
+       Entrance from far right (1140px, 200px), 1400ms expo, centre first then outwards. */
+    .gl-fanbox { --step: min(198px, 15.2vw); }
+    .gl-fan {
+      transform: translateX(calc(-50% + var(--o) * var(--step))) translateY(calc(var(--step) * (30 + 15.556 * var(--a) * var(--a)) / 198)) rotate(calc(var(--o) * 5.333deg));
+      animation: gl-fan-in 1.4s cubic-bezier(.16,1,.3,1) both, gl-op .7s ease .39s both;
+      animation-delay: calc(150ms + var(--a) * 80ms), 390ms;
+    }
+    @keyframes gl-fan-in { from { transform: translateX(calc(-50% + 1140px)) translateY(200px) rotate(calc(var(--o) * 2deg)) scale(.9); } }
+    .gl-fan:hover { z-index: 30 !important; }
+    .gl-spread { will-change: transform; }
+    .gl-card { transition: transform .6s cubic-bezier(.16,1,.3,1), box-shadow .4s ease; }
+    .gl-fan:hover .gl-card { transform: translateY(-22px) rotate(calc(var(--o) * -5.333deg)) scale(1.07); box-shadow: 0 30px 60px -18px rgba(4,2,26,.4); }
+    /* Hover stat pill, matched to Hatch: #161616, 999px radius, 7px 11px, rises 6px and fades in (enter ~400ms, leave 200ms) */
+    .gl-pill { opacity: 0; transform: translateY(6px); transition: opacity .2s ease, transform .2s ease; pointer-events: none; }
+    .gl-fan:hover .gl-pill, .gl-card:focus-within .gl-pill { opacity: 1; transform: none; transition: opacity .4s cubic-bezier(.16,1,.3,1), transform .4s cubic-bezier(.16,1,.3,1); }
+    @media (hover: none) { .gl-pill { opacity: 1; transform: none; } }
+
+    /* Live dot: ping every 1800ms to 2.7× */
+    .gl-live::before { content: ''; position: absolute; inset: 0; border-radius: 999px; background: #12a150; animation: gl-ping 1.8s cubic-bezier(0,0,.2,1) infinite; }
+    @keyframes gl-ping { 0% { transform: scale(1); opacity: .6; } 75%, 100% { transform: scale(2.7); opacity: 0; } }
 
     /* Statement words: 0.16 → 1, 250ms linear each */
     html.gl-js .gl-w { opacity: .16; transition: opacity .25s linear; }
     html.gl-js .gl-w.on { opacity: 1; }
 
-    /* Headings and list items: one short fade and rise (8-12px), small stagger capped at six items */
-    html.gl-js h2.h2 { opacity: .001; transform: translateY(8px); transition: opacity .4s cubic-bezier(.22,1,.36,1), transform .4s cubic-bezier(.22,1,.36,1); }
-    html.gl-js h2.h2.is-in { opacity: 1; transform: none; }
-    [data-reveal] > li { transition: opacity .4s cubic-bezier(.22,1,.36,1), transform .4s cubic-bezier(.22,1,.36,1); transition-delay: calc(min(var(--i, 0), 6) * 50ms); }
-    html.gl-js [data-reveal]:not(ul):not(ol) { opacity: 0; transform: translateY(12px); transition: opacity .4s cubic-bezier(.22,1,.36,1), transform .4s cubic-bezier(.22,1,.36,1); }
-    html.gl-js [data-reveal]:is(ul, ol) > li { opacity: 0; transform: translateY(12px); }
+    /* Headings blur in; blocks and list items rise 18px */
+    html.gl-js h2.h2 { filter: blur(6px); opacity: .001; transition: filter .6s cubic-bezier(.2,0,0,1), opacity .6s cubic-bezier(.2,0,0,1); }
+    html.gl-js h2.h2.is-in { filter: none; opacity: 1; }
+    [data-reveal] > li { transition: opacity .6s cubic-bezier(.2,0,0,1), transform .6s cubic-bezier(.2,0,0,1); transition-delay: calc(var(--i, 0) * 70ms); }
+    html.gl-js [data-reveal]:not(ul):not(ol) { opacity: 0; transform: translateY(18px); transition: opacity .6s cubic-bezier(.2,0,0,1), transform .6s cubic-bezier(.2,0,0,1); }
+    html.gl-js [data-reveal]:is(ul, ol) > li { opacity: 0; transform: translateY(18px); }
     html.gl-js [data-reveal].is-in, html.gl-js [data-reveal].is-in > li { opacity: 1; transform: none; }
 
     /* Process numbers: opacity .3 → 1 (600ms), rise 20px (900ms expo); the last step turns violet */
-    html.gl-js .gl-num { opacity: .3; transform: translateY(12px); transition: opacity .4s cubic-bezier(.22,1,.36,1), transform .5s cubic-bezier(.22,1,.36,1), color .4s cubic-bezier(.22,1,.36,1); }
+    html.gl-js .gl-num { opacity: .3; transform: translateY(20px); transition: opacity .6s ease, transform .9s cubic-bezier(.16,1,.3,1), color .5s ease; }
     html.gl-js .gl-num.is-in { opacity: 1; transform: none; }
     .gl-hot { color: var(--color-violet); }
     html.gl-js .gl-hot { color: var(--color-ink); }
-    html.gl-js .gl-hot.is-in { color: var(--color-violet); transition-delay: 0s, 0s, .5s; }
+    html.gl-js .gl-hot.is-in { color: var(--color-violet); transition-delay: 0s, 0s, .9s; }
 
     /* "let's talk": each letter rises out of a mask, 1100ms expo */
     .gl-ch { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; }
@@ -395,16 +414,24 @@ const callCovers = t.booking.covers;
     .gl-ul { background: linear-gradient(currentColor, currentColor) left bottom / 0% 1px no-repeat; padding-bottom: 2px; transition: background-size .35s cubic-bezier(.2,0,0,1), color .2s ease; }
     .gl-ul:hover { background-size: 100% 1px; }
 
-    /* Tools: logos sit in the muted text colour and take their brand colour on hover */
-    .gl-tool svg { fill: var(--color-muted); transition: fill .15s cubic-bezier(.22,1,.36,1); }
-    .gl-tool:hover svg { fill: var(--brand); }
-    html.dark .gl-tool:hover svg.gl-mono { fill: #fff; }
+    #work li img, #packages > .wrap > ul > li { transition: transform .4s cubic-bezier(.16,1,.3,1); }
+    #work li:hover img { transform: scale(1.03); }
+    #packages > .wrap > ul > li:hover { transform: translateY(-6px); }
 
     .gl-logos { mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+    .gl-logos-track:not([data-marquee]) { animation: gl-ltr 60s linear infinite; }
+    .gl-logos-track.gl-rtl { animation-name: gl-rtl; }
+    @keyframes gl-rtl { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    .gl-logos:hover .gl-logos-track { animation-play-state: paused; }
+    @keyframes gl-ltr { from { transform: translateX(-50%); } to { transform: translateX(0); } }
     .gl-note { font-family: 'Reenie Beanie', cursive; }
+    .gl-marquee { animation: gl-marq 140s linear infinite; }
+    .gl-marquee.gl-rev { animation-direction: reverse; }
+    @keyframes gl-marq { to { transform: translateX(-50%); } }
 
     @media (prefers-reduced-motion: reduce) {
-      .gl-in-blur, .gl-in-fade, .gl-pop, .gl-logos-track { animation: none !important; }
+      .gl-in-blur, .gl-in-fade, .gl-pop, .gl-fan, .gl-live::before, .gl-logos-track, .gl-marquee { animation: none !important; }
+      .gl-card, .gl-spread { transform: none !important; }
     }
   </style>
 </Base>
