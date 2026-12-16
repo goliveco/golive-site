@@ -34,7 +34,7 @@ const en: UiWords = {
   booking: {
     locale: 'en-GB', week: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], sectors: EN_SECTORS,
     titlePick: 'Free enquiry and AI visibility check', titleDetails: 'Your details', titleSent: 'Request received',
-    meta: (h) => `30 minutes · Google Meet · with ${h}`, steps: ['Time', 'Details', 'Done'], stepsLabel: 'Booking steps',
+    meta: (_h) => '30 minutes · Google Meet · with a director', steps: ['Time', 'Details', 'Done'], stepsLabel: 'Booking steps',
     prev: 'Previous month', next: 'Next month', unavailable: ', unavailable',
     hours: 'Weekdays, 9am to 5pm East Africa Time. Book at least a day ahead.', chooseDay: 'Choose a day',
     times: 'Times in East Africa Time (Nairobi)', yourTz: 'your time zone', available: 'Available times', pickDay: 'Pick a highlighted day to see times.',
