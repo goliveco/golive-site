@@ -6,7 +6,6 @@
  */
 import { getSite } from '../content';
 import BookingPicker from './react/BookingPicker';
-import { WA } from '../lib';
 import { ui } from '../i18n/ui';
 import { LANG_NAMES, type Lang } from '../i18n/home';
 interface Props { covers: string[]; title?: string; intro?: string; subject?: string; button?: string; sector?: string; lang?: Lang }
@@ -50,11 +49,6 @@ const steps = u.section.steps;
         <BookingPicker client:visible email={site.email} cc={site.leadRecipients?.cc ?? []} subject={subject} sector={sector} bookingUrl={bookingUrl || undefined} lang={lang} />
       </div>
 
-      <div class="mt-6 grid gap-3 px-2 sm:grid-cols-[1fr_auto] sm:items-center">
-        <p class="text-[15px] text-white/85"><strong class="font-semibold text-white">{u.section.tenderQ}</strong> {u.section.tenderA[0]} <a href={`mailto:${site.email}?subject=${encodeURIComponent('Tender / RFP for Golive Interactive')}`} class="text-lilac hover:text-white">{site.email}</a> {u.section.tenderA[1]}</p>
-        <a href={`mailto:${site.email}?subject=${encodeURIComponent('Tender / RFP for Golive Interactive')}`} data-cta="tender" class="btn-line min-h-11 justify-self-start px-5 text-sm">{u.section.tenderBtn}</a>
-      </div>
-      <p class="mt-4 px-2 text-sm text-white/70">{u.section.reply} <a href={WA} rel="noopener" class="text-lilac hover:text-white">{u.section.whatsapp} {site.phones[0]}</a> {u.section.orEmail} <a href={`mailto:${site.email}`} class="text-lilac hover:text-white">{site.email}</a></p>
     </div>
   </div>
 </section>

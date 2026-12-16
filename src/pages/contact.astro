@@ -5,7 +5,7 @@ import LetsTalk from '../components/LetsTalk.astro';
 import { getSite } from '../content';
 import { WA } from '../lib';
 const site = await getSite();
-const needs = ['A new website', 'A redesign', 'Campaigns and booked meetings (Sales Pipeline)', 'Website care', 'A tender or RFP', 'Something else'];
+const needs = ['A new website', 'A redesign', 'Campaigns and booked meetings (Sales Pipeline)', 'Website care', 'Something else'];
 const field = 'min-h-12 w-full rounded-xl border border-line bg-white px-3.5 text-[15px] text-ink focus:border-violet focus:outline-none';
 import { LEAD_URL } from '../lib';
 import { RULES, MIN_ORG, MIN_MESSAGE, NO_SITE } from '../validate';
@@ -15,7 +15,7 @@ import { RULES, MIN_ORG, MIN_MESSAGE, NO_SITE } from '../validate';
     <div class="wrap grid gap-12 lg:grid-cols-[minmax(0,.9fr)_minmax(0,1.1fr)]">
       <div>
         <h1 class="text-[clamp(38px,5.6vw,68px)] leading-[1.03] font-medium tracking-[-0.045em]">Tell us about your website</h1>
-        <p class="mt-5 max-w-[42ch] text-[17px] leading-relaxed text-muted">Whether you need a new website, more enquiries from the one you have, or a partner for a tender, start here. Every message gets a reply within one working day.</p>
+        <p class="mt-5 max-w-[42ch] text-[17px] leading-relaxed text-muted">Whether you need a new website or more enquiries from the one you have, start here. Every message gets a reply within one working day.</p>
         <dl class="mt-8 divide-y divide-line border-y border-line text-[16px]">
           <div class="flex justify-between gap-4 py-3.5"><dt class="text-muted">Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
           <div class="flex justify-between gap-4 py-3.5"><dt class="text-muted">Phone</dt><dd class="text-right">{site.phones.map((p) => <a href={`tel:${p.replace(/\s/g, '')}`} class="block text-ink hover:text-violet">{p}</a>)}</dd></div>
