@@ -42,19 +42,19 @@ export interface HomeDict {
 
 const en: HomeDict = {
   meta: {
-    title: 'Golive Interactive | Be found, be answered, be booked',
+    title: 'Golive Interactive | Wake up to meetings you didn’t chase',
     description: 'Golive helps schools, hospitals, financial institutions and NGOs get found on Google and AI assistants, answer every enquiry and book more meetings, with websites and CRM owned by you. Free 30-minute check with a director.',
   },
   cta: 'Get your free check',
   nav: { work: 'Work', services: 'What we do', packages: 'Services', process: 'Process', faqs: 'FAQs', sectors: 'Sectors', main: 'Main', home: 'Golive Interactive home', language: 'Language', theme: 'Switch light or dark mode', dark: 'Dark mode', light: 'Light mode' },
   sectorLinks: ['Schools and universities', 'Hospitals and clinics', 'Financial institutions', 'NGOs and foundations', 'Businesses'],
   pill: { studio: 'Nairobi growth studio', short: 'Growth studio', since: '', serving: ' · Serving East Africa, the UK and the US', spots: (n, m) => `${n} spots open in ${m}`, month: 'January 2027' },
-  h1: ['Be found. Be answered.', 'Be booked.'],
-  lead: 'For CEOs, managing directors and owners who spend on marketing but can’t see what it brings in. We make sure Google and AI assistants point people to you, every enquiry is answered, and qualified meetings land in your calendar. Everything is owned by you.',
+  h1: ['Wake up to meetings', 'you didn’t chase.'],
+  lead: 'Picture Monday morning. Parents, patients and members asked Google and ChatGPT where to go, were sent to you, heard back from a named person and booked time in your calendar. No chasing, no guessing what marketing did. We build and run that for CEOs, managing directors and owners. Everything is owned by you.',
   note: ['free 30 minute check', 'with a director'],
   seeWork: 'See our work',
   trusted: 'Trusted by schools, hospitals and NGOs',
-  statement: '2,030 vendor registrations. 457 donations. 103 booked consultations.\nAs a leader you need one answer: is our marketing bringing in business? We make it show up where you can check it, in enquiries answered and meetings in your calendar. One partner from first search to booked meeting. Owned by you.',
+  statement: '2,030 vendor registrations. 457 donations. 103 booked consultations.\nSounds too good to be true? So we agree the result in writing, you check it in your own calendar, and part of our fee depends on it. Be found. Be answered. Be booked.',
   cases: {
     'ankole-grill': { sector: "Hospitality", metric: "increase in reservations", pill: "Reservations up 31%" },
     'ol-pejeta': { sector: "Conservation", metric: "increase in shop visits", pill: "Shop visits up 39%" },
