@@ -21,7 +21,7 @@ const withImg = cases.filter((c) => c.img);
 // Outcome results only (enquiries, bookings, donations, reservations); visit counts are left out.
 const fan = ['ankole-grill', 'ol-pejeta', 'afex-hub', 'dynamic-people', 'lanterns-for-light']
   .map((s) => withImg.find((c) => c.slug === s)).filter(Boolean) as typeof cases;
-const work = ['afex-hub', 'lanterns-for-light', 'dynamic-people', 'ankole-grill', 'ol-pejeta', 'aar-hospital']
+const work = ['ankole-grill', 'afex-hub', 'lanterns-for-light', 'dynamic-people', 'ol-pejeta']
   .map((s) => withImg.find((c) => c.slug === s)).filter(Boolean) as typeof cases;
 const VISIT_ONLY = ['ebee', 'mahindra-kenya'];
 const results = cases.filter((c) => c.metricN && !VISIT_ONLY.includes(c.slug));
