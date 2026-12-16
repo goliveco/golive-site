@@ -42,15 +42,15 @@ export interface HomeDict {
 
 const en: HomeDict = {
   meta: {
-    title: 'Golive Interactive | Wake up to meetings you didn’t chase',
+    title: 'Golive Interactive | Open your calendar. It’s already full.',
     description: 'Golive helps schools, hospitals, financial institutions and NGOs get found on Google and AI assistants, answer every enquiry and book more meetings, with websites and CRM owned by you. Free 30-minute check with a director.',
   },
   cta: 'Get your free check',
   nav: { work: 'Work', services: 'What we do', packages: 'Services', process: 'Process', faqs: 'FAQs', sectors: 'Sectors', main: 'Main', home: 'Golive Interactive home', language: 'Language', theme: 'Switch light or dark mode', dark: 'Dark mode', light: 'Light mode' },
   sectorLinks: ['Schools and universities', 'Hospitals and clinics', 'Financial institutions', 'NGOs and foundations', 'Businesses'],
   pill: { studio: 'Nairobi growth studio', short: 'Growth studio', since: '', serving: ' · Serving East Africa, the UK and the US', spots: (n, m) => `${n} spots open in ${m}`, month: 'January 2027' },
-  h1: ['Wake up to meetings', 'you didn’t chase.'],
-  lead: 'Picture Monday morning. Parents, patients and members asked Google and ChatGPT where to go, were sent to you, heard back from a named person and booked time in your calendar. No chasing, no guessing what marketing did. We build and run that for CEOs, managing directors and owners. Everything is owned by you.',
+  h1: ['Open your calendar.', 'It’s already full.'],
+  lead: 'The right people find you, choose you and book you. You just show up and close.',
   note: ['free 30 minute check', 'with a director'],
   seeWork: 'See our work',
   trusted: 'Trusted by schools, hospitals and NGOs',
