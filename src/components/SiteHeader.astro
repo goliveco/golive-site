@@ -10,7 +10,13 @@ const t = home[lang];
 const hp = homePath(lang);
 const CTA = t.cta;
 const bookHref = Astro.props.bookHref ?? `${hp}#book`;
-const nav = [
+import { servicePages, SERVICE_ORDER, SECTOR_DOORS } from '../content/data/service-pages';
+// English menu leads with the three results (approved 16 Dec 2026); other languages keep their section links until translated.
+const isEn = lang === 'en';
+const nav = isEn ? [
+  ...SERVICE_ORDER.map((k) => ({ href: `/${k}`, label: servicePages[k].result })),
+  { href: `${hp}#work`, label: t.nav.work },
+] : [
   { href: `${hp}#work`, label: t.nav.work },
   { href: `${hp}#services`, label: t.nav.services },
   { href: `${hp}#packages`, label: t.nav.packages },
@@ -18,13 +24,24 @@ const nav = [
   { href: `${hp}#questions`, label: t.nav.faqs },
 ];
 ---
-  <!-- FLOATING MENU (matched to the Hatch header: glass bar, underline slide, language menu, sweep button). Sector pages are reached from ads, emails and the footer. -->
+  <!-- FLOATING MENU (matched to the Hatch header: glass bar, underline slide, language menu, sweep button). English: the three results, a Sectors drop-down (the four doors) and Work. -->
   <header class="fixed inset-x-0 top-[14px] z-40 px-3">
     <!-- fixed (not sticky) so the menu stays on screen all the way down, footer included -->
     <nav aria-label={t.nav.main} class="gl-bar mx-auto flex h-[62px] max-w-[1180px] items-center justify-between gap-3 rounded-[16px] pr-[8px] pl-5">
       <a href={hp} class="flex items-center" aria-label={t.nav.home}><img src="/brand/golive-logo.svg" alt="Golive Interactive" class="gl-logo-l h-7 w-auto" width="120" height="28" /><img src="/brand/golive-logo-white.svg" alt="" aria-hidden="true" class="gl-logo-d h-7 w-auto" width="120" height="28" /></a>
       <ul class="hidden items-center gap-7 text-[15px] font-medium lg:flex">
-        {nav.map((n) => <li><a href={n.href} class="gl-link"><span>{n.label}</span><span class="gl-uclip" aria-hidden="true"><span class="gl-uline"></span></span></a></li>)}
+        {nav.slice(0, isEn ? 3 : nav.length).map((n) => <li><a href={n.href} class="gl-link" aria-current={Astro.url.pathname.replace(/\/$/, '') === n.href ? 'page' : undefined}><span>{n.label}</span><span class="gl-uclip" aria-hidden="true"><span class="gl-uline"></span></span></a></li>)}
+        {isEn && (
+          <li class="gl-dd relative">
+            <button type="button" class="gl-dd-btn gl-link items-center gap-1.5" aria-expanded="false" aria-controls="gl-sectors"><span>{t.nav.sectors}</span><svg class="gl-chev size-3.5" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 5.5 7 9l3.5-3.5" /></svg></button>
+            <div id="gl-sectors" class="gl-dd-panel absolute top-full left-1/2 pt-3">
+              <ul class="w-[280px] rounded-[14px] bg-white p-2 text-[14px] shadow-[0_1px_2px_rgba(4,2,26,.05),0_16px_40px_-16px_rgba(4,2,26,.28),0_0_0_1px_var(--color-line)]">
+                {SECTOR_DOORS.map((d) => <li><a href={d.href} class="block rounded-[10px] px-3 py-2.5 text-ink hover:bg-mist hover:text-violet"><span class="block font-semibold">{d.t}</span><span class="block text-[13px] text-muted">{d.d}</span></a></li>)}
+              </ul>
+            </div>
+          </li>
+        )}
+        {isEn && nav.slice(3).map((n) => <li><a href={n.href} class="gl-link"><span>{n.label}</span><span class="gl-uclip" aria-hidden="true"><span class="gl-uline"></span></span></a></li>)}
       </ul>
       <div class="flex items-center gap-2">
         <div class="gl-dd relative hidden sm:block">

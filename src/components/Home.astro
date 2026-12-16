@@ -11,6 +11,7 @@ import Faq from '../components/Faq.astro';
 import { asset, SPOTS as SPOTS_OPEN } from '../lib';
 import '@fontsource/reenie-beanie/400.css';
 import * as si from 'simple-icons';
+import { servicePages, SERVICE_ORDER, SECTOR_DOORS } from '../content/data/service-pages';
 import { home, homePath, LANGS, LANG_NAMES, LANG_CODE, type Lang } from '../i18n/home';
 interface Props { lang?: Lang }
 const { lang = 'en' } = Astro.props;
@@ -26,6 +27,11 @@ const work = ['ankole-grill', 'afex-hub', 'lanterns-for-light', 'dynamic-people'
 const VISIT_ONLY = ['ebee', 'mahindra-kenya'];
 const results = cases.filter((c) => c.metricN && !VISIT_ONLY.includes(c.slug));
 const t = home[lang];
+// English leads with the three results and the four sector doors (approved 16 Dec 2026). Other languages keep the old sections until translated.
+const isEn = lang === 'en';
+const resultCards = SERVICE_ORDER.map((k, i) => { const p = servicePages[k]; const c = cases.find((x) => x.slug === p.proof[0]); return { ...p, n: String(i + 1).padStart(2, '0'), proofLine: c ? `${c.metricN} ${(t.cases[c.slug]?.metric ?? c.metricL ?? '').toLowerCase()} · ${c.client}` : '' }; });
+// One sector result per door (outcome results only).
+const doorProof: Record<string, string> = { '/education': 'afex-hub', '/healthcare': 'ankole-grill', '/financial-institutions': '', '/ngo': 'lanterns-for-light' };
 const hp = homePath(lang);
 const CTA = t.cta;
 const statement = t.statement;
@@ -141,7 +147,56 @@ const callCovers = t.booking.covers;
     </div>
   </section>
 
-  <!-- WHAT WE DO -->
+  <!-- THREE RESULTS (English): found, answered, booked. One card per service, each with its own page. -->
+  {isEn && (
+    <section id="services" class="scroll-mt-24 section bg-white">
+      <span id="packages" class="block scroll-mt-24" aria-hidden="true"></span>
+      <div class="wrap">
+        <div class="mx-auto mb-12 max-w-[720px] text-center">
+          <h2 class="h2 m-0"><span class="text-violet" aria-hidden="true">☞</span> Be found. Be answered. Be booked.</h2>
+          <p class="mx-auto mt-4 max-w-[52ch] text-[16px] leading-relaxed text-muted">Three results, three services, one team. Start with the one you need most. Every service is scoped and fixed in writing after your free check.</p>
+        </div>
+        <ul data-reveal class="grid gap-6 lg:grid-cols-3 lg:gap-8">
+          {resultCards.map((r) => (
+            <li class:list={['flex flex-col rounded-[28px] p-8 lg:p-10', r.key === 'be-booked' ? 'bg-[linear-gradient(180deg,var(--color-night)_0%,var(--color-ink)_55%)] text-white shadow-[0_24px_60px_-24px_rgba(20,7,90,.55)]' : 'bg-white shadow-[0_0_0_1px_var(--color-line)]']}>
+              <p class:list={['text-[13px] font-semibold', r.key === 'be-booked' ? 'text-lilac' : 'text-violet']}>{r.n} · {r.service}</p>
+              <h3 class="mt-3 text-[clamp(28px,3vw,38px)] leading-[1.05] font-medium tracking-[-0.03em]">{r.result}</h3>
+              <p class:list={['mt-3 text-[16px] leading-relaxed', r.key === 'be-booked' ? 'text-white/75' : 'text-muted']}>{r.card.line}</p>
+              <ul class:list={['mt-6 flex flex-col gap-3 border-t pt-6 text-[15px]', r.key === 'be-booked' ? 'border-white/15' : 'border-line']}>
+                {r.card.bullets.map((b) => <li class="flex items-start gap-3"><span aria-hidden="true" class:list={['mt-0.5 flex-none', r.key === 'be-booked' ? 'text-lilac' : 'text-violet']}>✓</span><span>{b}</span></li>)}
+              </ul>
+              {r.proofLine && <p class:list={['mt-6 text-[14px] font-semibold', r.key === 'be-booked' ? 'text-white' : 'text-ink']}>{r.proofLine}</p>}
+              <a href={`/${r.key}`} data-cta={`home_${r.key}`} class:list={['mt-auto block rounded-xl px-5 py-4 text-center text-[16px] font-semibold transition-colors', r.key === 'be-booked' ? 'mt-8 bg-violet text-white hover:bg-white hover:text-ink' : 'mt-8 bg-white text-violet shadow-[0_0_0_1.5px_var(--color-violet)] hover:bg-violet hover:text-white']}>See how we get you {r.result.replace('Be ', '').toLowerCase()} →</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <!-- SECTOR DOORS (English): the four landing pages, each with one sector result -->
+  {isEn && (
+    <section id="sectors" class="scroll-mt-24 section">
+      <div class="wrap">
+        <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+          <h2 class="h2 m-0"><span class="text-violet" aria-hidden="true">☞</span> Built for your sector</h2>
+          <p class="max-w-[38ch] text-[15px] text-muted">The same three results, in the words your applicants, patients, members and donors use.</p>
+        </div>
+        <ul data-reveal class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {SECTOR_DOORS.map((d) => { const c = cases.find((x) => x.slug === doorProof[d.href]); return (
+            <li><a href={d.href} data-cta="home_door" class="group flex h-full flex-col rounded-[20px] bg-white p-6 text-ink shadow-[0_0_0_1px_var(--color-line)] hover:text-ink hover:shadow-[0_0_0_1.5px_var(--color-violet)]">
+              <h3 class="text-lg font-semibold">{d.t} <span aria-hidden="true" class="text-violet">→</span></h3>
+              <p class="mt-2 text-[15px] text-muted">{d.d}</p>
+              {c && <p class="mt-auto pt-5 text-[14px] font-semibold">{c.metricN} <span class="font-normal text-muted">{(t.cases[c.slug]?.metric ?? c.metricL ?? '').toLowerCase()} · {c.client}</span></p>}
+            </a></li>
+          ); })}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <!-- WHAT WE DO (other languages until translated) -->
+  {!isEn && (
   <section id="services" class="scroll-mt-24 section bg-white">
     <div class="wrap">
       <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
@@ -160,6 +215,7 @@ const callCovers = t.booking.covers;
       </ul>
     </div>
   </section>
+  )}
 
   <!-- TOOLS -->
   <section class="section">
@@ -234,12 +290,15 @@ const callCovers = t.booking.covers;
   </section>
 
   <!-- PACKAGES: Hostinger-style pricing grid. Aligned rows (subgrid), roomy cards, CTA above the list. Value, never prices. -->
-  <section id="packages" class="scroll-mt-24 section">
+  <section id={isEn ? 'charge' : 'packages'} class="scroll-mt-24 section">
     <div class="wrap">
+      {!isEn && (
       <div class="mx-auto mb-12 max-w-[720px] text-center lg:mb-16">
         <h2 class="h2 m-0"><span class="text-violet" aria-hidden="true">☞</span> {t.packages.title}</h2>
         <p class="mx-auto mt-4 max-w-[46ch] text-[16px] leading-relaxed text-muted">{t.packages.sub}</p>
       </div>
+      )}
+      {!isEn && (
       <ul data-reveal class="grid gap-6 lg:grid-cols-3 lg:gap-8">
         {packages.map((p) => (
           <li class:list={['grid grid-rows-[auto_auto_auto_1fr] rounded-[28px] p-8 lg:row-span-4 lg:grid-rows-subgrid lg:gap-0 lg:p-10', p.dark ? 'bg-[linear-gradient(180deg,var(--color-night)_0%,var(--color-ink)_55%)] text-white shadow-[0_24px_60px_-24px_rgba(20,7,90,.55)]' : 'bg-white shadow-[0_0_0_1px_var(--color-line)]']}>
@@ -257,8 +316,9 @@ const callCovers = t.booking.covers;
           </li>
         ))}
       </ul>
+      )}
       {t.charge && (
-        <div data-reveal class="mt-12 rounded-[28px] bg-mist p-8 lg:mt-16 lg:p-10">
+        <div data-reveal class:list={['rounded-[28px] bg-mist p-8 lg:p-10', !isEn && 'mt-12 lg:mt-16']}>
           <h3 class="text-[24px] font-semibold tracking-[-0.01em]">{t.charge.title}</h3>
           <p class="mt-3 max-w-[64ch] text-[16px] leading-relaxed text-muted">{t.charge.sub}</p>
           <ol class="mt-8 grid gap-6 md:grid-cols-3 md:gap-8">
