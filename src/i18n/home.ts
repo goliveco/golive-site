@@ -53,7 +53,7 @@ const en: HomeDict = {
   lead: 'We turn a quiet pipeline into a full calendar of buyers. You just show up and close.',
   note: ['free 30 minute check', 'with a director'],
   seeWork: 'See our work',
-  trusted: 'Trusted by schools, hospitals and NGOs',
+  trusted: 'Trusted by hospitals, NGOs and businesses',
   statement: '2,030 vendor registrations. 457 donations. 103 booked consultations.\nSounds too good to be true? So we agree the result in writing, you check it in your own calendar, and part of our fee depends on it. Be found. Be answered. Be booked.',
   cases: {
     'ankole-grill': { sector: "Hospitality", metric: "increase in reservations", pill: "Reservations up 31%" },
@@ -164,7 +164,7 @@ const sw: HomeDict = {
   lead: 'Kwa shule, hospitali, taasisi za fedha na NGO. Kila ulizo linamfikia mtu anayejulikana, kila matokeo yanahesabiwa, na kila kitu ni mali yako.',
   note: ['simu ya bure ya dakika 30,', 'bila kushawishiwa'],
   seeWork: 'Tazama kazi yetu',
-  trusted: 'Tunaaminiwa na taasisi tangu 2012',
+  trusted: 'Tunaaminiwa na hospitali, NGO na biashara',
   statement: 'Usajili 2,030 wa wauzaji. Michango 457. Ushauri 103 uliohifadhiwa.\nHivyo ndivyo tovuti zetu zinavyojengwa kufanya. Mshirika mmoja kutoka ziara ya kwanza hadi mkutano uliohifadhiwa. Mali yako.',
   cases: {
     'ankole-grill': { sector: "Ukarimu", metric: "ongezeko la uhifadhi", pill: "Uhifadhi juu kwa 31%" },
@@ -263,7 +263,7 @@ const fr: HomeDict = {
   lead: 'Pour les écoles, hôpitaux, institutions financières et ONG. Chaque demande arrive à une personne nommée, chaque résultat est mesuré, et tout vous appartient.',
   note: ['appel gratuit de 30 minutes,', 'sans discours commercial'],
   seeWork: 'Voir nos réalisations',
-  trusted: 'La confiance des institutions depuis 2012',
+  trusted: 'La confiance d’hôpitaux, d’ONG et d’entreprises',
   statement: '2 030 inscriptions de fournisseurs. 457 dons. 103 consultations réservées.\nVoilà ce pour quoi nos sites sont faits. Un seul partenaire, de la première visite au rendez-vous réservé. Et tout vous appartient.',
   cases: {
     'ankole-grill': { sector: "Restauration", metric: "de réservations en plus", pill: "Réservations +31 %" },
@@ -362,7 +362,7 @@ const es: HomeDict = {
   lead: 'Para escuelas, hospitales, instituciones financieras y ONG. Cada consulta llega a una persona concreta, cada resultado se mide y todo es tuyo.',
   note: ['llamada gratis de 30 minutos,', 'sin venta'],
   seeWork: 'Ver proyectos',
-  trusted: 'La confianza de instituciones desde 2012',
+  trusted: 'La confianza de hospitales, ONG y empresas',
   statement: '2.030 registros de proveedores. 457 donaciones. 103 consultas reservadas.\nPara eso construimos nuestros sitios. Un solo socio, desde la primera visita hasta la reunión reservada. Todo es tuyo.',
   cases: {
     'ankole-grill': { sector: "Hostelería", metric: "más reservas", pill: "Reservas +31 %" },
@@ -462,7 +462,7 @@ const de: HomeDict = {
   lead: 'Für Schulen, Krankenhäuser, Finanzinstitute und NGOs. Jede Anfrage erreicht eine benannte Person, jedes Ergebnis wird gemessen, und alles gehört Ihnen.',
   note: ['kostenloses 30-Minuten-Gespräch,', 'ohne Verkaufsdruck'],
   seeWork: 'Unsere Projekte',
-  trusted: 'Institutionen vertrauen uns seit 2012',
+  trusted: 'Kliniken, NGOs und Unternehmen vertrauen uns',
   statement: '2.030 Lieferantenregistrierungen. 457 Spenden. 103 gebuchte Beratungen.\nDafür bauen wir unsere Websites. Ein Partner vom ersten Besuch bis zum gebuchten Termin. Alles gehört Ihnen.',
   cases: {
     'ankole-grill': { sector: "Gastronomie", metric: "mehr Reservierungen", pill: "Reservierungen +31 %" },
@@ -561,7 +561,7 @@ const pl: HomeDict = {
   lead: 'Dla szkół, szpitali, instytucji finansowych i organizacji pozarządowych. Każde zapytanie trafia do konkretnej osoby, każdy wynik jest liczony, a wszystko należy do Ciebie.',
   note: ['bezpłatna 30-minutowa rozmowa,', 'bez sprzedawania'],
   seeWork: 'Zobacz realizacje',
-  trusted: 'Zaufanie instytucji od 2012 roku',
+  trusted: 'Zaufały nam szpitale, organizacje pozarządowe i firmy',
   statement: '2030 rejestracji dostawców. 457 darowizn. 103 umówione konsultacje.\nDo tego służą nasze strony. Jeden partner od pierwszej wizyty do umówionego spotkania. Wszystko należy do Ciebie.',
   cases: {
     'ankole-grill': { sector: "Gastronomia", metric: "więcej rezerwacji", pill: "Rezerwacje +31%" },

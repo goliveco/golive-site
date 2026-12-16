@@ -71,6 +71,14 @@ const label = 'mb-3 text-[13px] font-semibold tracking-[.18em] text-violet upper
           </li>
         ))}
       </ol>
+      <!-- AI INSIDE: what AI does in this service; people make the calls -->
+      <div class="mt-12 grid gap-4 rounded-[24px] bg-[#f4f1ff] p-7 md:grid-cols-[auto_1fr] md:gap-8 lg:p-9">
+        <p class="inline-flex h-fit w-fit rounded-full bg-violet px-3.5 py-1.5 text-[13px] font-semibold text-white">AI inside</p>
+        <div>
+          <h3 class="text-lg font-semibold">{p.ai.t}</h3>
+          <p class="mt-2 max-w-[60ch] text-[15px] leading-relaxed text-muted">{p.ai.d}</p>
+        </div>
+      </div>
     </div>
   </section>
 

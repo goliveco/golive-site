@@ -110,7 +110,7 @@ const callCovers = t.booking.covers;
     </div>
     <!-- proof strip: client logos scrolling left to right -->
     <div class="wrap mt-6 flex items-center gap-8 border-y border-line py-5">
-      <p class="hidden flex-none text-[13px] font-medium text-muted sm:block"><span class="text-violet">★★★★★</span> {t.trusted}</p>
+      <p class="hidden flex-none text-[13px] font-medium text-muted sm:block">{t.trusted}</p>
       <div class="gl-logos relative min-w-0 flex-1 overflow-hidden">
         <div class="gl-logos-track flex w-max items-center gap-14" data-marquee>
           {[...logos, ...logos].map((l, i) => <img src={asset(l.file)} alt={i < logos.length ? l.name : ''} aria-hidden={i >= logos.length ? 'true' : undefined} class="h-9 w-auto flex-none" loading="lazy" width={l.width} height={l.height} />)}
@@ -158,6 +158,7 @@ const callCovers = t.booking.covers;
         <div class="mx-auto mb-12 max-w-[720px] text-center">
           <h2 class="h2 m-0"><span class="text-violet" aria-hidden="true">☞</span> {T3.title}</h2>
           <p class="mx-auto mt-4 max-w-[52ch] text-[16px] leading-relaxed text-muted">{T3.sub}</p>
+          <p class="mx-auto mt-5 max-w-[60ch] rounded-2xl bg-[#f4f1ff] px-5 py-3 text-[15px] leading-relaxed text-ink">{T3.paid}</p>
         </div>
         <ul data-reveal class="grid gap-6 lg:grid-cols-3 lg:gap-8">
           {resultCards.map((r) => (
