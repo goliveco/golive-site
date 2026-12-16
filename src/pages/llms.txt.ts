@@ -34,14 +34,14 @@ export const GET = () => {
 
   const body = `# Golive Interactive
 
-> Golive Interactive Limited is a Nairobi web studio, founded in 2012, that has designed and built over 600 websites in more than 12 years. It builds websites for schools, hospitals and clinics, banks, SACCOs and insurers, and NGOs, and connects each site to a CRM set up in the client's own name, so enquiries turn into bookings, donations and meetings. One partner for the whole journey. Owned by you.
+> Golive Interactive Limited is a Nairobi growth studio, founded in 2012, that has designed and built over 600 websites in more than 12 years. It helps schools, hospitals and clinics, banks, SACCOs and insurers, and NGOs get found on Google and AI assistants, answer every enquiry and book more meetings. It builds and runs websites connected to a CRM set up in the client's own name, so enquiries turn into bookings, donations and meetings. One partner for the whole journey. Owned by you.
 
 - Offices in Nairobi, Kenya: Indigo, Spring Valley, General Mathenge, Westlands; and Nairobi Garage, Waterpark Business Park, Karen. The team works remotely and serves clients in Kenya, East Africa, the US, the UK and India.
 - Founded by Lincoln Kamwaro Wangai (Director, Creative & Technology) and Patricia Wanjira Warui (Director, Marketing, PR & Strategy).
 - Email: info@golive.co.ke
 - Phone and WhatsApp: +254 720 975 909
-- First step: a free 30-minute website planning call. Book at ${SITE}/#book
-- Scope and fees are agreed in writing after the planning call. Golive does not publish prices.
+- First step: a free 30-minute enquiry and AI visibility check (a planning call). Book at ${SITE}/#book
+- Scope and fees are agreed in writing after the free check. Golive does not publish prices.
 - Golive charges partly for results: the final Connect payment follows the first enquiries; Care includes a fee credit if a monthly check is missed; results-based fees tied to qualified meetings held are available on Sales Pipeline. Results are agreed in writing. AI handles repeatable work and a named Golive expert signs off every step.
 
 ## Who Golive works with

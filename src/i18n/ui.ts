@@ -33,7 +33,7 @@ export const SECTOR_VALUES = EN_SECTORS;
 const en: UiWords = {
   booking: {
     locale: 'en-GB', week: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], sectors: EN_SECTORS,
-    titlePick: 'Website planning call', titleDetails: 'Your details', titleSent: 'Request received',
+    titlePick: 'Free enquiry and AI visibility check', titleDetails: 'Your details', titleSent: 'Request received',
     meta: (h) => `30 minutes · Google Meet · with ${h}`, steps: ['Time', 'Details', 'Done'], stepsLabel: 'Booking steps',
     prev: 'Previous month', next: 'Next month', unavailable: ', unavailable',
     hours: 'Weekdays, 9am to 5pm East Africa Time. Book at least a day ahead.', chooseDay: 'Choose a day',
@@ -180,10 +180,10 @@ export interface FloatWords {
 export const floatWords: Record<Lang, FloatWords> = {
   en: {
     chatTitle: 'Chat with our team', chatSub: 'Pick how you’d like to reach us.', wa: 'Chat on WhatsApp', li: 'Message us on LinkedIn', write: 'Send us a message', back: 'Back',
-    waText: 'Hi Golive, I’d like to talk about a website.', book: 'Book a planning call',
+    waText: 'Hi Golive, I’d like to talk about a website.', book: 'Get your free check',
     role: 'Director, Creative & Technology', online: 'Available now', away: 'Replies within one working day',
-    qTitle: 'Free website planning call', qDesc: 'A free 30-minute call on Google Meet. We look at your current website before we speak, then agree the next steps with you.',
-    pick: 'Pick a day', qCta: 'Choose a time', qOpen: 'Book a planning call', qClose: 'Close booking', teaser: 'Free planning call', hours: 'Weekdays, 9am to 5pm East Africa Time.',
+    qTitle: 'Free enquiry and AI visibility check', qDesc: 'A free 30-minute call on Google Meet. Before we speak, we look at your website and what Google and AI assistants say about you, then agree the next steps with you.',
+    pick: 'Pick a day', qCta: 'Choose a time', qOpen: 'Get your free check', qClose: 'Close booking', teaser: 'Free check', hours: 'Weekdays, 9am to 5pm East Africa Time.',
   },
   sw: {
     chatTitle: 'Ongea na timu yetu', chatSub: 'Chagua njia ya kutufikia.', wa: 'Ongea kwenye WhatsApp', li: 'Tutumie ujumbe LinkedIn', write: 'Tutumie ujumbe', back: 'Rudi',

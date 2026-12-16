@@ -3,7 +3,7 @@
  * Sector landing pages: /education, /healthcare, /financial-institutions, /ngo, /business.
  * Problem–Agitate–Solve: hook → problem → what the gaps cost → solution (journey) → what the website includes →
  * proof → packages → questions → book. Sticky booking button on mobile. Copy: sectors.json + sectors-extracted.json.
- * One call to action everywhere: Book a planning call. No prices.
+ * One call to action everywhere: Get your free check. No prices.
  */
 import Base from '../layouts/Base.astro';
 import BookingSection from '../components/BookingSection.astro';
@@ -20,7 +20,7 @@ const key = Astro.params.sector as keyof typeof meta;
 const m = meta[key];
 const d = data[key as keyof typeof data];
 const img = (s: string) => asset(s.replace(/^\.\/assets\//, ''));
-const cta = 'Book a planning call';
+const cta = 'Get your free check';
 const label = 'mb-3 text-xs font-semibold tracking-[.2em] uppercase';
 // Agitate step: what slow replies and slow pages cost, in each sector's words (research cited on the page).
 const agitate: Record<string, { h: string; enquiries: string; actions: string; lose: string }> = {
@@ -131,8 +131,8 @@ const sectorName: Record<string, string> = { ngo: 'NGO or charity', education: '
             </ol>
           </div>
           <div>
-            <p class="text-[15px] text-white/75">Each gap is {ag.lose}. We work through these numbers with you on the planning call.</p>
-            <a href="#book" data-cta={`${key}_cost`} class="btn-light mt-5">Book a planning call</a>
+            <p class="text-[15px] text-white/75">Each gap is {ag.lose}. We work through these numbers with you on the free check.</p>
+            <a href="#book" data-cta={`${key}_cost`} class="btn-light mt-5">Get your free check</a>
           </div>
         </div>
       </div>
@@ -228,7 +228,7 @@ const sectorName: Record<string, string> = { ngo: 'NGO or charity', education: '
 
   <!-- 9 · BOOK -->
   <BookingSection
-    title="Book your website planning call"
+    title="Book your free enquiry and AI visibility check"
     intro="A free 30-minute call on Google Meet with Lincoln. We look at your current website before we speak. You get:"
     covers={['A look at your current website', 'A recommended scope for your new site', 'A clear plan for what to build first', 'Free, no obligation']}
     subject={`Website planning call request (golive.co.ke/${key})`}

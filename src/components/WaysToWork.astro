@@ -8,7 +8,7 @@ interface Props { id?: string; ctaHref?: string; ctaId?: string; tone?: 'white' 
 const {
   id = 'engage', ctaHref = '#book', ctaId = 'engage', tone = 'white', eyebrow = 'Ways to work',
   title = 'Start with a free call. Then choose your service.',
-  lead = 'One team for every step, and everything we build is set up in your name. Start with a free planning call, then build, grow and keep your website working.',
+  lead = 'One team for every step, and everything we build is set up in your name. Start with a free check, then build, grow and keep your website working.',
   sector = '',
 } = Astro.props;
 
@@ -71,10 +71,10 @@ const packages = [
     <div class="mb-4 flex flex-col gap-4 rounded-[28px] bg-mist p-[clamp(22px,3vw,32px)] md:flex-row md:items-center md:justify-between">
       <div>
         <p class="text-sm font-semibold tracking-[.2em] text-violet uppercase">Start here · Plan</p>
-        <h3 class="mt-2 text-[clamp(22px,2.2vw,28px)] font-medium tracking-[-0.02em]">Free website planning call, 30 minutes</h3>
+        <h3 class="mt-2 text-[clamp(22px,2.2vw,28px)] font-medium tracking-[-0.02em]">Free enquiry and AI visibility check, 30 minutes</h3>
         <p class="mt-2 text-[15px] leading-relaxed text-muted">We review your website and how enquiries reach your team, then agree what to build first and the outcomes we will measure together.</p>
       </div>
-      <a href={ctaHref} data-cta={`${ctaId}_plan`} class="btn-dark flex-none">Book a planning call</a>
+      <a href={ctaHref} data-cta={`${ctaId}_plan`} class="btn-dark flex-none">Get your free check</a>
     </div>
     <ol class="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-3">
       {packages.map((e, k) => (
@@ -97,8 +97,8 @@ const packages = [
     </ol>
     <p class="mx-auto mt-8 max-w-[64ch] text-center text-[15px] leading-relaxed text-muted"><b class="font-semibold text-ink">You pay for results you can see.</b> Connect and Care fees are tied to results we agree in writing, and results-based fees are available on Sales Pipeline. We do not promise sales; your team closes.</p>
     <div class="mt-8 text-center">
-      <a href={ctaHref} data-cta={ctaId} class="btn-dark">Book a planning call</a>
-      <p class="mt-3 text-sm text-muted">We agree the service, the scope and the outcomes to measure with you on the planning call.</p>
+      <a href={ctaHref} data-cta={ctaId} class="btn-dark">Get your free check</a>
+      <p class="mt-3 text-sm text-muted">We agree the service, the scope and the outcomes to measure with you on the free check.</p>
     </div>
   </div>
 </section>
