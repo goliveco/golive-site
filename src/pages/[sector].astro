@@ -2,12 +2,13 @@
 /**
  * Sector landing pages: /education, /healthcare, /financial-institutions, /ngo, /business.
  * Problem–Agitate–Solve: hook → problem → what the gaps cost → solution (journey) → what the website includes →
- * proof → packages → questions → book. Sticky booking button on mobile. Copy: sectors.json + sectors-extracted.json.
+ * proof → the three results (found, answered, booked) → questions → book. Restructured 16 Dec 2026: sectors are the doors,
+ * the three services are the offer. Sticky booking button on mobile. Copy: sectors.json + sectors-extracted.json.
  * One call to action everywhere: Get your free check. No prices.
  */
 import Base from '../layouts/Base.astro';
 import BookingSection from '../components/BookingSection.astro';
-import WaysToWork from '../components/WaysToWork.astro';
+import SectorResults from '../components/SectorResults.astro';
 import meta from '../content/data/sectors.json';
 import data from '../content/data/sectors-extracted.json';
 import { asset, WA } from '../lib';
@@ -22,7 +23,7 @@ const d = data[key as keyof typeof data];
 const img = (s: string) => asset(s.replace(/^\.\/assets\//, ''));
 const cta = 'Get your free check';
 const label = 'mb-3 text-xs font-semibold tracking-[.2em] uppercase';
-// Agitate step: what slow replies and slow pages cost, in each sector's words (research cited on the page).
+// Agitate step: what slow replies and slow pages cost, in each sector's words (the three questions below).
 const agitate: Record<string, { h: string; enquiries: string; actions: string; lose: string }> = {
   education: { h: 'Every hour an enquiry waits, an applicant chooses another school.', enquiries: 'student and parent enquiries', actions: 'applications', lose: 'a student who enrols somewhere else' },
   healthcare: { h: 'Every hour a request waits, a patient books somewhere else.', enquiries: 'appointment requests', actions: 'confirmed appointments', lose: 'a patient who goes to another clinic' },
@@ -31,18 +32,13 @@ const agitate: Record<string, { h: string; enquiries: string; actions: string; l
   business: { h: 'Every hour an enquiry waits, a buyer calls a competitor.', enquiries: 'buyer enquiries', actions: 'quotes, demos or sales', lose: 'a buyer who goes to a competitor' },
 };
 const ag = agitate[key] ?? agitate.business;
-const research = [
-  { n: '7×', l: 'more likely to qualify an enquiry when you reply within an hour rather than an hour later; 60× more likely than replying after a day.', src: 'Harvard Business Review, 2011', href: 'https://scholarsarchive.byu.edu/facpub/9711' },
-  { n: '42 hrs', l: 'was the average time companies took to reply to an online enquiry.', src: 'Harvard Business Review, 2011', href: 'https://scholarsarchive.byu.edu/facpub/9711' },
-  { n: '53%', l: 'of mobile visits are likely to be abandoned when a page takes longer than three seconds to load.', src: 'Google', href: 'https://blog.google/products/admanager/the-need-for-mobile-speed/' },
-];
 const faqPick: Record<string, number[]> = { healthcare: [0, 2, 3, 5] };
 const faqs = (faqPick[key] ?? [0, 1, 2, 5]).map((i) => d.faqs[i]).filter(Boolean);
 // Answer-first block (SEO/GEO): the question buyers type, answered in the first lines under the hero.
 const answers: Record<string, { q: string; a: string }> = {
   education: { q: 'Who builds school and university websites in Kenya?', a: 'Golive Interactive, a Nairobi web studio, has built over 600 websites in more than 12 years, including sites for schools, colleges and education programmes. We build the programme pages, the online application and the follow-up, and connect every enquiry to a CRM in your institution’s name. Education clients include AFEX Hub (103 booked consultations), A Better Education (388 donation submissions) and Crestview Early Years Daycare (176 leads closed). The first live part of your site is ready within 14 days.' },
   healthcare: { q: 'Who builds hospital and clinic websites in Kenya?', a: 'Golive Interactive, a Nairobi web studio, has built over 600 websites in more than 12 years for hospitals, clinics and other organisations. We build clear service and doctor pages, appointment booking in a few taps, and the confirmation and reminder messages that get patients through the door. Every appointment request goes to a named person on your team and into a CRM in your hospital’s name. The first live part of your site is ready within 14 days.' },
-  'financial-institutions': { q: 'Who builds bank, SACCO and insurance websites in Kenya?', a: 'Golive Interactive, a Nairobi web studio, has built over 600 websites in more than 12 years for financial institutions and other organisations. We build product pages, a simple application or enquiry, and the follow-up that turns an enquiry into an account, a loan or a policy. Every enquiry goes into a CRM in your institution’s name, so your team can see and answer it within one working day. The first live part of your site is ready within 14 days.' },
+  'financial-institutions': { q: 'Who builds bank, SACCO and insurance websites in Kenya?', a: 'Golive Interactive, a Nairobi web studio, has built over 600 websites in more than 12 years for financial institutions and other organisations. We build product pages, a simple application or enquiry, and the follow-up that turns an enquiry into an account, a loan or a policy. Every enquiry goes into a CRM in your institution’s name, so your team can see and answer every one. The first live part of your site is ready within 14 days.' },
   ngo: { q: 'Who builds NGO and charity websites in Kenya?', a: 'Golive Interactive, a Nairobi web studio, has built over 600 websites in more than 12 years, including sites for NGOs, foundations and charities. We build appeal pages, a simple donate flow, the thank-you and the follow-up that brings supporters back, all connected to a CRM in your organisation’s name. NGO clients include Lanterns for Light Foundation (457 donation submissions) and A Better Education (388 donation submissions). The first live part of your site is ready within 14 days.' },
   business: { q: 'Who builds business websites that bring in enquiries in Kenya?', a: 'Golive Interactive, a Nairobi web studio, has built over 600 websites in more than 12 years. We build product pages, an easy enquiry, quick follow-up and the after-sale steps that bring buyers back, all connected to a CRM in your company’s name. Business clients include Oppenhaus (2,030 vendor registrations), Dynamic People (192 consultation requests in one quarter) and Mahindra Kenya (32% increase in website visits). The first live part of your site is ready within 14 days.' },
 };
@@ -54,7 +50,7 @@ const sectorName: Record<string, string> = { ngo: 'NGO or charity', education: '
 <Base title={m.title} description={m.description} minimal ctaHref="#book" ctaLabel={cta}>
   <script type="application/ld+json" slot="head" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': [
     { '@type': 'FAQPage', '@id': `${pageUrl}#faq`, mainEntity: [answer, ...faqs].map((f: any) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
-    { '@type': 'Service', '@id': `${pageUrl}#service`, name: serviceName[key] ?? m.title.split(' | ')[0], serviceType: 'Website design and development', description: m.description, url: pageUrl, provider: { '@id': 'https://golive.co.ke/#org' }, areaServed: ['Kenya', 'East Africa'], audience: { '@type': 'Audience', audienceType: sectorName[key] ?? 'Business' } },
+    { '@type': 'Service', '@id': `${pageUrl}#service`, name: serviceName[key] ?? m.title.split(' | ')[0], serviceType: ['Website design and development', 'Lead generation', 'Search and AI visibility'], description: m.description, url: pageUrl, provider: { '@id': 'https://golive.co.ke/#org' }, areaServed: ['Kenya', 'East Africa'], audience: { '@type': 'Audience', audienceType: sectorName[key] ?? 'Business' } },
     { '@type': 'BreadcrumbList', itemListElement: [ { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://golive.co.ke/' }, { '@type': 'ListItem', position: 2, name: serviceName[key] ?? m.title.split(' | ')[0], item: pageUrl } ] },
   ] })} />
 
@@ -70,7 +66,7 @@ const sectorName: Record<string, string> = { ngo: 'NGO or charity', education: '
             <a href="#book" data-cta={`${key}_hero`} class="btn-light">{cta}</a>
             <a href={WA} rel="noopener" class="font-semibold text-white underline decoration-lilac/50 underline-offset-4 hover:text-white">Ask on WhatsApp</a>
           </div>
-          <p class="mt-4 text-sm text-white/60">Free · 30 minutes · Leave with a clear plan for your new website</p>
+          <p class="mt-4 text-sm text-white/60">Free · 30 minutes · With a director</p>
         </div>
         <img src={asset(m.heroImg)} alt="" width="1200" height="800" fetchpriority="high"
           class="aspect-[4/3] w-full rounded-[24px] object-cover shadow-[0_40px_80px_-40px_rgba(0,0,0,.6)]" />
@@ -112,15 +108,6 @@ const sectorName: Record<string, string> = { ngo: 'NGO or charity', education: '
       <div class="wrap">
         <p class:list={[label, 'text-lilac']}>What the gaps cost you</p>
         <h2 class="h2 max-w-[22ch] text-white">{ag.h}</h2>
-        <div class="mt-10 grid gap-4 md:grid-cols-3">
-          {research.map((r) => (
-            <article class="rounded-[20px] bg-white/[.06] p-6 ring-1 ring-white/10">
-              <p class="text-[clamp(44px,4.6vw,64px)] leading-none font-medium tracking-[-0.04em]">{r.n}</p>
-              <p class="mt-3 text-[15px] leading-relaxed text-white/75">{r.l}</p>
-              <a href={r.href} rel="noopener" class="mt-4 inline-block text-xs font-semibold tracking-[.1em] text-lilac uppercase hover:text-white">Source: {r.src}</a>
-            </article>
-          ))}
-        </div>
         <div class="mt-10 grid gap-6 border-t border-white/15 pt-8 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
           <div>
             <p class="text-lg font-medium">Three questions worth asking this week:</p>
@@ -161,24 +148,8 @@ const sectorName: Record<string, string> = { ngo: 'NGO or charity', education: '
     </div>
   </section>
 
-  <!-- 5 · WHAT YOUR WEBSITE INCLUDES (part of the solution) -->
-  <section id="includes" class="scroll-mt-24 py-[clamp(64px,8vw,112px)]">
-    <div class="wrap">
-      <p class:list={[label, 'text-violet']}>What your website includes</p>
-      <h2 class="h2 max-w-[22ch]">{m.strategy}</h2>
-      <p class="lead mb-8">{m.includesLead}</p>
-      <div class="grid gap-4 md:grid-cols-3">
-        {d.includes.map((g) => (
-          <article class="rounded-[22px] bg-mist p-6">
-            <h4 class="mb-4 text-lg font-semibold text-night">{g.t}</h4>
-            <ul class="flex flex-col gap-2.5 text-[15px]">
-              {g.items.map((it) => <li class="flex gap-2.5"><span aria-hidden="true" class="mt-0.5 grid size-5 flex-none place-items-center rounded-full bg-violet text-[11px] text-white">✓</span>{it}</li>)}
-            </ul>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
+  <!-- 5 · THE THREE RESULTS, worded for this sector; each links to its service page -->
+  <SectorResults sector={key} ctaId={key} />
 
   <!-- 6 · PROOF -->
   <section id="work" class="scroll-mt-24 bg-white py-[clamp(64px,8vw,112px)]">
@@ -200,10 +171,6 @@ const sectorName: Record<string, string> = { ngo: 'NGO or charity', education: '
       </div>
     </div>
   </section>
-
-  <!-- 7 · WHAT YOU GET: Plan, Build, Grow deliverables -->
-  <WaysToWork id="what-you-get" tone="paper" eyebrow="What you get" ctaId={`${key}_ways`} sector={key}
-    title="Start with a free call. Then choose your service." />
 
   <!-- 8 · QUESTIONS -->
   <section id="faq" class="scroll-mt-24 bg-white py-[clamp(64px,8vw,112px)]">
@@ -229,8 +196,8 @@ const sectorName: Record<string, string> = { ngo: 'NGO or charity', education: '
   <!-- 9 · BOOK -->
   <BookingSection
     title="Book your free enquiry and AI visibility check"
-    intro="A free 30-minute call on Google Meet with Lincoln. We look at your current website before we speak. You get:"
-    covers={['A look at your current website', 'A recommended scope for your new site', 'A clear plan for what to build first', 'Free, no obligation']}
+    intro="A free 30-minute call on Google Meet with a director. We look at your current website before we speak. You get:"
+    covers={['What Google, ChatGPT and Gemini say about you today', 'Where enquiries leak between your website and your team', 'Which service fits: Care, Connect or Sales Pipeline', 'What to fix first']}
     subject={`Website planning call request (golive.co.ke/${key})`}
     sector={sectorName[key] ?? ''}
   />
