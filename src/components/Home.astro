@@ -231,25 +231,27 @@ const callCovers = t.booking.covers;
     </div>
   </section>
 
-  <!-- PACKAGES -->
+  <!-- PACKAGES: Hostinger-style pricing grid. Aligned rows (subgrid), roomy cards, CTA above the list. Value, never prices. -->
   <section id="packages" class="scroll-mt-24 section">
     <div class="wrap">
-      <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+      <div class="mx-auto mb-12 max-w-[720px] text-center lg:mb-16">
         <h2 class="h2 m-0"><span class="text-violet" aria-hidden="true">☞</span> {t.packages.title}</h2>
-        <p class="max-w-[38ch] text-[15px] text-muted">{t.packages.sub}</p>
+        <p class="mx-auto mt-4 max-w-[46ch] text-[16px] leading-relaxed text-muted">{t.packages.sub}</p>
       </div>
-      <ul data-reveal class="grid gap-4 lg:grid-cols-3">
+      <ul data-reveal class="grid gap-6 lg:grid-cols-3 lg:gap-8">
         {packages.map((p) => (
-          <li class:list={['flex flex-col rounded-[24px] p-7', p.dark ? 'bg-ink text-white' : 'bg-white shadow-[0_0_0_1px_var(--color-line)]']}>
-            <div class="flex items-center justify-between gap-3">
-              <h3 class="text-lg font-semibold">{p.name}</h3>
-              <span class:list={['font-serif text-[17px] italic', p.dark ? 'text-lilac' : 'text-violet']}>{p.label}</span>
+          <li class:list={['grid grid-rows-[auto_auto_auto_1fr] rounded-[28px] p-8 lg:row-span-4 lg:grid-rows-subgrid lg:gap-0 lg:p-10', p.dark ? 'bg-[linear-gradient(180deg,var(--color-night)_0%,var(--color-ink)_55%)] text-white shadow-[0_24px_60px_-24px_rgba(20,7,90,.55)]' : 'bg-white shadow-[0_0_0_1px_var(--color-line)]']}>
+            <div>
+              <span class:list={['inline-flex rounded-full px-3 py-1 text-[13px] font-semibold', p.dark ? 'bg-white/10 text-lilac' : 'bg-mist text-violet']}>{p.label}</span>
+              <h3 class="mt-5 text-[24px] font-semibold tracking-[-0.01em]">{p.name}</h3>
             </div>
-            <p class:list={['mt-4 text-[15px] leading-relaxed', p.dark ? 'text-white/75' : 'text-muted']}>{p.for}</p>
-            <ul class:list={['mt-6 flex flex-1 flex-col gap-3 border-t pt-6 text-[15px]', p.dark ? 'border-white/15' : 'border-line']}>
-              {p.items.map((t) => <li class="flex gap-2.5"><span aria-hidden="true" class={p.dark ? 'text-lilac' : 'text-violet'}>✓</span>{t}</li>)}
+            <p class:list={['mt-3 text-[16px] leading-relaxed', p.dark ? 'text-white/75' : 'text-muted']}>{p.for}</p>
+            <div class="mt-8">
+              <a href="#book" data-cta={`pkg_${p.name}`} class:list={['block rounded-xl px-5 py-4 text-center text-[16px] font-semibold transition-colors', p.dark ? 'bg-violet text-white hover:bg-white hover:text-ink' : 'bg-white text-violet shadow-[0_0_0_1.5px_var(--color-violet)] hover:bg-violet hover:text-white']}>{CTA}</a>
+            </div>
+            <ul class:list={['mt-8 flex flex-col gap-4 border-t pt-8 text-[16px]', p.dark ? 'border-white/15' : 'border-line']}>
+              {p.items.map((t) => <li class="flex items-start gap-3"><span aria-hidden="true" class:list={['mt-0.5 flex-none', p.dark ? 'text-lilac' : 'text-violet']}>✓</span><span>{t}</span></li>)}
             </ul>
-            <a href="#book" data-cta={`pkg_${p.name}`} class:list={['mt-7 rounded-xl px-5 py-3 text-center text-[15px] font-semibold', p.dark ? 'bg-violet text-white hover:bg-white hover:text-ink' : 'bg-white text-ink shadow-[0_0_0_1px_var(--color-line)] hover:text-violet']}>{CTA}</a>
           </li>
         ))}
       </ul>
