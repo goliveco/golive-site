@@ -44,7 +44,7 @@ const en: HomeDict = {
     description: 'Golive designs and builds websites for schools, hospitals, financial institutions and NGOs that turn interest into enquiries, bookings and meetings. Since 2012.',
   },
   cta: 'Book a planning call',
-  nav: { work: 'Work', services: 'Services', packages: 'Packages', process: 'Process', faqs: 'FAQs', sectors: 'Sectors', main: 'Main', home: 'Golive Interactive home', language: 'Language', theme: 'Switch light or dark mode', dark: 'Dark mode', light: 'Light mode' },
+  nav: { work: 'Work', services: 'Services', packages: 'Plans', process: 'Process', faqs: 'FAQs', sectors: 'Sectors', main: 'Main', home: 'Golive Interactive home', language: 'Language', theme: 'Switch light or dark mode', dark: 'Dark mode', light: 'Light mode' },
   sectorLinks: ['Schools and universities', 'Hospitals and clinics', 'Financial institutions', 'NGOs and foundations', 'Businesses'],
   pill: { studio: 'Web studio ', short: 'Web studio ', since: 'since 2012', serving: ' · Serving Africa, US, UK and South America', spots: (n, m) => `${n} spots open in ${m}`, month: 'January 2027' },
   h1: ['We build websites that turn interest into', 'action'],
@@ -67,7 +67,7 @@ const en: HomeDict = {
   },
   work: { title: 'Recent work', all: 'All projects', alt: (c) => `${c} website` },
   services: {
-    title: 'What we do', sub: 'Six services, one team. Each one belongs to a package, so you always know what you are getting.',
+    title: 'What we do', sub: 'Six services, one team. Each one belongs to a plan, so you always know what you are getting.',
     list: [
       { t: 'Website design and build', d: 'Fast, accessible websites planned around the questions your audience asks before they act.', tag: 'Connect' },
       { t: 'Enquiry follow-up and CRM', d: 'Forms and bookings that reach a named person, with reminders, so no enquiry goes cold.', tag: 'Connect' },
@@ -98,7 +98,7 @@ const en: HomeDict = {
   },
   resultsLabel: 'Results',
   packages: {
-    title: 'Choose your package', sub: 'Every package is scoped and fixed in writing after your free planning call. No hourly bills.',
+    title: 'Choose your plan', sub: 'Every plan is scoped and fixed in writing after your free planning call. No hourly bills.',
     list: [
       { label: 'The website', for: 'For schools, hospitals, financial institutions and NGOs that lose enquiries between the website and the team.',
         items: ['Strategy, content and design', 'Fast, mobile-first, accessible build', 'Forms and bookings to a named person', 'CRM set up in your name', 'Reporting dashboard', 'Training and handover', 'First live part within 14 days'] },
@@ -110,7 +110,7 @@ const en: HomeDict = {
     tenderT: 'Have a tender or RFP?', tenderD: 'Send it with your booking request. We reply within one working day.', tenderBtn: 'Send a tender',
   },
   included: {
-    title: 'Included with every package',
+    title: 'Included with every plan',
     items: [
       ['A senior team, not an account manager', 'You speak to the people who plan, design and build your site.'],
       ['Owned by you', 'Domain, website, CRM, ad accounts and data are set up in your name.'],
@@ -125,7 +125,7 @@ const en: HomeDict = {
     items: [
       { q: 'Who do you work with?', a: 'Schools and universities, hospitals and clinics, banks, SACCOs and insurers, NGOs and growing businesses across East Africa and beyond.' },
       { q: 'How long does a website take?', a: 'Most Connect projects go live in five to six weeks, with a first live part within 14 days of sign-off.' },
-      { q: 'How much does a website cost?', a: 'It depends on what the site needs to do. We agree the package, the scope and the outcomes on the free planning call, then send a fixed proposal in writing.' },
+      { q: 'How much does a website cost?', a: 'It depends on what the site needs to do. We agree the plan, the scope and the outcomes on the free planning call, then send a fixed proposal in writing.' },
       { q: 'Who owns the website?', a: 'You do. Your domain, website, CRM, ad accounts and data are set up in your name from day one.' },
       { q: 'Do you handle sales for us?', a: 'With Golive Sales Pipeline we run the campaigns and follow-up and book qualified meetings into your calendar. Your team takes the meeting and closes.' },
       { q: 'Can you respond to our tender or RFP?', a: 'Yes. Send it with your booking request and we reply within one working day.' },
@@ -135,7 +135,7 @@ const en: HomeDict = {
   booking: {
     title: 'Book your website planning call',
     intro: 'A free 30-minute call on Google Meet with Lincoln. We look at your current website before we speak. You get:',
-    covers: ['Your current website and the action you need people to take', 'Where enquiries come from today and who follows them up', 'Which package fits: Connect, Sales Pipeline or Care', 'A recommended scope and what to build first'],
+    covers: ['Your current website and the action you need people to take', 'Where enquiries come from today and who follows them up', 'Which plan fits: Connect, Sales Pipeline or Care', 'A recommended scope and what to build first'],
   },
 };
 
