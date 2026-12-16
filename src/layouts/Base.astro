@@ -9,9 +9,9 @@ import SiteHeader from '../components/SiteHeader.astro';
 import { LANGS, homePath, type Lang } from '../i18n/home';
 import { ui } from '../i18n/ui';
 const site = await getSite();
-interface Props { title: string; description: string; header?: boolean; minimal?: boolean; ctaHref?: string; ctaLabel?: string; lang?: Lang; alternates?: boolean }
+interface Props { title: string; description: string; header?: boolean; minimal?: boolean; ctaHref?: string; ctaLabel?: string; lang?: Lang; alternates?: boolean; noindex?: boolean }
 // minimal: ad landing pages. Same header and footer as the rest of the site; only the booking links stay on the page (#book).
-const { title, description, header = true, minimal = false, ctaHref = '/#book', ctaLabel = 'Get your free check', lang = 'en', alternates = false } = Astro.props;
+const { title, description, header = true, minimal = false, ctaHref = '/#book', ctaLabel = 'Get your free check', lang = 'en', alternates = false, noindex = false } = Astro.props;
 // Previews stay out of search until the production cutover sets PUBLIC_ALLOW_INDEX=true.
 const allowIndex = import.meta.env.PUBLIC_ALLOW_INDEX === 'true';
 // One URL per page: internal links and the sitemap use no trailing slash (language homes keep theirs, e.g. /sw/).
@@ -82,7 +82,7 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
   <meta name="twitter:title" content={title} />
   <meta name="twitter:description" content={description} />
   <meta name="content-source" content={contentSource()} />
-  {!allowIndex && <meta name="robots" content="noindex, nofollow" />}
+  {(!allowIndex || noindex) && <meta name="robots" content={noindex && allowIndex ? "noindex, follow" : "noindex, nofollow"} />}
   <link rel="icon" href={asset('logo-icon-color-sm.png')} />
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
   <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" />
