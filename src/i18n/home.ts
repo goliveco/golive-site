@@ -32,6 +32,8 @@ export interface HomeDict {
   team: { title: string; lead: string; bullets: string[]; alt: string };
   resultsLabel: string;
   packages: { title: string; sub: string; list: { label: string; for: string; items: string[] }[]; tenderT: string; tenderD: string; tenderBtn: string };
+  /** How Golive charges (results-based). Optional: only English has it for now. */
+  charge?: { title: string; sub: string; steps: { t: string; d: string }[]; note: string };
   included: { title: string; items: Pair[] };
   faq: { title: string; sub: string; items: { q: string; a: string }[] };
   talk: { note: string; word: string; sub: string };
@@ -101,13 +103,23 @@ const en: HomeDict = {
     title: 'Choose your package', sub: 'Every package is scoped and fixed in writing after your free planning call. No hourly bills.',
     list: [
       { label: 'The website', for: 'For schools, hospitals, financial institutions and NGOs that lose enquiries between the website and the team.',
-        items: ['Strategy, content and design', 'Fast, mobile-first, accessible build', 'Forms and bookings to a named person', 'CRM set up in your name', 'Reporting dashboard', 'Training and handover', 'First live part within 14 days'] },
+        items: ['Strategy, content and design', 'Fast, mobile-first, accessible build', 'Forms and bookings to a named person', 'CRM set up in your name', 'Reporting dashboard', 'Training and handover', 'First live part within 14 days', 'Final payment once enquiries reach your inbox'] },
       { label: 'Most complete', for: 'For organisations with interest but too few meetings. We run the campaigns and follow-up and book meetings into your calendar.',
-        items: ['Everything in Connect and Care', 'Campaigns: search, social, email, events', 'Every enquiry answered and qualified', 'Meetings booked into your calendar', 'Monthly Golive Action Score', 'Weekly page improvements', '90 days, then month to month'] },
+        items: ['Everything in Connect and Care', 'Campaigns: search, social, email, events', 'Enquiries answered and qualified', 'Meetings booked into your calendar', 'Part of our fee paid only for meetings held', 'Monthly Golive Action Score', 'Weekly page improvements', '90 days, then month to month'] },
       { label: 'Keep it working', for: 'For any website you already have, or every Connect site after launch.',
-        items: ['Software and security updates', 'Daily backups and uptime checks', 'Small content changes each month', 'Form and booking checks', 'Monthly health report', 'Quarterly review call'] },
+        items: ['Software and security updates', 'Daily backups and uptime checks', 'Small content changes each month', 'Form and booking checks', 'Monthly health report', 'Quarterly review call', 'A fee credit if we miss a monthly check'] },
     ],
     tenderT: 'Have a tender or RFP?', tenderD: 'Send it with your booking request. We reply within one working day.', tenderBtn: 'Send a tender',
+  },
+  charge: {
+    title: 'You pay for results you can see',
+    sub: 'AI handles the repeatable work and a named Golive expert checks and signs off every step. Part of what you pay depends on results we agree with you in writing.',
+    steps: [
+      { t: 'We agree the result', d: 'On the planning call we agree what counts: a site that keeps working, enquiries in your inbox or meetings in your calendar.' },
+      { t: 'You see it yourself', d: 'Results show up in your own calendar, inbox and reports, not only in ours.' },
+      { t: 'You pay for what happens', d: 'Sales Pipeline: part of the fee is paid per meeting held. Connect: the final payment follows your first enquiries. Care: a fee credit if we miss a monthly check.' },
+    ],
+    note: 'We do not promise sales. We book the meetings and your team closes.',
   },
   included: {
     title: 'Included with every package',
@@ -127,6 +139,7 @@ const en: HomeDict = {
       { q: 'How long does a website take?', a: 'Most Connect projects go live in five to six weeks, with a first live part within 14 days of sign-off.' },
       { q: 'How much does a website cost?', a: 'It depends on what the site needs to do. We agree the package, the scope and the outcomes on the free planning call, then send a fixed proposal in writing.' },
       { q: 'Who owns the website?', a: 'You do. Your domain, website, CRM, ad accounts and data are set up in your name from day one.' },
+      { q: 'Do you charge for results?', a: 'Yes, in part. With Sales Pipeline, part of the fee is paid for each qualified meeting that takes place. With Connect, the final payment is due once enquiries reach your inbox. With Care, you get a fee credit if we miss a monthly check. We agree what counts as a result in writing before we start. We do not promise sales: your team takes the meeting and closes.' },
       { q: 'Do you handle sales for us?', a: 'With Golive Sales Pipeline we run the campaigns and follow-up and book qualified meetings into your calendar. Your team takes the meeting and closes.' },
       { q: 'Can you respond to our tender or RFP?', a: 'Yes. Send it with your booking request and we reply within one working day.' },
     ],
