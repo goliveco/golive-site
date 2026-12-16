@@ -34,16 +34,18 @@ const packages = [
       'Analytics and a reporting dashboard',
       'Testing, launch, training and handover',
       'A first live part within 14 days of sign-off',
+      'Final payment once enquiries reach your inbox',
     ] },
   { step: 'Grow', name: 'Golive Sales Pipeline', tag: `We fill your calendar with ${s.meeting}`,
     problem: `There is interest, but too few ${s.meeting} reach your team.`,
     solution: `We run the campaigns and the follow-up, and book qualified ${s.meeting} into your calendar. Your team takes it from there.`,
     get: [
       'Campaigns across search, social, email and events',
-      'Every enquiry answered, qualified and followed up by our team',
+      'Enquiries answered, qualified and followed up by our team',
       `${s.meeting.charAt(0).toUpperCase() + s.meeting.slice(1)} booked straight into your calendar`,
       'Your monthly Golive Action Score: interest, bookings, response time and cost per booking',
       'Weekly improvements to the pages that lose people',
+      'Results-based fees available',
       'Golive Care included',
     ] },
   { step: 'Keep', name: 'Golive Care', tag: 'Your website stays up, safe and current',
@@ -55,6 +57,7 @@ const packages = [
       'Small content changes every month',
       'Form and booking checks, so no enquiry goes missing',
       'A monthly health report and a quarterly review',
+      'A fee credit if we miss a monthly check',
     ] },
 ];
 ---
@@ -92,6 +95,7 @@ const packages = [
         </li>
       ))}
     </ol>
+    <p class="mx-auto mt-8 max-w-[64ch] text-center text-[15px] leading-relaxed text-muted"><b class="font-semibold text-ink">You pay for results you can see.</b> Connect and Care fees are tied to results we agree in writing, and results-based fees are available on Sales Pipeline. We do not promise sales; your team closes.</p>
     <div class="mt-8 text-center">
       <a href={ctaHref} data-cta={ctaId} class="btn-dark">Book a planning call</a>
       <p class="mt-3 text-sm text-muted">We agree the package, the scope and the outcomes to measure with you on the planning call.</p>
