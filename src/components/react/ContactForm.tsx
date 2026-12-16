@@ -33,7 +33,7 @@ export default function ContactForm({ email, cc, topics }: Props) {
     return (
       <div className="card flex flex-col gap-3 border border-line p-7" role="status">
         <p className="text-2xl font-semibold">Thank you.</p>
-        <p className="text-muted">Lincoln or Patricia will be in touch within one working day.</p>
+        <p className="text-muted">Lincoln or Patricia will be in touch immediately.</p>
         <button type="button" onClick={() => setStatus('idle')} className="btn-dark self-start">Send another</button>
       </div>
     );
