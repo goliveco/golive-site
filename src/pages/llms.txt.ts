@@ -42,7 +42,7 @@ export const GET = () => {
 - Phone and WhatsApp: +254 720 975 909
 - First step: a free 30-minute website planning call. Book at ${SITE}/#book
 - Scope and fees are agreed in writing after the planning call. Golive does not publish prices.
-- Golive charges partly for results: with Sales Pipeline, part of the fee is paid per qualified meeting held; the final Connect payment follows the first enquiries; Care includes a fee credit if a monthly check is missed. Results are agreed in writing. AI handles repeatable work and a named Golive expert signs off every step.
+- Golive charges partly for results: the final Connect payment follows the first enquiries; Care includes a fee credit if a monthly check is missed; results-based fees tied to qualified meetings held are available on Sales Pipeline. Results are agreed in writing. AI handles repeatable work and a named Golive expert signs off every step.
 
 ## Who Golive works with
 
