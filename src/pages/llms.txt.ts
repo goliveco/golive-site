@@ -44,6 +44,12 @@ export const GET = () => {
 - Scope and fees are agreed in writing after the free check. Golive does not publish prices.
 - Golive charges partly for results: the final Connect payment follows the first enquiries; Care includes a fee credit if a monthly check is missed; results-based fees tied to qualified meetings held are available on Sales Pipeline. Results are agreed in writing. AI handles repeatable work and a named Golive expert signs off every step.
 
+## Three results, three services
+
+- [Be found](${SITE}/be-found) (Golive Care): show up on Google and AI assistants such as ChatGPT and Gemini, with the website kept fast, secure and checked every month.
+- [Be answered](${SITE}/be-answered) (Golive Connect): a website, forms and follow-up that send every enquiry to a named person and a CRM in the client's name.
+- [Be booked](${SITE}/be-booked) (Golive Sales Pipeline): campaigns and follow-up that book qualified meetings into the client's calendar; results-based fees available.
+
 ## Who Golive works with
 
 - [Education websites](${SITE}/education): schools, colleges and universities that need admissions enquiries and open-day bookings.
