@@ -9,6 +9,7 @@ import type { Lang } from './home';
 export interface Three {
   title: string;
   sub: string;
+  paid: string; // "paid partly on results" line under the three cards' heading
   results: [string, string, string]; // menu and card titles, in SERVICE_ORDER
   lines: [string, string, string];
   bullets: [string[], string[], string[]];
@@ -22,6 +23,7 @@ export interface Three {
 const en: Three = {
   title: 'Be found. Be answered. Be booked.',
   sub: 'Three results, three services, one team. Start with the one you need most. Every service is scoped and fixed in writing after your free check.',
+  paid: 'Part of our fee depends on results: a fee credit if we miss a check, the final payment once enquiries arrive, and fees tied to meetings held.',
   results: SERVICE_ORDER.map((k) => servicePages[k].result) as Three['results'],
   lines: SERVICE_ORDER.map((k) => servicePages[k].card.line) as Three['lines'],
   bullets: SERVICE_ORDER.map((k) => servicePages[k].card.bullets) as Three['bullets'],
@@ -35,6 +37,7 @@ const en: Three = {
 const sw: Three = {
   title: 'Onekana. Jibu kila ulizo. Jaza kalenda.',
   sub: 'Matokeo matatu, huduma tatu, timu moja. Anza na unalohitaji zaidi. Kila huduma inapangwa na kuthibitishwa kwa maandishi baada ya ukaguzi wako wa bure.',
+  paid: 'Sehemu ya ada yetu inategemea matokeo: punguzo la ada tukikosa ukaguzi, malipo ya mwisho maombi yakianza kufika, na ada zinazohusiana na mikutano iliyofanyika.',
   results: ['Onekana', 'Jibu kila ulizo', 'Jaza kalenda'],
   lines: ['Onekana wateja wanapotafuta Google au kuuliza ChatGPT na Gemini.', 'Kila ulizo linamfikia mtu anayejulikana na linajibiwa.', 'Mikutano iliyohitimu kwenye kalenda yako. Wewe unahudhuria na kufunga mauzo.'],
   bullets: [
@@ -57,6 +60,7 @@ const sw: Three = {
 const fr: Three = {
   title: 'Être trouvé. Répondre. Remplir l’agenda.',
   sub: 'Trois résultats, trois services, une seule équipe. Commencez par celui dont vous avez le plus besoin. Chaque service est défini et fixé par écrit après votre bilan gratuit.',
+  paid: 'Une partie de nos honoraires dépend des résultats : un avoir si nous manquons un contrôle, le paiement final une fois les demandes reçues, et des honoraires liés aux rendez-vous tenus.',
   results: ['Être trouvé', 'Répondre à tout', 'Remplir l’agenda'],
   lines: ['Apparaître quand vos publics cherchent sur Google ou interrogent ChatGPT et Gemini.', 'Chaque demande arrive à une personne nommée et reçoit une réponse.', 'Des rendez-vous qualifiés dans votre agenda. Vous venez et vous concluez.'],
   bullets: [
@@ -79,6 +83,7 @@ const fr: Three = {
 const es: Three = {
   title: 'Que te encuentren. Responder. Llenar la agenda.',
   sub: 'Tres resultados, tres servicios, un solo equipo. Empieza por el que más necesitas. Cada servicio se define y se fija por escrito después de tu revisión gratuita.',
+  paid: 'Parte de nuestros honorarios depende de los resultados: un crédito si fallamos una revisión, el pago final cuando llegan las consultas y honorarios ligados a las reuniones celebradas.',
   results: ['Que te encuentren', 'Responder a todo', 'Llenar la agenda'],
   lines: ['Aparece cuando tu público busca en Google o pregunta a ChatGPT y Gemini.', 'Cada consulta llega a una persona concreta y recibe respuesta.', 'Reuniones cualificadas en tu agenda. Tú te presentas y cierras.'],
   bullets: [
@@ -101,6 +106,7 @@ const es: Three = {
 const de: Three = {
   title: 'Gefunden werden. Antworten. Termine füllen.',
   sub: 'Drei Ergebnisse, drei Leistungen, ein Team. Beginnen Sie mit dem, was Sie am dringendsten brauchen. Jede Leistung wird nach Ihrem kostenlosen Check schriftlich festgelegt.',
+  paid: 'Ein Teil unseres Honorars hängt vom Ergebnis ab: eine Gutschrift, wenn wir einen Check verpassen, die Schlusszahlung erst, wenn Anfragen eingehen, und Honorare, die an stattgefundene Termine gebunden sind.',
   results: ['Gefunden werden', 'Jede Anfrage beantworten', 'Termine füllen'],
   lines: ['Sichtbar sein, wenn Ihre Zielgruppe bei Google sucht oder ChatGPT und Gemini fragt.', 'Jede Anfrage erreicht eine feste Ansprechperson und wird beantwortet.', 'Qualifizierte Termine in Ihrem Kalender. Sie kommen und schließen ab.'],
   bullets: [
@@ -123,6 +129,7 @@ const de: Three = {
 const pl: Three = {
   title: 'Bądź widoczny. Odpowiadaj. Zapełnij kalendarz.',
   sub: 'Trzy rezultaty, trzy usługi, jeden zespół. Zacznij od tego, czego potrzebujesz najbardziej. Każda usługa jest ustalana na piśmie po bezpłatnej konsultacji.',
+  paid: 'Część naszego wynagrodzenia zależy od wyników: rabat, jeśli pominiemy kontrolę, płatność końcowa dopiero, gdy wpłyną zapytania, oraz opłaty powiązane z odbytymi spotkaniami.',
   results: ['Bądź widoczny', 'Odpowiadaj na wszystko', 'Zapełnij kalendarz'],
   lines: ['Pojawiaj się, gdy odbiorcy szukają w Google lub pytają ChatGPT i Gemini.', 'Każde zapytanie trafia do konkretnej osoby i dostaje odpowiedź.', 'Kwalifikowane spotkania w Twoim kalendarzu. Ty przychodzisz i finalizujesz.'],
   bullets: [

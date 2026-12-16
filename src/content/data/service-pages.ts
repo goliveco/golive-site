@@ -19,6 +19,7 @@ export interface ServicePage {
   gets: string[];
   card: { line: string; bullets: string[] }; // homepage card
   proof: string[]; // case slugs with outcome results (no visit counts)
+  ai: { t: string; d: string }; // "AI inside": what we set up, not a promised result
   pay: string;
   faqs: { q: string; a: string }[];
   covers: string[];
@@ -52,6 +53,7 @@ export const servicePages: Record<ServiceKey, ServicePage> = {
     gets: ['Monthly Google and AI visibility check', 'Pages and listings set up for AI answers', 'Software and security updates', 'Daily backups and uptime checks', 'Form and booking checks', 'Small content changes each month', 'Monthly health report and quarterly review', 'A fee credit if we miss a monthly check'],
     card: { line: 'Show up when buyers search Google or ask ChatGPT and Gemini.', bullets: ['Google and AI visibility, checked monthly', 'Site kept fast, secure and backed up', 'Fee credit if we miss a check'] },
     proof: ['lanterns-for-light', 'abe', 'afex-hub'],
+    ai: { t: 'AI visibility', d: 'Every month we ask ChatGPT, Gemini and Google AI the questions your buyers ask, record what they say about you, and fix the facts and pages they read. A person reviews every change.' },
     pay: 'If we miss a monthly check, you get a fee credit. We agree in writing what we check and how you see it.',
     faqs: [
       { q: 'Can you get us mentioned by ChatGPT or Gemini?', a: 'No one can promise what an AI assistant will say. We make sure the facts about you are clear, consistent and easy for search engines and AI assistants to read, and we test the answers every month so you can see the change.' },
@@ -85,6 +87,7 @@ export const servicePages: Record<ServiceKey, ServicePage> = {
     gets: ['Strategy, content and design', 'Fast, mobile-first, accessible build', 'Forms and bookings to a named person', 'CRM set up in your name', 'Reporting dashboard', 'Training and handover', 'First live part within 14 days', 'Final payment once enquiries reach your inbox'],
     card: { line: 'Every enquiry reaches a named person and gets an answer.', bullets: ['Website, forms and bookings', 'Follow-up and CRM in your name', 'Final payment once enquiries arrive'] },
     proof: ['oppenhaus', 'dynamic-people', 'crestview'],
+    ai: { t: 'AI front desk', d: 'An assistant on your website and WhatsApp answers common questions straight away, day or night, using only facts you approve. Anything it cannot answer goes to a named person on your team.' },
     pay: 'The final payment is due once enquiries reach your inbox. We agree in writing what counts before we start.',
     faqs: [
       { q: 'How long does it take?', a: 'Most Connect projects go live in five to six weeks, with a first live part within 14 days of sign-off.' },
@@ -118,7 +121,8 @@ export const servicePages: Record<ServiceKey, ServicePage> = {
     gets: ['Everything in Connect and Care', 'Campaigns: search, social, email, events', 'Enquiries answered and qualified', 'Meetings booked into your calendar', 'Results-based fees available', 'Monthly Golive Action Score', 'Weekly page improvements', '90 days, then month to month'],
     card: { line: 'Qualified meetings in your calendar. You show up and close.', bullets: ['Campaigns: search, social, email, events', 'Enquiries answered and qualified', 'Results-based fees available'] },
     proof: ['afex-hub', 'ankole-grill', 'dynamic-people'],
-    pay: 'Ask about results-based fees tied to qualified meetings held. We do not promise sales: we book the meetings and your team closes.',
+    ai: { t: 'AI lead scoring and follow-up', d: 'Every enquiry is scored against your best-fit buyer and followed up on time, so no lead is left waiting. Our team checks the score, qualifies the lead and books the meeting.' },
+    pay: 'Part of our fee can depend on results: fees tied to qualified meetings held. We do not promise sales: we book the meetings and your team closes.',
     faqs: [
       { q: 'Do you handle sales for us?', a: 'We run the campaigns and follow-up and book qualified meetings into your calendar. Your team takes the meeting and closes.' },
       { q: 'Do you charge for results?', a: 'In part, yes. Results-based fees tied to qualified meetings held are available. We agree what counts as a result in writing before we start.' },

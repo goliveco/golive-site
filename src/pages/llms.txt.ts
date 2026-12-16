@@ -42,6 +42,7 @@ export const GET = () => {
 - Phone and WhatsApp: +254 720 975 909
 - First step: a free 30-minute enquiry and AI visibility check (a planning call). Book at ${SITE}/#book
 - Scope and fees are agreed in writing after the free check. Golive does not publish prices.
+- An AI-first growth agency: AI does the work, people make the calls. Each service has AI built in: AI visibility checks (Be found), an AI front desk on the website and WhatsApp (Be answered), and AI lead scoring and follow-up (Be booked).
 - Golive charges partly for results: the final Connect payment follows the first enquiries; Care includes a fee credit if a monthly check is missed; results-based fees tied to qualified meetings held are available on Sales Pipeline. Results are agreed in writing. AI handles repeatable work and a named Golive expert signs off every step.
 
 ## Three results, three services
