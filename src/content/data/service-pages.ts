@@ -17,6 +17,7 @@ export interface ServicePage {
   steps: { t: string; d: string }[];
   getsTitle: string;
   gets: string[];
+  card: { line: string; bullets: string[] }; // homepage card
   proof: string[]; // case slugs with outcome results (no visit counts)
   pay: string;
   faqs: { q: string; a: string }[];
@@ -49,6 +50,7 @@ export const servicePages: Record<ServiceKey, ServicePage> = {
     ],
     getsTitle: 'What you get',
     gets: ['Monthly Google and AI visibility check', 'Pages and listings set up for AI answers', 'Software and security updates', 'Daily backups and uptime checks', 'Form and booking checks', 'Small content changes each month', 'Monthly health report and quarterly review', 'A fee credit if we miss a monthly check'],
+    card: { line: 'Show up when buyers search Google or ask ChatGPT and Gemini.', bullets: ['Google and AI visibility, checked monthly', 'Site kept fast, secure and backed up', 'Fee credit if we miss a check'] },
     proof: ['lanterns-for-light', 'abe', 'afex-hub'],
     pay: 'If we miss a monthly check, you get a fee credit. We agree in writing what we check and how you see it.',
     faqs: [
@@ -81,6 +83,7 @@ export const servicePages: Record<ServiceKey, ServicePage> = {
     ],
     getsTitle: 'What you get',
     gets: ['Strategy, content and design', 'Fast, mobile-first, accessible build', 'Forms and bookings to a named person', 'CRM set up in your name', 'Reporting dashboard', 'Training and handover', 'First live part within 14 days', 'Final payment once enquiries reach your inbox'],
+    card: { line: 'Every enquiry reaches a named person and gets an answer.', bullets: ['Website, forms and bookings', 'Follow-up and CRM in your name', 'Final payment once enquiries arrive'] },
     proof: ['oppenhaus', 'dynamic-people', 'crestview'],
     pay: 'The final payment is due once enquiries reach your inbox. We agree in writing what counts before we start.',
     faqs: [
@@ -113,6 +116,7 @@ export const servicePages: Record<ServiceKey, ServicePage> = {
     ],
     getsTitle: 'What you get',
     gets: ['Everything in Connect and Care', 'Campaigns: search, social, email, events', 'Enquiries answered and qualified', 'Meetings booked into your calendar', 'Results-based fees available', 'Monthly Golive Action Score', 'Weekly page improvements', '90 days, then month to month'],
+    card: { line: 'Qualified meetings in your calendar. You show up and close.', bullets: ['Campaigns: search, social, email, events', 'Enquiries answered and qualified', 'Results-based fees available'] },
     proof: ['afex-hub', 'ankole-grill', 'dynamic-people'],
     pay: 'Ask about results-based fees tied to qualified meetings held. We do not promise sales: we book the meetings and your team closes.',
     faqs: [

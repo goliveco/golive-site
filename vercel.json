@@ -1,6 +1,26 @@
 {
   "redirects": [
     {
+      "source": "/schools",
+      "destination": "/education",
+      "permanent": true
+    },
+    {
+      "source": "/hospitals",
+      "destination": "/healthcare",
+      "permanent": true
+    },
+    {
+      "source": "/saccos",
+      "destination": "/financial-institutions",
+      "permanent": true
+    },
+    {
+      "source": "/ngos",
+      "destination": "/ngo",
+      "permanent": true
+    },
+    {
       "source": "/classic",
       "destination": "/",
       "permanent": true

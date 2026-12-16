@@ -1,0 +1,44 @@
+---
+/**
+ * The three results (found, answered, booked) worded for one sector door. Each card links to its service page.
+ * Used on the sector landing pages (approved site structure, 16 Dec 2026). Value, never prices.
+ */
+import { servicePages, SERVICE_ORDER } from '../content/data/service-pages';
+interface Props { sector: string; ctaId?: string }
+const { sector, ctaId = 'sector' } = Astro.props;
+const W: Record<string, { who: string; enquiry: string; meeting: string }> = {
+  education: { who: 'parents and students', enquiry: 'admissions enquiry', meeting: 'applications and campus visits' },
+  healthcare: { who: 'patients', enquiry: 'appointment request', meeting: 'confirmed appointments' },
+  'financial-institutions': { who: 'members and customers', enquiry: 'account, loan or policy enquiry', meeting: 'account and loan meetings' },
+  ngo: { who: 'donors and partners', enquiry: 'donor or partner enquiry', meeting: 'donor and partner meetings' },
+  business: { who: 'buyers', enquiry: 'buyer enquiry', meeting: 'sales meetings' },
+};
+const w = W[sector] ?? W.business;
+const lines: Record<string, string> = {
+  'be-found': `Show up when ${w.who} search Google or ask ChatGPT and Gemini, with a website that stays fast, secure and checked every month.`,
+  'be-answered': `Every ${w.enquiry} reaches a named person on your team, is followed up and is counted, in a CRM in your name.`,
+  'be-booked': `We run the campaigns and follow-up and book ${w.meeting} into your calendar. Your team shows up and closes.`,
+};
+const cards = SERVICE_ORDER.map((k, i) => ({ ...servicePages[k], n: String(i + 1).padStart(2, '0'), line: lines[k] }));
+---
+<section id="services" class="scroll-mt-24 py-[clamp(64px,8vw,112px)]">
+  <div class="wrap">
+    <p class="mb-3 text-xs font-semibold tracking-[.2em] text-violet uppercase">The solution</p>
+    <h2 class="h2 max-w-[22ch]">Be found. Be answered. Be booked.</h2>
+    <p class="lead mb-10">Three results, three services, one team. Start with the one you need most. Scope is agreed in writing after your free check.</p>
+    <ul class="grid gap-4 lg:grid-cols-3">
+      {cards.map((c) => (
+        <li class:list={['flex flex-col rounded-[24px] p-7', c.key === 'be-booked' ? 'bg-ink text-white' : 'bg-white ring-1 ring-line']}>
+          <p class:list={['text-[13px] font-semibold', c.key === 'be-booked' ? 'text-lilac' : 'text-violet']}>{c.n} · {c.service}</p>
+          <h3 class="mt-2 text-[clamp(26px,2.6vw,34px)] leading-[1.05] font-medium tracking-[-0.03em]">{c.result}</h3>
+          <p class:list={['mt-3 text-[15px] leading-relaxed', c.key === 'be-booked' ? 'text-white/75' : 'text-muted']}>{c.line}</p>
+          <ul class:list={['mt-5 flex flex-col gap-2.5 border-t pt-5 text-[15px]', c.key === 'be-booked' ? 'border-white/15' : 'border-line']}>
+            {c.card.bullets.map((b) => <li class="flex gap-2.5"><span aria-hidden="true" class:list={[c.key === 'be-booked' ? 'text-lilac' : 'text-violet']}>✓</span>{b}</li>)}
+          </ul>
+          <a href={`/${c.key}`} data-cta={`${ctaId}_${c.key}`} class:list={['mt-auto pt-6 font-semibold underline underline-offset-4', c.key === 'be-booked' ? 'text-white decoration-lilac/60 hover:text-lilac' : 'text-violet decoration-violet/40']}>How {c.service} works →</a>
+        </li>
+      ))}
+    </ul>
+    <a href="#book" data-cta={`${ctaId}_results`} class="btn-dark mt-8">Get your free check</a>
+  </div>
+</section>
