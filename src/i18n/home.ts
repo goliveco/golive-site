@@ -42,15 +42,15 @@ export interface HomeDict {
 
 const en: HomeDict = {
   meta: {
-    title: 'Golive Interactive | From the red to the green.',
+    title: 'Golive Interactive | Struggling yesterday. Booked today.',
     description: 'Golive helps schools, hospitals, financial institutions and NGOs get found on Google and AI assistants, answer every enquiry and book more meetings, with websites and CRM owned by you. Free 30-minute check with a director.',
   },
   cta: 'Get your free check',
   nav: { work: 'Work', services: 'What we do', packages: 'Services', process: 'Process', faqs: 'FAQs', sectors: 'Sectors', main: 'Main', home: 'Golive Interactive home', language: 'Language', theme: 'Switch light or dark mode', dark: 'Dark mode', light: 'Light mode' },
   sectorLinks: ['Schools and universities', 'Hospitals and clinics', 'Financial institutions', 'NGOs and foundations', 'Businesses'],
   pill: { studio: 'Nairobi growth studio', short: 'Growth studio', since: '', serving: ' · Serving East Africa, the UK and the US', spots: (n, m) => `${n} spots open in ${m}`, month: 'January 2027' },
-  h1: ['From the red', 'to the green.'],
-  lead: 'Quiet months become a calendar full of buyers ready to talk. You just show up and close.',
+  h1: ['Struggling yesterday.', 'Booked today.'],
+  lead: 'We turn a quiet pipeline into a full calendar of buyers. You just show up and close.',
   note: ['free 30 minute check', 'with a director'],
   seeWork: 'See our work',
   trusted: 'Trusted by schools, hospitals and NGOs',
