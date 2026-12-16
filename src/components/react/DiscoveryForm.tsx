@@ -74,7 +74,7 @@ export default function DiscoveryForm({ email, cc, subject = 'Website discovery 
     return (
       <div ref={thanks} tabIndex={-1} role="status" className="flex flex-col gap-3 rounded-[24px] bg-white p-7 text-ink outline-none">
         <p className="text-2xl font-semibold">Request received.</p>
-        <p className="text-muted">Lincoln or Patricia will reply within one working day with times for your discovery call.</p>
+        <p className="text-muted">Lincoln or Patricia will reply immediately with times for your discovery call.</p>
         {attr.lead_ref && <p className="text-sm text-muted">Your reference: <strong className="text-ink">{attr.lead_ref}</strong></p>}
       </div>
     );

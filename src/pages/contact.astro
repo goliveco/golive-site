@@ -10,12 +10,12 @@ const field = 'min-h-12 w-full rounded-xl border border-line bg-white px-3.5 tex
 import { LEAD_URL } from '../lib';
 import { RULES, MIN_ORG, MIN_MESSAGE, NO_SITE } from '../validate';
 ---
-<Base title="Contact | Golive Interactive" description="Tell us about your website. Email, call or WhatsApp Golive Interactive in Nairobi, or send a message and we reply within one working day.">
+<Base title="Contact | Golive Interactive" description="Tell us about your website. Email, call or WhatsApp Golive Interactive in Nairobi, or send a message and we reply immediately.">
   <section class="section pt-[clamp(40px,6vw,80px)]">
     <div class="wrap grid gap-12 lg:grid-cols-[minmax(0,.9fr)_minmax(0,1.1fr)]">
       <div>
         <h1 class="text-[clamp(38px,5.6vw,68px)] leading-[1.03] font-medium tracking-[-0.045em]">Tell us about your website</h1>
-        <p class="mt-5 max-w-[42ch] text-[17px] leading-relaxed text-muted">Whether you need a new website or more enquiries from the one you have, start here. Every message gets a reply within one working day.</p>
+        <p class="mt-5 max-w-[42ch] text-[17px] leading-relaxed text-muted">Whether you need a new website or more enquiries from the one you have, start here. Every message gets a reply immediately.</p>
         <dl class="mt-8 divide-y divide-line border-y border-line text-[16px]">
           <div class="flex justify-between gap-4 py-3.5"><dt class="text-muted">Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
           <div class="flex justify-between gap-4 py-3.5"><dt class="text-muted">Phone</dt><dd class="text-right">{site.phones.map((p) => <a href={`tel:${p.replace(/\s/g, '')}`} class="block text-ink hover:text-violet">{p}</a>)}</dd></div>
@@ -56,13 +56,13 @@ import { RULES, MIN_ORG, MIN_MESSAGE, NO_SITE } from '../validate';
           <div class="sm:col-span-2"><label for="c-msg" class="mb-1.5 block text-sm font-semibold">Tell us about your project</label><textarea id="c-msg" name="Message" rows="5" required class={`${field} py-3`}></textarea></div>
           <p data-contact-error role="alert" class="hidden text-sm text-[#b42318] sm:col-span-2"></p>
           <div class="flex flex-col gap-3 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
-            <p class="text-xs text-muted">We reply within one working day. No newsletters unless you ask. <a href="/privacy">Privacy notice</a>.</p>
+            <p class="text-xs text-muted">We reply immediately. No newsletters unless you ask. <a href="/privacy">Privacy notice</a>.</p>
             <button type="submit" class="btn-dark min-h-12 cursor-pointer justify-center px-7">Send message</button>
           </div>
         </form>
         <div data-contact-done hidden role="status" class="py-10 text-center">
           <p class="text-2xl font-semibold">Thanks. Your message is with our team.</p>
-          <p class="mt-2 text-muted">We will reply by email within one working day.</p>
+          <p class="mt-2 text-muted">We will reply by email immediately.</p>
           <a href="/#book" class="btn-dark mt-6">Get your free check</a>
         </div>
       </div>

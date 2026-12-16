@@ -109,7 +109,7 @@ const en: HomeDict = {
       { label: 'Keep it working', for: 'For any website you already have, or every Connect site after launch.',
         items: ['Software and security updates', 'Daily backups and uptime checks', 'Small content changes each month', 'Form and booking checks', 'Monthly health report', 'Quarterly review call', 'A fee credit if we miss a monthly check'] },
     ],
-    tenderT: 'Have a tender or RFP?', tenderD: 'Send it with your booking request. We reply within one working day.', tenderBtn: 'Send a tender',
+    tenderT: 'Have a tender or RFP?', tenderD: 'Send it with your booking request. We reply immediately.', tenderBtn: 'Send a tender',
   },
   charge: {
     title: 'You pay for results you can see',
@@ -143,7 +143,7 @@ const en: HomeDict = {
       { q: 'Do you handle sales for us?', a: 'With Golive Sales Pipeline we run the campaigns and follow-up and book qualified meetings into your calendar. Your team takes the meeting and closes.' },
     ],
   },
-  talk: { note: 'we reply within one working day', word: "let's talk", sub: 'Tell us about your organisation on a free 30-minute check.' },
+  talk: { note: 'we reply immediately', word: "let's talk", sub: 'Tell us about your organisation on a free 30-minute check.' },
   booking: {
     title: 'Book your free enquiry and AI visibility check',
     intro: 'A free 30-minute call on Google Meet with a director. Before we speak, we look at your website and at what Google and AI assistants say about you. You get:',
@@ -220,7 +220,7 @@ const sw: HomeDict = {
       { label: 'Iendelee kufanya kazi', for: 'Kwa tovuti yoyote uliyonayo tayari, au kila tovuti ya Connect baada ya uzinduzi.',
         items: ['Masasisho ya programu na usalama', 'Nakala rudufu na ukaguzi wa kila siku', 'Mabadiliko madogo ya maudhui kila mwezi', 'Ukaguzi wa fomu na uhifadhi', 'Ripoti ya afya ya kila mwezi', 'Simu ya mapitio kila robo mwaka'] },
     ],
-    tenderT: 'Una zabuni au RFP?', tenderD: 'Itume pamoja na ombi lako la kupanga simu. Tunajibu ndani ya siku moja ya kazi.', tenderBtn: 'Tuma zabuni',
+    tenderT: 'Una zabuni au RFP?', tenderD: 'Itume pamoja na ombi lako la kupanga simu. Tunajibu mara moja.', tenderBtn: 'Tuma zabuni',
   },
   included: {
     title: 'Vinavyokuja na kila kifurushi',
@@ -242,7 +242,7 @@ const sw: HomeDict = {
       { q: 'Mnashughulikia mauzo kwa ajili yetu?', a: 'Kwa Golive Sales Pipeline tunaendesha kampeni na ufuatiliaji na kupanga mikutano iliyohitimu kwenye kalenda yako. Timu yako inahudhuria mkutano na kufunga mauzo.' },
     ],
   },
-  talk: { note: 'tunajibu ndani ya siku moja ya kazi', word: 'tuongee', sub: 'Tueleze kuhusu shirika lako kwenye simu ya bure ya mipango ya dakika 30.' },
+  talk: { note: 'tunajibu mara moja', word: 'tuongee', sub: 'Tueleze kuhusu shirika lako kwenye simu ya bure ya mipango ya dakika 30.' },
   booking: {
     title: 'Panga simu yako ya mipango ya tovuti',
     intro: 'Simu ya bure ya dakika 30 kwenye Google Meet na Lincoln. Tunaangalia tovuti yako ya sasa kabla ya kuzungumza. Unapata:',
@@ -319,7 +319,7 @@ const fr: HomeDict = {
       { label: 'Pour que tout fonctionne', for: 'Pour tout site que vous avez déjà, ou chaque site Connect après le lancement.',
         items: ['Mises à jour logicielles et de sécurité', 'Sauvegardes et contrôles de disponibilité quotidiens', 'Petites modifications de contenu chaque mois', 'Contrôle des formulaires et réservations', 'Rapport de santé mensuel', 'Appel de suivi trimestriel'] },
     ],
-    tenderT: 'Un appel d’offres ou un RFP ?', tenderD: 'Envoyez-le avec votre demande de rendez-vous. Nous répondons sous un jour ouvré.', tenderBtn: 'Envoyer un appel d’offres',
+    tenderT: 'Un appel d’offres ou un RFP ?', tenderD: 'Envoyez-le avec votre demande de rendez-vous. Nous répondons immédiatement.', tenderBtn: 'Envoyer un appel d’offres',
   },
   included: {
     title: 'Inclus dans chaque formule',
@@ -341,7 +341,7 @@ const fr: HomeDict = {
       { q: 'Gérez-vous les ventes pour nous ?', a: 'Avec Golive Sales Pipeline, nous gérons les campagnes et le suivi et réservons des rendez-vous qualifiés dans votre agenda. Votre équipe mène le rendez-vous et conclut.' },
     ],
   },
-  talk: { note: 'réponse sous un jour ouvré', word: 'parlons-en', sub: 'Parlez-nous de votre organisation lors d’un appel gratuit de 30 minutes.' },
+  talk: { note: 'réponse immédiatement', word: 'parlons-en', sub: 'Parlez-nous de votre organisation lors d’un appel gratuit de 30 minutes.' },
   booking: {
     title: 'Réservez votre appel de planification',
     intro: 'Un appel gratuit de 30 minutes sur Google Meet avec Lincoln (en anglais). Nous étudions votre site actuel avant l’appel. Vous repartez avec :',
@@ -418,7 +418,7 @@ const es: HomeDict = {
       { label: 'Que siga funcionando', for: 'Para cualquier sitio que ya tengas, o cada sitio Connect tras el lanzamiento.',
         items: ['Actualizaciones de software y seguridad', 'Copias de seguridad y monitorización diarias', 'Pequeños cambios de contenido cada mes', 'Revisión de formularios y reservas', 'Informe mensual de estado', 'Llamada de revisión trimestral'] },
     ],
-    tenderT: '¿Tienes una licitación o RFP?', tenderD: 'Envíala con tu solicitud de llamada. Respondemos en un día hábil.', tenderBtn: 'Enviar una licitación',
+    tenderT: '¿Tienes una licitación o RFP?', tenderD: 'Envíala con tu solicitud de llamada. Respondemos de inmediato.', tenderBtn: 'Enviar una licitación',
   },
   included: {
     title: 'Incluido en todos los paquetes',
@@ -440,7 +440,7 @@ const es: HomeDict = {
       { q: '¿Os encargáis de las ventas?', a: 'Con Golive Sales Pipeline gestionamos las campañas y el seguimiento y reservamos reuniones cualificadas en tu agenda. Tu equipo atiende la reunión y cierra.' },
     ],
   },
-  talk: { note: 'respondemos en un día hábil', word: 'hablemos', sub: 'Cuéntanos sobre tu organización en una llamada gratuita de 30 minutos.' },
+  talk: { note: 'respondemos de inmediato', word: 'hablemos', sub: 'Cuéntanos sobre tu organización en una llamada gratuita de 30 minutos.' },
   booking: {
     title: 'Reserva tu llamada de planificación',
     intro: 'Una llamada gratuita de 30 minutos por Google Meet con Lincoln (en inglés). Revisamos tu sitio actual antes de hablar. Recibes:',
@@ -518,7 +518,7 @@ const de: HomeDict = {
       { label: 'Damit alles läuft', for: 'Für jede bestehende Website oder jede Connect-Website nach dem Launch.',
         items: ['Software- und Sicherheitsupdates', 'Tägliche Backups und Verfügbarkeitsprüfungen', 'Kleine Inhaltsänderungen jeden Monat', 'Prüfung von Formularen und Buchungen', 'Monatlicher Statusbericht', 'Quartalsweises Review-Gespräch'] },
     ],
-    tenderT: 'Haben Sie eine Ausschreibung oder ein RFP?', tenderD: 'Senden Sie es mit Ihrer Terminanfrage. Wir antworten innerhalb eines Werktags.', tenderBtn: 'Ausschreibung senden',
+    tenderT: 'Haben Sie eine Ausschreibung oder ein RFP?', tenderD: 'Senden Sie es mit Ihrer Terminanfrage. Wir antworten sofort.', tenderBtn: 'Ausschreibung senden',
   },
   included: {
     title: 'In jedem Paket enthalten',
@@ -540,7 +540,7 @@ const de: HomeDict = {
       { q: 'Übernehmen Sie den Vertrieb für uns?', a: 'Mit Golive Sales Pipeline führen wir Kampagnen und Nachfassen durch und buchen qualifizierte Termine in Ihren Kalender. Ihr Team führt das Gespräch und schließt ab.' },
     ],
   },
-  talk: { note: 'Antwort innerhalb eines Werktags', word: 'lass uns reden', sub: 'Erzählen Sie uns in einem kostenlosen 30-minütigen Planungsgespräch von Ihrer Organisation.' },
+  talk: { note: 'Sofortige Antwort', word: 'lass uns reden', sub: 'Erzählen Sie uns in einem kostenlosen 30-minütigen Planungsgespräch von Ihrer Organisation.' },
   booking: {
     title: 'Buchen Sie Ihr Planungsgespräch',
     intro: 'Ein kostenloses 30-minütiges Gespräch auf Google Meet mit Lincoln (auf Englisch). Wir sehen uns Ihre aktuelle Website vorher an. Sie erhalten:',
@@ -617,7 +617,7 @@ const pl: HomeDict = {
       { label: 'Żeby wszystko działało', for: 'Dla każdej istniejącej strony lub każdej strony Connect po starcie.',
         items: ['Aktualizacje oprogramowania i zabezpieczeń', 'Codzienne kopie zapasowe i monitoring', 'Drobne zmiany treści co miesiąc', 'Kontrola formularzy i rezerwacji', 'Comiesięczny raport stanu', 'Kwartalna rozmowa podsumowująca'] },
     ],
-    tenderT: 'Masz przetarg lub zapytanie ofertowe?', tenderD: 'Wyślij je razem z prośbą o rozmowę. Odpowiadamy w ciągu jednego dnia roboczego.', tenderBtn: 'Wyślij przetarg',
+    tenderT: 'Masz przetarg lub zapytanie ofertowe?', tenderD: 'Wyślij je razem z prośbą o rozmowę. Odpowiadamy od razu.', tenderBtn: 'Wyślij przetarg',
   },
   included: {
     title: 'W każdym pakiecie',
@@ -639,7 +639,7 @@ const pl: HomeDict = {
       { q: 'Czy zajmujecie się sprzedażą za nas?', a: 'W pakiecie Golive Sales Pipeline prowadzimy kampanie i kontakt z klientami oraz umawiamy kwalifikowane spotkania w Twoim kalendarzu. Twój zespół prowadzi spotkanie i finalizuje sprzedaż.' },
     ],
   },
-  talk: { note: 'odpowiadamy w ciągu dnia roboczego', word: 'porozmawiajmy', sub: 'Opowiedz nam o swojej organizacji podczas bezpłatnej 30-minutowej rozmowy.' },
+  talk: { note: 'odpowiadamy od razu', word: 'porozmawiajmy', sub: 'Opowiedz nam o swojej organizacji podczas bezpłatnej 30-minutowej rozmowy.' },
   booking: {
     title: 'Umów rozmowę o planie strony',
     intro: 'Bezpłatna 30-minutowa rozmowa na Google Meet z Lincolnem (po angielsku). Przed rozmową przeglądamy Twoją obecną stronę. Otrzymasz:',
