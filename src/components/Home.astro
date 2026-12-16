@@ -42,10 +42,12 @@ const nav = [
 ];
 const services = t.services.list.map((x, i) => ({ ...x, n: String(i + 1).padStart(2, '0') }));
 
-// Tool logos in full brand colour (Simple Icons, CC0): one row of the accounts we set up in the client's name.
+// Tool logos in full brand colour (Simple Icons, CC0), three rows that scroll in alternate directions.
 // Mailchimp uses its dark brand colour so it reads on white; black marks switch to white in dark mode.
 const toolRows = [
-  [['HubSpot', si.siHubspot], ['WhatsApp', si.siWhatsapp], ['Google Calendar', si.siGooglecalendar], ['Google Analytics', si.siGoogleanalytics], ['Search Console', si.siGooglesearchconsole], ['Google Ads', si.siGoogleads], ['Meta Ads', si.siMeta], ['GitHub', si.siGithub]],
+  [['Astro', si.siAstro], ['Next.js', si.siNextdotjs], ['React', si.siReact], ['WordPress', si.siWordpress], ['Webflow', si.siWebflow], ['Framer', si.siFramer], ['Drupal', si.siDrupal], ['Shopify', si.siShopify]],
+  [['Sanity', si.siSanity], ['HubSpot', si.siHubspot], ['Mailchimp', { ...si.siMailchimp, hex: '241C15' }], ['WhatsApp', si.siWhatsapp], ['Google Calendar', si.siGooglecalendar], ['Zapier', si.siZapier], ['Figma', si.siFigma], ['GitHub', si.siGithub]],
+  [['Google Analytics', si.siGoogleanalytics], ['Search Console', si.siGooglesearchconsole], ['Google Ads', si.siGoogleads], ['Meta Ads', si.siMeta], ['Cloudflare', si.siCloudflare], ['Vercel', si.siVercel], ['Netlify', si.siNetlify], ['Supabase', si.siSupabase]],
 ].map((row) => row.map(([name, icon]: any) => ({ t: name as string, d: t.tools.d[name as string] ?? '', icon: icon as { path: string; hex: string }, mono: parseInt((icon as { hex: string }).hex, 16) < 0x30_30_30 })));
 
 // Availability shown in the hero pill. Update each month.

@@ -80,7 +80,7 @@ const en: HomeDict = {
     ],
   },
   tools: {
-    title: 'Set up in your name', sub: 'Tools you already know, in accounts you own, so nothing is locked to us.',
+    title: 'The tools we build with', sub: 'Every account is set up in your name, so nothing is locked to us.',
     d: { 'Astro': 'Fast websites', 'Next.js': 'Web apps', 'React': 'Interactive features', 'WordPress': 'Easy editing', 'Webflow': 'Visual builds', 'Framer': 'Quick launches', 'Drupal': 'Large, complex sites', 'Shopify': 'Online stores', 'Sanity': 'Content you edit', 'HubSpot': 'CRM in your name', 'Mailchimp': 'Email follow-up', 'WhatsApp': 'Quick replies', 'Google Calendar': 'Booked meetings', 'Zapier': 'Connected tools', 'Figma': 'Design and prototypes', 'GitHub': 'Code in your name', 'Google Analytics': 'Traffic and actions', 'Search Console': 'Google rankings', 'Google Ads': 'Search campaigns', 'Meta Ads': 'Social campaigns', 'Cloudflare': 'Hosting and security', 'Vercel': 'Previews and hosting', 'Netlify': 'Demo sites', 'Supabase': 'Databases' },
   },
   process: {
