@@ -42,8 +42,8 @@ export interface HomeDict {
 
 const en: HomeDict = {
   meta: {
-    title: 'Golive Interactive | Struggling yesterday. Booked today.',
-    description: 'Golive helps schools, hospitals, financial institutions and NGOs get found on Google and AI assistants, answer every enquiry and book more meetings, with websites and CRM owned by you. Free 30-minute check with a director.',
+    title: 'Website & Lead Generation Agency in Nairobi | Golive Interactive',
+    description: 'Nairobi website and lead generation agency for schools, hospitals, financial institutions and NGOs. Be found on Google and AI, and book more meetings.',
   },
   cta: 'Get your free check',
   nav: { work: 'Work', services: 'What we do', packages: 'Services', process: 'Process', faqs: 'FAQs', sectors: 'Sectors', main: 'Main', home: 'Golive Interactive home', language: 'Language', theme: 'Switch light or dark mode', dark: 'Dark mode', light: 'Light mode' },
