@@ -88,7 +88,7 @@ const callCovers = t.booking.covers;
         </p>
       </div>
       <!-- Visual: one real client site, with the enquiry trail the copy promises -->
-      <div style="--bd:250ms" class="gl-in-blur relative pb-10 lg:pb-0">
+      <div style="--bd:250ms" class="gl-in-blur relative sm:pb-10 lg:pb-0">
         {heroCase && (
           <figure class="m-0 overflow-hidden rounded-[20px] bg-white p-2 shadow-[0_0_0_1px_var(--color-line),0_24px_48px_-24px_rgba(0,0,0,.18)]">
             <div class="flex items-center gap-1.5 px-2 pt-1 pb-2" aria-hidden="true"><span class="size-2.5 rounded-full bg-line"></span><span class="size-2.5 rounded-full bg-line"></span><span class="size-2.5 rounded-full bg-line"></span></div>
@@ -100,7 +100,7 @@ const callCovers = t.booking.covers;
           </figure>
         )}
         {flow && (
-          <ol class="absolute bottom-0 left-4 w-[min(300px,80%)] rounded-[16px] bg-white p-2 text-[14px] shadow-[0_0_0_1px_var(--color-line),0_16px_40px_-16px_rgba(0,0,0,.25)] sm:left-[-24px] lg:bottom-16 lg:left-[-48px]" aria-label={flow.label}>
+          <ol class="relative mt-3 w-full rounded-[16px] sm:absolute sm:bottom-0 sm:left-[-24px] sm:mt-0 sm:w-[300px] bg-white p-2 text-[14px] shadow-[0_0_0_1px_var(--color-line),0_16px_40px_-16px_rgba(0,0,0,.25)] lg:bottom-16 lg:left-[-48px]" aria-label={flow.label}>
             {flow.steps.map((st, i) => (
               <li class:list={['flex items-center gap-3 rounded-[8px] px-3 py-2', i === flow.steps.length - 1 && 'bg-fog']}>
                 <span class:list={['grid size-6 flex-none place-items-center rounded-full', i === flow.steps.length - 1 ? 'bg-violet text-white' : 'bg-fog text-muted']} aria-hidden="true">
