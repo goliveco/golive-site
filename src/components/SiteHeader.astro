@@ -10,11 +10,13 @@ const t = home[lang];
 const hp = homePath(lang);
 const CTA = t.cta;
 const bookHref = Astro.props.bookHref ?? `${hp}#book`;
-import { servicePages, SERVICE_ORDER, SECTOR_DOORS } from '../content/data/service-pages';
-// English menu leads with the three results (approved 16 Dec 2026); other languages keep their section links until translated.
-const isEn = lang === 'en';
+import { SERVICE_ORDER, SECTOR_DOORS } from '../content/data/service-pages';
+import { three } from '../i18n/three';
+// Menu leads with the three results and a Sectors drop-down in every language (approved 16 Dec 2026).
+const isEn = true;
+const T3 = three[lang];
 const nav = isEn ? [
-  ...SERVICE_ORDER.map((k) => ({ href: `/${k}`, label: servicePages[k].result })),
+  ...SERVICE_ORDER.map((k, i) => ({ href: `/${k}`, label: T3.results[i] })),
   { href: `${hp}#work`, label: t.nav.work },
 ] : [
   { href: `${hp}#work`, label: t.nav.work },
@@ -36,7 +38,7 @@ const nav = isEn ? [
             <button type="button" class="gl-dd-btn gl-link items-center gap-1.5" aria-expanded="false" aria-controls="gl-sectors"><span>{t.nav.sectors}</span><svg class="gl-chev size-3.5" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 5.5 7 9l3.5-3.5" /></svg></button>
             <div id="gl-sectors" class="gl-dd-panel absolute top-full left-1/2 pt-3">
               <ul class="w-[280px] rounded-[14px] bg-white p-2 text-[14px] shadow-[0_1px_2px_rgba(4,2,26,.05),0_16px_40px_-16px_rgba(4,2,26,.28),0_0_0_1px_var(--color-line)]">
-                {SECTOR_DOORS.map((d) => <li><a href={d.href} class="block rounded-[10px] px-3 py-2.5 text-ink hover:bg-mist hover:text-violet"><span class="block font-semibold">{d.t}</span><span class="block text-[13px] text-muted">{d.d}</span></a></li>)}
+                {SECTOR_DOORS.map((d0, di) => { const d = { ...d0, ...T3.doors[di] }; return <li><a href={d.href} class="block rounded-[10px] px-3 py-2.5 text-ink hover:bg-mist hover:text-violet"><span class="block font-semibold">{d.t}</span><span class="block text-[13px] text-muted">{d.d}</span></a></li>; })}
               </ul>
             </div>
           </li>

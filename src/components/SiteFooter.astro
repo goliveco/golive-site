@@ -8,6 +8,7 @@ import { getSite } from '../content';
 import { WA } from '../lib';
 import { ui } from '../i18n/ui';
 import { home, homePath, type Lang } from '../i18n/home';
+import { three, SERVICE_HREFS } from '../i18n/three';
 interface Props { minimal?: boolean; bookHref?: string; lang?: Lang }
 const { minimal = false, lang = 'en' } = Astro.props;
 const u = ui[lang].footer, h = home[lang], hp = homePath(lang);
@@ -37,12 +38,10 @@ const link = 'text-ink hover:text-violet';
         <p class={head}>{u.websitesFor}</p>
         <ul class="space-y-3 text-[17px]">
           {sectors.map((n) => <li><a href={n.href} class={link}>{n.label}</a></li>)}
-          {lang === 'en' && <li class="pt-3"><a href="/be-found" class={link}>Be found</a></li>}
-          {lang === 'en' && <li><a href="/be-answered" class={link}>Be answered</a></li>}
-          {lang === 'en' && <li><a href="/be-booked" class={link}>Be booked</a></li>}
+          {three[lang].results.map((r, i) => <li class:list={[i === 0 && 'pt-3']}><a href={SERVICE_HREFS[i]} class={link}>{r}</a></li>)}
           <li class="pt-3"><a href={about.href} class={link}>{about.label}</a></li>
-          {lang === 'en' && <li><a href={`${hp}#process`} class={link}>Process</a></li>}
-          {lang === 'en' && <li><a href={`${hp}#questions`} class={link}>FAQs</a></li>}
+          <li><a href={`${hp}#process`} class={link}>{h.nav.process}</a></li>
+          <li><a href={`${hp}#questions`} class={link}>{h.nav.faqs}</a></li>
           <li><a href="/contact" class={link}>{u.contact}</a></li>
           <li><a href="/blog" class={link}>{u.blog}</a></li>
           <li><a href="/careers" class={link}>{u.careers}</a></li>
