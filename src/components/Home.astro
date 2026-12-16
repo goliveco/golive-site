@@ -32,7 +32,7 @@ const t = home[lang];
 // The old six-skills list and package cards stay in the code behind isEn=false-style flags for reference only.
 const isEn = true;
 const T3 = three[lang];
-const resultCards = SERVICE_ORDER.map((k, i) => { const p = servicePages[k]; const c = cases.find((x) => x.slug === p.proof[0]); return { ...p, result: T3.results[i], card: { line: T3.lines[i], bullets: T3.bullets[i] }, more: lang === 'en' ? `See how we get you ${p.result.replace('Be ', '').toLowerCase()}` : T3.more, n: String(i + 1).padStart(2, '0'), proofLine: c ? `${c.metricN} ${(t.cases[c.slug]?.metric ?? c.metricL ?? '').toLowerCase()} · ${c.client}` : '' }; });
+const resultCards = SERVICE_ORDER.map((k, i) => { const p = servicePages[k]; const c = cases.find((x) => x.slug === p.proof[0]); return { ...p, result: T3.results[i], card: { line: T3.lines[i], bullets: T3.bullets[i] }, more: T3.more, n: String(i + 1).padStart(2, '0'), proofMetric: c ? `${c.metricN} ${(t.cases[c.slug]?.metric ?? c.metricL ?? '').toLowerCase()}` : '', proofClient: c?.client ?? '' }; });
 // One sector result per door (outcome results only).
 const doorProof: Record<string, string> = { '/education': 'afex-hub', '/healthcare': 'ankole-grill', '/financial-institutions': '', '/ngo': 'lanterns-for-light' };
 const hp = homePath(lang);
@@ -168,8 +168,12 @@ const callCovers = t.booking.covers;
               <ul class:list={['mt-6 flex flex-col gap-3 border-t pt-6 text-[15px]', r.key === 'be-booked' ? 'border-white/15' : 'border-line']}>
                 {r.card.bullets.map((b) => <li class="flex items-start gap-3"><span aria-hidden="true" class:list={['mt-0.5 flex-none', r.key === 'be-booked' ? 'text-lilac' : 'text-violet']}>✓</span><span>{b}</span></li>)}
               </ul>
-              {r.proofLine && <p class:list={['mt-6 text-[14px] font-semibold', r.key === 'be-booked' ? 'text-white' : 'text-ink']}>{r.proofLine}</p>}
-              <a href={`/${r.key}`} data-cta={`home_${r.key}`} class:list={['mt-auto block rounded-xl px-5 py-4 text-center text-[16px] font-semibold transition-colors', r.key === 'be-booked' ? 'mt-8 bg-violet text-white hover:bg-white hover:text-ink' : 'mt-8 bg-white text-violet shadow-[0_0_0_1.5px_var(--color-violet)] hover:bg-violet hover:text-white']}>{r.more} →</a>
+              <!-- proof (always two lines) and button pinned to the card bottom, so all three buttons share one baseline -->
+              <p class="mt-auto pt-8 text-[14px] leading-snug">
+                <span class:list={['block font-semibold', r.key === 'be-booked' ? 'text-white' : 'text-ink']}>{r.proofMetric}</span>
+                <span class:list={['block', r.key === 'be-booked' ? 'text-white/60' : 'text-muted']}>{r.proofClient}</span>
+              </p>
+              <a href={`/${r.key}`} data-cta={`home_${r.key}`} class:list={['mt-6 flex h-14 items-center justify-center gap-2 rounded-xl px-5 text-[16px] font-semibold whitespace-nowrap transition-colors', r.key === 'be-booked' ? 'bg-violet text-white hover:bg-white hover:text-ink' : 'bg-white text-violet shadow-[0_0_0_1.5px_var(--color-violet)] hover:bg-violet hover:text-white']}>{r.more} <span aria-hidden="true">→</span></a>
             </li>
           ))}
         </ul>

@@ -42,7 +42,7 @@ const sw: Three = {
     ['Tovuti, fomu na uhifadhi', 'Ufuatiliaji na CRM kwa jina lako', 'Malipo ya mwisho maulizo yakianza kufika'],
     ['Kampeni: utafutaji, mitandao, barua pepe, matukio', 'Maulizo yanajibiwa na kuhitimishwa', 'Ada kulingana na matokeo zinapatikana'],
   ],
-  more: 'Jinsi inavyofanya kazi (Kiingereza)',
+  more: 'Jinsi inavyofanya kazi',
   doorsTitle: 'Imejengwa kwa sekta yako',
   doorsSub: 'Matokeo yale yale matatu, kwa maneno wanayotumia waombaji, wagonjwa, wanachama na wafadhili wako.',
   doors: [
@@ -64,7 +64,7 @@ const fr: Three = {
     ['Site, formulaires et réservations', 'Suivi et CRM à votre nom', 'Paiement final une fois les demandes reçues'],
     ['Campagnes : recherche, réseaux, e-mail, événements', 'Demandes traitées et qualifiées', 'Honoraires liés aux résultats possibles'],
   ],
-  more: 'Comment ça marche (en anglais)',
+  more: 'Comment ça marche',
   doorsTitle: 'Conçu pour votre secteur',
   doorsSub: 'Les trois mêmes résultats, dans les mots de vos candidats, patients, membres et donateurs.',
   doors: [
@@ -86,7 +86,7 @@ const es: Three = {
     ['Sitio web, formularios y reservas', 'Seguimiento y CRM a tu nombre', 'Pago final cuando lleguen las consultas'],
     ['Campañas: búsqueda, redes, correo, eventos', 'Consultas respondidas y cualificadas', 'Honorarios por resultados disponibles'],
   ],
-  more: 'Cómo funciona (en inglés)',
+  more: 'Cómo funciona',
   doorsTitle: 'Pensado para tu sector',
   doorsSub: 'Los mismos tres resultados, con las palabras de tus solicitantes, pacientes, socios y donantes.',
   doors: [
@@ -108,7 +108,7 @@ const de: Three = {
     ['Website, Formulare und Buchungen', 'Nachverfolgung und CRM auf Ihren Namen', 'Schlusszahlung, sobald Anfragen eingehen'],
     ['Kampagnen: Suche, Social, E-Mail, Events', 'Anfragen beantwortet und qualifiziert', 'Erfolgsabhängige Honorare möglich'],
   ],
-  more: 'So funktioniert es (auf Englisch)',
+  more: 'So funktioniert es',
   doorsTitle: 'Für Ihre Branche gebaut',
   doorsSub: 'Dieselben drei Ergebnisse, in der Sprache Ihrer Bewerber, Patienten, Mitglieder und Spender.',
   doors: [
@@ -130,7 +130,7 @@ const pl: Three = {
     ['Strona, formularze i rezerwacje', 'Obsługa zapytań i CRM na Twoje nazwisko', 'Ostatnia płatność po wpłynięciu zapytań'],
     ['Kampanie: wyszukiwarka, social media, e-mail, wydarzenia', 'Zapytania obsłużone i zakwalifikowane', 'Możliwe wynagrodzenie za wyniki'],
   ],
-  more: 'Jak to działa (po angielsku)',
+  more: 'Jak to działa',
   doorsTitle: 'Stworzone dla Twojego sektora',
   doorsSub: 'Te same trzy rezultaty, w języku Twoich kandydatów, pacjentów, członków i darczyńców.',
   doors: [
