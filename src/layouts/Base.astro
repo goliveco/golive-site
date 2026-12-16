@@ -11,7 +11,7 @@ import { ui } from '../i18n/ui';
 const site = await getSite();
 interface Props { title: string; description: string; header?: boolean; minimal?: boolean; ctaHref?: string; ctaLabel?: string; lang?: Lang; alternates?: boolean }
 // minimal: ad landing pages. Same header and footer as the rest of the site; only the booking links stay on the page (#book).
-const { title, description, header = true, minimal = false, ctaHref = '/#book', ctaLabel = 'Book a planning call', lang = 'en', alternates = false } = Astro.props;
+const { title, description, header = true, minimal = false, ctaHref = '/#book', ctaLabel = 'Get your free check', lang = 'en', alternates = false } = Astro.props;
 // Previews stay out of search until the production cutover sets PUBLIC_ALLOW_INDEX=true.
 const allowIndex = import.meta.env.PUBLIC_ALLOW_INDEX === 'true';
 // One URL per page: internal links and the sitemap use no trailing slash (language homes keep theirs, e.g. /sw/).
@@ -37,7 +37,7 @@ const graph = [
       { '@type': 'PostalAddress', streetAddress: 'Indigo, Spring Valley, General Mathenge', addressLocality: 'Nairobi', addressRegion: 'Westlands', addressCountry: 'KE' },
       { '@type': 'PostalAddress', streetAddress: 'Nairobi Garage, Waterpark Business Park', addressLocality: 'Nairobi', addressRegion: 'Karen', addressCountry: 'KE' },
     ],
-    areaServed: ['Kenya', 'Africa', 'United States', 'United Kingdom', 'South America'],
+    areaServed: ['Kenya', 'East Africa', 'United Kingdom', 'United States'],
     knowsAbout: ['Website design', 'Website development', 'CRM setup', 'Lead generation', 'Digital marketing', 'Website maintenance', 'Education websites', 'Healthcare websites', 'Financial services websites', 'NGO websites'],
     knowsLanguage: ['en', 'sw'],
     openingHours: ['Mo-Fr 09:00-16:30', 'Sa 09:00-12:00'],
