@@ -34,7 +34,7 @@ p:not(.v3-book p){margin:0;font-size:15px;line-height:1.55;color:#5B5B66}
 .v-fill{color:#141414;background:linear-gradient(90deg,#141414 50%,#CFCFD4 50%) 0 0/200% 100% no-repeat;-webkit-background-clip:text;background-clip:text}
 @supports (animation-timeline:view()){.v-fill{color:transparent;background-position:100% 0;animation:fill linear both;animation-timeline:view();animation-range:entry 30% cover 55%}}
 
-.v-grey{color:#8E8E98}
+.v-grey{color:#76767F}
 .v-log{animation:logIn 9s ease-in-out infinite both}
 .v-log:nth-child(2){animation-delay:.6s}.v-log:nth-child(3){animation-delay:1.2s}.v-log:nth-child(4){animation-delay:1.8s}
 

@@ -22,12 +22,13 @@ const bookingUrl = (import.meta.env.PUBLIC_BOOKING_URL as string | undefined)?.t
       <p class="v3-ct-intro">Pick a day and time for a planning call. We look at your platform, your enquiries and your follow-up, and tell you what we would fix first.</p>
       <dl class="v3-contact-dl">
         <div><dt>Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
-        <div><dt>Phone</dt><dd>{site.phones.map((p) => <a href={`tel:${p.replace(/\s/g, '')}`} style="display:block">{p}</a>)}</dd></div>
+        <div><dt>Phone</dt><dd>{site.phones.map((p) => <a href={`tel:${p.replace(/\s/g, '')}`} style="display:block;padding:6px 0">{p}</a>)}</dd></div>
         <div><dt>WhatsApp</dt><dd><a href={WA} rel="noopener">{site.phones[0]}</a></dd></div>
         <div><dt>Offices</dt><dd>Indigo, Spring Valley (Westlands)<br>Nairobi Garage, Waterpark (Karen)</dd></div>
       </dl>
     </div>
     <div id="book" class="v3-ct-form v3-pick-dark">
+      <h2 class="sr-only">Book a planning call</h2>
       <BookingPicker client:load email={site.email} cc={site.leadRecipients?.cc ?? []} subject="Website planning call request (golive.co.ke/contact)" bookingUrl={bookingUrl || undefined} lang="en" />
     </div>
   </div>
