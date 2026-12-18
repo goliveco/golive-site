@@ -25,13 +25,13 @@ const cols = Math.min(s.built.length, 4);
 <div class="v-blk" style={`background:${s.tone};padding:96px 0 0`}>
 <img class="v-s3 v-float2" src="/brand/v3/sp-violet.webp" alt="" aria-hidden="true" style="right:-90px;top:-40px;width:400px">
 <div class="v-c" style="position:relative"><div style="display:flex;gap:8px;flex-wrap:wrap"><span class="v-pill" style="background:#C4B5FD">Customer story</span>{s.tags.map((t) => <span class="v-pill" style="background:#E4DBFF">{t}</span>)}{m && <span class="v-pill" style="background:#E4DBFF">{PERIOD}</span>}</div>
-<h1 class="v-d" style="font-size:132px;color:#fff;margin-top:28px">{s.client}.<br><span style="color:#C4B5FD">{m ? `${m.label} ${big}.` : 'Three languages.'}</span></h1>
+<h1 class="v-d" style="font-size:132px;color:#fff;margin-top:28px">{s.client}.<br><span style="color:#C4B5FD">{m ? `${m.label} ${big}.` : s.tagline}</span></h1>
 <div style="margin-top:56px;border-radius:18px 18px 0 0;overflow:hidden"><img src={s.img} alt={`${s.client} website built by Golive`} loading="lazy" decoding="async" style="display:block;width:100%;aspect-ratio:16/7;object-fit:cover;object-position:50% 0"></div></div></div>
 <div class="v-c" style="padding-top:130px;padding-bottom:110px"><div class="v-g2" style="gap:24px">
 <div class="v-card" style="padding:44px"><span class="v-pill" style="background:#FFF1DC">Before</span><div class="v-d" style="font-size:64px;margin-top:20px">{s.before.h}</div><p style="margin-top:16px">{s.before.p}</p></div>
 <div class="v-card v-pink" style="padding:44px"><span class="v-pill" style="background:#D7F5E3">After</span>
 {m ? <div class="v-d" style="font-size:120px;margin-top:20px"><span class="sr-only">{big}</span><span aria-hidden="true">{m.pre}<span class="v-num" style={`--n:${m.n}`}></span>{m.suf}</span></div>
-   : <div class="v-d" style="font-size:96px;margin-top:20px">EN · LV · RU</div>}
+   : <div class="v-d" style="font-size:84px;margin-top:20px">{s.afterBig}</div>}
 <p style="color:#2E1D5C;margin-top:8px">{s.after}</p>
 <p style="margin-top:18px"><a href={s.url} rel="noopener" target="_blank" style="color:#2E1D5C;font-weight:600">Visit {s.url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')} ↗</a></p></div></div></div>
 <div class="v-c" style="padding-bottom:130px"><h2 class="v-d" style="font-size:104px;text-align:center;margin-bottom:44px">What we <span class="v-grey">built.</span></h2>

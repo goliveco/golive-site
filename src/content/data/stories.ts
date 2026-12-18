@@ -6,6 +6,8 @@ export type Story = {
   metric?: { n: number; pre?: string; suf?: string; label: string };
   headline: string; summary: string; before: { h: string; p: string }; after: string;
   built: { t: string; d: string }[]; tone: string;
+  /** For stories without a number: second line of the hero and the large text on the After card. */
+  tagline?: string; afterBig?: string;
 };
 export const PERIOD = 'Sep 2025 – Sep 2026';
 export const stories: Story[] = [
@@ -48,6 +50,18 @@ export const stories: Story[] = [
     summary: 'A site for the Honorary Consul of Latvia in Kenya that sends every visitor to the right route: visit, study, business or help.',
     before: { h: 'Many questions, many different offices.', p: 'Visitors arrive with very different needs, and many belong to other authorities. They need the right route fast.' },
     after: 'English, Latvian and Russian versions, with clear routes for each kind of enquiry.',
-    built: [ { t: 'Four clear routes', d: 'Visit Latvia, study and skills, business cooperation, and help for Latvians in Kenya.' }, { t: 'The right authority', d: 'Office and notices pages explain what the consulate handles and where else to go.' }, { t: 'Three languages', d: 'English, Latvian and Russian versions of the site.' }, { t: 'Urgent help', d: 'A direct route for urgent assistance on every page.' } ], tone: '#14213D' },
+    built: [ { t: 'Four clear routes', d: 'Visit Latvia, study and skills, business cooperation, and help for Latvians in Kenya.' }, { t: 'The right authority', d: 'Office and notices pages explain what the consulate handles and where else to go.' }, { t: 'Three languages', d: 'English, Latvian and Russian versions of the site.' }, { t: 'Urgent help', d: 'A direct route for urgent assistance on every page.' } ], tone: '#14213D', tagline: 'Three languages.', afterBig: 'EN · LV · RU' },
+  { slug: 'green-for-life', client: 'Green for Life', url: 'https://greenforlife.africa/', img: '/images/v3/green.webp', tags: ['Platforms'],
+    headline: 'A book launch with a shop, e-book and audiobook, and an order one tap away.',
+    summary: 'A home for Dr Isaac Kalua Green\u2019s book Green for Life: the story, the author, every format and a direct way to order.',
+    before: { h: 'A big book needs more than a launch.', p: 'Readers needed the story behind the book, every way to buy it, and a quick way to order or ask a question.' },
+    after: 'Print, e-book and audiobook in one place, with WhatsApp ordering and chat on every page.',
+    built: [ { t: 'The book and the author', d: 'The story, the Green Philosophy and the author\u2019s journey, told on one clear page.' }, { t: 'Every way to buy', d: 'An online shop, an e-book, an audiobook and a list of book stores.' }, { t: 'Order on WhatsApp', d: 'Get your copy opens a WhatsApp order, and a chat button sits on every page.' } ], tone: '#0B1F12', tagline: 'Every format.', afterBig: 'Shop · E-book · Audio' },
+  { slug: 'kitui-green-run', client: 'Kitui Green Run', url: 'https://kituigreenrun.com/', img: '/images/v3/kitui.webp', tags: ['Platforms'],
+    headline: 'Run for Rain: one site for runners, results, sponsors and the cause.',
+    summary: 'An event site that counts down to race day, sets out every category, keeps the results and gallery, and brings in sponsors.',
+    before: { h: 'One race, many audiences.', p: 'Runners, corporate teams, sponsors and supporters of the cause each needed their own answer and next step.' },
+    after: 'Race information, results, gallery and sponsorship enquiries in one place, ready for race day on 30 May 2027.',
+    built: [ { t: 'Race information', d: 'Race categories, a countdown to race day, a runner\u2019s guide and FAQs.' }, { t: 'Results and gallery', d: 'Last year\u2019s results and photos, kept for runners to find.' }, { t: 'The cause', d: 'RainBank explains how the race supports rainwater harvesting in Kitui.' }, { t: 'Sponsors and teams', d: 'Clear routes for sponsorship and corporate team enquiries.' } ], tone: '#0D2A1A', tagline: 'Run for Rain.', afterBig: 'Race · Results · Partners' },
 ];
 export const bySlug = (s: string) => stories.find((x) => x.slug === s);
