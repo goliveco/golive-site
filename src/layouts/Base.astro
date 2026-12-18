@@ -8,7 +8,7 @@ import { asset } from '../lib';
 import SiteFooter from '../components/SiteFooter.astro';
 import FloatingUI from '../components/FloatingUI.astro';
 import SiteHeader from '../components/SiteHeader.astro';
-import { LANGS, homePath, type Lang } from '../i18n/home';
+import { LANGS, LIVE_LANGS, homePath, type Lang } from '../i18n/home';
 import { ui } from '../i18n/ui';
 const site = await getSite();
 interface Props { title: string; description: string; v3?: boolean; header?: boolean; minimal?: boolean; ctaHref?: string; ctaLabel?: string; lang?: Lang; alternates?: boolean; noindex?: boolean }
@@ -68,8 +68,8 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
   <meta name="msvalidate.01" content="B0E4052A62460DD0EF6252AC105BA9D6" />
   <link rel="canonical" href={canonical} />
   <link rel="alternate" type="text/plain" href="/llms.txt" title="Golive Interactive for AI assistants" />
-  {alternates && LANGS.map((l) => <link rel="alternate" hreflang={l} href={new URL(homePath(l), Astro.site)} />)}
-  {alternates && <link rel="alternate" hreflang="x-default" href={new URL('/', Astro.site)} />}
+  {alternates && LIVE_LANGS.length > 1 && LIVE_LANGS.map((l) => <link rel="alternate" hreflang={l} href={new URL(homePath(l), Astro.site)} />)}
+  {alternates && LIVE_LANGS.length > 1 && <link rel="alternate" hreflang="x-default" href={new URL('/', Astro.site)} />}
   <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })} />
   <slot name="head" />
   <script is:inline>try { if (localStorage.getItem('gl-theme') === 'dark') document.documentElement.classList.add('dark'); } catch (e) {}</script>

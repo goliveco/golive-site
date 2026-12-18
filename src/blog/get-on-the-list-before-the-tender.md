@@ -1,6 +1,6 @@
 ---
 title: "Most contracts are decided before the tender. Is your organisation on the list?"
-description: "Buyers shortlist the organisations they already know and trust. Here is how schools, hospitals, financial institutions and NGOs earn a place before anyone writes a brief."
+description: "Buyers shortlist the organisations they already know and trust. Here is how to earn a place on that list before anyone writes a brief."
 date: 2026-12-08
 tag: "Getting found"
 minutes: 5

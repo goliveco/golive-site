@@ -1,32 +1,49 @@
 {
   "sections": [
     {
+      "id": "who",
       "heading": "Who we are",
-      "body": "Golive Interactive is a digital growth and customer experience agency with offices in Nairobi, South Lake Tahoe, Lancaster and Bangalore. For any privacy question, email info@golive.co.ke or call +254 720 975 909."
+      "body": "Golive Interactive Limited, a company registered in Kenya, is responsible for the personal data collected on this site (the data controller). Our offices are at Indigo, Spring Valley, General Mathenge, Westlands, and Nairobi Garage, Waterpark Business Park, Karen, Nairobi. For any privacy question or request, email info@golive.co.ke or call +254 720 975 909."
     },
     {
+      "id": "collect",
       "heading": "What we collect",
       "body": "When you book or request a call, or send a chat message, we receive the details you enter: your name, organisation, email, your message, the day and time you choose, and, if you add them, your phone number and current website. We also note which page and which ad or campaign (if any) brought you to us, so we can see which of our campaigns work. If you choose to, analytics cookies also tell us which pages are visited and how the site is used."
     },
     {
-      "heading": "How we use it",
-      "body": "We use your request details only to reply to you, arrange the call and prepare for it. When we receive your request we send you a short email to confirm it arrived, with your reference number. We use analytics to improve the site. We do not sell your data."
+      "id": "use",
+      "heading": "How we use it and why",
+      "body": "We use your request details only to reply to you, arrange the call and prepare for it. We do this because you asked us to (steps before a possible contract) and because we have a legitimate interest in answering enquiries. When we receive your request we send you a short email to confirm it arrived, with your reference number. Analytics and marketing cookies run only with your consent. We do not sell your data, and we do not add you to a mailing list unless you ask."
     },
     {
+      "id": "processors",
+      "heading": "Who helps us",
+      "body": "We use a small number of service providers to run this site and handle enquiries: Vercel (hosting), Google (Workspace email, Calendar, Sheets and Apps Script for enquiries; Analytics and Ads with your consent), Meta (Pixel, only with your consent) and WhatsApp, if you choose to message us there. They process data on our instructions and under their own data protection terms. Some of them store data outside Kenya; where they do, we rely on their contractual safeguards for transfers, as the Data Protection Act, 2019 requires."
+    },
+    {
+      "id": "retention",
+      "heading": "How long we keep it",
+      "body": "We keep enquiry and booking details for up to 24 months after our last contact with you, then delete them. If you become a client, our contract and Kenyan record-keeping rules set how long records are kept. Cookie choices are kept for 12 months."
+    },
+    {
+      "id": "outbox",
       "heading": "If a form does not send",
       "body": "If your form cannot reach us (for example, your connection drops), your browser keeps a copy of what you entered on your own device for up to 7 days and sends it to us automatically the next time you open our site. Nobody else can see this copy, and it is deleted as soon as it has been delivered. You can remove it at any time by clearing this site's data in your browser."
     },
     {
+      "id": "cookies",
       "heading": "Cookies we use",
       "body": "Strictly necessary cookies keep the site working and remember your cookie choice; they are always on. Analytics cookies help us understand how the site is used. Marketing cookies let us measure our campaigns on other platforms. Analytics and marketing cookies load only after you allow them. If you allow marketing cookies, we also remember which Golive ad you clicked for up to 30 days, so a later enquiry is linked to that ad."
     },
     {
+      "id": "choices",
       "heading": "Your choices",
-      "body": "You can accept all cookies, keep essential cookies only, or choose by category. Change your mind at any time with the Golive button in the bottom-left corner or the Cookie settings link in the footer."
+      "body": "You can accept all cookies, keep essential cookies only, or choose by category. Change your mind at any time with the Golive button in the bottom-left corner or the Cookies link in the footer."
     },
     {
+      "id": "rights",
       "heading": "Your rights",
-      "body": "Under the Kenya Data Protection Act, 2019 you can ask to access, correct or delete the personal data we hold about you, or object to how it is used. Email info@golive.co.ke and we will respond."
+      "body": "Under the Kenya Data Protection Act, 2019 you can ask to access, correct or delete the personal data we hold about you, object to how it is used, or withdraw your consent at any time. Email info@golive.co.ke and we will reply within the time the Act allows. If you are not satisfied, you can complain to the Office of the Data Protection Commissioner (odpc.go.ke)."
     }
   ],
   "cookieCategories": [
@@ -81,5 +98,5 @@
       "k": "es"
     }
   ],
-  "updated": "11 December 2026"
+  "updated": "18 December 2026"
 }

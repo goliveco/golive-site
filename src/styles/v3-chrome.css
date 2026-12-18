@@ -163,3 +163,16 @@
 .v3 .v3-care-logos > div:hover img { filter: none; opacity: 1; }
 @media (max-width: 900px) { .v3 .v3-care-logos { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 520px) { .v3 .v3-care-logos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Audit fixes 18 Dec 2026: bigger logo, short CTA label on phones, contrast */
+.v3 .v3-nav-logo { height: 40px; }
+.v3 .v3-lbl-s { display: none; }
+.v3 .v-btn { white-space: nowrap; }
+@media (max-width: 760px) {
+  .v3 .v3-nav-logo { height: 32px; }
+  .v3 .v3-lbl-l { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .v3 .v3-lbl-s { display: inline; }
+}
+.v3 .v3-foot-small, .v3 .v3-foot-small a { color: #5B5B66 !important; }
+.v3 .v3-foot-small a { text-decoration: underline; }
+@media (max-width: 760px) { .v3 .v3-off-m { display: none; } }

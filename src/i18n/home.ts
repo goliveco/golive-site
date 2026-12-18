@@ -7,6 +7,8 @@ export const LANGS = ['en', 'sw', 'fr', 'es', 'de', 'pl'] as const;
 export type Lang = (typeof LANGS)[number];
 export const LANG_NAMES: Record<Lang, string> = { en: 'English', sw: 'Kiswahili', fr: 'Français', es: 'Español', de: 'Deutsch', pl: 'Polski' };
 export const LANG_CODE: Record<Lang, string> = { en: 'EN', sw: 'SW', fr: 'FR', es: 'ES', de: 'DE', pl: 'PL' };
+/** Languages shown to visitors. The others stay in the code, redirected to English, until their translations match the English site. */
+export const LIVE_LANGS: readonly Lang[] = ['en'];
 export const homePath = (l: Lang) => (l === 'en' ? '/' : `/${l}/`);
 
 type Pair = [string, string];

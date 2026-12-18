@@ -33,7 +33,7 @@ export const SECTOR_VALUES = EN_SECTORS;
 const en: UiWords = {
   booking: {
     locale: 'en-GB', week: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], sectors: EN_SECTORS,
-    titlePick: 'Free enquiry and AI visibility check', titleDetails: 'Your details', titleSent: 'Request received',
+    titlePick: 'Free planning call, 30 minutes', titleDetails: 'Your details', titleSent: 'Request received',
     meta: (_h) => '30 minutes · Google Meet · with a director', steps: ['Time', 'Details', 'Done'], stepsLabel: 'Booking steps',
     prev: 'Previous month', next: 'Next month', unavailable: ', unavailable',
     hours: 'Weekdays, 9am to 5pm East Africa Time. Book at least a day ahead.', chooseDay: 'Choose a day',
@@ -182,7 +182,7 @@ export const floatWords: Record<Lang, FloatWords> = {
     chatTitle: 'Chat with our team', chatSub: 'Pick how you’d like to reach us.', wa: 'Chat on WhatsApp', li: 'Message us on LinkedIn', write: 'Send us a message', back: 'Back',
     waText: 'Hi Golive, I’d like to talk about a website.', book: 'Get your free check',
     role: 'Director, Creative & Technology', online: 'Available now', away: 'Replies immediately',
-    qTitle: 'Free enquiry and AI visibility check', qDesc: 'A free 30-minute call on Google Meet. Before we speak, we look at your website and what Google and AI assistants say about you, then agree the next steps with you.',
+    qTitle: 'Free planning call', qDesc: 'A free 30-minute call on Google Meet. Before we speak, we look at your website and what Google and AI assistants say about you, then agree the next steps with you.',
     pick: 'Pick a day', qCta: 'Choose a time', qOpen: 'Get your free check', qClose: 'Close booking', teaser: 'Free check', hours: 'Weekdays, 9am to 5pm East Africa Time.',
   },
   sw: {
