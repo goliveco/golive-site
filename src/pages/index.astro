@@ -23,7 +23,7 @@ const logos = await getClientLogos();
 
 </div>
 
-<div class="v-c" style="padding-top:36px;text-align:center"><p style="font-size:12px;font-weight:600;color:#141414">Trusted by organisations that count every enquiry</p><div class="v3-logos"><div class="v3-logos-track">{[0, 1].map((copy) => <div class="v3-logos-set" aria-hidden={copy === 1 ? 'true' : undefined}>{logos.map((l) => <img src={asset(l.file)} alt={copy === 1 ? '' : l.name} width={l.width} height={l.height} decoding="async" />)}</div>)}</div></div></div>
+<div style="padding-top:36px"><h2 class="sr-only">Our clients</h2><div class="v3-logos v3-logos-full"><div class="v3-logos-track">{[0, 1].map((copy) => <div class="v3-logos-set" aria-hidden={copy === 1 ? 'true' : undefined}>{logos.map((l) => <img src={asset(l.file)} alt={copy === 1 ? '' : l.name} width={l.width} height={l.height} decoding="async" />)}</div>)}</div></div></div>
 
 <div style="position:relative;padding-top:150px;padding-bottom:30px;text-align:center">
 <img class="v-s3 v-float2" src="/brand/v3/sp-lime.webp" alt="" aria-hidden="true" style="left:50%;top:40px;width:360px;margin-left:60px;z-index:0">
