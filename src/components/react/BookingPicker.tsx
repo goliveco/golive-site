@@ -227,9 +227,8 @@ export default function BookingPicker({ email, cc, subject, sector = '', host = 
     <div className="overflow-hidden rounded-[24px] bg-white text-ink shadow-[0_30px_80px_-40px_rgba(4,2,26,.6)]">
       {/* Header */}
       <div className={`flex items-center gap-3.5 border-b border-line ${pad} py-3.5`}>
-        <span aria-hidden="true" className="flex flex-none">
-          <img src="/images/lincoln-kamwaro-wangai-face.webp" alt="" width="40" height="40" className="size-10 rounded-full bg-white object-cover ring-2 ring-white" />
-          <img src="/images/patricia-wanjira-warui-face.webp" alt="" width="40" height="40" className="-ml-3 size-10 rounded-full bg-white object-cover ring-2 ring-white" />
+        <span aria-hidden="true" className="grid size-10 flex-none place-items-center rounded-full bg-mist text-violet">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
         </span>
         <div className="min-w-0">
           <h3 ref={heading} tabIndex={-1} className="text-[16px] font-semibold outline-none">{step === 'sent' ? w.titleSent : w.titlePick}</h3>
