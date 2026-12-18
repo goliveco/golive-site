@@ -136,3 +136,23 @@
 /* Result cards: smaller % that still stands out, more room around it (director 18 Dec 2026) */
 .v3 .v3-stat { font-size: clamp(44px, 4.2vw, 58px); line-height: 1; margin: 26px 0 14px; letter-spacing: .01em; }
 .v3 .v3-stat + p { margin-bottom: 4px; }
+/* Our Story directors: no boxes, overlapping cut-out portraits, names either side (director 18 Dec 2026) */
+.v3 .v3-duo { margin-top: 40px; display: grid; grid-template-columns: 1fr minmax(0, 620px) 1fr; align-items: end; gap: 24px; border-bottom: 1px solid #E2E2E8; }
+.v3 .v3-duo-pics { position: relative; display: flex; justify-content: center; align-items: flex-end; }
+.v3 .v3-duo-pics img { width: 56%; height: auto; display: block; }
+.v3 .v3-duo-a { position: relative; z-index: 1; margin-right: -12%; }
+.v3 .v3-duo-b { position: relative; z-index: 2; margin-left: -12%; width: 54% !important; }
+.v3 .v3-duo-name { padding-bottom: 64px; }
+.v3 .v3-duo-name b { display: block; font-size: 22px; color: #141414; }
+.v3 .v3-duo-name span { display: block; margin-top: 6px; font-size: 15px; color: #5B5B66; }
+.v3 .v3-duo-l { text-align: right; }
+@media (max-width: 760px) {
+  .v3 .v3-duo { grid-template-columns: 1fr 1fr; }
+  .v3 .v3-duo-pics { grid-column: 1 / -1; grid-row: 1; }
+  .v3 .v3-duo-name { padding: 16px 0 24px; }
+  .v3 .v3-duo-l { text-align: left; }
+  .v3 .v3-duo-r { text-align: right; }
+}
+.v3 .v3-duo { grid-template-columns: minmax(230px, 1fr) minmax(0, 520px) minmax(230px, 1fr); }
+.v3 .v3-duo-name b { font-size: 20px; }
+@media (max-width: 1000px) { .v3 .v3-duo { grid-template-columns: 1fr 1fr; } .v3 .v3-duo-pics { grid-column: 1 / -1; grid-row: 1; } .v3 .v3-duo-name { padding: 16px 0 24px; } .v3 .v3-duo-l { text-align: left; } .v3 .v3-duo-r { text-align: right; } .v3 .v3-duo-name b { font-size: 17px; } .v3 .v3-duo-pics img { width: 60%; } }

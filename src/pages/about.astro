@@ -14,11 +14,6 @@ const ways = [
   ['02', 'Owned by you', 'Your domain, platform, CRM, ad accounts and data are set up in your name from day one.'],
   ['03', 'Counted, not claimed', 'Every platform is measured by the enquiries, bookings and meetings it brings, and reported to you each month.'],
 ];
-const people: [string, string, string?][] = [
-  ['Lincoln Kamwaro Wangai', 'Co-founder · Creative and technology', '/images/lincoln-kamwaro-wangai-800.webp'],
-  ['Patricia Wanjira Warui', 'Co-founder · Marketing, PR and strategy', '/images/patricia-wanjira-warui-800.webp'],
-];
-const initials = (n: string) => n.split(' ').map((x) => x[0]).slice(0, 2).join('');
 ---
 <Base title="Our Story | Golive Interactive, Nairobi Growth Agency Since 2012" description="Golive Interactive is a Nairobi growth agency, founded in 2012. We build digital platforms, follow up every enquiry and keep it all working." v3>
 <div class="v3"><div class="v-w">
@@ -53,12 +48,14 @@ const initials = (n: string) => n.split(' ').map((x) => x[0]).slice(0, 2).join('
 
 <div class="v-c" style="padding-top:120px;padding-bottom:120px">
 <div style="display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap"><h2 class="v-d" style="font-size:88px">The people on your call.</h2><p style="max-width:360px">A director is on your first call, and senior people plan, design and build every platform.</p></div>
-<div class="v-g3" style="margin-top:48px">{people.map(([n, r, photo]) => (
-<div class="v-card" style="padding:10px">{photo
-? <img src={photo} alt={n} style="aspect-ratio:4/5;width:100%;object-fit:cover;border-radius:10px;display:block" loading="lazy" width="800" height="1000" />
-: <div aria-hidden="true" style="aspect-ratio:4/5;border-radius:10px;background:#E8E0FF;display:grid;place-items:center"><span class="v-d" style="font-size:120px;color:#6F2AE8">{initials(n)}</span></div>}
-<div style="padding:14px 10px 8px"><b style="font-size:17px">{n}</b><p style="margin-top:2px">{r}</p></div></div>
-))}</div></div>
+<div class="v3-duo">
+  <div class="v3-duo-name v3-duo-l"><b>Lincoln Kamwaro Wangai</b><span>Co-founder · Creative and technology</span></div>
+  <div class="v3-duo-pics" aria-hidden="true">
+    <img src="/images/lincoln-kamwaro-wangai-cut.webp" alt="" class="v3-duo-a" width="900" height="1143" loading="lazy" />
+    <img src="/images/patricia-wanjira-warui-cut.webp" alt="" class="v3-duo-b" width="900" height="978" loading="lazy" />
+  </div>
+  <div class="v3-duo-name v3-duo-r"><b>Patricia Wanjira Warui</b><span>Co-founder · Marketing, PR and strategy</span></div>
+</div></div>
 
 {quotes.length > 0 && (
 <div class="v-blk v-sky" style="padding:110px 0"><div class="v-c"><h2 class="v-d" style="font-size:88px">In their words.</h2>
