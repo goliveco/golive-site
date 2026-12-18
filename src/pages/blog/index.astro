@@ -6,7 +6,7 @@ const posts = Object.entries(import.meta.glob('../../blog/*.md', { eager: true }
   .sort((a, b) => String(b.date).localeCompare(String(a.date)) || a.title.localeCompare(b.title));
 const fmt = (d: string) => new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(d));
 ---
-<Base title="Blog | Golive Interactive" description="Practical thinking on websites, enquiries and trust for schools, hospitals, financial institutions and NGOs.">
+<Base title="Blog: Enquiries, Follow-up and AI Search | Golive Interactive" description="Practical notes on getting more enquiries, following up every lead and being found on Google and AI assistants.">
   <section class="section">
     <div class="wrap">
       <p class="eyebrow">Golive blog</p>

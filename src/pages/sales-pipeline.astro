@@ -1,11 +1,14 @@
 ---
 // Rebuild v3 (approved 18 Dec 2026). Generated from the hi-fi canvas; edit freely.
+import { serviceSchema } from '../lib/schema';
+const ld = serviceSchema({ path: '/sales-pipeline', name: 'Sales Pipeline', serviceType: 'Lead follow-up, CRM and appointment booking', description: 'An AI front desk on web and WhatsApp, a CRM with scoring, human qualifying, follow-up, booking and a monthly results ledger of meetings held.' });
 import Base from '../layouts/Base.astro';
 import NavV3 from '../components/v3/NavV3.astro';
 import FootV3 from '../components/v3/FootV3.astro';
 import BookV3 from '../components/v3/BookV3.astro';
 ---
-<Base title="Sales Pipeline: every enquiry followed up until it becomes a meeting | Golive" description="An AI front desk, CRM with scoring, human qualifying, follow-up, booking and a monthly results ledger. Sales Pipeline by Golive, Nairobi." v3>
+<Base title="Lead Follow-up, CRM & Appointment Booking | Golive" description="An AI front desk, CRM with scoring, human qualifying, follow-up, booking and a monthly results ledger. Sales Pipeline by Golive, Nairobi." v3>
+<script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
 <div class="v3"><div class="v-w">
 <NavV3 />
 <div class="v-blk v-pink" style=";padding:96px 0 104px">

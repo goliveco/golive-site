@@ -1,11 +1,14 @@
 ---
 // Rebuild v3 (approved 18 Dec 2026). Generated from the hi-fi canvas; edit freely.
+import { serviceSchema } from '../lib/schema';
+const ld = serviceSchema({ path: '/care', name: 'Care', serviceType: 'Website maintenance and growth care', description: 'Monitoring, security updates, backups, speed, Google and AI search visibility and small content changes, with a plain-words report every month.' });
 import Base from '../layouts/Base.astro';
 import NavV3 from '../components/v3/NavV3.astro';
 import FootV3 from '../components/v3/FootV3.astro';
 import BookV3 from '../components/v3/BookV3.astro';
 ---
-<Base title="Care: website maintenance and growth care, reported monthly | Golive" description="We monitor your platform, act on what we find and report it in plain words every month: security, updates, backups, speed, Google and AI search." v3>
+<Base title="Website Maintenance & Care in Nairobi | Golive" description="We monitor your platform, act on what we find and report it in plain words every month: security, updates, backups, speed, Google and AI search." v3>
+<script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
 <div class="v3"><div class="v-w">
 <NavV3 />
 <div class="v-blk v-butter" style=";padding:96px 0 104px">
