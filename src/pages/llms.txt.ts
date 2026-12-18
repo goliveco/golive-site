@@ -56,7 +56,7 @@ ${posts.map((p) => `- [${p.title}](${SITE}/blog/${p.slug}): ${p.description}`).j
 ## Key pages
 
 - [Home](${SITE}/)
-- [About Golive](${SITE}/about)
+- [Our Story](${SITE}/about)
 - [Contact](${SITE}/contact)
 - [Blog](${SITE}/blog)
 
