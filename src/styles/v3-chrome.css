@@ -65,3 +65,5 @@
 .v3 .v3-contact-dl dt { color: #B9B0DA; }
 .v3 .v3-contact-dl dd { margin: 0; color: #fff; text-align: right; }
 .v3 .v3-contact-dl a { color: #fff; }
+.v3 .v-per{display:inline-block;font-size:12px;font-weight:600;color:#6B6585;margin-top:2px}
+@media (max-width:760px){.v3 .v-q{font-size:30px !important}}
