@@ -21,7 +21,7 @@ import { RULES, MIN_ORG, MIN_MESSAGE, NO_SITE } from '../validate';
   <div class="v-c" style="max-width:1180px;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:48px;align-items:start">
     <div>
       <span class="v-pill" style="background:#C4B5FD;height:30px;padding:0 14px">A short message is enough</span>
-      <h1 class="v-d" style="font-size:104px;color:#fff;margin-top:26px">Tell us what<br>to fix first.</h1>
+      <h1 data-report-title class="v-d" style="font-size:104px;color:#fff;margin-top:26px">Tell us what<br>to fix first.</h1>
       <p style="color:#D9D2F2;font-size:18px;margin-top:24px;max-width:420px">Send a message and a director replies. Prefer to talk? Book a 20-minute planning call below.</p>
       <dl class="v3-contact-dl">
         <div><dt>Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
@@ -69,6 +69,15 @@ import { RULES, MIN_ORG, MIN_MESSAGE, NO_SITE } from '../validate';
     </div>
   </div>
 </div>
+<script is:inline>
+  (function () {
+    if (!/[?&]report=1\b/.test(location.search)) return;
+    var f = document.querySelector('[data-contact-form]'); if (!f) return;
+    var sub = f.querySelector('input[name="_subject"]'); if (sub) sub.value = '[Golive lead] Free website report request from golive.co.ke/contact';
+    var msg = f.querySelector('textarea[name="Message"]'); if (msg && !msg.value) msg.value = 'Please send me a free website report: what is working, where enquiries are lost and what to fix first.';
+    var h = document.querySelector('[data-report-title]'); if (h) h.textContent = 'Get your free website report.';
+  })();
+</script>
 <BookV3 title="Or book a planning call." intro="20 minutes with a director. We look at your platform, your enquiries and your follow-up, and tell you what we would fix first." subject="Website planning call request (golive.co.ke/contact)" />
 <FootV3 />
 </div></div>

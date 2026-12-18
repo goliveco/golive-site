@@ -1,4 +1,5 @@
 ---
+import { LANGS, LANG_NAMES, homePath } from '../../i18n/home';
 /** Rebuild v3 header (after ploy.ai): plain bar, three drop-downs, two pill buttons. No Pricing (prices stay internal). */
 const menus = [
   { label: 'Products', id: 'products', items: [
@@ -37,13 +38,18 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
       </ul>
     </div>
     <div class="v3-nav-r">
-      <a class="v-btn v-l v3-hide-s" href="/contact">Send a message</a>
+      <div class="v3-dd v3-lang v3-hide-s">
+        <button type="button" aria-expanded="false" aria-controls="dd-lang" aria-label="Choose language"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>EN<svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+        <div id="dd-lang" class="v3-dd-panel"><ul>{LANGS.map((l) => <li><a href={homePath(l)} hreflang={l} lang={l} data-lang={l} aria-current={l === 'en' ? 'true' : undefined}><b>{LANG_NAMES[l]}</b></a></li>)}</ul></div>
+      </div>
+      <a class="v-btn v-l v3-hide-s" href="/contact?report=1">Free website report</a>
       <a class="v-btn v3-book-btn" href="#book">Book a planning call</a>
       <details class="v3-burger">
         <summary aria-label="Menu"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18" stroke="currentColor" stroke-width="2"/></svg></summary>
         <div class="v3-burger-panel">
           {menus.map((m) => <div><p class="v3-burger-h">{m.label}</p>{m.items.map((i) => <a href={i.href}>{i.t}</a>)}</div>)}
-          <div><a href="/work/afex-hub">Clients</a><a href="/contact">Send a message</a></div>
+          <div><a href="/work/afex-hub">Clients</a><a href="/contact?report=1">Free website report</a><a href="/contact">Send a message</a></div>
+          <div><p class="v3-burger-h">Language</p>{LANGS.map((l) => <a href={homePath(l)} hreflang={l} lang={l}>{LANG_NAMES[l]}</a>)}</div>
         </div>
       </details>
     </div>
