@@ -133,3 +133,6 @@
 .v3 .v3-pick-dark .text-\[\#b42318\] { color: #FDA29B !important; }
 .v3 .v3-ct-grid > * { min-width: 0; }
 .v3 .v3-pick-dark a { color: #C4B5FD; }
+/* Result cards: smaller % that still stands out, more room around it (director 18 Dec 2026) */
+.v3 .v3-stat { font-size: clamp(44px, 4.2vw, 58px); line-height: 1; margin: 26px 0 14px; letter-spacing: .01em; }
+.v3 .v3-stat + p { margin-bottom: 4px; }

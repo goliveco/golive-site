@@ -41,7 +41,7 @@ const cols = Math.min(s.built.length, 4);
 <div class="v-c" style="padding-bottom:130px"><div style="display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;margin-bottom:44px"><h2 class="v-d" style="font-size:96px">More results</h2><p style="max-width:360px">Every number is approved by the client and measured from September 2025 to September 2026.</p></div>
 <div class="v-g3">{more.map((x) => (
 <a href={`/work/${x.slug}`} class="v-card" style="display:flex;flex-direction:column;gap:6px;text-decoration:none;color:#141414"><span class="v-pill" style="align-self:flex-start;background:#E4DBFF">{x.metric!.label}</span>
-<div class="v-d" style="font-size:80px;margin-top:10px">{x.metric!.pre}{x.metric!.n}{x.metric!.suf}</div><p style="font-size:14px;color:#141414;font-weight:600">{x.client}</p><span class="v-per" style="align-self:flex-start">{PERIOD}</span></a>
+<div class="v-d v3-stat">{x.metric!.pre}{x.metric!.n}{x.metric!.suf}</div><p style="font-size:14px;color:#141414;font-weight:600">{x.client}</p><span class="v-per" style="align-self:flex-start">{PERIOD}</span></a>
 ))}</div>
 <p style="margin-top:28px;text-align:center"><a class="v-btn v-l" href="/customers">All customer stories</a></p></div>
 <BookV3 title="Want results like these?" intro="Book a planning call and a director will show you where your platform and pipeline would start." subject={`Website planning call request (golive.co.ke${path})`} />
