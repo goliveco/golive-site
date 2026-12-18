@@ -46,7 +46,8 @@ const ways = [
 <div class="v-card" style="padding:32px;background:#14102E;box-shadow:none"><span class="v-d" style="font-size:56px;color:#C4B5FD">{n}</span><h3 style="font-size:22px;margin:16px 0 8px;color:#fff">{t}</h3><p style="color:#B9B0DA">{d}</p></div>
 ))}</div></div></div>
 
-<div class="v-c" style="padding-top:120px;padding-bottom:120px">
+{/* "The people on your call" section hidden (director, 18 Dec 2026). Restore by removing this wrapper. */}
+{false && (<Fragment><div class="v-c" style="padding-top:120px;padding-bottom:120px">
 <div style="display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap"><h2 class="v-d" style="font-size:88px">The people on your call.</h2><p style="max-width:360px">A director is on your first call, and senior people plan, design and build every platform.</p></div>
 <div class="v3-duo">
   <div class="v3-duo-name v3-duo-l"><b>Lincoln Kamwaro Wangai</b><span>Co-founder · Creative and technology</span></div>
@@ -55,7 +56,7 @@ const ways = [
     <img src="/images/patricia-wanjira-warui-cut.webp" alt="" class="v3-duo-b" width="900" height="978" loading="lazy" />
   </div>
   <div class="v3-duo-name v3-duo-r"><b>Patricia Wanjira Warui</b><span>Co-founder · Marketing, PR and strategy</span></div>
-</div></div>
+</div></div></Fragment>)}
 
 {quotes.length > 0 && (
 <div class="v-blk v-sky" style="padding:110px 0"><div class="v-c"><h2 class="v-d" style="font-size:88px">In their words.</h2>
