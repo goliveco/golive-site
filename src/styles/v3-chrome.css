@@ -163,3 +163,7 @@
 .v3 .v3-care-logos > div:hover img { filter: none; opacity: 1; }
 @media (max-width: 900px) { .v3 .v3-care-logos { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 520px) { .v3 .v3-care-logos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Bigger header logo (director 18 Dec 2026: logo looked small) */
+.v3 .v3-nav-logo { height: 40px; }
+@media (max-width: 760px) { .v3 .v3-nav-logo { height: 32px; } }
