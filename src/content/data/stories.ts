@@ -1,0 +1,53 @@
+/** Customer stories (rebuild v3, 18 Dec 2026). Numbers are client-approved and cover Sep 2025 – Sep 2026.
+ *  AFEX Hub has its own page (src/pages/work/afex-hub.astro); the rest use src/pages/work/[slug].astro.
+ *  Copy rule: no audience or sector named; speak to the problem solved. */
+export type Story = {
+  slug: string; client: string; url: string; img: string; tags: string[];
+  metric?: { n: number; pre?: string; suf?: string; label: string };
+  headline: string; summary: string; before: { h: string; p: string }; after: string;
+  built: { t: string; d: string }[]; tone: string;
+};
+export const PERIOD = 'Sep 2025 – Sep 2026';
+export const stories: Story[] = [
+  { slug: 'afex-hub', client: 'AFEX Hub', url: 'https://www.afexhub.co.ke/', img: '/images/v3/afex.webp', tags: ['Platforms', 'Sales Pipeline'],
+    metric: { n: 73, pre: '+', suf: '%', label: 'Leads' }, headline: '115 leads, up 73%, from a platform with a front desk that never sleeps.',
+    summary: 'Audience research, a platform with an AI front desk, a lead tracker and monthly reporting turned interest into consultations.',
+    before: { h: '', p: '' }, after: '', built: [], tone: '#1B0B4D' },
+  { slug: 'ankole-grill', client: 'Ankole Grill', url: 'https://www.ankole.co.ke/', img: '/images/v3/ankole.webp', tags: ['Platforms'],
+    metric: { n: 74, pre: '+', suf: '%', label: 'Bookings' }, headline: 'Bookings up 74% from a site that feels like the place itself.',
+    summary: 'A site that shows the atmosphere and food before a guest arrives, and moves them to a reserved table in a few steps.',
+    before: { h: 'A great place, a hard path to a table.', p: 'Guests needed a feel for the restaurant and an easy route to menus, locations and reservations.' },
+    after: 'More bookings from September 2025 to September 2026.',
+    built: [ { t: 'The digital experience', d: 'A site that presents the atmosphere and food before a guest ever arrives.' }, { t: 'A short path to a table', d: 'From exploring to choosing a location and reserving, in a few steps.' } ], tone: '#2A1A0E' },
+  { slug: 'lanterns-for-light', client: 'Lanterns for Light', url: 'https://lanternsforlight.org/', img: '/images/v3/lanterns.webp', tags: ['Platforms', 'Sales Pipeline'],
+    metric: { n: 54, pre: '+', suf: '%', label: 'Donations' }, headline: 'Donations up 54% once giving became the next step on every page.',
+    summary: 'A clear story of the work, Donate as the main action, and a pipeline that thanks every supporter and invites them back.',
+    before: { h: 'Supporters cared, but giving was not the next step.', p: 'People needed to see where help goes, and gifts needed to be tracked and followed up.' },
+    after: 'More donations from September 2025 to September 2026.',
+    built: [ { t: 'A clear story', d: 'The mission and programmes set out so supporters see where help goes.' }, { t: 'Giving as the next step', d: 'Donate is the main action across the site, with a short route to give.' }, { t: 'A donations pipeline', d: 'Every gift and enquiry is captured, acknowledged and followed up.' } ], tone: '#1A1A14' },
+  { slug: 'ebee', client: 'eBee', url: 'https://ebee.africa/ke/', img: '/images/v3/ebee.webp', tags: ['Platforms'],
+    metric: { n: 23, pre: '+', suf: '%', label: 'Shop leads' }, headline: 'Shop leads up 23% with a clear route from product to test ride.',
+    summary: 'Separate journeys so each customer finds the right bicycle, with a test ride or the shop one step from every product.',
+    before: { h: 'Interest in the product, no clear next step.', p: 'Customers needed to see which electric bicycle fits them, then book a test ride or buy.' },
+    after: 'More shop leads from September 2025 to September 2026.',
+    built: [ { t: 'Clear product journeys', d: 'Separate paths for personal and business customers, so each finds the bicycles that fit.' }, { t: 'Paths to act', d: 'A test ride or the online shop is a direct next step from every product.' } ], tone: '#0B1A1F' },
+  { slug: 'dynamic-people', client: 'Dynamic People Consulting', url: 'https://dpckenya.com/', img: '/images/v3/dynamic.webp', tags: ['Platforms'],
+    metric: { n: 23, pre: '+', suf: '%', label: 'Lead submissions' }, headline: 'Lead submissions up 23% once a broad offer became easy to scan.',
+    summary: 'Three clear service pillars and separate paths for clients and job seekers, so prospects go straight to a consultation.',
+    before: { h: 'A broad offer, mixed in with job seekers.', p: 'Prospective clients had to work out the offer, and the careers journey got in the way.' },
+    after: 'More lead submissions from September 2025 to September 2026.',
+    built: [ { t: 'Three clear pillars', d: 'Services organised into three pillars a busy leader can scan quickly.' }, { t: 'Separate journeys', d: 'Clients and job seekers each get their own path, so prospects reach a consultation.' } ], tone: '#2B1305' },
+  { slug: 'crestview', client: 'Crestview Early Years', url: 'https://crestviewdaycare.co.ke/', img: '/images/v3/crest.webp', tags: ['Platforms'],
+    metric: { n: 17, pre: '+', suf: '%', label: 'Location traffic and bookings' }, headline: 'Visits and bookings up 17% with a warm, simple path to enrol.',
+    summary: 'A site that builds trust before the first visit, with booking a visit and enrolling one tap away.',
+    before: { h: 'Trust comes before the first visit.', p: 'Families wanted to see the space, the programmes and the people, then book a visit without calling around.' },
+    after: 'More location traffic and bookings from September 2025 to September 2026.',
+    built: [ { t: 'Programmes at a glance', d: 'Each stage set out with what a child does there.' }, { t: 'A four-step enrolment path', d: 'Book a visit, induction, paperwork, welcome day.' }, { t: 'Enrol and talk to us, everywhere', d: 'The two next steps sit in the header of every page.' } ], tone: '#0E1F3D' },
+  { slug: 'latvia-kenya', client: 'Latvia in Kenya', url: 'https://latviakenya.com/', img: '/images/v3/latvia.webp', tags: ['Platforms'],
+    headline: 'One clear door to the right office, in three languages.',
+    summary: 'A site for the Honorary Consul of Latvia in Kenya that sends every visitor to the right route: visit, study, business or help.',
+    before: { h: 'Many questions, many different offices.', p: 'Visitors arrive with very different needs, and many belong to other authorities. They need the right route fast.' },
+    after: 'English, Latvian and Russian versions, with clear routes for each kind of enquiry.',
+    built: [ { t: 'Four clear routes', d: 'Visit Latvia, study and skills, business cooperation, and help for Latvians in Kenya.' }, { t: 'The right authority', d: 'Office and notices pages explain what the consulate handles and where else to go.' }, { t: 'Three languages', d: 'English, Latvian and Russian versions of the site.' }, { t: 'Urgent help', d: 'A direct route for urgent assistance on every page.' } ], tone: '#14213D' },
+];
+export const bySlug = (s: string) => stories.find((x) => x.slug === s);

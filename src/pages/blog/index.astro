@@ -1,29 +1,36 @@
 ---
-/** Blog: practical articles for schools, hospitals, financial institutions and NGOs. Posts live in src/blog/*.md. */
+/** Blog (rebuild v3). Posts live in src/blog/*.md. */
 import Base from '../../layouts/Base.astro';
+import NavV3 from '../../components/v3/NavV3.astro';
+import FootV3 from '../../components/v3/FootV3.astro';
+import BookV3 from '../../components/v3/BookV3.astro';
 const posts = Object.entries(import.meta.glob('../../blog/*.md', { eager: true }))
   .map(([path, m]: [string, any]) => ({ slug: path.split('/').pop()!.replace(/\.md$/, ''), ...m.frontmatter }))
   .sort((a, b) => String(b.date).localeCompare(String(a.date)) || a.title.localeCompare(b.title));
 const fmt = (d: string) => new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(d));
 ---
-<Base title="Blog: Enquiries, Follow-up and AI Search | Golive Interactive" description="Practical notes on getting more enquiries, following up every lead and being found on Google and AI assistants.">
-  <section class="section">
-    <div class="wrap">
-      <p class="eyebrow">Golive blog</p>
-      <h1 class="max-w-[18ch] text-[clamp(38px,5.4vw,64px)] leading-[1.04] font-medium tracking-[-0.04em]">Thinking that helps you get found, trusted and chosen</h1>
-      <p class="lead mt-5">Practical articles for schools, hospitals, financial institutions and NGOs, based on research and on what we see in our clients' results.</p>
-      <ul class="mt-12 grid gap-4 md:grid-cols-2">
-        {posts.map((p) => (
-          <li>
-            <a href={`/blog/${p.slug}`} class="group flex h-full flex-col rounded-[22px] bg-white p-7 text-ink shadow-[0_0_0_1px_var(--color-line)] transition hover:-translate-y-1 hover:text-ink hover:shadow-[0_0_0_1px_var(--color-violet)]">
-              <span class="text-[13px] font-semibold text-violet">{p.tag}</span>
-              <span class="mt-3 text-[clamp(20px,2vw,25px)] leading-snug font-medium tracking-[-0.02em] group-hover:text-violet">{p.title}</span>
-              <span class="mt-3 flex-1 text-[15px] leading-relaxed text-muted">{p.description}</span>
-              <span class="mt-5 text-[13px] text-muted">{fmt(p.date)} · {p.minutes} min read</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
+<Base title="Blog: Enquiries, Follow-up and AI Search | Golive Interactive" description="Practical notes on getting more enquiries, following up every lead and being found on Google and AI assistants." v3>
+<div class="v3"><div class="v-w">
+<NavV3 />
+<div class="v-blk v-butter" style="padding:96px 0 104px">
+<img class="v-s3 v-float2" src="/brand/v3/sp-violet.webp" alt="" aria-hidden="true" style="right:-100px;top:-50px;width:340px">
+<div class="v-c" style="position:relative">
+<span class="v-pill" style="background:#fff;height:30px;padding:0 14px;font-size:14px">Golive blog</span>
+<h1 class="v-d" style="font-size:96px;margin-top:24px;max-width:820px">Get found. Get trusted. Get chosen.</h1>
+<p style="font-size:19px;color:#4A4566;max-width:540px;margin-top:24px">Practical notes on enquiries, follow-up and AI search, based on research and on what we see in our clients' results.</p>
+</div></div>
+<div class="v-c" style="padding-top:96px;padding-bottom:120px"><ul class="v-g2" style="list-style:none;margin:0;padding:0">
+{posts.map((p) => (
+<li><a href={`/blog/${p.slug}`} class="v-card v3-post" style="display:flex;flex-direction:column;height:100%;padding:32px;text-decoration:none;color:#141414">
+<span class="v-pill" style="background:#EFEAFF;color:#6F2AE8;align-self:flex-start">{p.tag}</span>
+<span style="margin-top:16px;font-size:24px;line-height:1.25;font-weight:600;letter-spacing:-.02em">{p.title}</span>
+<span style="margin-top:12px;flex:1;font-size:15px;line-height:1.55;color:#5B5B66">{p.description}</span>
+<span style="margin-top:20px;font-size:13px;color:#8A8A94">{fmt(p.date)} · {p.minutes} min read</span>
+</a></li>
+))}
+</ul></div>
+<BookV3 title="Want a second pair of eyes?" intro="A director looks at your platform and what Google and AI assistants say about you, then tells you what to fix first." subject="Website planning call request (golive.co.ke/blog)" />
+<FootV3 />
+</div></div>
 </Base>
+<style is:global>.v3 .v3-post{transition:transform .2s,box-shadow .2s}.v3 .v3-post:hover{transform:translateY(-3px);box-shadow:0 0 0 1.5px #6F2AE8,0 12px 30px rgba(20,20,20,.08)}</style>

@@ -1,43 +1,31 @@
 ---
-/** Careers: after the Hatch template's Careers page. Hiring closed 16 Dec 2026: no open roles and no open applications. */
+/** Careers (rebuild v3). Hiring closed 16 Dec 2026: no open roles and no open applications. */
 import Base from '../layouts/Base.astro';
-import LetsTalk from '../components/LetsTalk.astro';
+import NavV3 from '../components/v3/NavV3.astro';
+import FootV3 from '../components/v3/FootV3.astro';
+import BookV3 from '../components/v3/BookV3.astro';
 const ways = [
   ['Senior people, real work', 'You work directly with clients and own your part of the project from plan to launch.'],
-  ['Results you can see', 'Every site is measured by the enquiries and bookings it brings, so you see what your work changed.'],
+  ['Results you can see', 'Every platform is measured by the enquiries and bookings it brings, so you see what your work changed.'],
   ['People decide', 'AI speeds up research and first drafts. The judgment, the design and the decisions are yours.'],
-  ['Fully remote', 'Every role is remote. Work from wherever you do your best work, with the team and clients on calls and shared tools.'],
+  ['Fully remote', 'Work from wherever you do your best work, with the team and clients on calls and shared tools.'],
 ];
 ---
-<Base title="Careers | Golive Interactive" description="Golive Interactive is not hiring at the moment and is not taking applications. New roles will be posted on this page." noindex>
-  <section class="pt-[clamp(40px,6vw,80px)]">
-    <div class="wrap grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-      <div>
-        <h1 class="text-[clamp(38px,5.6vw,68px)] leading-[1.03] font-medium tracking-[-0.045em]">Work on websites that change what happens next</h1>
-        <p class="mt-5 max-w-[46ch] text-[17px] leading-relaxed text-muted">We are a small, fully remote team, based in Nairobi, that has built websites since 2012 for schools, hospitals, financial institutions and NGOs. Senior people do the work, every result is counted, and everything we build belongs to the client.</p>
-        <a href="#roles" class="mt-7 inline-flex rounded-xl bg-violet px-5 py-3 text-[15px] font-semibold text-white hover:bg-night hover:text-white">Hiring status</a>
-      </div>
-      <div class="grid grid-cols-2 gap-3">
-        <div class="overflow-hidden rounded-[22px] bg-white p-1.5 shadow-[0_0_0_1px_var(--color-line)]"><img src="/images/team-measure-1200.webp" alt="The Golive team reviewing results" class="aspect-[4/5] w-full rounded-[17px] object-cover" /></div>
-        <div class="translate-y-8 overflow-hidden rounded-[22px] bg-white p-1.5 shadow-[0_0_0_1px_var(--color-line)]"><img src="/images/hero-nairobi-1671.webp" alt="Nairobi, where Golive is based" class="aspect-[4/5] w-full rounded-[17px] object-cover" /></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap">
-      <h2 class="h2 mb-10">What working here looks like</h2>
-      <ul class="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-        {ways.map(([t, d]) => <li class="rounded-[22px] bg-white p-7 shadow-[0_0_0_1px_var(--color-line)]"><h3 class="text-lg font-semibold">{t}</h3><p class="mt-2 text-[15px] leading-relaxed text-muted">{d}</p></li>)}
-      </ul>
-    </div>
-  </section>
-
-  <section id="roles" class="section scroll-mt-24 bg-white">
-    <div class="wrap max-w-[960px]">
-      <h2 class="h2">Open roles</h2>
-      <p class="mt-4 max-w-[60ch] text-[16px] leading-relaxed text-muted">We are not hiring at the moment. The Product Designer role is now closed, and we are not taking open applications. When a new role opens, we will post it on this page.</p>
-    </div>
-  </section>
-  <LetsTalk />
+<Base title="Careers | Golive Interactive" description="Golive Interactive is not hiring at the moment and is not taking applications. New roles will be posted on this page." noindex v3>
+<div class="v3"><div class="v-w">
+<NavV3 />
+<div class="v-blk v-sky" style="padding:96px 0 104px">
+<img class="v-s3 v-float" src="/brand/v3/sp-lime.webp" alt="" aria-hidden="true" style="right:-60px;top:-40px;width:260px">
+<div class="v-c" style="position:relative">
+<span class="v-pill" style="background:#fff;height:30px;padding:0 14px;font-size:14px">Careers</span>
+<h1 class="v-d" style="font-size:96px;margin-top:24px;max-width:860px">Work that changes what happens next.</h1>
+<p style="font-size:19px;color:#4A4566;max-width:540px;margin-top:24px">A small, fully remote team based in Nairobi. Senior people do the work, every result is counted, and everything we build belongs to the client.</p>
+<div style="margin-top:32px"><a class="v-btn" href="#roles">Hiring status</a></div>
+</div></div>
+<div class="v-c" style="padding-top:120px;padding-bottom:40px"><h2 class="v-d" style="font-size:88px">What working here looks like.</h2>
+<div class="v-g2" style="margin-top:48px">{ways.map(([t, d]) => <div class="v-card" style="padding:30px"><h3 style="font-size:20px;margin:0 0 8px">{t}</h3><p>{d}</p></div>)}</div></div>
+<div id="roles" class="v-c" style="padding-top:80px;padding-bottom:120px;scroll-margin-top:96px"><div class="v-card" style="padding:40px"><h2 class="v-d" style="font-size:64px">Open roles</h2><p style="margin-top:16px;font-size:17px;max-width:620px">We are not hiring at the moment and are not taking open applications. When a new role opens, we will post it on this page.</p></div></div>
+<BookV3 title="Looking for a partner instead?" intro="A director looks at your platform and your enquiries, then tells you what to fix first." subject="Website planning call request (golive.co.ke/careers)" />
+<FootV3 />
+</div></div>
 </Base>
