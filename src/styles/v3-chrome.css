@@ -102,3 +102,34 @@
 .v3 .v3-lang .v3-dd-panel { right: 0; left: auto; }
 /* Menu spacing x3 (director 18 Dec 2026) */
 .v3 .v3-nav-links { gap: 66px; }
+/* Contact hero: details left, booking form right on navy, one screen; form first on mobile (director 18 Dec 2026) */
+.v3 .v3-ct { padding: 56px 0; min-height: calc(100svh - 96px); display: flex; align-items: center; }
+.v3 .v3-ct-grid { position: relative; z-index: 1; width: 100%; max-width: 1320px; display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 56px; align-items: center; }
+.v3 .v3-ct-info .v-d { font-size: clamp(56px, 6.2vw, 92px); color: #fff; margin-top: 20px; }
+.v3 .v3-ct .v3-ct-intro { color: #D9D2F2; font-size: 17px; margin-top: 18px; max-width: 440px; }
+.v3 .v3-ct .v3-contact-dl { margin-top: 28px; }
+.v3 .v3-ct .v3-contact-dl > div { padding: 10px 0; }
+.v3 .v3-ct-form { scroll-margin-top: 90px; }
+@media (max-width: 900px) {
+  .v3 .v3-ct { min-height: 0; padding: 32px 0 48px; }
+  .v3 .v3-ct-grid { grid-template-columns: 1fr; gap: 36px; }
+  .v3 .v3-ct-form { order: -1; }
+  .v3 .v3-ct-info .v-d { font-size: 52px; }
+}
+/* Booking picker on dark (no white card) */
+.v3 .v3-pick-dark > div { background: rgba(255,255,255,.05) !important; color: #fff !important; box-shadow: none !important; border: 1px solid rgba(196,181,253,.28); }
+.v3 .v3-pick-dark .text-ink, .v3 .v3-pick-dark .text-night { color: #fff !important; }
+.v3 .v3-pick-dark .text-muted { color: #B9B0DA !important; }
+.v3 .v3-pick-dark .text-muted\/40 { color: rgba(185,176,218,.35) !important; }
+.v3 .v3-pick-dark .border-line, .v3 .v3-pick-dark [class*="border-line"] { border-color: rgba(196,181,253,.25) !important; }
+.v3 .v3-pick-dark .bg-white { background: rgba(255,255,255,.08) !important; color: #fff !important; }
+.v3 .v3-pick-dark .bg-paper { background: rgba(255,255,255,.08) !important; }
+.v3 .v3-pick-dark .hover\:bg-mist:hover { background: rgba(196,181,253,.2) !important; }
+.v3 .v3-pick-dark input, .v3 .v3-pick-dark select { color: #fff; }
+.v3 .v3-pick-dark input::placeholder { color: rgba(217,210,242,.55); }
+.v3 .v3-pick-dark select option { color: #141414; }
+.v3 .v3-pick-dark p:not(.v3-book p) { color: inherit; }
+.v3 .v3-pick-dark .btn-dark { background: #fff !important; color: #141414 !important; }
+.v3 .v3-pick-dark .text-\[\#b42318\] { color: #FDA29B !important; }
+.v3 .v3-ct-grid > * { min-width: 0; }
+.v3 .v3-pick-dark a { color: #C4B5FD; }

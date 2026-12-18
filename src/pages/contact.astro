@@ -3,33 +3,35 @@
 import Base from '../layouts/Base.astro';
 import NavV3 from '../components/v3/NavV3.astro';
 import FootV3 from '../components/v3/FootV3.astro';
-import BookV3 from '../components/v3/BookV3.astro';
+import BookingPicker from '../components/react/BookingPicker';
 import { getSite } from '../content';
 import { WA } from '../lib';
 const site = await getSite();
+const bookingUrl = (import.meta.env.PUBLIC_BOOKING_URL as string | undefined)?.trim() || '';
 ---
 <Base title="Contact Golive Interactive | Book a planning call or send a message" description="Book a 20-minute planning call with a Golive director, or send a short message. Offices in Westlands and Karen, Nairobi." v3>
 <div class="v3"><div class="v-w">
 <NavV3 />
-<div class="v-blk" style="background:#1B0B4D;padding:90px 0 100px">
-  <img class="v-s3 v-float2" src="/brand/v3/sp-accent.webp" alt="" aria-hidden="true" style="left:-90px;bottom:-120px;width:340px" />
-  <img class="v-s3 v-float" src="/brand/v3/sp-violet.webp" alt="" aria-hidden="true" style="right:-80px;top:-60px;width:260px" />
-  <div class="v-c" style="max-width:1180px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:end">
-    <div>
+<div class="v-blk v3-ct" style="background:#1B0B4D">
+  <img class="v-s3 v-float2" src="/brand/v3/sp-accent.webp" alt="" aria-hidden="true" style="left:-90px;bottom:-120px;width:300px" />
+  <img class="v-s3 v-float" src="/brand/v3/sp-violet.webp" alt="" aria-hidden="true" style="right:-80px;top:-60px;width:220px" />
+  <div class="v-c v3-ct-grid">
+    <div class="v3-ct-info">
       <span class="v-pill" style="background:#C4B5FD;height:30px;padding:0 14px">20 minutes with a director</span>
-      <h1 class="v-d" style="font-size:104px;color:#fff;margin-top:26px">Tell us what<br>to fix first.</h1>
-      <p style="color:#D9D2F2;font-size:18px;margin-top:24px;max-width:460px">Pick a time below for a planning call. We look at your platform, your enquiries and your follow-up, and tell you what we would fix first.</p>
-      <a href="#book" class="v-btn v-l" style="margin-top:28px">Book a planning call</a>
+      <h1 class="v-d">Tell us what<br>to fix first.</h1>
+      <p class="v3-ct-intro">Pick a day and time for a planning call. We look at your platform, your enquiries and your follow-up, and tell you what we would fix first.</p>
+      <dl class="v3-contact-dl">
+        <div><dt>Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
+        <div><dt>Phone</dt><dd>{site.phones.map((p) => <a href={`tel:${p.replace(/\s/g, '')}`} style="display:block">{p}</a>)}</dd></div>
+        <div><dt>WhatsApp</dt><dd><a href={WA} rel="noopener">{site.phones[0]}</a></dd></div>
+        <div><dt>Offices</dt><dd>Indigo, Spring Valley (Westlands)<br>Nairobi Garage, Waterpark (Karen)</dd></div>
+      </dl>
     </div>
-    <dl class="v3-contact-dl" style="margin:0">
-      <div><dt>Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
-      <div><dt>Phone</dt><dd>{site.phones.map((p) => <a href={`tel:${p.replace(/\s/g, '')}`} style="display:block">{p}</a>)}</dd></div>
-      <div><dt>WhatsApp</dt><dd><a href={WA} rel="noopener">{site.phones[0]}</a></dd></div>
-      <div><dt>Offices</dt><dd>Indigo, Spring Valley (Westlands)<br>Nairobi Garage, Waterpark (Karen)</dd></div>
-    </dl>
+    <div id="book" class="v3-ct-form v3-pick-dark">
+      <BookingPicker client:load email={site.email} cc={site.leadRecipients?.cc ?? []} subject="Website planning call request (golive.co.ke/contact)" bookingUrl={bookingUrl || undefined} lang="en" />
+    </div>
   </div>
 </div>
-<BookV3 title="Book a planning call." intro="20 minutes with a director. We look at your platform, your enquiries and your follow-up, and tell you what we would fix first." subject="Website planning call request (golive.co.ke/contact)" />
 <FootV3 />
 </div></div>
 </Base>
