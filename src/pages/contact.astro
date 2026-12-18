@@ -1,5 +1,5 @@
 ---
-/** Contact: after the Hatch template's Contact page. Messages go to info@ by FormSubmit, copied to the directors. */
+/** Contact: one form only (director 18 Dec 2026): the site-wide booking card (BookV3). Contact details above it. */
 import Base from '../layouts/Base.astro';
 import NavV3 from '../components/v3/NavV3.astro';
 import FootV3 from '../components/v3/FootV3.astro';
@@ -7,10 +7,6 @@ import BookV3 from '../components/v3/BookV3.astro';
 import { getSite } from '../content';
 import { WA } from '../lib';
 const site = await getSite();
-const needs = ['More enquiries from our website', 'Follow-up and booking', 'Knowing what marketing works', 'A slow or outdated platform', 'Something else'];
-const field = 'min-h-12 w-full rounded-xl border border-line bg-white px-3.5 text-[15px] text-ink focus:border-violet focus:outline-none';
-import { LEAD_URL } from '../lib';
-import { RULES, MIN_ORG, MIN_MESSAGE, NO_SITE } from '../validate';
 ---
 <Base title="Contact Golive Interactive | Book a planning call or send a message" description="Book a 20-minute planning call with a Golive director, or send a short message. Offices in Westlands and Karen, Nairobi." v3>
 <div class="v3"><div class="v-w">
@@ -18,108 +14,22 @@ import { RULES, MIN_ORG, MIN_MESSAGE, NO_SITE } from '../validate';
 <div class="v-blk" style="background:#1B0B4D;padding:90px 0 100px">
   <img class="v-s3 v-float2" src="/brand/v3/sp-accent.webp" alt="" aria-hidden="true" style="left:-90px;bottom:-120px;width:340px" />
   <img class="v-s3 v-float" src="/brand/v3/sp-violet.webp" alt="" aria-hidden="true" style="right:-80px;top:-60px;width:260px" />
-  <div class="v-c" style="max-width:1180px;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:48px;align-items:start">
+  <div class="v-c" style="max-width:1180px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:end">
     <div>
-      <span class="v-pill" style="background:#C4B5FD;height:30px;padding:0 14px">A short message is enough</span>
-      <h1 data-report-title class="v-d" style="font-size:104px;color:#fff;margin-top:26px">Tell us what<br>to fix first.</h1>
-      <p style="color:#D9D2F2;font-size:18px;margin-top:24px;max-width:420px">Send a message and a director replies. Prefer to talk? Book a 20-minute planning call below.</p>
-      <dl class="v3-contact-dl">
-        <div><dt>Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
-        <div><dt>Phone</dt><dd>{site.phones.map((p) => <a href={`tel:${p.replace(/\s/g, '')}`} style="display:block">{p}</a>)}</dd></div>
-        <div><dt>WhatsApp</dt><dd><a href={WA} rel="noopener">{site.phones[0]}</a></dd></div>
-        <div><dt>Offices</dt><dd>Indigo, Spring Valley (Westlands)<br>Nairobi Garage, Waterpark (Karen)</dd></div>
-      </dl>
+      <span class="v-pill" style="background:#C4B5FD;height:30px;padding:0 14px">20 minutes with a director</span>
+      <h1 class="v-d" style="font-size:104px;color:#fff;margin-top:26px">Tell us what<br>to fix first.</h1>
+      <p style="color:#D9D2F2;font-size:18px;margin-top:24px;max-width:460px">Pick a time below for a planning call. We look at your platform, your enquiries and your follow-up, and tell you what we would fix first.</p>
+      <a href="#book" class="v-btn v-l" style="margin-top:28px">Book a planning call</a>
     </div>
-    <div class="rounded-[26px] bg-white p-[clamp(20px,3vw,36px)] shadow-[0_0_0_1px_var(--color-line)]">
-        <form data-contact-form class="grid gap-4 sm:grid-cols-2" novalidate>
-          <input type="hidden" name="_subject" value="[Golive lead] Contact form message from golive.co.ke/contact" />
-          <input type="hidden" name="_template" value="table" />
-          <input type="hidden" name="_captcha" value="false" />
-          <input type="hidden" name="_cc" value={(site.leadRecipients?.cc ?? []).join(',')} />
-          <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
-          <div><label for="c-name" class="mb-1.5 block text-sm font-semibold">Name</label><input id="c-name" name="Name" required autocomplete="name" class={field} /></div>
-          <div><label for="c-email" class="mb-1.5 block text-sm font-semibold">Work email</label><input id="c-email" name="email" type="email" required autocomplete="email" class={field} /></div>
-          <div><label for="c-org" class="mb-1.5 block text-sm font-semibold">Organisation</label><input id="c-org" name="Organisation" required autocomplete="organization" class={field} /></div>
-          <div><label for="c-phone" class="mb-1.5 block text-sm font-semibold">Phone or WhatsApp</label><input id="c-phone" name="Phone" type="tel" required autocomplete="tel" placeholder="07XX XXX XXX" class={field} /></div>
-          <div class="sm:col-span-2"><label for="c-site" class="mb-1.5 block text-sm font-semibold">Current website</label><input id="c-site" name="Website" inputmode="url" required placeholder="yourorganisation.co.ke" class={`${field} disabled:bg-paper disabled:text-muted`} />
-            <label class="mt-1.5 flex cursor-pointer items-center gap-2 text-xs text-muted"><input type="checkbox" data-no-site class="size-4 accent-violet" /> No website yet</label></div>
-          <fieldset class="sm:col-span-2">
-            <legend class="mb-2 text-sm font-semibold">What do you want to fix first?</legend>
-            <div class="flex flex-wrap gap-2">
-              {needs.map((n, i) => (
-                <label class="cursor-pointer">
-                  <input type="radio" name="Need" value={n} class="peer sr-only" checked={i === 0} />
-                  <span class="inline-flex min-h-10 items-center rounded-full border border-line px-4 text-[14px] font-medium text-ink peer-checked:border-violet peer-checked:bg-violet peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-violet">{n}</span>
-                </label>
-              ))}
-            </div>
-          </fieldset>
-          <div class="sm:col-span-2"><label for="c-msg" class="mb-1.5 block text-sm font-semibold">Tell us about your project</label><textarea id="c-msg" name="Message" rows="5" required class={`${field} py-3`}></textarea></div>
-          <p data-contact-error role="alert" class="hidden text-sm text-[#b42318] sm:col-span-2"></p>
-          <div class="flex flex-col gap-3 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
-            <p class="text-xs text-muted">We reply immediately. No newsletters unless you ask. <a href="/privacy">Privacy notice</a>.</p>
-            <button type="submit" class="btn-dark min-h-12 cursor-pointer justify-center px-7">Send message</button>
-          </div>
-        </form>
-        <div data-contact-done hidden role="status" class="py-10 text-center">
-          <p class="text-2xl font-semibold">Thanks. Your message is with our team.</p>
-          <p class="mt-2 text-muted">We will reply by email shortly.</p>
-          <a href="#book" class="btn-dark mt-6">Book a planning call</a>
-        </div>
-    </div>
+    <dl class="v3-contact-dl" style="margin:0">
+      <div><dt>Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
+      <div><dt>Phone</dt><dd>{site.phones.map((p) => <a href={`tel:${p.replace(/\s/g, '')}`} style="display:block">{p}</a>)}</dd></div>
+      <div><dt>WhatsApp</dt><dd><a href={WA} rel="noopener">{site.phones[0]}</a></dd></div>
+      <div><dt>Offices</dt><dd>Indigo, Spring Valley (Westlands)<br>Nairobi Garage, Waterpark (Karen)</dd></div>
+    </dl>
   </div>
 </div>
-<script is:inline>
-  (function () {
-    if (!/[?&]report=1\b/.test(location.search)) return;
-    var f = document.querySelector('[data-contact-form]'); if (!f) return;
-    var sub = f.querySelector('input[name="_subject"]'); if (sub) sub.value = '[Golive lead] Free website report request from golive.co.ke/contact';
-    var msg = f.querySelector('textarea[name="Message"]'); if (msg && !msg.value) msg.value = 'Please send me a free website report: what is working, where enquiries are lost and what to fix first.';
-    var h = document.querySelector('[data-report-title]'); if (h) h.textContent = 'Get your free website report.';
-  })();
-</script>
-<BookV3 title="Or book a planning call." intro="20 minutes with a director. We look at your platform, your enquiries and your follow-up, and tell you what we would fix first." subject="Website planning call request (golive.co.ke/contact)" />
+<BookV3 title="Book a planning call." intro="20 minutes with a director. We look at your platform, your enquiries and your follow-up, and tell you what we would fix first." subject="Website planning call request (golive.co.ke/contact)" />
 <FootV3 />
 </div></div>
 </Base>
-<script is:inline define:vars={{ leadUrl: LEAD_URL, to: site.email, rx: RULES, minOrg: MIN_ORG, minMsg: MIN_MESSAGE, noSiteValue: NO_SITE }}>
-(function () {
-  var form = document.querySelector('[data-contact-form]'); if (!form) return;
-  var err = document.querySelector('[data-contact-error]');
-  var noSite = form.querySelector('[data-no-site]');
-  noSite.addEventListener('change', function () { form.elements.Website.disabled = noSite.checked; if (noSite.checked) form.elements.Website.removeAttribute('aria-invalid'); });
-  form.addEventListener('submit', async function (e) {
-    e.preventDefault();
-    var v = function (n) { return (form.elements[n].value || '').trim(); };
-    // Every field is required and checked (same rules as the booking card, the chat and the lead endpoint).
-    var org = v('Organisation'), phone = v('Phone').replace(/[\s().-]/g, '');
-    var bad = !new RegExp(rx.name, 'u').test(v('Name')) ? ['Name', 'Please add your full name.']
-      : !new RegExp(rx.email).test(v('email')) ? ['email', 'Please add a valid email so we can reply.']
-      : (org.length < minOrg || !/\p{L}/u.test(org) || new RegExp(rx.orgJunk, 'i').test(org)) ? ['Organisation', 'Please add the name of your organisation.']
-      : !new RegExp(rx.phone).test(phone) ? ['Phone', 'Please add a phone or WhatsApp number (with the country code if you are outside Kenya).']
-      : (!noSite.checked && !new RegExp(rx.site, 'i').test(v('Website'))) ? ['Website', 'Please add your website address, for example yourorganisation.co.ke, or tick "No website yet".']
-      : v('Message').length < minMsg ? ['Message', 'Please tell us a little more about your project.'] : null;
-    form.querySelectorAll('[aria-invalid]').forEach(function (el) { el.removeAttribute('aria-invalid'); });
-    if (bad) { err.textContent = bad[1]; err.classList.remove('hidden'); form.elements[bad[0]].setAttribute('aria-invalid', 'true'); form.elements[bad[0]].focus(); return; }
-    err.classList.add('hidden');
-    var btn = form.querySelector('button[type=submit]'); btn.disabled = true; btn.textContent = 'Sending…';
-    try {
-      var fd = new FormData(form); fd.set('Phone', phone); if (noSite.checked) fd.set('Website', noSiteValue); var at = (window.golive && window.golive.attribution()) || {}; Object.keys(at).forEach(function (k) { if (at[k]) fd.append(k, at[k]); }); fd.append('_form', 'contact');
-      var o = {}; fd.forEach(function (v, k) { o[k] = String(v); });
-      if (window.golive && window.golive.sendLead) { await window.golive.sendLead(leadUrl, o); }
-      else {
-        var r = await fetch(leadUrl, { method: 'POST', body: new URLSearchParams(o) });
-        var body = await r.json().catch(function () { return {}; });
-        if (!r.ok || body.success !== true) throw new Error('send');
-      }
-      form.hidden = true; document.querySelector('[data-contact-done]').hidden = false;
-      if (window.golive) window.golive.track('enquiry_submitted', { form: 'contact' });
-    } catch (x) {
-      err.textContent = 'Sorry, that did not send. Please email ';
-      var mail = document.createElement('a'); mail.className = 'font-semibold underline'; mail.textContent = to;
-      mail.href = 'mailto:' + to + '?subject=' + encodeURIComponent('[Golive lead] Website enquiry') + '&body=' + encodeURIComponent(v('Message') + '\n\n' + v('Name') + ', ' + v('Organisation') + '\n' + v('email'));
-      err.append(mail, '.'); err.classList.remove('hidden');
-    } finally { btn.disabled = false; btn.textContent = 'Send message'; }
-  });
-})();
-</script>
