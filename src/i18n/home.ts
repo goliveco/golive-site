@@ -43,7 +43,7 @@ export interface HomeDict {
 const en: HomeDict = {
   meta: {
     title: 'Website & Lead Generation Agency in Nairobi | Golive Interactive',
-    description: 'Nairobi website and lead generation agency for schools, hospitals, financial institutions and NGOs. Be found on Google and AI, and book more meetings.',
+    description: 'Nairobi growth agency. We build websites and portals that capture enquiries, follow up every lead until it becomes a meeting, and keep it all working.',
   },
   cta: 'Get your free check',
   nav: { work: 'Work', services: 'What we do', packages: 'Services', process: 'Process', faqs: 'FAQs', sectors: 'Sectors', main: 'Main', home: 'Golive Interactive home', language: 'Language', theme: 'Switch light or dark mode', dark: 'Dark mode', light: 'Light mode' },
