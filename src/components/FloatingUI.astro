@@ -310,10 +310,13 @@ import { RULES, MIN_ORG, MIN_MESSAGE } from '../validate';
   /* ---------- Quick booking card ---------- */
   // Same rules as the booking card (BookingPicker): Mon–Fri, 9:00–17:00 EAT, 30-minute calls, 24 hours' notice.
   var EAT = 3, H = 3600000, DAY = 86400000, now = Date.now();
+  // Kenyan public holidays, same list as BookingPicker.tsx.
+  var HOLIDAYS = ['2026-12-25','2026-12-26','2027-01-01','2027-03-10','2027-03-26','2027-03-29','2027-05-01','2027-05-17','2027-06-01','2027-10-11','2027-10-20','2027-12-13','2027-12-25','2027-12-27'];
   var eat = new Date(now + EAT * H);
   var hasSlot = function (y, m, d) {
     var wd = (new Date(Date.UTC(y, m, d)).getUTCDay() + 6) % 7;
     if (wd > 4) return false;
+    if (HOLIDAYS.indexOf(y + '-' + String(m + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0')) > -1) return false;
     var lastStart = Date.UTC(y, m, d, 16, 30) - EAT * H; // 4:30pm EAT
     return lastStart >= now + 24 * H;
   };

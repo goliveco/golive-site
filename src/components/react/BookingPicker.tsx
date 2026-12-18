@@ -52,8 +52,12 @@ const key = (a: Ymd) => `${a.y}-${a.m}-${a.d}`;
 const slotUtc = (a: Ymd, minutes: number) => Date.UTC(a.y, a.m, a.d, 0, minutes) - EAT * 3_600_000;
 const weekday = (a: Ymd) => (new Date(Date.UTC(a.y, a.m, a.d)).getUTCDay() + 6) % 7; // 0 = Monday
 
+/** Kenyan public holidays (observed dates). Eid dates are estimates until gazetted. Keep in step with FloatingUI.astro. */
+const HOLIDAYS = new Set(['2026-12-25','2026-12-26','2027-01-01','2027-03-10','2027-03-26','2027-03-29','2027-05-01','2027-05-17','2027-06-01','2027-10-11','2027-10-20','2027-12-13','2027-12-25','2027-12-27']);
+const iso = (a: Ymd) => `${a.y}-${String(a.m + 1).padStart(2, '0')}-${String(a.d).padStart(2, '0')}`;
+
 function slotsFor(day: Ymd, now: number): number[] {
-  if (weekday(day) > 4) return [];
+  if (weekday(day) > 4 || HOLIDAYS.has(iso(day))) return [];
   const out: number[] = [];
   for (let min = OPEN * 60; min + STEP_MIN <= CLOSE * 60; min += STEP_MIN) {
     const t = slotUtc(day, min);
@@ -275,7 +279,7 @@ export default function BookingPicker({ email, cc, subject, sector = '', host = 
                   return (
                     <div key={key(c)} className="grid place-items-center py-[3px]">
                       <button type="button" disabled={!free} onClick={() => pickDay(c)} aria-pressed={!!selected}
-                        aria-label={`${dayName(c.y, c.m, c.d)}${free ? '' : w.unavailable}`}
+                        aria-label={`${c.d}, ${dayName(c.y, c.m, c.d)}${free ? '' : w.unavailable}`}
                         className={`grid size-9 place-items-center rounded-full text-[14px] transition
                           ${selected ? 'bg-violet font-semibold text-white' : free ? 'cursor-pointer font-medium text-night hover:bg-mist' : 'text-muted/40'}
                           ${isToday && !selected ? 'ring-1 ring-violet/40' : ''}`}>
@@ -297,7 +301,7 @@ export default function BookingPicker({ email, cc, subject, sector = '', host = 
                   {strip.map((c) => {
                     const selected = day && key(day) === key(c);
                     return (
-                      <button key={key(c)} type="button" onClick={() => pickDay(c)} aria-pressed={!!selected} aria-label={dayName(c.y, c.m, c.d)}
+                      <button key={key(c)} type="button" onClick={() => pickDay(c)} aria-pressed={!!selected} aria-label={`${short(c)}, ${dayName(c.y, c.m, c.d)}`}
                         className={`h-10 flex-none cursor-pointer rounded-xl border px-3 text-sm font-medium whitespace-nowrap ${selected ? 'border-violet bg-violet text-white' : 'border-line bg-white text-ink'}`}>
                         {short(c)}
                       </button>

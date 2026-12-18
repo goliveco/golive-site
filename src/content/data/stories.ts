@@ -12,8 +12,8 @@ export type Story = {
 export const PERIOD = 'Sep 2025 – Sep 2026';
 export const stories: Story[] = [
   { slug: 'afex-hub', client: 'AFEX Hub', url: 'https://www.afexhub.co.ke/', img: '/images/v3/afex.webp', tags: ['Platforms', 'Sales Pipeline'],
-    metric: { n: 73, pre: '+', suf: '%', label: 'Leads' }, headline: '115 leads, up 73%, from a platform with a front desk that never sleeps.',
-    summary: 'Audience research, a platform with an AI front desk, a lead tracker and monthly reporting turned interest into consultations.',
+    metric: { n: 73, pre: '+', suf: '%', label: 'Leads' }, headline: '115 leads, up 73%, from a platform where every enquiry reaches a person.',
+    summary: 'Audience research, a platform with web and WhatsApp enquiry routes, a lead tracker and monthly reporting turned interest into consultations.',
     before: { h: '', p: '' }, after: '', built: [], tone: '#1B0B4D' },
   { slug: 'ankole-grill', client: 'Ankole Grill', url: 'https://www.ankole.co.ke/', img: '/images/v3/ankole.webp', tags: ['Platforms'],
     metric: { n: 74, pre: '+', suf: '%', label: 'Bookings' }, headline: 'Bookings up 74% from a site that feels like the place itself.',
