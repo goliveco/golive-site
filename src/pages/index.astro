@@ -20,10 +20,10 @@ const logos = await getClientLogos();
 <h1 class="v-d" style="font-size:118px;color:#fff">Most interested visitors leave without a word.</h1>
 <p style="color:#E4DEF8;font-size:16px;max-width:440px;margin:26px auto 0">Golive builds the digital platform, follows up every enquiry and books the meeting, then keeps it all working.</p>
 <div style="display:flex;gap:10px;justify-content:center;margin-top:26px"><a class="v-btn v-l" href="/contact">Book a planning call</a><a class="v-btn v-g" href="/contact">Send a message</a></div></div>
-<div class="v-card v-hide-s" style="position:absolute;left:24px;bottom:24px;padding:12px 16px;display:flex;gap:12px;align-items:center;max-width:280px"><img src="/brand/v3/sp-violet.webp" alt="" style="width:40px"><div><div class="v-mini" style="text-transform:uppercase;letter-spacing:.1em;font-weight:600">January 2027</div><b style="font-size:13px">4 spots open for new platforms</b></div></div>
+
 </div>
 
-<div class="v-c" style="padding-top:36px;text-align:center"><p style="font-size:12px;font-weight:600;color:#141414">Trusted by organisations that count every enquiry</p><div class="v3-logos">{logos.map((l) => <img src={asset(l.file)} alt={l.name} width={l.width} height={l.height} loading="lazy" decoding="async" />)}</div></div>
+<div class="v-c" style="padding-top:36px;text-align:center"><p style="font-size:12px;font-weight:600;color:#141414">Trusted by organisations that count every enquiry</p><div class="v3-logos"><div class="v3-logos-track">{[0, 1].map((copy) => <div class="v3-logos-set" aria-hidden={copy === 1 ? 'true' : undefined}>{logos.map((l) => <img src={asset(l.file)} alt={copy === 1 ? '' : l.name} width={l.width} height={l.height} decoding="async" />)}</div>)}</div></div></div>
 
 <div style="position:relative;padding-top:150px;padding-bottom:30px;text-align:center">
 <img class="v-s3 v-float2" src="/brand/v3/sp-lime.webp" alt="" aria-hidden="true" style="left:50%;top:40px;width:360px;margin-left:60px;z-index:0">
