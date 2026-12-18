@@ -42,14 +42,14 @@ const en: UiWords = {
     privacy: 'We use these details only to arrange and prepare for the call.', privacyLink: 'Privacy notice',
     errName: 'Enter your name.', errEmail: 'Enter an email we can send the invite to.', errOrg: 'Enter your organisation.', errPhone: 'Enter a phone or WhatsApp number (add the country code if you are outside Kenya).', errSite: 'Enter your website address, for example yourorganisation.co.ke, or tick "No website yet".', noSite: 'No website yet',
     failed: (e) => `That didn’t send. Please try again, or email ${e}.`,
-    thanks: 'Thanks. Your time is requested.', confirm: ['will confirm', 'with a Google Calendar invite and Meet link within one working day.'], ref: 'Your reference:',
+    thanks: 'Thanks. Your time is requested.', confirm: ['will confirm', 'with a Google Calendar invite and Meet link immediately.'], ref: 'Your reference:',
     call: 'Call:', yourTime: 'your time', chooseDayTime: 'Choose a day and time.',
     back: 'Back', cont: 'Continue', sending: 'Sending…', request: 'Request this time',
     google: 'Prefer Google Calendar?', googleLink: 'Book on our Google booking page',
   },
   section: { howLabel: 'How booking works', steps: ['Pick a day and time', 'Add your details', 'Get your invite and Meet link'], tenderQ: 'Have a tender or RFP?', tenderA: ['Send it to', 'and we will reply within one working day with our questions and next steps.'], tenderBtn: 'Send a tender', reply: 'Every request gets a reply within one working day. Prefer to talk now?', whatsapp: 'WhatsApp', orEmail: 'or email' },
   footer: { blog: 'Blog', careers: 'Careers', about: 'About us', skip: 'Skip to content', agency: 'Agency', home: 'Home', websitesFor: 'Websites for', contact: 'Contact', talkNow: 'Prefer to talk now?', offices: 'Offices', privacy: 'Privacy & cookies', cookies: 'Cookie settings', social: 'Golive on social media', sectors: ['Education', 'Healthcare', 'Financial institutions', 'NGOs', 'Business'] },
-  chat: { title: 'Chat with Golive', reply: 'We reply within one working day.', hi: 'Hi! How can we help you today?', tender: 'Send a tender', msg: 'Your message', msgPh: 'Type your message…', name: 'Your name', email: 'Your email', send: 'Send message', sending: 'Sending…', thanks: 'Thanks! Your message is with our team. We will reply by email within one working day.', open: 'Chat with Golive', close: 'Close chat', top: 'Back to top', errMsg: 'Please type a message.', errName: 'Please add your name.', errEmail: 'Please add a valid email so we can reply.', failed: 'Sorry, that did not send. Please email ' },
+  chat: { title: 'Chat with Golive', reply: 'We reply immediately.', hi: 'Hi! How can we help you today?', tender: 'Send a tender', msg: 'Your message', msgPh: 'Type your message…', name: 'Your name', email: 'Your email', send: 'Send message', sending: 'Sending…', thanks: 'Thanks! Your message is with our team. We will reply by email immediately.', open: 'Chat with Golive', close: 'Close chat', top: 'Back to top', errMsg: 'Please type a message.', errName: 'Please add your name.', errEmail: 'Please add a valid email so we can reply.', failed: 'Sorry, that did not send. Please email ' },
   cookie: { text: 'We use cookies to measure and improve the site.', policy: 'Privacy policy', settings: 'Settings', essential: 'Essential only', all: 'Accept all', label: 'Cookie notice' },
 };
 
@@ -181,7 +181,7 @@ export const floatWords: Record<Lang, FloatWords> = {
   en: {
     chatTitle: 'Chat with our team', chatSub: 'Pick how you’d like to reach us.', wa: 'Chat on WhatsApp', li: 'Message us on LinkedIn', write: 'Send us a message', back: 'Back',
     waText: 'Hi Golive, I’d like to talk about a website.', book: 'Get your free check',
-    role: 'Director, Creative & Technology', online: 'Available now', away: 'Replies within one working day',
+    role: 'Director, Creative & Technology', online: 'Available now', away: 'Replies immediately',
     qTitle: 'Free enquiry and AI visibility check', qDesc: 'A free 30-minute call on Google Meet. Before we speak, we look at your website and what Google and AI assistants say about you, then agree the next steps with you.',
     pick: 'Pick a day', qCta: 'Choose a time', qOpen: 'Get your free check', qClose: 'Close booking', teaser: 'Free check', hours: 'Weekdays, 9am to 5pm East Africa Time.',
   },
