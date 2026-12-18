@@ -89,3 +89,10 @@
 .v3 .v3-lang .v3-dd-panel ul { width: 180px; }
 /* Smaller footer (director 18 Dec 2026) */
 .v3 .v3-foot { padding: 56px 0 24px; }
+/* Footer on white (director 18 Dec 2026) */
+.v3 .v3-foot { background: #fff; box-shadow: inset 0 0 0 1px #ECECEF; }
+.v3 .v3-foot p { color: #5E5E68; }
+.v3 .v3-foot b { color: #141414; }
+.v3 .v3-foot a { color: #5E5E68; }
+.v3 .v3-foot a:hover { color: #6F2AE8; }
+.v3 .v3-foot-small, .v3 .v3-foot-small a { color: #8A8A94 !important; }
