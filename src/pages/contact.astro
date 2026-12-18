@@ -1,35 +1,36 @@
 ---
 /** Contact: after the Hatch template's Contact page. Messages go to info@ by FormSubmit, copied to the directors. */
 import Base from '../layouts/Base.astro';
-import LetsTalk from '../components/LetsTalk.astro';
+import NavV3 from '../components/v3/NavV3.astro';
+import FootV3 from '../components/v3/FootV3.astro';
+import BookV3 from '../components/v3/BookV3.astro';
 import { getSite } from '../content';
 import { WA } from '../lib';
 const site = await getSite();
-const needs = ['A new website', 'A redesign', 'Campaigns and booked meetings (Sales Pipeline)', 'Website care', 'Something else'];
+const needs = ['More enquiries from our website', 'Follow-up and booking', 'Knowing what marketing works', 'A slow or outdated platform', 'Something else'];
 const field = 'min-h-12 w-full rounded-xl border border-line bg-white px-3.5 text-[15px] text-ink focus:border-violet focus:outline-none';
 import { LEAD_URL } from '../lib';
 import { RULES, MIN_ORG, MIN_MESSAGE, NO_SITE } from '../validate';
 ---
-<Base title="Contact | Golive Interactive" description="Tell us about your website. Email, call or WhatsApp Golive Interactive in Nairobi, or send a message and we reply within one working day.">
-  <section class="section pt-[clamp(40px,6vw,80px)]">
-    <div class="wrap grid gap-12 lg:grid-cols-[minmax(0,.9fr)_minmax(0,1.1fr)]">
-      <div>
-        <h1 class="text-[clamp(38px,5.6vw,68px)] leading-[1.03] font-medium tracking-[-0.045em]">Tell us about your website</h1>
-        <p class="mt-5 max-w-[42ch] text-[17px] leading-relaxed text-muted">Whether you need a new website or more enquiries from the one you have, start here. Every message gets a reply within one working day.</p>
-        <dl class="mt-8 divide-y divide-line border-y border-line text-[16px]">
-          <div class="flex justify-between gap-4 py-3.5"><dt class="text-muted">Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
-          <div class="flex justify-between gap-4 py-3.5"><dt class="text-muted">Phone</dt><dd class="text-right">{site.phones.map((p) => <a href={`tel:${p.replace(/\s/g, '')}`} class="block text-ink hover:text-violet">{p}</a>)}</dd></div>
-          <div class="flex justify-between gap-4 py-3.5"><dt class="text-muted">WhatsApp</dt><dd><a href={WA} rel="noopener">{site.phones[0]}</a></dd></div>
-          <div class="flex justify-between gap-4 py-3.5"><dt class="text-muted">Studio</dt><dd class="text-right">{site.offices[0].lines.map((l) => <span class="block">{l}</span>)}</dd></div>
-          <div class="flex justify-between gap-4 py-3.5"><dt class="text-muted">Hours</dt><dd>Monday to Friday, 9am to 5pm EAT</dd></div>
-        </dl>
-        <div class="mt-8 flex items-center gap-4 rounded-[20px] bg-white p-5 shadow-[0_0_0_1px_var(--color-line)]">
-          <img src="/images/lincoln-kamwaro-wangai-400.webp" alt="Lincoln Kamwaro Wangai" width="56" height="56" class="size-14 flex-none rounded-full object-cover" />
-          <div><p class="font-semibold">Your first call is with Lincoln</p><p class="text-[14px] text-muted">Lincoln Kamwaro Wangai, co-founder, strategy and creative direction</p></div>
-        </div>
-      </div>
-
-      <div class="rounded-[26px] bg-white p-[clamp(20px,3vw,36px)] shadow-[0_0_0_1px_var(--color-line)]">
+<Base title="Contact Golive Interactive | Book a planning call or send a message" description="Book a 20-minute planning call with a Golive director, or send a short message. Offices in Westlands and Karen, Nairobi." v3>
+<div class="v3"><div class="v-w">
+<NavV3 />
+<div class="v-blk" style="background:#1B0B4D;padding:90px 0 100px">
+  <img class="v-s3 v-float2" src="/brand/v3/sp-accent.webp" alt="" aria-hidden="true" style="left:-90px;bottom:-120px;width:340px" />
+  <img class="v-s3 v-float" src="/brand/v3/sp-violet.webp" alt="" aria-hidden="true" style="right:-80px;top:-60px;width:260px" />
+  <div class="v-c" style="max-width:1180px;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:48px;align-items:start">
+    <div>
+      <span class="v-pill" style="background:#C4B5FD;height:30px;padding:0 14px">A short message is enough</span>
+      <h1 class="v-d" style="font-size:104px;color:#fff;margin-top:26px">Tell us what<br>to fix first.</h1>
+      <p style="color:#D9D2F2;font-size:18px;margin-top:24px;max-width:420px">Send a message and a director replies. Prefer to talk? Book a 20-minute planning call below.</p>
+      <dl class="v3-contact-dl">
+        <div><dt>Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
+        <div><dt>Phone</dt><dd>{site.phones.map((p) => <a href={`tel:${p.replace(/\s/g, '')}`} style="display:block">{p}</a>)}</dd></div>
+        <div><dt>WhatsApp</dt><dd><a href={WA} rel="noopener">{site.phones[0]}</a></dd></div>
+        <div><dt>Offices</dt><dd>Indigo, Spring Valley (Westlands)<br>Nairobi Garage, Waterpark (Karen)</dd></div>
+      </dl>
+    </div>
+    <div class="rounded-[26px] bg-white p-[clamp(20px,3vw,36px)] shadow-[0_0_0_1px_var(--color-line)]">
         <form data-contact-form class="grid gap-4 sm:grid-cols-2" novalidate>
           <input type="hidden" name="_subject" value="[Golive lead] Contact form message from golive.co.ke/contact" />
           <input type="hidden" name="_template" value="table" />
@@ -43,7 +44,7 @@ import { RULES, MIN_ORG, MIN_MESSAGE, NO_SITE } from '../validate';
           <div class="sm:col-span-2"><label for="c-site" class="mb-1.5 block text-sm font-semibold">Current website</label><input id="c-site" name="Website" inputmode="url" required placeholder="yourorganisation.co.ke" class={`${field} disabled:bg-paper disabled:text-muted`} />
             <label class="mt-1.5 flex cursor-pointer items-center gap-2 text-xs text-muted"><input type="checkbox" data-no-site class="size-4 accent-violet" /> No website yet</label></div>
           <fieldset class="sm:col-span-2">
-            <legend class="mb-2 text-sm font-semibold">What do you need?</legend>
+            <legend class="mb-2 text-sm font-semibold">What do you want to fix first?</legend>
             <div class="flex flex-wrap gap-2">
               {needs.map((n, i) => (
                 <label class="cursor-pointer">
@@ -56,19 +57,21 @@ import { RULES, MIN_ORG, MIN_MESSAGE, NO_SITE } from '../validate';
           <div class="sm:col-span-2"><label for="c-msg" class="mb-1.5 block text-sm font-semibold">Tell us about your project</label><textarea id="c-msg" name="Message" rows="5" required class={`${field} py-3`}></textarea></div>
           <p data-contact-error role="alert" class="hidden text-sm text-[#b42318] sm:col-span-2"></p>
           <div class="flex flex-col gap-3 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
-            <p class="text-xs text-muted">We reply within one working day. No newsletters unless you ask. <a href="/privacy">Privacy notice</a>.</p>
+            <p class="text-xs text-muted">We reply immediately. No newsletters unless you ask. <a href="/privacy">Privacy notice</a>.</p>
             <button type="submit" class="btn-dark min-h-12 cursor-pointer justify-center px-7">Send message</button>
           </div>
         </form>
         <div data-contact-done hidden role="status" class="py-10 text-center">
           <p class="text-2xl font-semibold">Thanks. Your message is with our team.</p>
-          <p class="mt-2 text-muted">We will reply by email within one working day.</p>
-          <a href="/#book" class="btn-dark mt-6">Get your free check</a>
+          <p class="mt-2 text-muted">We will reply by email shortly.</p>
+          <a href="#book" class="btn-dark mt-6">Book a planning call</a>
         </div>
-      </div>
     </div>
-  </section>
-  <LetsTalk />
+  </div>
+</div>
+<BookV3 title="Or book a planning call." intro="20 minutes with a director. We look at your platform, your enquiries and your follow-up, and tell you what we would fix first." subject="Website planning call request (golive.co.ke/contact)" />
+<FootV3 />
+</div></div>
 </Base>
 <script is:inline define:vars={{ leadUrl: LEAD_URL, to: site.email, rx: RULES, minOrg: MIN_ORG, minMsg: MIN_MESSAGE, noSiteValue: NO_SITE }}>
 (function () {

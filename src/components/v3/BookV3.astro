@@ -1,0 +1,21 @@
+---
+/** Rebuild v3 closing block: big headline + Golive's own booking card (id="book", used by the floating booking widget). */
+import { getSite } from '../../content';
+import BookingPicker from '../react/BookingPicker';
+interface Props { title: string; intro: string; subject: string }
+const { title, intro, subject } = Astro.props;
+const site = await getSite();
+const bookingUrl = (import.meta.env.PUBLIC_BOOKING_URL as string | undefined)?.trim() || '';
+---
+<section class="v-blk v3-book" aria-labelledby="book-h">
+  <img class="v-s3 v-float2" src="/brand/v3/sp-accent.webp" alt="" aria-hidden="true" style="left:-40px;top:40px;width:200px" loading="lazy" />
+  <img class="v-s3 v-float" src="/brand/v3/sp-lime.webp" alt="" aria-hidden="true" style="right:-30px;top:220px;width:170px" loading="lazy" />
+  <div class="v-c" style="text-align:center">
+    <h2 id="book-h" class="v-d" style="color:#fff">{title}</h2>
+    <p class="v3-book-intro">{intro}</p>
+    <p class="v3-book-meta">20 minutes · with a director · 4 spots open in January 2027 · <a href="/contact">or send a short message</a></p>
+  </div>
+  <div id="book" class="v3-book-card">
+    <BookingPicker client:visible email={site.email} cc={site.leadRecipients?.cc ?? []} subject={subject} bookingUrl={bookingUrl || undefined} lang="en" />
+  </div>
+</section>

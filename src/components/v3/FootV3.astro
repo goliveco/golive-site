@@ -1,0 +1,19 @@
+---
+/** Rebuild v3 footer: dark inset block, link columns, giant white logo, 3D spark. */
+const cols = [
+  { h: 'Products', l: [['Platforms', '/platforms'], ['Sales Pipeline', '/sales-pipeline'], ['Care', '/care']] },
+  { h: 'Solutions', l: [['More enquiries', '/platforms'], ['Follow-up and booking', '/sales-pipeline'], ['Know what works', '/sales-pipeline'], ['Fix a slow site', '/care']] },
+  { h: 'Company', l: [['Clients', '/work/afex-hub'], ['About', '/about'], ['Blog', '/blog'], ['Contact', '/contact']] },
+];
+---
+<footer class="v-blk v3-foot">
+  <img class="v-s3 v-float2" src="/brand/v3/sp-violet.webp" alt="" aria-hidden="true" style="right:-80px;top:-90px;width:300px;opacity:.9" loading="lazy" />
+  <div class="v-c" style="max-width:1200px">
+    <div class="v3-foot-grid">
+      <div><p>An AI-first growth agency. AI does the work, people make the calls.</p><p style="margin-top:12px">Westlands · Karen, Nairobi</p></div>
+      {cols.map((c) => <div><b>{c.h}</b><ul>{c.l.map(([t, h]) => <li><a href={h}>{t}</a></li>)}</ul></div>)}
+    </div>
+    <img src="/brand/golive-logo-white.svg" alt="Golive Interactive" width="1100" height="294" style="width:100%;height:auto;display:block;margin:72px 0 28px" />
+    <p class="v3-foot-small">© Golive Interactive Limited · <a href="/privacy">Privacy</a> · <a href="/privacy#cookies">Cookies</a></p>
+  </div>
+</footer>
