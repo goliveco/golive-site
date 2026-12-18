@@ -1,11 +1,14 @@
 ---
 // Rebuild v3 (approved 18 Dec 2026). Generated from the hi-fi canvas; edit freely.
+import { serviceSchema } from '../lib/schema';
+const ld = serviceSchema({ path: '/platforms', name: 'Platforms', serviceType: 'Website, web app and portal development', description: 'Websites, web apps and portals built so every visitor can enquire, apply or book, with an AI front desk, forms, CRM and tracking, owned by the client.' });
 import Base from '../layouts/Base.astro';
 import NavV3 from '../components/v3/NavV3.astro';
 import FootV3 from '../components/v3/FootV3.astro';
 import BookV3 from '../components/v3/BookV3.astro';
 ---
-<Base title="Platforms: websites, web apps and portals that bring enquiries | Golive" description="Websites, web apps and portals built so every visitor can enquire, apply or book, with an AI front desk, forms, CRM and tracking. Built in Nairobi by Golive." v3>
+<Base title="Website, Web App & Portal Development in Nairobi | Golive" description="Websites, web apps and portals built so every visitor can enquire, apply or book, with an AI front desk, forms, CRM and tracking. Built in Nairobi by Golive." v3>
+<script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
 <div class="v3"><div class="v-w">
 <NavV3 />
 <div class="v-blk #1B0B4D" style="background:#1B0B4D;padding:96px 0 104px">

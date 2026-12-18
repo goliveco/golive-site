@@ -1,11 +1,14 @@
 ---
 // Rebuild v3 (approved 18 Dec 2026). Generated from the hi-fi canvas; edit freely.
+import { caseStudySchema } from '../../lib/schema';
+const ld = caseStudySchema({ path: '/work/afex-hub', headline: 'AFEX Hub case study: 115 leads, up 73%', description: 'How Golive built the AFEX Hub platform and lead follow-up: audience research, AI front desk, lead tracker and monthly reporting. 115 leads, up 73%, September 2025 to September 2026.', client: 'AFEX Hub' });
 import Base from '../../layouts/Base.astro';
 import NavV3 from '../../components/v3/NavV3.astro';
 import FootV3 from '../../components/v3/FootV3.astro';
 import BookV3 from '../../components/v3/BookV3.astro';
 ---
 <Base title="AFEX Hub case study: 115 leads, up 73% | Golive" description="How Golive built the AFEX Hub platform and lead follow-up: audience research, AI front desk, lead tracker and monthly reporting." v3>
+<script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
 <div class="v3"><div class="v-w">
 <NavV3 />
 <div class="v-blk" style="background:#1B0B4D;padding:96px 0 0">

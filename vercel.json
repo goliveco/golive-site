@@ -72,12 +72,12 @@
     },
     {
       "source": "/services",
-      "destination": "/#services",
+      "destination": "/platforms",
       "permanent": true
     },
     {
       "source": "/services/:path*",
-      "destination": "/#services",
+      "destination": "/platforms",
       "permanent": true
     },
     {
@@ -102,32 +102,32 @@
     },
     {
       "source": "/works",
-      "destination": "/#work",
+      "destination": "/work/afex-hub",
       "permanent": true
     },
     {
       "source": "/works/:path*",
-      "destination": "/#work",
+      "destination": "/work/afex-hub",
       "permanent": true
     },
     {
       "source": "/expertise",
-      "destination": "/#services",
+      "destination": "/platforms",
       "permanent": true
     },
     {
       "source": "/expertise/:path*",
-      "destination": "/#services",
+      "destination": "/platforms",
       "permanent": true
     },
     {
       "source": "/expertise-detailed",
-      "destination": "/#services",
+      "destination": "/platforms",
       "permanent": true
     },
     {
       "source": "/expertise-detailed/:path*",
-      "destination": "/#services",
+      "destination": "/platforms",
       "permanent": true
     },
     {
@@ -142,12 +142,12 @@
     },
     {
       "source": "/services/",
-      "destination": "/#services",
+      "destination": "/platforms",
       "permanent": true
     },
     {
       "source": "/work/",
-      "destination": "/#work",
+      "destination": "/work/afex-hub",
       "permanent": true
     },
     {
@@ -312,62 +312,62 @@
     },
     {
       "source": "/project",
-      "destination": "/#work",
+      "destination": "/work/afex-hub",
       "permanent": true
     },
     {
       "source": "/project/:path*",
-      "destination": "/#work",
+      "destination": "/work/afex-hub",
       "permanent": true
     },
     {
       "source": "/expertise/",
-      "destination": "/#services",
+      "destination": "/platforms",
       "permanent": true
     },
     {
       "source": "/expertise/:path*/",
-      "destination": "/#services",
+      "destination": "/platforms",
       "permanent": true
     },
     {
       "source": "/expertise-detailed/",
-      "destination": "/#services",
+      "destination": "/platforms",
       "permanent": true
     },
     {
       "source": "/expertise-detailed/:path*/",
-      "destination": "/#services",
+      "destination": "/platforms",
       "permanent": true
     },
     {
       "source": "/services/:path*/",
-      "destination": "/#services",
+      "destination": "/platforms",
       "permanent": true
     },
     {
       "source": "/works/",
-      "destination": "/#work",
+      "destination": "/work/afex-hub",
       "permanent": true
     },
     {
       "source": "/works/:path*/",
-      "destination": "/#work",
+      "destination": "/work/afex-hub",
       "permanent": true
     },
     {
       "source": "/work/:path*/",
-      "destination": "/#work",
+      "destination": "/work/afex-hub",
       "permanent": true
     },
     {
       "source": "/project/",
-      "destination": "/#work",
+      "destination": "/work/afex-hub",
       "permanent": true
     },
     {
       "source": "/project/:path*/",
-      "destination": "/#work",
+      "destination": "/work/afex-hub",
       "permanent": true
     }
   ]
