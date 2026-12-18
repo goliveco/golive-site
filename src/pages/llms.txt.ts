@@ -44,19 +44,12 @@ export const GET = () => {
 - Scope and fees are agreed in writing after the free check. Golive does not publish prices.
 - Golive charges partly for results: the final Connect payment follows the first enquiries; Care includes a fee credit if a monthly check is missed; results-based fees tied to qualified meetings held are available on Sales Pipeline. Results are agreed in writing. AI handles repeatable work and a named Golive expert signs off every step.
 
-## Three results, three services
+## Three products, sold in this order
 
-- [Be found](${SITE}/be-found) (Golive Care): show up on Google and AI assistants such as ChatGPT and Gemini, with the website kept fast, secure and checked every month.
-- [Be answered](${SITE}/be-answered) (Golive Connect): a website, forms and follow-up that send every enquiry to a named person and a CRM in the client's name.
-- [Be booked](${SITE}/be-booked) (Golive Sales Pipeline): campaigns and follow-up that book qualified meetings into the client's calendar; results-based fees available.
-
-## Who Golive works with
-
-- [Education websites](${SITE}/education): schools, colleges and universities that need admissions enquiries and open-day bookings.
-- [Healthcare websites](${SITE}/healthcare): hospitals and clinics that need appointment requests and patient enquiries.
-- [Financial institution websites](${SITE}/financial-institutions): banks, SACCOs and insurers that need account, loan and policy enquiries.
-- [NGO websites](${SITE}/ngo): NGOs and charities that need donations, partners and volunteers.
-- [Business websites](${SITE}/business): companies that need quote requests, demos and sales meetings.
+- [Platforms](${SITE}/platforms): websites, web apps and portals built so every visitor can enquire, apply or book, with an AI front desk, forms, CRM and tracking, owned by the client.
+- [Sales Pipeline](${SITE}/sales-pipeline): an AI front desk, CRM with scoring, human qualifying, follow-up and booking, and a monthly results ledger of meetings held.
+- [Care](${SITE}/care): maintenance and growth care. Golive monitors the platform, acts on what it finds and reports it in plain words every month.
+- [Case study: AFEX Hub](${SITE}/work/afex-hub)
 
 ## Services
 

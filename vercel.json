@@ -1,18 +1,58 @@
 {
   "redirects": [
     {
+      "source": "/work",
+      "destination": "/work/afex-hub",
+      "permanent": false
+    },
+    {
+      "source": "/business",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/financial-institutions",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/healthcare",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/education",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/be-found",
+      "destination": "/care",
+      "permanent": true
+    },
+    {
+      "source": "/be-booked",
+      "destination": "/sales-pipeline",
+      "permanent": true
+    },
+    {
+      "source": "/be-answered",
+      "destination": "/platforms",
+      "permanent": true
+    },
+    {
       "source": "/schools",
-      "destination": "/education",
+      "destination": "/",
       "permanent": true
     },
     {
       "source": "/hospitals",
-      "destination": "/healthcare",
+      "destination": "/",
       "permanent": true
     },
     {
       "source": "/saccos",
-      "destination": "/financial-institutions",
+      "destination": "/",
       "permanent": true
     },
     {
@@ -38,16 +78,6 @@
     {
       "source": "/services/:path*",
       "destination": "/#services",
-      "permanent": true
-    },
-    {
-      "source": "/work",
-      "destination": "/#work",
-      "permanent": true
-    },
-    {
-      "source": "/work/:path*",
-      "destination": "/#work",
       "permanent": true
     },
     {

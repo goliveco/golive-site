@@ -1,0 +1,62 @@
+---
+/** Rebuild v3 header (after ploy.ai): plain bar, three drop-downs, two pill buttons. No Pricing (prices stay internal). */
+const menus = [
+  { label: 'Products', id: 'products', items: [
+    { href: '/platforms', t: 'Platforms', d: 'Websites, web apps and portals that bring in enquiries' },
+    { href: '/sales-pipeline', t: 'Sales Pipeline', d: 'AI front desk, CRM, follow-up and booking' },
+    { href: '/care', t: 'Care', d: 'Maintenance and growth care, reported monthly' },
+  ] },
+  { label: 'Solutions', id: 'solutions', items: [
+    { href: '/platforms', t: 'Get more enquiries', d: 'From a website that looks fine but stays quiet' },
+    { href: '/sales-pipeline', t: 'Follow up every enquiry', d: 'So no lead goes cold' },
+    { href: '/sales-pipeline', t: 'Know what works', d: 'Trace each client to the ad or page' },
+    { href: '/care', t: 'Fix a slow or outdated site', d: 'Fast, safe and easy to change' },
+  ] },
+  { label: 'Resources', id: 'resources', items: [
+    { href: '/blog', t: 'Blog', d: 'Notes on enquiries, follow-up and AI search' },
+    { href: '/about', t: 'About Golive', d: 'Who we are and how we work' },
+    { href: '/contact', t: 'Contact', d: 'A short message is enough' },
+  ] },
+];
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+<header class="v3-nav">
+  <nav aria-label="Main">
+    <div class="v3-nav-l">
+      <a href="/" aria-label="Golive Interactive home"><img src="/brand/golive-logo.svg" alt="Golive Interactive" width="110" height="26" style="height:26px;width:auto;display:block" /></a>
+      <ul class="v3-nav-links">
+        {menus.map((m) => (
+          <li class="v3-dd">
+            <button type="button" aria-expanded="false" aria-controls={`dd-${m.id}`}>{m.label}<svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+            <div id={`dd-${m.id}`} class="v3-dd-panel">
+              <ul>{m.items.map((i) => <li><a href={i.href} aria-current={path === i.href ? 'page' : undefined}><b>{i.t}</b><span>{i.d}</span></a></li>)}</ul>
+            </div>
+          </li>
+        ))}
+        <li><a class="v3-navl" href="/work/afex-hub" aria-current={path.startsWith('/work') ? 'page' : undefined}>Clients</a></li>
+      </ul>
+    </div>
+    <div class="v3-nav-r">
+      <a class="v-btn v-l v3-hide-s" href="/contact">Send a message</a>
+      <a class="v-btn" href="#book">Book a planning call</a>
+      <details class="v3-burger">
+        <summary aria-label="Menu"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18" stroke="currentColor" stroke-width="2"/></svg></summary>
+        <div class="v3-burger-panel">
+          {menus.map((m) => <div><p class="v3-burger-h">{m.label}</p>{m.items.map((i) => <a href={i.href}>{i.t}</a>)}</div>)}
+          <div><a href="/work/afex-hub">Clients</a><a href="/contact">Send a message</a></div>
+        </div>
+      </details>
+    </div>
+  </nav>
+</header>
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.v3-dd > button').forEach((b) => {
+    b.addEventListener('click', () => {
+      const open = b.getAttribute('aria-expanded') !== 'true';
+      document.querySelectorAll('.v3-dd > button').forEach((o) => o.setAttribute('aria-expanded', 'false'));
+      b.setAttribute('aria-expanded', String(open));
+    });
+  });
+  document.addEventListener('click', (e) => { if (!(e.target as Element).closest('.v3-dd')) document.querySelectorAll('.v3-dd > button').forEach((o) => o.setAttribute('aria-expanded', 'false')); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') document.querySelectorAll('.v3-dd > button').forEach((o) => o.setAttribute('aria-expanded', 'false')); });
+</script>
