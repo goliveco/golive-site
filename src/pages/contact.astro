@@ -24,7 +24,7 @@ const bookingUrl = (import.meta.env.PUBLIC_BOOKING_URL as string | undefined)?.t
         <div><dt>Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
         <div><dt>Phone</dt><dd>{site.phones.map((p) => <a href={`tel:${p.replace(/\s/g, '')}`} style="display:block;padding:6px 0">{p}</a>)}</dd></div>
         <div><dt>WhatsApp</dt><dd><a href={WA} rel="noopener">{site.phones[0]}</a></dd></div>
-        <div><dt>Offices</dt><dd>Indigo, Spring Valley (Westlands)<br>Nairobi Garage, Waterpark (Karen)</dd></div>
+        <div><dt>Offices</dt><dd>Indigo, Spring Valley (Westlands)<br>Nairobi Garage, Waterpark (Karen)<br>Cowork Tahoe, South Lake Tahoe (US)<br>Lancaster University, Lancaster (UK)</dd></div>
       </dl>
     </div>
     <div id="book" class="v3-ct-form v3-pick-dark">
