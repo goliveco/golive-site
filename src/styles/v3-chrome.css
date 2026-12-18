@@ -156,3 +156,10 @@
 .v3 .v3-duo { grid-template-columns: minmax(230px, 1fr) minmax(0, 520px) minmax(230px, 1fr); }
 .v3 .v3-duo-name b { font-size: 20px; }
 @media (max-width: 1000px) { .v3 .v3-duo { grid-template-columns: 1fr 1fr; } .v3 .v3-duo-pics { grid-column: 1 / -1; grid-row: 1; } .v3 .v3-duo-name { padding: 16px 0 24px; } .v3 .v3-duo-l { text-align: left; } .v3 .v3-duo-r { text-align: right; } .v3 .v3-duo-name b { font-size: 17px; } .v3 .v3-duo-pics img { width: 60%; } }
+/* Care: client logos grid (replaces placeholders, director 18 Dec 2026) */
+.v3 .v3-care-logos { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+.v3 .v3-care-logos > div { height: 96px; border-radius: 14px; background: #fff; display: grid; place-items: center; padding: 18px 22px; }
+.v3 .v3-care-logos img { max-width: 100%; max-height: 52px; width: auto; height: auto; object-fit: contain; filter: grayscale(1); opacity: .8; transition: filter .2s, opacity .2s; }
+.v3 .v3-care-logos > div:hover img { filter: none; opacity: 1; }
+@media (max-width: 900px) { .v3 .v3-care-logos { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .v3 .v3-care-logos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
