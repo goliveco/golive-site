@@ -16,7 +16,7 @@ const ways = [
 ];
 const people: [string, string, string?][] = [
   ['Lincoln Kamwaro Wangai', 'Co-founder · Creative and technology', '/images/lincoln-kamwaro-wangai-800.webp'],
-  ['Patricia Wanjira Warui', 'Co-founder · Marketing, PR and strategy'],
+  ['Patricia Wanjira Warui', 'Co-founder · Marketing, PR and strategy', '/images/patricia-wanjira-warui-800.webp'],
 ];
 const initials = (n: string) => n.split(' ').map((x) => x[0]).slice(0, 2).join('');
 ---
@@ -55,7 +55,7 @@ const initials = (n: string) => n.split(' ').map((x) => x[0]).slice(0, 2).join('
 <div style="display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap"><h2 class="v-d" style="font-size:88px">The people on your call.</h2><p style="max-width:360px">A director is on your first call, and senior people plan, design and build every platform.</p></div>
 <div class="v-g3" style="margin-top:48px">{people.map(([n, r, photo]) => (
 <div class="v-card" style="padding:10px">{photo
-? <img src={photo} alt={n} style="aspect-ratio:4/5;width:100%;object-fit:cover;border-radius:10px;display:block" loading="lazy" width="800" height="800" />
+? <img src={photo} alt={n} style="aspect-ratio:4/5;width:100%;object-fit:cover;border-radius:10px;display:block" loading="lazy" width="800" height="1000" />
 : <div aria-hidden="true" style="aspect-ratio:4/5;border-radius:10px;background:#E8E0FF;display:grid;place-items:center"><span class="v-d" style="font-size:120px;color:#6F2AE8">{initials(n)}</span></div>}
 <div style="padding:14px 10px 8px"><b style="font-size:17px">{n}</b><p style="margin-top:2px">{r}</p></div></div>
 ))}</div></div>
