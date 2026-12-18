@@ -38,7 +38,7 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
     </div>
     <div class="v3-nav-r">
       <a class="v-btn v-l v3-hide-s" href="/contact">Send a message</a>
-      <a class="v-btn" href="#book">Book a planning call</a>
+      <a class="v-btn v3-book-btn" href="#book">Book a planning call</a>
       <details class="v3-burger">
         <summary aria-label="Menu"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18" stroke="currentColor" stroke-width="2"/></svg></summary>
         <div class="v3-burger-panel">
@@ -59,4 +59,8 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
   });
   document.addEventListener('click', (e) => { if (!(e.target as Element).closest('.v3-dd')) document.querySelectorAll('.v3-dd > button').forEach((o) => o.setAttribute('aria-expanded', 'false')); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') document.querySelectorAll('.v3-dd > button').forEach((o) => o.setAttribute('aria-expanded', 'false')); });
+  const nav = document.querySelector('.v3-nav');
+  const onScroll = () => nav?.classList.toggle('is-scrolled', window.scrollY > 10);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
 </script>

@@ -9,7 +9,7 @@
 @keyframes mq{to{transform:translateX(-50%)}}
 @property --n{syntax:'<integer>';inherits:false;initial-value:0}
 .v3{
-.v-w{font-family:'General Sans',system-ui,sans-serif;color:#141414;background:#F3F3F3;-webkit-font-smoothing:antialiased;overflow:hidden}
+.v-w{font-family:'General Sans',system-ui,sans-serif;color:#141414;background:#F3F3F3;-webkit-font-smoothing:antialiased;overflow-x:clip}
 .v-c{max-width:1040px;margin:0 auto;padding:0 40px;box-sizing:border-box;position:relative}
 .v-d{font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:-.01em;line-height:.88;margin:0;color:#141414}
 .v-blk{margin:0 16px;border-radius:18px;overflow:hidden;position:relative}
