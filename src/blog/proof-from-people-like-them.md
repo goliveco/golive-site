@@ -50,7 +50,7 @@ Among buyers already working with a vendor, **66%** said its ongoing thinking sh
 
 For institutions, the same applies to parents, patients, members and donors after they first sign up. Keeping them informed with genuinely useful updates builds loyalty, renewals and referrals.
 
-This is why every Golive Care plan includes a monthly health report and a quarterly review call, and why Golive Sales Pipeline clients get a monthly Golive Action Score. Showing the result of the work, regularly, is part of the work.
+This is why every Golive Care plan includes a monthly health report and a quarterly review call, and why Golive Sales Pipeline clients get a monthly results ledger of the meetings held. Showing the result of the work, regularly, is part of the work.
 
 ## A simple next step
 

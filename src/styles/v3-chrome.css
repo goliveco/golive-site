@@ -183,9 +183,11 @@
 
 /* Homepage breathing room (director 19 Dec 2026: sections felt tight) */
 @media (max-width: 760px) {
-  .v3 .v3-sp { margin-top: 72px !important; padding-top: 80px !important; padding-bottom: 80px !important; }
-  .v3 .v3-sp-gap { margin-top: 24px !important; }
-  .v3 .v3-sp-top { padding-top: 96px !important; }
-  .v3 .v3-sp-bot { padding-bottom: 96px !important; }
+  /* Tightened on phones 19 Dec 2026: the page ran to about 14 screens. Desktop spacing is unchanged. */
+  .v3 .v3-sp { margin-top: 40px !important; padding-top: 56px !important; padding-bottom: 56px !important; }
+  .v3 .v3-sp-gap { margin-top: 16px !important; }
+  .v3 .v3-sp-top { padding-top: 64px !important; }
+  .v3 .v3-sp-bot { padding-bottom: 64px !important; }
+  .v3 .v3-pc-h { margin-top: 20px !important; }
 }
-@media (max-width: 760px) { .v3 .v3-strip-sp { padding-top: 48px !important; padding-bottom: 48px !important; } }
+@media (max-width: 760px) { .v3 .v3-strip-sp { padding-top: 32px !important; padding-bottom: 32px !important; } }

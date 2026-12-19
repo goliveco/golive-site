@@ -36,9 +36,9 @@ In each case your services still appear. They just arrive as the answer to a que
 
 ## Prove it with your own numbers
 
-Understanding is more convincing with evidence. Where you can, show a real result from a client or programme like the reader's. On our own site we show the results our clients recorded, such as **617 shop visits for eBee Africa** and **2,030 vendor registrations for Oppenhaus**, because a specific number from a named client is easier to believe than a claim.
+Understanding is more convincing with evidence. Where you can, show a real result from a client or programme like the reader's. On our own site we show the results our clients recorded, such as **115 leads, up 73%, for AFEX Hub** and **bookings up 74% for Ankole Grill** (September 2025 to September 2026, approved by each client), because a specific number from a named client is easier to believe than a claim.
 
-If you do not have numbers yet, start measuring now. That is what the reporting dashboard in every Golive Connect website is for.
+If you do not have numbers yet, start measuring now. That is what the tracking in every Golive platform is for: each enquiry is traced to its source and reported every month.
 
 ## A quick test for your homepage
 
