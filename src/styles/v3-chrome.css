@@ -188,3 +188,4 @@
   .v3 .v3-sp-top { padding-top: 96px !important; }
   .v3 .v3-sp-bot { padding-bottom: 96px !important; }
 }
+@media (max-width: 760px) { .v3 .v3-strip-sp { padding-top: 48px !important; padding-bottom: 48px !important; } }
