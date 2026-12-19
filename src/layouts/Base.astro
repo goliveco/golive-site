@@ -30,7 +30,7 @@ const graph = [
     name: 'Golive Interactive', legalName: 'Golive Interactive Limited', alternateName: 'Golive', url: 'https://golive.co.ke/',
     logo: { '@type': 'ImageObject', url: 'https://golive.co.ke/brand/golive-logo.svg' }, image: 'https://golive.co.ke/images/team-measure-1200.webp',
     slogan: site.tagline, foundingDate: '2012', email: site.email, telephone: site.phones[0],
-    description: 'Nairobi growth agency that builds digital platforms (websites, web apps and portals) that answer, capture and book, follows up every enquiry until it becomes a meeting, and keeps it all working with monthly Care. Over 600 websites built since 2012. Owned by you.',
+    description: 'Nairobi growth agency that builds digital platforms (websites, web apps and portals) that answer, capture and book, follows up every enquiry until it becomes a meeting, and keeps it all working with monthly Care. Building for the web since 2012. Owned by you.',
     founder: [
       { '@type': 'Person', name: 'Lincoln Kamwaro Wangai', jobTitle: 'Director, Creative & Technology' },
       { '@type': 'Person', name: 'Patricia Wanjira Warui', jobTitle: 'Director, Marketing, PR & Strategy' },
@@ -44,11 +44,11 @@ const graph = [
     areaServed: ['Kenya', 'East Africa', 'United Kingdom', 'United States'],
     knowsAbout: ['Website design', 'Website development', 'CRM setup', 'Lead generation', 'Digital marketing', 'Website maintenance', 'Web app development', 'Portal development', 'AI chatbots', 'WhatsApp follow-up', 'Appointment booking', 'Search engine optimisation', 'Generative engine optimisation'],
     knowsLanguage: ['en', 'sw'],
-    openingHours: ['Mo-Fr 09:00-16:30', 'Sa 09:00-12:00'],
+    openingHours: ['Mo-Fr 09:00-17:00'],
     contactPoint: [{ '@type': 'ContactPoint', contactType: 'sales', email: site.email, telephone: site.phones[0], areaServed: 'KE', availableLanguage: ['English', 'Swahili'] }],
     sameAs: Object.values(social),
   },
-  { '@type': 'WebSite', '@id': 'https://golive.co.ke/#website', url: 'https://golive.co.ke/', name: 'Golive Interactive', publisher: { '@id': ORG }, inLanguage: ['en', 'sw', 'fr', 'es', 'de', 'pl'] },
+  { '@type': 'WebSite', '@id': 'https://golive.co.ke/#website', url: 'https://golive.co.ke/', name: 'Golive Interactive', publisher: { '@id': ORG }, inLanguage: LIVE_LANGS as unknown as string[] },
   { '@type': 'WebPage', '@id': `${canonical.href}#webpage`, url: canonical.href, name: title, description, isPartOf: { '@id': 'https://golive.co.ke/#website' }, about: { '@id': ORG }, inLanguage: lang },
 ];
 const nav = [

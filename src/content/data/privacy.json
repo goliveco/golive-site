@@ -1,9 +1,10 @@
 {
+  "odpcRegistration": "",
   "sections": [
     {
       "id": "who",
       "heading": "Who we are",
-      "body": "Golive Interactive Limited, a company registered in Kenya, is responsible for the personal data collected on this site (the data controller). Our offices are at Indigo, Spring Valley, General Mathenge, Westlands, and Nairobi Garage, Waterpark Business Park, Karen, in Nairobi; Cowork Tahoe, South Lake Tahoe, United States; and Lancaster University, Lancaster, United Kingdom. For any privacy question or request, email info@golive.co.ke or call +254 720 975 909."
+      "body": "Golive Interactive Limited, a company registered in Kenya, is responsible for the personal data collected on this site (the data controller). We are registered with the Office of the Data Protection Commissioner of Kenya. Our offices are at Indigo, Spring Valley, General Mathenge, Westlands, and Nairobi Garage, Waterpark Business Park, Karen, in Nairobi; Cowork Tahoe, South Lake Tahoe, United States; and Lancaster University, Lancaster, United Kingdom. For any privacy question or request, email info@golive.co.ke or call +254 720 975 909."
     },
     {
       "id": "collect",
@@ -98,5 +99,5 @@
       "k": "es"
     }
   ],
-  "updated": "18 December 2026"
+  "updated": "19 December 2026"
 }

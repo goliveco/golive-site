@@ -19,7 +19,7 @@ const results = [
 export const GET = () => {
   const body = `# Golive Interactive
 
-> Golive Interactive Limited is a Nairobi growth agency, founded in 2012, that has built over 600 websites. Golive builds the digital platform, follows up every enquiry and books the meeting, then keeps it all working. It is an AI-first agency: AI does the repeatable work and people make the calls. Everything is set up in the client's own name and owned by the client.
+> Golive Interactive Limited is a Nairobi growth agency, founded in 2012. Golive builds the digital platform, follows up every enquiry and books the meeting, then keeps it all working. It is an AI-first agency: AI does the repeatable work and people make the calls. Everything is set up in the client's own name and owned by the client.
 
 - Offices in Nairobi, Kenya: Indigo, Spring Valley, General Mathenge, Westlands; and Nairobi Garage, Waterpark Business Park, Karen. Also Cowork Tahoe, South Lake Tahoe, United States, and Lancaster University, Lancaster, United Kingdom. Clients in Kenya, East Africa, the UK and the US.
 - Founded by Lincoln Kamwaro Wangai (Director, Creative & Technology) and Patricia Wanjira Warui (Director, Marketing, PR & Strategy).
@@ -62,7 +62,7 @@ ${posts.map((p) => `- [${p.title}](${SITE}/blog/${p.slug}): ${p.description}`).j
 
 ## Languages
 
-The homepage is available in English (${SITE}/), Kiswahili (${SITE}/sw/), French (${SITE}/fr/), Spanish (${SITE}/es/), German (${SITE}/de/) and Polish (${SITE}/pl/).
+The site is in English (${SITE}/). The team also works in Kiswahili.
 `;
   return new Response(body, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 };

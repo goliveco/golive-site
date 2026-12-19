@@ -16,7 +16,7 @@ import privacy from '../content/data/privacy.json';
 </div></div>
 <div class="v-c" style="max-width:900px;padding-top:56px;padding-bottom:120px">
 {privacy.sections.map((s) => (
-<section class="v3-pv" id={s.id}><h2>{s.heading}</h2><p>{s.body}</p></section>
+<section class="v3-pv" id={s.id}><h2>{s.heading}</h2><p>{s.body}{s.id === 'who' && privacy.odpcRegistration ? ` Our ODPC registration number is ${privacy.odpcRegistration}.` : ''}</p></section>
 ))}
 <section class="v3-pv"><h2>Services that may set cookies</h2>
 <ul class="v-card" style="list-style:none;margin:0;padding:0">{privacy.cookieServices.map((c) => (

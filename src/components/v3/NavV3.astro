@@ -49,7 +49,7 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
         <summary aria-label="Menu"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18" stroke="currentColor" stroke-width="2"/></svg></summary>
         <div class="v3-burger-panel">
           {menus.map((m) => <div><p class="v3-burger-h">{m.label}</p>{m.items.map((i) => <a href={i.href}>{i.t}</a>)}</div>)}
-          <div><a href="/customers">Customers</a><a href="/contact" data-open-chat>Chat with us</a><a href="/contact">Send a message</a></div>
+          <div><a href="/customers">Customers</a><a href="/contact" data-open-chat>Chat with us</a><a href="/contact" data-open-chat="write">Send a message</a></div>
           {multi && <div><p class="v3-burger-h">Language</p>{LANGS.map((l) => <a href={homePath(l)} hreflang={l} lang={l}>{LANG_NAMES[l]}</a>)}</div>}
         </div>
       </details>
@@ -73,6 +73,8 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
     e.stopPropagation();
     a.closest('details')?.removeAttribute('open');
     if (t.getAttribute('aria-expanded') !== 'true') t.click();
+    // "Send a message" links go straight to the panel's message form.
+    if (a.dataset.openChat === 'write') document.querySelector<HTMLButtonElement>('[data-chat-write]')?.click();
   }));
   const nav = document.querySelector('.v3-nav');
   const onScroll = () => nav?.classList.toggle('is-scrolled', window.scrollY > 10);
