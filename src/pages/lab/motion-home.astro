@@ -1,23 +1,47 @@
 ---
-// EXPERIMENT (20 Dec 2026): an original motion-led homepage study. Not linked from the site, not in the sitemap, noindex.
-// The live homepage (src/pages/index.astro) is untouched. Images are placeholders. Copy is taken from the approved live pages.
+// EXPERIMENT (20 Dec 2026): a one-page site skeleton in Golive's brand. Not linked from the site, not in the sitemap, noindex.
+// The live site is untouched. Images are placeholders. Copy comes from the approved live pages unless marked placeholder.
+// The menu links to sections of this page; the form (components/lab/FitForm.astro) sends nothing.
 import Base from '../../layouts/Base.astro';
-import NavV3 from '../../components/v3/NavV3.astro';
 import FootV3 from '../../components/v3/FootV3.astro';
+import FitForm from '../../components/lab/FitForm.astro';
 import { getClientLogos } from '../../content';
 import { asset } from '../../lib';
+import testimonials from '../../content/data/testimonials.json';
 const logos = await getClientLogos();
+const quote = testimonials[0];
 
-const flow = [
-  { t: '02:14', tag: 'New', h: 'Website enquiry from a visitor', d: '"Do you build portals for members?"' },
-  { t: '02:14', tag: 'Answered', h: 'AI front desk replied in 9 seconds', d: 'Answered, asked two questions, offered times' },
-  { t: '08:05', tag: 'Qualified', h: 'Lincoln qualified the lead', d: 'Good fit. Budget and timing confirmed' },
-  { t: '08:06', tag: 'Booked', h: 'Calendar meeting booked', d: 'Tuesday 10:00, planning call with a director' },
+const menus = [
+  { label: 'What we do', items: [
+    { href: '#platform', t: 'Your platform', d: 'Websites, web apps and portals' },
+    { href: '#search', t: 'Google and AI search', d: 'Being found when buyers look' },
+    { href: '#front-desk', t: 'AI front desk', d: 'Every enquiry answered' },
+    { href: '#follow-up', t: 'Follow-up', d: 'An owner and a next step' },
+    { href: '#booking', t: 'Booking', d: 'Meetings in your calendar' },
+    { href: '#reporting', t: 'Reporting', d: 'What turned into a client' },
+    { href: '#services', t: 'The three services', d: 'Platforms, Sales Pipeline, Care' },
+    { href: '#care', t: 'Monthly Care', d: 'Kept working, reported monthly' },
+  ] },
+  { label: 'Working with us', items: [
+    { href: '#outcome', t: 'The outcome', d: 'What visitors and your team see' },
+    { href: '#reviews', t: 'What clients say', d: 'In their words' },
+    { href: '#start', t: 'How we start', d: 'One system, built in order' },
+    { href: '#promises', t: 'Agreed in writing', d: 'Dates and ownership' },
+  ] },
 ];
-const story = [
-  { n: '01', k: 'Answer', d: 'Every enquiry is acknowledged at once, day or night, on the site or on WhatsApp, and reaches a named person.' },
-  { n: '02', k: 'Follow up', d: 'Every enquiry has an owner, a next step and a reminder until it becomes a meeting.' },
-  { n: '03', k: 'Report', d: 'Every month you see which page, ad and reply turned into a client.' },
+const flow = [
+  { t: '02:14', tag: 'New', h: 'Website enquiry from a visitor' },
+  { t: '02:14', tag: 'Answered', h: 'AI front desk replied in 9 seconds' },
+  { t: '08:05', tag: 'Qualified', h: 'Lincoln qualified the lead' },
+  { t: '08:06', tag: 'Booked', h: 'Calendar meeting booked' },
+];
+const feats = [
+  { id: 'platform', k: 'Your platform', vis: 'ph', d: 'Website, web app or portal with an AI front desk, forms, CRM and tracking.' },
+  { id: 'search', k: 'Google and AI search', vis: 'search', d: 'We check how visible you are on Google and AI search every month, and tell you what we suggest next.' },
+  { id: 'front-desk', k: 'AI front desk', vis: 'chat', d: 'Every enquiry is acknowledged at once, day or night, on the site or on WhatsApp, and reaches a named person.' },
+  { id: 'follow-up', k: 'Follow-up', vis: 'todo', d: 'Every enquiry has an owner, a next step and a reminder until it becomes a meeting.' },
+  { id: 'booking', k: 'Booking', vis: 'rows', d: 'A person qualifies each enquiry and books the meeting into your calendar. Your team takes the meeting and closes.' },
+  { id: 'reporting', k: 'Reporting', vis: 'bars', d: 'Every month you see which page, ad and reply turned into a client.' },
 ];
 const services = [
   { k: 'Platforms', href: '/platforms', stat: '+73%', label: 'More leads', src: 'AFEX Hub · 115 leads · Sep 2025 – Sep 2026', line: 'Turning visits into enquiries', facts: [['Enquiries', 'Web + WhatsApp'], ['Forms', '1 owner'], ['Tracking', 'On']] },
@@ -38,28 +62,45 @@ const steps = [
   { k: 'Run the pipeline', d: 'Every enquiry answered, qualified by people, followed up and booked.', href: '/sales-pipeline' },
   { k: 'Care for it monthly', d: 'Updates, security, Google and AI search, and a report in plain words.', href: '/care' },
 ];
-const doors = [
-  { q: 'Our website looks fine but brings in no enquiries.', a: 'Start with Platforms', href: '/platforms' },
-  { q: 'Enquiries come in, then go quiet.', a: 'Start with Sales Pipeline', href: '/sales-pipeline' },
-  { q: 'We can’t tell which marketing brings clients.', a: 'Sales Pipeline: results ledger', href: '/sales-pipeline' },
-  { q: 'Our site is slow, out of date or hard to change.', a: 'Care, or a new platform', href: '/care' },
+const promises = [
+  { n: '14', u: 'days', h: 'A first live part.', d: 'You see a first live part within 14 days of sign-off.' },
+  { n: '5–6', u: 'weeks', h: 'Most builds go live.', d: 'Larger web apps and portals take longer, and we agree the dates in writing before we start.' },
+  { n: '100%', u: 'yours', h: 'You own it.', d: 'The domain, code, content, CRM and accounts are set up in your organisation’s name and handed over at launch.' },
 ];
 const faqs = [
   { q: 'Do we need a new website first?', a: 'No. Sales Pipeline works with the website you already have. If the site itself is holding you back, we will say so on the planning call.' },
   { q: 'Who talks to our leads?', a: 'The AI front desk replies first, at any hour. A person then qualifies each enquiry and books the meeting into your calendar. Your team takes the meeting and closes.' },
   { q: 'Do we own the website?', a: 'Yes. The domain, code, content, CRM and accounts are set up in your organisation’s name and handed over at launch.' },
   { q: 'How long does a build take?', a: 'Most builds go live in five to six weeks, with a first live part within 14 days of sign-off. Larger web apps and portals take longer, and we agree the dates in writing before we start.' },
+  { q: 'Can you care for a site you did not build?', a: 'Yes. Care works with the website you already have. We start with a free check and tell you what to fix first.' },
   { q: 'What is in the monthly report?', a: 'A short health report you can read in five minutes: what we checked and fixed, how visible you are on Google and AI search, and what we suggest next. Every quarter we review it with you.' },
 ];
 ---
-<Base title="Homepage motion experiment | Golive Interactive" description="Design experiment. Not the live homepage." v3 noindex>
+<Base title="One-page site experiment | Golive Interactive" description="Design experiment. Not the live site." v3 noindex>
 <div class="v3"><div class="v-w">
-<NavV3 />
-<div class="mx">
+<div class="mx" id="top">
 
-<p class="mx-flag" role="note">Design experiment · placeholder images · not the live homepage</p>
+<p class="mx-flag" role="note">Design experiment · placeholder images · the form sends nothing · not the live site</p>
 
-<!-- 1. Hero -->
+<header class="mx-nav" data-nav>
+  <a class="mx-nav-logo" href="#top" aria-label="Golive Interactive, back to top"><img src="/brand/golive-logo.svg" alt="Golive Interactive" width="135" height="32" /></a>
+  <button class="mx-burger" type="button" aria-expanded="false" aria-controls="mx-menu" aria-label="Menu"><i></i></button>
+  <nav id="mx-menu" aria-label="Main">
+    <ul>
+      {menus.map((m) => (
+        <li class="mx-dd">
+          <button type="button" aria-expanded="false">{m.label}<i aria-hidden="true"></i></button>
+          <div class="mx-dd-panel"><div>{m.items.map((it) => <a href={it.href}><b>{it.t}</b><small>{it.d}</small></a>)}</div></div>
+        </li>
+      ))}
+      <li><a href="#results">Client results</a></li>
+      <li><a href="#questions">FAQs</a></li>
+    </ul>
+    <a class="mx-btn mx-btn-s" href="#book">See if we are a fit</a>
+  </nav>
+</header>
+
+<!-- 1. Hero with the step-by-step form -->
 <section class="mx-hero">
   <div class="mx-aurora" aria-hidden="true"><i></i><i></i><i></i></div>
   <img class="mx-spark" data-par="0.12" src="/brand/v3/sp-violet.webp" alt="" aria-hidden="true" />
@@ -68,21 +109,8 @@ const faqs = [
     <p class="mx-eye mx-r">Turn interest into action</p>
     <h1 class="mx-h1 mx-r" style="--d:.12s">Most interested visitors leave without a word. <em>We change that.</em></h1>
     <p class="mx-lead mx-r" style="--d:.24s">Golive builds the digital platform, follows up every enquiry and books the meeting, then keeps it all working.</p>
-    <div class="mx-cta mx-r" style="--d:.36s"><a class="mx-btn" href="/contact#book">Book a planning call</a><a class="mx-btn mx-btn-o" href="/contact" data-open-chat="write">Send a message</a></div>
-
-    <div class="mx-flow mx-r" style="--d:.5s" data-flow>
-      <div class="mx-flow-bar" aria-hidden="true"><b></b></div>
-      <ol>
-        {flow.map((f, i) => (
-          <li class={i === 0 ? 'on' : undefined}>
-            <span class="mx-flow-top"><span class="mx-time">{f.t}</span><span class="mx-tag">{f.tag}</span></span>
-            <strong>{f.h}</strong>
-            <span class="mx-sub">{f.d}</span>
-          </li>
-        ))}
-      </ol>
-      <p class="mx-note">Illustration of the flow, not a real client.</p>
-    </div>
+    <div class="mx-cta mx-r" style="--d:.36s"><a class="mx-btn mx-btn-o" href="#platform">See what we do</a></div>
+    <div class="mx-fit-wrap mx-r" style="--d:.5s"><FitForm id="hero" /></div>
   </div>
 </section>
 
@@ -91,49 +119,34 @@ const faqs = [
   <div class="mx-logos-track">{[0, 1].map((copy) => <div class="mx-logos-set" aria-hidden={copy === 1 ? 'true' : undefined}>{logos.map((l) => <img src={asset(l.file)} alt={copy === 1 ? '' : l.name} width={l.width} height={l.height} loading="lazy" decoding="async" />)}</div>)}</div>
 </section>
 
-<!-- 3. Sticky story -->
+<!-- 3. What we do: six parts, the heading stays while they scroll -->
 <section class="mx-c mx-story" data-story>
   <div class="mx-story-l">
+    <p class="mx-eye mx-r">What we do</p>
     <h2 class="mx-h2 mx-r">Interest arrives. <em>Then it leaks out.</em></h2>
     <p class="mx-p mx-r" style="--d:.1s">Golive finds where enquiries go quiet, then closes the gap.</p>
-    <ol class="mx-rail" aria-hidden="true">{story.map((s, i) => <li class={i === 0 ? 'on' : undefined}><span>{s.n}</span>{s.k}</li>)}</ol>
+    <ol class="mx-rail">{feats.map((f, i) => <li class={i === 0 ? 'on' : undefined}><a href={`#${f.id}`}><span>0{i + 1}</span>{f.k}</a></li>)}</ol>
   </div>
   <div class="mx-story-r">
-    <article class="mx-panel" data-panel>
-      <div class="mx-vis">
-        <div class="mx-bub mx-r">“Do you build portals for members?”<small>Visitor · 02:14</small></div>
-        <div class="mx-bub mx-bub-g mx-r" style="--d:.5s">Yes. Two quick questions, then I can offer times.<small>AI front desk · replied in 9 seconds</small></div>
-        <div class="mx-chip mx-r" style="--d:1s"><i></i>Passed to a named person</div>
-      </div>
-      <h3 class="mx-h3"><span>01</span>Answer</h3><p class="mx-p">{story[0].d}</p>
-    </article>
-    <article class="mx-panel" data-panel>
-      <div class="mx-vis">
-        <ul class="mx-todo">
-          <li class="mx-r"><i></i><b>Owner</b><span>A named person</span></li>
-          <li class="mx-r" style="--d:.35s"><i></i><b>Next step</b><span>Agreed and dated</span></li>
-          <li class="mx-r" style="--d:.7s"><i></i><b>Reminder</b><span>Set until it becomes a meeting</span></li>
-        </ul>
-      </div>
-      <h3 class="mx-h3"><span>02</span>Follow up</h3><p class="mx-p">{story[1].d}</p>
-    </article>
-    <article class="mx-panel" data-panel>
-      <div class="mx-vis">
-        <div class="mx-bars" data-grow>
-          <div><b style="--h:46%"></b><span>Page</span></div>
-          <div><b style="--h:72%"></b><span>Ad</span></div>
-          <div><b style="--h:58%"></b><span>Reply</span></div>
-          <div><b class="hi" style="--h:92%"></b><span>Client</span></div>
+    {feats.map((f, i) => (
+      <article class="mx-panel" data-panel id={f.id}>
+        <div class="mx-vis">
+          {f.vis === 'ph' && <div class="mx-ph mx-ph-m" role="img" aria-label="Placeholder image"><span>Placeholder image</span></div>}
+          {f.vis === 'search' && <div class="mx-search"><div class="mx-search-bar mx-r"><i></i>Placeholder search a buyer might type</div><div class="mx-search-res mx-r" style="--d:.4s"><small>Your organisation · placeholder result</small><b>A page that answers the question</b><span></span><span></span></div><div class="mx-chip mx-r" style="--d:.8s"><i></i>Also checked in AI answers</div></div>}
+          {f.vis === 'chat' && <Fragment><div class="mx-bub mx-r">“Do you build portals for members?”<small>Visitor · 02:14</small></div><div class="mx-bub mx-bub-g mx-r" style="--d:.5s">Yes. Two quick questions, then I can offer times.<small>AI front desk · replied in 9 seconds</small></div><div class="mx-chip mx-r" style="--d:1s"><i></i>Passed to a named person</div></Fragment>}
+          {f.vis === 'todo' && <ul class="mx-todo"><li class="mx-r"><i></i><b>Owner</b><span>A named person</span></li><li class="mx-r" style="--d:.35s"><i></i><b>Next step</b><span>Agreed and dated</span></li><li class="mx-r" style="--d:.7s"><i></i><b>Reminder</b><span>Set until it becomes a meeting</span></li></ul>}
+          {f.vis === 'rows' && flow.slice(2).map((r, k) => <div class="mx-row mx-r" style={`--d:${k * 0.4}s`}><span class="mx-time">{r.t}</span><b>{r.h}</b><span class="mx-tag">{r.tag}</span></div>)}
+          {f.vis === 'bars' && <div class="mx-bars" data-grow><div><b style="--h:46%"></b><span>Page</span></div><div><b style="--h:72%"></b><span>Ad</span></div><div><b style="--h:58%"></b><span>Reply</span></div><div><b class="hi" style="--h:92%"></b><span>Client</span></div></div>}
+          {f.vis !== 'ph' && <p class="mx-note">Illustration, not a real client.</p>}
         </div>
-        <p class="mx-note">Illustration, not client data.</p>
-      </div>
-      <h3 class="mx-h3"><span>03</span>Report</h3><p class="mx-p">{story[2].d}</p>
-    </article>
+        <h3 class="mx-h3"><span>0{i + 1}</span>{f.k}</h3><p class="mx-p">{f.d}</p>
+      </article>
+    ))}
   </div>
 </section>
 
-<!-- 4. Services -->
-<section class="mx-band mx-mist">
+<!-- 4. The three services -->
+<section class="mx-band mx-mist" id="services">
   <div class="mx-c">
     <div class="mx-split">
       <h2 class="mx-h2 mx-r">You slept 8 hours. <em>Your site didn’t.</em></h2>
@@ -155,12 +168,23 @@ const faqs = [
   </div>
 </section>
 
-<!-- 5. Night band with view switch -->
-<section class="mx-band mx-night" data-switch>
+<!-- 5. Monthly Care -->
+<section class="mx-c mx-sec mx-care" id="care">
+  <div class="mx-ph mx-ph-l mx-r" role="img" aria-label="Placeholder image"><span>Placeholder image</span><div class="mx-ph-card" aria-hidden="true"><i></i><b>Care report · sample month</b></div></div>
+  <div>
+    <p class="mx-eye mx-r">Monthly Care</p>
+    <h2 class="mx-h2 mx-r" style="--d:.1s">Kept working, <em>month after month.</em></h2>
+    <p class="mx-p mx-r" style="--d:.2s">Updates, security, Google and AI search, and a report in plain words. You can read it in five minutes: what we checked and fixed, and what we suggest next. Every quarter we review it with you.</p>
+    <a class="mx-link mx-r" style="--d:.3s" href="/care">See what Care covers <i aria-hidden="true">→</i></a>
+  </div>
+</section>
+
+<!-- 6. The outcome -->
+<section class="mx-band mx-night" data-switch id="outcome">
   <div class="mx-ring" aria-hidden="true"></div>
   <div class="mx-c mx-night-in">
     <div>
-      <p class="mx-eye mx-r">Sales Pipeline</p>
+      <p class="mx-eye mx-r">The outcome</p>
       <h2 class="mx-h2 mx-r" style="--d:.1s">An enquiry desk <em>that never sleeps.</em></h2>
       <p class="mx-p mx-r" style="--d:.2s">Built for teams that answer on WhatsApp too.</p>
       <a class="mx-link mx-r" style="--d:.3s" href="/sales-pipeline">See how follow-up works <i aria-hidden="true">→</i></a>
@@ -186,8 +210,8 @@ const faqs = [
   </div>
 </section>
 
-<!-- 6. Results -->
-<section class="mx-c mx-sec">
+<!-- 7. Client results -->
+<section class="mx-c mx-sec" id="results">
   <div class="mx-split">
     <h2 class="mx-h2 mx-r">Results clients <em>can point to.</em></h2>
     <p class="mx-p mx-r" style="--d:.1s">Every number is approved by the client and measured from September 2025 to September 2026.</p>
@@ -207,8 +231,24 @@ const faqs = [
   </div>
 </section>
 
-<!-- 7. Process -->
-<section class="mx-band mx-paper2" data-steps>
+<!-- 8. What clients say -->
+<section class="mx-band mx-paper2" id="reviews">
+  <div class="mx-c mx-rev">
+    <figure class="mx-r">
+      <span class="mx-qm" aria-hidden="true">“</span>
+      <blockquote>{quote.quote}</blockquote>
+      <figcaption><b>{quote.name}</b><small>{quote.role}, {quote.client} · {quote.source}</small></figcaption>
+    </figure>
+    <a class="mx-card mx-rev-card mx-r" style="--d:.2s" href="/work/afex-hub">
+      <span class="mx-big">+<span data-count="73">73</span>%</span><b>More leads</b><small>AFEX Hub · Sep 2025 – Sep 2026</small>
+      <div class="mx-ph mx-ph-s" role="img" aria-label="Placeholder image"><span>Placeholder image</span></div>
+      <span class="mx-go">Read the client story<i aria-hidden="true">→</i></span>
+    </a>
+  </div>
+</section>
+
+<!-- 9. How we start -->
+<section class="mx-band" data-steps id="start">
   <div class="mx-c mx-steps">
     <div>
       <h2 class="mx-h2 mx-r">One system, <em>built in order.</em></h2>
@@ -222,22 +262,25 @@ const faqs = [
     </div>
     <div class="mx-ph mx-ph-l mx-r" style="--d:.15s" role="img" aria-label="Placeholder image">
       <span>Placeholder image</span>
-      <div class="mx-ph-card" aria-hidden="true"><i></i><b data-step-label>Step 1 · Research your audience</b></div>
+      <div class="mx-ph-card" data-step-card aria-hidden="true"><i></i><b data-step-label>Step 1 · Research your audience</b></div>
     </div>
   </div>
 </section>
 
-<!-- 8. Doors -->
-<section class="mx-c mx-sec">
-  <h2 class="mx-h2 mx-r">Which sounds <em>like you?</em></h2>
-  <div class="mx-doors">
-    {doors.map((d, i) => <a class="mx-door mx-r" style={`--d:${i * 0.08}s`} href={d.href}><span><q>{d.q}</q><small>{d.a}</small></span><i aria-hidden="true">→</i></a>)}
+<!-- 10. Agreed in writing -->
+<section class="mx-band mx-mist" id="promises">
+  <div class="mx-c">
+    <p class="mx-eye mx-r">Agreed in writing</p>
+    <h2 class="mx-h2 mx-r" style="--d:.1s">Dates and ownership, <em>before we start.</em></h2>
+    <div class="mx-g3 mx-prom">
+      {promises.map((p, i) => <div class="mx-card mx-r" style={`--d:${i * 0.14}s`}><div class="mx-big">{p.n}<small>{p.u}</small></div><b>{p.h}</b><p class="mx-p">{p.d}</p></div>)}
+    </div>
   </div>
 </section>
 
-<!-- 9. Questions -->
-<section class="mx-c mx-sec mx-faq-wrap">
-  <h2 class="mx-h2 mx-r">Before you <em>book.</em></h2>
+<!-- 11. Questions -->
+<section class="mx-c mx-sec mx-faq-wrap" id="questions">
+  <div><p class="mx-eye mx-r">FAQs</p><h2 class="mx-h2 mx-r">Before you <em>book.</em></h2><a class="mx-link mx-r" href="#book">See if we are a fit <i aria-hidden="true">→</i></a></div>
   <div class="mx-faq">
     {faqs.map((f, i) => (
       <div class="mx-q mx-r" style={`--d:${i * 0.06}s`}>
@@ -248,13 +291,13 @@ const faqs = [
   </div>
 </section>
 
-<!-- 10. Close -->
-<section class="mx-band mx-close">
+<!-- 12. Close, with the form again -->
+<section class="mx-band mx-close" id="book">
   <div class="mx-aurora" aria-hidden="true"><i></i><i></i><i></i></div>
-  <div class="mx-c">
-    <h2 class="mx-h1 mx-r">Turn interest <em>into action.</em></h2>
-    <p class="mx-lead mx-r" style="--d:.12s">Book a planning call with a director. A short message is enough to start.</p>
-    <div class="mx-cta mx-r" style="--d:.24s"><a class="mx-btn mx-btn-w" href="/contact#book">Book a planning call</a><a class="mx-btn mx-btn-ow" href="/contact" data-open-chat="write">Send a message</a></div>
+  <div class="mx-c mx-close-in">
+    <div><h2 class="mx-h1 mx-r">Turn interest <em>into action.</em></h2>
+    <p class="mx-lead mx-r" style="--d:.12s">Tell us what sounds like you, then book a planning call with a director.</p></div>
+    <div class="mx-fit-wrap mx-r" style="--d:.24s"><FitForm id="close" /></div>
   </div>
 </section>
 
@@ -454,7 +497,7 @@ const faqs = [
 .mx-door:hover>i{transform:translateX(6px);background:var(--violet);color:#fff}
 
 /* Questions */
-.mx-faq-wrap{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1fr);gap:72px;padding-top:40px}
+.mx-faq-wrap{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1fr);gap:72px}
 .mx-q{border-top:1px solid var(--line)}.mx-q:last-child{border-bottom:1px solid var(--line)}
 .mx-q button{display:flex;justify-content:space-between;align-items:center;gap:20px;width:100%;padding:22px 0;border:0;background:none;text-align:left;font:500 19px 'General Sans',system-ui,sans-serif;color:var(--ink);cursor:pointer}
 .mx-q button i{position:relative;flex:none;width:16px;height:16px}
@@ -469,6 +512,94 @@ const faqs = [
 .mx-close{background:linear-gradient(140deg,var(--violet),var(--night) 70%);color:#fff;text-align:center;margin:0 16px 16px;border-radius:32px}
 .mx-close em{color:var(--lilac)}.mx-close .mx-lead{color:#e4def8}
 .mx-close .mx-aurora{opacity:.35;inset:0}
+
+
+/* Menu */
+.mx-nav{position:sticky;top:12px;z-index:60;display:flex;align-items:center;gap:24px;max-width:1160px;margin:12px auto 0;padding:8px 8px 8px 22px;border-radius:999px;background:rgba(255,255,255,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 0 0 1px var(--line),0 20px 40px -30px rgba(20,7,90,.5)}
+.mx-nav-logo img{display:block;height:28px;width:auto}
+.mx-nav nav{display:flex;flex:1;align-items:center;justify-content:space-between;gap:20px}
+.mx-nav ul{display:flex;align-items:center;gap:6px;margin:0 auto!important}
+.mx-nav li{position:relative}
+.mx-nav li>a,.mx-dd>button{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border:0;border-radius:999px;background:none;font:500 15px 'General Sans',system-ui,sans-serif;color:var(--ink);text-decoration:none;cursor:pointer;transition:background .5s var(--ease),color .5s var(--ease)}
+.mx-nav li>a:hover,.mx-dd>button:hover,.mx-dd>button[aria-expanded=true]{background:var(--mist);color:var(--violet)}
+.mx-dd>button i{width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .6s var(--ease)}
+.mx-dd>button[aria-expanded=true] i{transform:translateY(2px) rotate(225deg)}
+.mx-dd-panel{position:absolute;left:0;top:100%;padding-top:14px;visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .6s var(--ease),transform .6s var(--ease),visibility 0s .6s}
+.mx-dd-panel>div{display:grid;grid-template-columns:1fr 1fr;gap:4px;width:520px;padding:10px;border-radius:22px;background:#fff;box-shadow:0 0 0 1px var(--line),0 30px 60px -30px rgba(20,7,90,.5)}
+.mx-dd>button[aria-expanded=true]+.mx-dd-panel{visibility:visible;opacity:1;transform:none;transition-delay:0s}
+.mx-dd-panel a{display:block;padding:12px 14px;border-radius:14px;color:var(--ink);text-decoration:none;transition:background .5s var(--ease)}
+.mx-dd-panel a:hover{background:var(--mist)}.mx-dd-panel b{font-weight:600;font-size:15px}
+.mx-btn-s{min-height:42px;padding:0 20px;font-size:14px;border:0;cursor:pointer;font-family:inherit}
+.mx-burger{display:none;margin-left:auto;width:42px;height:42px;border:0;border-radius:50%;background:var(--mist);cursor:pointer;position:relative}
+.mx-burger i,.mx-burger i::before{position:absolute;left:13px;width:16px;height:2px;background:var(--night);content:"";transition:transform .5s var(--ease)}
+.mx-burger i{top:17px}.mx-burger i::before{left:0;top:6px}
+.mx-burger[aria-expanded=true] i{transform:translateY(3px) rotate(45deg)}.mx-burger[aria-expanded=true] i::before{transform:translateY(-6px) rotate(-90deg)}
+.mx [id]{scroll-margin-top:96px}
+
+/* Step-by-step form */
+.mx-fit-wrap{max-width:560px;margin:48px auto 0;text-align:left}
+.mx-fit{padding:24px;border-radius:26px;background:rgba(255,255,255,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--ink);box-shadow:0 1px 0 #fff inset,0 0 0 1px rgba(196,181,253,.5),0 40px 80px -50px rgba(20,7,90,.5)}
+.mx-fit-head{display:flex;justify-content:space-between;align-items:baseline;font-size:14px}.mx-fit-head b{font-weight:600}.mx-fit-head span{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+.mx-fit-bar{height:3px;border-radius:3px;background:var(--line);overflow:hidden;margin:12px 0 20px}
+.mx-fit-bar b{display:block;height:100%;width:25%;border-radius:3px;background:linear-gradient(90deg,var(--lilac),var(--violet));transition:width 1s var(--ease)}
+.mx-fit-steps{display:grid}
+.mx-fit-step{grid-area:1/1;border:0;margin:0;padding:0;min-width:0;display:grid;gap:10px;align-content:start;opacity:0;transform:translateX(18px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.mx-fit-step[hidden]{display:none}.mx-fit-step.on{opacity:1;transform:none}
+.mx-fit legend{padding:0;margin-bottom:14px;font-size:22px;font-weight:500;letter-spacing:-.02em;line-height:1.2}
+.mx .mx-phq{font-family:inherit;font-style:normal;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:var(--mist);color:var(--night);vertical-align:middle;margin-left:6px}
+.mx-opt{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:16px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);font-size:15px;font-weight:500;cursor:pointer;transition:box-shadow .5s var(--ease),background .5s var(--ease),transform .5s var(--ease)}
+.mx-opt:hover{box-shadow:inset 0 0 0 1px var(--lilac);transform:translateX(4px)}
+.mx-opt input{appearance:none;flex:none;width:18px;height:18px;margin:0;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--lilac);transition:box-shadow .5s var(--ease)}
+.mx-opt input:checked{box-shadow:inset 0 0 0 6px var(--violet)}
+.mx-opt:has(input:checked){background:var(--mist);box-shadow:inset 0 0 0 1.5px var(--violet)}
+.mx-opt:has(input:focus-visible){outline:2px solid var(--violet);outline-offset:3px}
+.mx-field{display:grid;gap:6px;font-size:13px;font-weight:600}
+.mx-field input{min-height:48px;padding:0 14px;border:0;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);font:400 16px 'General Sans',system-ui,sans-serif;color:var(--ink);transition:box-shadow .5s var(--ease)}
+.mx-field input:focus{outline:0;box-shadow:inset 0 0 0 1.5px var(--violet)}
+.mx-fit-done b{font-size:22px;font-weight:500}
+.mx-fit-nav{display:flex;justify-content:space-between;align-items:center;margin-top:18px}
+.mx-fit-nav .mx-btn{margin-left:auto}
+.mx-fit-back{border:0;background:none;font:600 14px 'General Sans',system-ui,sans-serif;color:var(--muted);cursor:pointer;padding:10px 0}
+.mx-fit-back[hidden],.mx-fit-nav [data-fit-next][hidden]{display:none}
+
+/* Extra pieces */
+.mx-ph-m{min-height:230px}
+.mx-search{display:grid;gap:12px}
+.mx-search-bar{display:flex;align-items:center;gap:10px;padding:14px 18px;border-radius:999px;background:#fff;font-size:15px;color:var(--muted);box-shadow:0 14px 30px -24px rgba(20,7,90,.5)}
+.mx-search-bar i{width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--violet)}
+.mx-search-res{display:grid;gap:8px;padding:18px;border-radius:18px;background:#fff;box-shadow:0 14px 30px -24px rgba(20,7,90,.5)}
+.mx-search-res b{color:var(--violet);font-weight:600}.mx-search-res span{height:8px;border-radius:8px;background:var(--mist)}.mx-search-res span:last-child{width:70%}
+.mx-rail a{color:inherit;text-decoration:none;display:block}
+.mx-story-l .mx-eye{margin-bottom:16px!important}
+.mx-care{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);gap:72px;align-items:center}
+.mx-care .mx-eye{margin-bottom:16px!important}.mx-care .mx-p{margin-top:18px!important}
+.mx-rev{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:72px;align-items:center}
+.mx-rev figure{margin:0;position:relative}
+.mx-qm{display:block;font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-size:120px;line-height:.7;color:var(--violet);height:56px}
+.mx-rev blockquote{margin:0;font-size:clamp(22px,2.4vw,30px);font-weight:500;letter-spacing:-.02em;line-height:1.3}
+.mx-rev figcaption{margin-top:24px}.mx-rev figcaption b{font-weight:600}
+.mx-rev-card{background:linear-gradient(150deg,#fff,var(--mist) 70%,#ddd0ff)}.mx-rev-card .mx-ph{margin-top:14px}
+.mx-prom{margin-top:48px}.mx-prom .mx-big small{display:inline;font-size:18px;letter-spacing:0;margin-left:8px;color:var(--violet);font-weight:600}
+.mx-prom b{font-size:19px;font-weight:600;margin-top:14px}
+#promises .mx-eye,#questions .mx-eye{margin-bottom:16px!important}
+.mx-close-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:56px;align-items:center;text-align:left}
+.mx-close .mx-h1{margin-inline:0!important}.mx-close .mx-lead{margin-inline:0!important}.mx-close .mx-fit-wrap{margin-top:0}
+.mx-close .mx-fit{background:#fff}
+
+@media(max-width:900px){
+  .mx-nav{margin:8px 8px 0;top:8px;border-radius:26px;flex-wrap:wrap;gap:0;padding:8px 8px 8px 18px}
+  .mx-burger{display:block}
+  .mx-nav nav{display:none;flex-basis:100%;flex-direction:column;align-items:stretch;padding:12px 4px 8px;max-height:70vh;overflow:auto}
+  .mx-nav.open nav{display:flex}
+  .mx-nav ul{flex-direction:column;align-items:stretch;margin:0!important}
+  .mx-nav li>a,.mx-dd>button{width:100%;justify-content:space-between}
+  .mx-dd-panel{position:static;padding:0;display:none;visibility:visible;opacity:1;transform:none}
+  .mx-dd>button[aria-expanded=true]+.mx-dd-panel{display:block}
+  .mx-dd-panel>div{width:auto;grid-template-columns:1fr;box-shadow:none;background:var(--paper);margin:4px 0 8px}
+  .mx-care,.mx-rev,.mx-close-in{grid-template-columns:1fr;gap:36px}
+  .mx-close-in{text-align:center}.mx-close .mx-h1,.mx-close .mx-lead{margin-inline:auto!important}
+  .mx-fit{padding:18px}.mx-fit legend{font-size:19px}
+}
 
 /* The site's own paragraph rule is more specific than a single class, so restate ours. */
 .v3 .mx p.mx-flag{font-size:12px;color:var(--night)}
@@ -586,7 +717,7 @@ const faqs = [
   // Steps: advance on their own while in view; a click takes over.
   var st = root.querySelector('[data-steps]');
   if (st) {
-    var tabs = $('.mx-tabs button', st), txt = $('.mx-step', st), tabsEl = st.querySelector('.mx-tabs'), label = st.querySelector('[data-step-label]'), card = st.querySelector('.mx-ph-card'), cur = 0, auto = !calm, vis = false, timer;
+    var tabs = $('.mx-tabs button', st), txt = $('.mx-step', st), tabsEl = st.querySelector('.mx-tabs'), label = st.querySelector('[data-step-label]'), card = st.querySelector('[data-step-card]'), cur = 0, auto = !calm, vis = false, timer;
     if (calm) tabsEl.classList.add('still');
     function go(n) {
       cur = n;
@@ -599,6 +730,35 @@ const faqs = [
     tabs.forEach(function (b) { b.addEventListener('click', function () { auto = false; tabsEl.classList.add('still'); clearInterval(timer); go(+b.dataset.step); }); });
     new IntersectionObserver(function (es) { vis = es[0].isIntersecting; if (vis && auto) go(cur); loop(); }, { threshold: 0.3 }).observe(st);
   }
+
+
+  // Menu: drop-downs open on click, close on outside click or Escape; the mobile menu folds away after a choice.
+  var nav = root.querySelector('[data-nav]');
+  if (nav) {
+    var dds = $('.mx-dd > button', nav), burger = nav.querySelector('.mx-burger');
+    function shut(except) { dds.forEach(function (b) { if (b !== except) b.setAttribute('aria-expanded', 'false'); }); }
+    dds.forEach(function (b) { b.addEventListener('click', function (e) { e.stopPropagation(); var open = b.getAttribute('aria-expanded') === 'true'; shut(b); b.setAttribute('aria-expanded', open ? 'false' : 'true'); }); });
+    burger.addEventListener('click', function () { var o = nav.classList.toggle('open'); burger.setAttribute('aria-expanded', o ? 'true' : 'false'); });
+    document.addEventListener('click', function (e) { if (!nav.contains(e.target)) shut(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') shut(); });
+    $('a[href^="#"]', nav).forEach(function (a) { a.addEventListener('click', function () { shut(); nav.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); }); });
+  }
+
+  // Step-by-step form. Nothing is sent: the last step only says so.
+  $('[data-fit]').forEach(function (f) {
+    var stepsF = $('.mx-fit-step', f), bar = f.querySelector('.mx-fit-bar b'), count = f.querySelector('[data-fit-count]'), back = f.querySelector('[data-fit-back]'), next = f.querySelector('[data-fit-next]'), at = 0;
+    function show(n) {
+      at = Math.max(0, Math.min(stepsF.length - 1, n));
+      swap(stepsF, at);
+      bar.style.width = ((at + 1) / stepsF.length * 100) + '%';
+      count.textContent = 'Step ' + (at + 1) + ' of ' + stepsF.length;
+      back.hidden = at === 0; next.hidden = at === stepsF.length - 1;
+    }
+    f.addEventListener('submit', function (e) { e.preventDefault(); });
+    next.addEventListener('click', function () { show(at + 1); });
+    back.addEventListener('click', function () { show(at - 1); });
+    $('input[type=radio]', f).forEach(function (r) { r.addEventListener('change', function () { setTimeout(function () { show(at + 1); }, 600); }); });
+  });
 
   // Questions.
   $('.mx-q button').forEach(function (b) {
