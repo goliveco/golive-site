@@ -1,0 +1,174 @@
+/**
+ * Editable content for the new-site preview under /lab.
+ * status 'approved' = taken from the live, approved Golive pages. status 'draft' = written for this preview and
+ * awaiting director approval. Draft tags show in previews only (see LabShell: showDrafts).
+ */
+export type Status = 'approved' | 'draft';
+
+export const brand = { name: 'Golive Interactive', line: 'Turn interest into action', logo: '/brand/golive-logo.svg', logoWhite: '/brand/golive-logo-white.svg' };
+
+export const nav = {
+  cta: { label: 'Get a website review', href: '#review' },
+  items: [
+    { label: 'What we build', href: '#build', children: [
+      { href: '#website', t: 'Your website', d: 'Shows the work, asks for the enquiry' },
+      { href: '#search', t: 'Local search', d: 'Found for the work you want' },
+      { href: '#enquiry-form', t: 'Smart enquiry form', d: 'Customers show what they need' },
+      { href: '#response', t: 'Lead response', d: 'Every enquiry acknowledged' },
+      { href: '#quotation', t: 'Interactive quotation', d: 'Extras chosen by the customer' },
+      { href: '#follow-up', t: 'Automatic follow-up', d: 'Reminders until they decide' },
+      { href: '#included', t: 'What is included', d: 'The whole package on one list' },
+    ] },
+    { label: 'Working together', href: '#start', children: [
+      { href: '#start', t: 'Getting started', d: 'From review to launch' },
+      { href: '#monthly', t: 'Each month', d: 'What we do after launch' },
+      { href: '#journey', t: 'The journey', d: 'From enquiry to accepted quotation' },
+    ] },
+    { label: 'Client results', href: '#results' },
+    { label: 'FAQs', href: '#faqs' },
+  ],
+};
+
+export const hero = {
+  status: 'draft' as Status,
+  h1: ['A website that turns enquiries into', 'accepted quotations.'],
+  lead: 'For Kenyan service businesses that sell through enquiries and quotations. Golive builds the website, gets it found locally, acknowledges every enquiry and follows up each quotation until the customer decides.',
+  secondary: { label: 'See what we build', href: '#build' },
+};
+
+/** Fictional business used in every demonstration. "Mfano" is Swahili for "example". Not a client. */
+export const demoBiz = { name: 'Mfano Interiors', place: 'Nairobi', customer: 'Wanjiru K.', note: 'Fictional business and customer, for demonstration only.' };
+
+export const parts = [
+  { id: 'website', short: 'Service pages that show finished work and ask for the enquiry.', k: 'Your website', demo: 'website', status: 'draft' as Status,
+    h: ['Show the work.', 'Then ask for the enquiry.'],
+    d: 'Each service page puts a finished project, what the customer said and a clear enquiry action side by side. A visitor who likes what they see can ask straight away.' },
+  { id: 'search', short: 'Google Business Profile, service and area pages, and answers for AI search.', k: 'Local search', demo: 'search', status: 'draft' as Status,
+    h: ['Be found for the work', 'you want more of.'],
+    d: 'We set up your Google Business Profile and build pages for the services and areas you cover. We also answer the questions buyers ask before they enquire, so AI search tools can find and quote you.' },
+  { id: 'enquiry-form', short: 'A visual form for the service, requirements, timing and contact details.', k: 'Smart enquiry form', demo: 'enquiry', status: 'draft' as Status,
+    h: ['Let customers show you', 'what they need.'],
+    d: 'A visual form asks for the service, the requirements, the timing and how to reach them. You start the conversation already knowing what the job is.' },
+  { id: 'response', short: 'An acknowledgement to the customer and a notification to your team.', k: 'Lead response', demo: 'response', status: 'draft' as Status,
+    h: ['Acknowledge every enquiry,', 'even when you are on site.'],
+    d: 'Each enquiry is captured, the customer gets an acknowledgement and your team gets a notification with the details. Nothing waits unseen in an inbox.' },
+  { id: 'quotation', short: 'One link in KSh with extras the customer can add or remove.', k: 'Interactive quotation', demo: 'quote', status: 'draft' as Status,
+    h: ['Quote once.', 'Let the customer choose the extras.'],
+    d: 'You send one link. The customer sees the scope in KSh, adds or removes extras, watches the total update and accepts on their phone. You set the prices.' },
+  { id: 'follow-up', short: 'Polite reminders that stop as soon as the customer accepts.', k: 'Automatic follow-up', demo: 'followup', status: 'draft' as Status,
+    h: ['Follow up every', 'open quotation.'],
+    d: 'If a customer has not answered, a polite reminder goes out on the schedule you set. As soon as they accept, the remaining reminders are cancelled.' },
+];
+
+export const quote = {
+  ref: 'Q-0001', title: 'Office fit-out, 50 to 150 m²', base: { label: 'Fit-out as scoped', price: 480000 },
+  extras: [
+    { id: 'desk', label: 'Reception desk', price: 65000, on: false },
+    { id: 'glass', label: 'Glass partition', price: 120000, on: true },
+    { id: 'cable', label: 'Cable management', price: 28000, on: false },
+  ],
+  note: 'Illustrative prices in KSh for a fictional business. No payment is taken.',
+};
+
+export const enquiry = {
+  stages: [
+    { key: 'service', q: 'Which service do you need?', options: ['Office fit-out', 'Fitted kitchen', 'Wardrobes'] },
+    { key: 'size', q: 'How large is the space?', options: ['Up to 50 m²', '50 to 150 m²', 'Over 150 m²'] },
+    { key: 'timing', q: 'When do you need it?', options: ['This month', 'In 1 to 3 months', 'Just planning'] },
+  ],
+};
+
+export const followup = {
+  steps: [
+    { day: 0, label: 'Quotation sent', kind: 'sent' },
+    { day: 0, label: 'Awaiting response', kind: 'waiting' },
+    { day: 2, label: 'Reminder 1', kind: 'reminder' },
+    { day: 5, label: 'Reminder 2', kind: 'reminder' },
+  ],
+  lastDay: 6,
+};
+
+export const included = {
+  status: 'draft' as Status,
+  h: ['One package.', 'Six parts that work together.'],
+  d: 'Website development, local search, a smart enquiry form, lead response, interactive quotations and automatic follow-up, set up and run as one system.',
+};
+
+export const monthly = {
+  status: 'draft' as Status,
+  h: ['After launch,', 'the work carries on.'],
+  d: 'Each month we keep the system working and tell you plainly what it produced.',
+  items: [
+    { t: 'New projects published', d: 'Send us photos of finished work. We add them to your website and your Google profile.' },
+    { t: 'Search checked', d: 'We check how visible you are on Google and AI search, and fix what has slipped.' },
+    { t: 'Kept working and secure', d: 'Updates, backups, forms, quotations and reminders are checked and maintained.' },
+    { t: 'A report in plain words', d: 'Where enquiries came from, which became quotations, and what we suggest next.' },
+  ],
+};
+
+export const journey = {
+  status: 'draft' as Status,
+  h: ['From first search', 'to accepted quotation.'],
+  d: 'Every stage hands the customer to the next one, so nobody is left waiting.',
+  stages: [
+    { t: 'Found', d: 'A buyer searches and finds your service page.' },
+    { t: 'Enquiry', d: 'They tell you what they need on the enquiry form.' },
+    { t: 'Acknowledged', d: 'They get a reply. Your team gets the details.' },
+    { t: 'Quoted', d: 'You send one quotation link with extras.' },
+    { t: 'Followed up', d: 'Reminders go out while the quotation is open.' },
+    { t: 'Accepted', d: 'They accept. The reminders stop.' },
+  ],
+};
+
+/** Approved client results (confirmed by the director, 18 Dec 2026). Measured Sep 2025 to Sep 2026. */
+export const results = {
+  status: 'approved' as Status,
+  h: ['Results clients', 'can point to.'],
+  d: 'Every number is approved by the client and measured from September 2025 to September 2026.',
+  note: 'These come from Golive’s existing client work, before this package was offered.',
+  items: [
+    { n: 73, tag: 'Leads', who: 'AFEX Hub · 115 leads' },
+    { n: 74, tag: 'Bookings', who: 'Ankole Grill' },
+    { n: 54, tag: 'Donations', who: 'Lanterns for Light' },
+    { n: 23, tag: 'Leads', who: 'eBee shop' },
+    { n: 23, tag: 'Lead submissions', who: 'Dynamic' },
+    { n: 17, tag: 'Bookings', who: 'Crestview Daycare' },
+  ],
+};
+
+export const start = {
+  status: 'draft' as Status,
+  h: ['Getting started', 'is three steps.'],
+  d: 'We agree the scope and dates in writing before any work begins.',
+  steps: [
+    { k: 'Website review', d: 'A director looks at your website, your Google profile and how enquiries reach you today, then tells you what to fix first.' },
+    { k: 'Set-up', d: 'You share your services, the areas you cover, your prices and photos of finished work. We build the website, forms, quotations and follow-ups.' },
+    { k: 'Launch and handover', d: 'We test every form, quotation and reminder, then walk your team through a first enquiry from notification to quotation.' },
+  ],
+};
+
+export const faqs: { q: string; a: string; status: Status }[] = [
+  { status: 'draft', q: 'Who is this for?', a: 'Kenyan service businesses that win work through enquiries and quotations, and that have room to take on more.' },
+  { status: 'approved', q: 'Do we own the website?', a: 'Yes. The domain, code, content, CRM and accounts are set up in your organisation’s name and handed over at launch.' },
+  { status: 'draft', q: 'Who sets the prices on our quotations?', a: 'You do. We build your quotation template with your services, extras and prices, and update it when they change.' },
+  { status: 'draft', q: 'Does the quotation take payment?', a: 'Not by default. The customer accepts the quotation online, and you invoice and collect payment in your usual way.' },
+  { status: 'draft', q: 'What happens when a customer accepts?', a: 'You are notified, the quotation is marked accepted and any reminders still pending are cancelled.' },
+  { status: 'approved', q: 'What is in the monthly report?', a: 'A short health report you can read in five minutes: what we checked and fixed, how visible you are on Google and AI search, and what we suggest next. Every quarter we review it with you.' },
+];
+
+/** DRAFT six-step qualification form. Replace with the directors' approved steps when supplied. */
+export const review = {
+  status: 'draft' as Status,
+  title: 'Get a website review',
+  steps: [
+    { key: 'sells', type: 'choice', q: 'What kind of service do you sell?', options: ['Construction and fit-out', 'Home and property services', 'Professional services', 'Events and hospitality', 'Something else'] },
+    { key: 'channel', type: 'choice', q: 'How do most enquiries reach you today?', options: ['Website form', 'WhatsApp', 'Phone calls', 'Referrals', 'Social media'] },
+    { key: 'followup', type: 'choice', q: 'What happens after you send a quotation?', options: ['We follow up every one', 'We follow up when we remember', 'We wait for the customer to reply'] },
+    { key: 'site', type: 'choice', q: 'Do you have a website today?', options: ['Yes, and we want to keep it', 'Yes, and we want to replace it', 'Not yet'] },
+    { key: 'contact', type: 'contact', q: 'Who should a director speak to?' },
+    { key: 'time', type: 'schedule', q: 'Choose a time for your review' },
+  ],
+  summaryLabels: { sells: 'Service', channel: 'Enquiries arrive by', followup: 'After a quotation', site: 'Website', name: 'Name', business: 'Business', email: 'Email', phone: 'Phone' },
+};
+
+export const closing = { h: ['Turn interest', 'into action.'], d: 'Answer six short questions, then choose a time for a website review with a director. Times are in East Africa Time.' };

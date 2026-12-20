@@ -1,0 +1,100 @@
+---
+/**
+ * Service demonstrations for the new-site preview. Every demo uses a fictional business (demoBiz), is labelled as a
+ * demonstration and sends, stores and charges nothing. Behaviour lives in scripts/lab.ts.
+ */
+import { demoBiz, quote, enquiry, followup } from '../../content/data/lab-site';
+interface Props { kind: string }
+const { kind } = Astro.props;
+const ksh = (n: number) => 'KSh ' + n.toLocaleString('en-KE');
+const startTotal = quote.base.price + quote.extras.filter((e) => e.on).reduce((a, e) => a + e.price, 0);
+---
+<div class="lb-demo" data-demo={kind}>
+  <div class="lb-demo-top"><span class="lb-demo-tag">Demonstration</span><span>{demoBiz.name} · fictional</span></div>
+
+  {kind === 'website' && (
+    <div class="lb-site">
+      <div class="lb-site-bar" aria-hidden="true"><i></i><i></i><i></i><span>mfano-interiors.example/office-fit-out</span></div>
+      <div class="lb-site-body">
+        <div class="lb-ph" role="img" aria-label="Placeholder for a project photograph"><span>Project photo placeholder</span></div>
+        <div class="lb-site-txt">
+          <small>Finished project · Westlands, {demoBiz.place}</small>
+          <b>Office fit-out for a 40-person team</b>
+          <blockquote>“Illustrative review. A real customer’s words would appear here.”<cite>Placeholder, not a real review</cite></blockquote>
+          <a class="lb-btn lb-btn-s" href="#enquiry-form">Request a quotation</a>
+        </div>
+      </div>
+    </div>
+  )}
+
+  {kind === 'search' && (
+    <div class="lb-serp">
+      <div class="lb-serp-bar"><i aria-hidden="true"></i>office fit-out westlands</div>
+      <div class="lb-serp-res">
+        <small>{demoBiz.name} · Local projects</small>
+        <b>Office fit-out in Westlands | {demoBiz.name}</b>
+        <p>See a recent Westlands fit-out. Choose what you need and request a quotation.</p>
+      </div>
+      <div class="lb-serp-res lb-serp-q">
+        <small>Question a buyer might ask an AI search tool</small>
+        <b>“Who does office fit-outs near Westlands?”</b>
+        <p>Your service page answers it in plain words, so it can be found and quoted.</p>
+      </div>
+      <p class="lb-small">Illustrative search result. Rankings are not guaranteed.</p>
+    </div>
+  )}
+
+  {kind === 'enquiry' && (
+    <div class="lb-enq" data-enq>
+      <div class="lb-enq-head"><span data-enq-count aria-live="polite">Question 1 of 4</span></div>
+      {enquiry.stages.map((s, i) => (
+        <fieldset class:list={['lb-step', i === 0 && 'on']} hidden={i !== 0}>
+          <legend>{s.q}</legend>
+          <div class="lb-tiles">{s.options.map((o, k) => <label class="lb-tile"><input type="radio" name={`enq-${s.key}`} data-enq-key={s.key} value={o} checked={k === (i === 1 ? 1 : 0)} /><span>{i === 0 && <i class="lb-ph lb-ph-xs" aria-hidden="true"></i>}{o}</span></label>)}</div>
+        </fieldset>
+      ))}
+      <fieldset class="lb-step" hidden>
+        <legend>How should we reach you?</legend>
+        <dl class="lb-kv"><div><dt>Name</dt><dd>{demoBiz.customer}</dd></div><div><dt>Phone</dt><dd>07•• ••• 214</dd></div></dl>
+        <p class="lb-small">Sample details are filled in for you. Nothing is submitted.</p>
+        <p class="lb-ok" data-enq-done hidden role="status">Demonstration enquiry captured. See what happens next in <a href="#response">Lead response</a>.</p>
+      </fieldset>
+      <div class="lb-form-nav"><button type="button" class="lb-back" data-enq-back hidden>Back</button><button type="button" class="lb-btn lb-btn-s" data-enq-next>Continue</button></div>
+    </div>
+  )}
+
+  {kind === 'response' && (
+    <div class="lb-resp" data-resp>
+      <ol>
+        <li><small>1 · Enquiry captured</small><b>{demoBiz.customer}</b><span data-resp-sum>Office fit-out · 50 to 150 m² · This month</span></li>
+        <li class="lb-resp-msg"><small>2 · Acknowledgement to the customer</small><span>Thank you, Wanjiru. We have your request for <span data-resp-svc>an office fit-out</span>. One of our team will call you to go over the details.</span></li>
+        <li><small>3 · Notification to your team</small><b>New enquiry to call back</b><span data-resp-sum>Office fit-out · 50 to 150 m² · This month</span></li>
+      </ol>
+      <button type="button" class="lb-back" data-resp-replay>Replay</button>
+    </div>
+  )}
+
+  {kind === 'quote' && (
+    <div class="lb-quote" data-quote data-base={quote.base.price}>
+      <div class="lb-quote-head"><b>{quote.title}</b><small>Quotation {quote.ref} · for {demoBiz.customer}</small></div>
+      <div class="lb-quote-row"><span>{quote.base.label}</span><span>{ksh(quote.base.price)}</span></div>
+      <fieldset><legend>Extras</legend>
+        {quote.extras.map((e) => <label class="lb-quote-row lb-quote-x"><input type="checkbox" data-price={e.price} checked={e.on} /><span>{e.label}</span><span>{ksh(e.price)}</span></label>)}
+      </fieldset>
+      <div class="lb-quote-row lb-quote-total"><span>Total</span><output data-total aria-live="polite">{ksh(startTotal)}</output></div>
+      <div class="lb-form-nav"><p class="lb-small">{quote.note}</p><button type="button" class="lb-btn lb-btn-s" data-accept>Accept quotation</button></div>
+      <p class="lb-ok" data-accepted hidden role="status">Accepted in this demonstration. See the reminders stop in <a href="#follow-up">Automatic follow-up</a>.</p>
+    </div>
+  )}
+
+  {kind === 'followup' && (
+    <div class="lb-fu" data-fu data-last={followup.lastDay}>
+      <div class="lb-fu-head"><b>Quotation {quote.ref}</b><span data-fu-day aria-live="polite">Day 0</span></div>
+      <ol>
+        {followup.steps.map((s) => <li data-kind={s.kind} data-day={s.day}><i aria-hidden="true"></i><span>{s.label}</span><small data-state></small></li>)}
+        <li data-kind="accepted" hidden><i aria-hidden="true"></i><span>Accepted by the customer</span><small data-state>Done</small></li>
+      </ol>
+      <div class="lb-form-nav"><button type="button" class="lb-back" data-fu-reset>Reset</button><span class="lb-fu-btns"><button type="button" class="lb-btn lb-btn-s lb-btn-o" data-fu-next>Next day</button><button type="button" class="lb-btn lb-btn-s" data-fu-accept>Customer accepts</button></span></div>
+    </div>
+  )}
+</div>

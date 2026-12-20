@@ -1,0 +1,48 @@
+---
+/** Shell for the new-site preview pages under /lab: menu, footer, styles and behaviour. Preview only: noindex, unlinked from the live site. */
+import Base from '../../layouts/Base.astro';
+import '../../styles/lab.css';
+import { brand, nav } from '../../content/data/lab-site';
+interface Props { title: string; description: string; home?: boolean }
+const { title, description, home = false } = Astro.props;
+const base = home ? '' : '/lab/';
+const link = (h: string) => (h.startsWith('#') ? base + h : h);
+// Draft tags and unfinished proof show in previews only. Production builds (PUBLIC_ALLOW_INDEX=true) hide them.
+const showDrafts = import.meta.env.PUBLIC_ALLOW_INDEX !== 'true';
+---
+<Base title={title} description={description} v3 noindex>
+<script is:inline>document.documentElement.classList.add('lb-js');</script>
+<div class:list={['lb', showDrafts && 'lb-drafts']} id="top">
+  {showDrafts && <p class="lb-flag" role="note">Preview of the new site · demonstrations send nothing · not live</p>}
+  <header class="lb-nav" data-nav>
+    <a class="lb-nav-logo" href={home ? '#top' : '/lab/'} aria-label={`${brand.name} home`}><img src={brand.logo} alt={brand.name} width="135" height="32" /></a>
+    <button class="lb-burger" type="button" aria-expanded="false" aria-controls="lb-menu" aria-label="Menu"><i></i></button>
+    <nav id="lb-menu" aria-label="Main">
+      <ul>
+        {nav.items.map((m) => m.children ? (
+          <li class="lb-dd">
+            <button type="button" aria-expanded="false">{m.label}<i aria-hidden="true"></i></button>
+            <div class="lb-dd-panel"><div>{m.children.map((it) => <a href={link(it.href)}><b>{it.t}</b><small>{it.d}</small></a>)}</div></div>
+          </li>
+        ) : <li><a href={link(m.href)}>{m.label}</a></li>)}
+      </ul>
+      <a class="lb-btn lb-btn-s" href={link(nav.cta.href)}>{nav.cta.label}</a>
+    </nav>
+  </header>
+
+  <slot />
+
+  <footer class="lb-foot">
+    <div class="lb-c lb-foot-in">
+      <div><img src={brand.logo} alt={brand.name} width="135" height="32" /><p>{brand.line}.</p></div>
+      <ul aria-label="Footer">
+        {nav.items.map((m) => <li><a href={link(m.href)}>{m.label}</a></li>)}
+        <li><a href={link(nav.cta.href)}>{nav.cta.label}</a></li>
+        <li><a href="/lab/privacy-policy">Privacy policy</a></li>
+      </ul>
+    </div>
+    <div class="lb-c lb-foot-b"><span>© {new Date().getFullYear()} Golive Interactive Limited, Nairobi</span><a href="#top">Back to top</a></div>
+  </footer>
+</div>
+<script>import '../../scripts/lab';</script>
+</Base>

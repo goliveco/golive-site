@@ -1,0 +1,125 @@
+---
+// PREVIEW of the new Golive site (brief of 20 Dec 2026). Lives under /lab so every existing route stays as it is.
+// Noindex, not in the sitemap, not linked from the live site. Content: src/content/data/lab-site.ts.
+import LabShell from '../../components/lab/LabShell.astro';
+import ReviewForm from '../../components/lab/ReviewForm.astro';
+import Demo from '../../components/lab/Demo.astro';
+import { getClientLogos } from '../../content';
+import { asset } from '../../lib';
+import testimonials from '../../content/data/testimonials.json';
+import { hero, parts, included, monthly, journey, results, start, faqs, closing, brand } from '../../content/data/lab-site';
+const logos = await getClientLogos();
+const quote = testimonials[0];
+---
+<LabShell home title="Websites that turn enquiries into accepted quotations | Golive Interactive" description="Golive builds the website, local search, enquiry form, lead response, interactive quotations and follow-up for Kenyan service businesses.">
+
+<!-- 1. Hero and the review form -->
+<section class="lb-hero">
+  <div class="lb-c lb-hero-in">
+    <div>
+      <p class="lb-eye lb-r">{brand.line}</p>
+      <h1 class="lb-h1 lb-r" style="--d:.1s">{hero.h1[0]} <em>{hero.h1[1]}</em><span class="lb-draft">Draft</span></h1>
+      <p class="lb-lead lb-r" style="--d:.2s">{hero.lead}</p>
+      <p class="lb-r" style="--d:.3s"><a class="lb-link" href={hero.secondary.href}>{hero.secondary.label} <i aria-hidden="true">↓</i></a></p>
+    </div>
+    <div class="lb-r" style="--d:.3s" id="review"><ReviewForm id="rv-top" /></div>
+  </div>
+</section>
+
+<!-- 2. Clients -->
+<section class="lb-logos" aria-label="Clients Golive has worked with">
+  <div class="lb-logos-track">{[0, 1].map((copy) => <div class="lb-logos-set" aria-hidden={copy === 1 ? 'true' : undefined}>{logos.map((l) => <img src={asset(l.file)} alt={copy === 1 ? '' : l.name} width={l.width} height={l.height} loading="lazy" decoding="async" />)}</div>)}</div>
+</section>
+
+<!-- 3. What we build: explanation beside demonstration -->
+<section class="lb-c lb-sec" id="build">
+  <div class="lb-sec-head"><p class="lb-eye lb-r">What we build</p><a class="lb-link lb-r" href="#included">Everything included <i aria-hidden="true">↓</i></a></div>
+  {parts.map((p, i) => (
+    <article class:list={['lb-part', i % 2 === 1 && 'lb-flip']} id={p.id}>
+      <div class="lb-part-txt">
+        <p class="lb-num lb-r"><span>0{i + 1}</span>{p.k}</p>
+        <h2 class="lb-h2 lb-r" style="--d:.08s">{p.h[0]} <em>{p.h[1]}</em><span class="lb-draft">Draft</span></h2>
+        <p class="lb-p lb-r" style="--d:.16s">{p.d}</p>
+      </div>
+      <div class="lb-r" style="--d:.2s"><Demo kind={p.demo} /></div>
+    </article>
+  ))}
+</section>
+
+<!-- 4. What is included -->
+<section class="lb-band" id="included">
+  <div class="lb-c">
+    <div class="lb-split"><h2 class="lb-h2 lb-r">{included.h[0]} <em>{included.h[1]}</em><span class="lb-draft">Draft</span></h2><p class="lb-p lb-r" style="--d:.1s">{included.d}</p></div>
+    <ol class="lb-list">
+      {parts.map((p, i) => <li class="lb-r" style={`--d:${i * 0.06}s`}><a href={`#${p.id}`}><span>0{i + 1}</span><b>{p.k}</b><p>{p.short}</p><i aria-hidden="true">↑</i></a></li>)}
+    </ol>
+  </div>
+</section>
+
+<!-- 5. Each month -->
+<section class="lb-c lb-sec lb-two" id="monthly">
+  <div><p class="lb-eye lb-r">Each month</p><h2 class="lb-h2 lb-r" style="--d:.08s">{monthly.h[0]} <em>{monthly.h[1]}</em><span class="lb-draft">Draft</span></h2><p class="lb-p lb-r" style="--d:.16s">{monthly.d}</p></div>
+  <ul class="lb-ticks">{monthly.items.map((m, i) => <li class="lb-r" style={`--d:${i * 0.1}s`}><i aria-hidden="true"></i><b>{m.t}</b><p>{m.d}</p></li>)}</ul>
+</section>
+
+<!-- 6. The journey -->
+<section class="lb-band" id="journey" data-journey>
+  <div class="lb-c">
+    <div class="lb-split"><h2 class="lb-h2 lb-r">{journey.h[0]} <em>{journey.h[1]}</em><span class="lb-draft">Draft</span></h2><p class="lb-p lb-r" style="--d:.1s">{journey.d}</p></div>
+    <ol class="lb-path">{journey.stages.map((s, i) => <li class={i === 0 ? 'on' : undefined}><span>0{i + 1}</span><b>{s.t}</b><p>{s.d}</p></li>)}</ol>
+  </div>
+</section>
+
+<!-- 7. Client results (approved) -->
+<section class="lb-c lb-sec" id="results">
+  <div class="lb-split"><h2 class="lb-h2 lb-r">{results.h[0]} <em>{results.h[1]}</em></h2><p class="lb-p lb-r" style="--d:.1s">{results.d} {results.note}</p></div>
+  <ul class="lb-results">
+    {results.items.map((r, i) => (
+      <li class="lb-r" style={`--d:${i * 0.07}s`}>
+        <small>{r.tag}</small>
+        <div class="lb-big"><span class="sr-only">+{r.n}%</span><span aria-hidden="true">+<span data-count={r.n}>{r.n}</span>%</span></div>
+        <b>{r.who}</b>
+        <div class="lb-meter" data-grow aria-hidden="true"><b style={`--w:${Math.min(100, r.n + 20)}%`}></b></div>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<!-- 8. What clients say (approved, from the About page) -->
+<section class="lb-band" id="reviews">
+  <figure class="lb-c lb-quote-fig lb-r">
+    <blockquote>“{quote.quote}”</blockquote>
+    <figcaption><b>{quote.name}</b><span>{quote.role}, {quote.client} · {quote.source}</span></figcaption>
+  </figure>
+</section>
+
+<!-- 9. Getting started -->
+<section class="lb-c lb-sec lb-two" id="start" data-steps>
+  <div><p class="lb-eye lb-r">Working together</p><h2 class="lb-h2 lb-r" style="--d:.08s">{start.h[0]} <em>{start.h[1]}</em><span class="lb-draft">Draft</span></h2><p class="lb-p lb-r" style="--d:.16s">{start.d}</p><p class="lb-r" style="--d:.24s;margin-top:28px"><a class="lb-btn" href="#review">Get a website review</a></p></div>
+  <ol class="lb-steps">{start.steps.map((s, i) => <li class:list={['lb-r', i === 0 && 'on']} style={`--d:${i * 0.1}s`}><span>0{i + 1}</span><div><b>{s.k}</b><p>{s.d}</p></div></li>)}</ol>
+</section>
+
+<!-- 10. FAQs -->
+<section class="lb-band" id="faqs">
+  <div class="lb-c lb-two">
+    <div><p class="lb-eye lb-r">FAQs</p><h2 class="lb-h2 lb-r" style="--d:.08s">Before you <em>book.</em></h2><p class="lb-r" style="--d:.16s"><a class="lb-link" href="#review-bottom">Get a website review <i aria-hidden="true">↓</i></a></p></div>
+    <div class="lb-faq">
+      {faqs.map((f, i) => (
+        <div class="lb-q lb-r" style={`--d:${i * 0.05}s`}>
+          <h3><button type="button" aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`lbq${i}`}><span>{f.q}{f.status === 'draft' && <span class="lb-draft">Draft</span>}</span><i aria-hidden="true"></i></button></h3>
+          <div class="lb-a" id={`lbq${i}`}><div><p>{f.a}</p></div></div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- 11. Close, with the same form -->
+<section class="lb-close" id="review-bottom">
+  <div class="lb-c lb-hero-in">
+    <div><h2 class="lb-h1 lb-r">{closing.h[0]} <em>{closing.h[1]}</em></h2><p class="lb-lead lb-r" style="--d:.1s">{closing.d}</p></div>
+    <div class="lb-r" style="--d:.2s"><ReviewForm id="rv-bottom" /></div>
+  </div>
+</section>
+
+</LabShell>
