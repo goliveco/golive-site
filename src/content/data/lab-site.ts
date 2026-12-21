@@ -9,20 +9,21 @@ export const brand = { name: 'Golive Interactive', line: 'Turn interest into act
 
 export const nav = {
   cta: { label: 'Get a website review', href: '#review' },
+  // Each drop-down item: icon (drawn in LabShell), title, and the line shown in the preview beside the list.
   items: [
     { label: 'What we build', href: '#build', children: [
-      { href: '#website', t: 'Your website', d: 'Shows the work, asks for the enquiry' },
-      { href: '#search', t: 'Local search', d: 'Found for the work you want' },
-      { href: '#enquiry-form', t: 'Smart enquiry form', d: 'Customers show what they need' },
-      { href: '#response', t: 'Lead response', d: 'Every enquiry acknowledged' },
-      { href: '#quotation', t: 'Interactive quotation', d: 'Extras chosen by the customer' },
-      { href: '#follow-up', t: 'Automatic follow-up', d: 'Reminders until they decide' },
-      { href: '#included', t: 'What is included', d: 'The whole package on one list' },
+      { href: '#website', icon: 'site', t: 'Your website', d: 'Service pages that show finished work and ask for the enquiry.' },
+      { href: '#search', icon: 'pin', t: 'Local search', d: 'Found on Google and in AI answers for the work you want.' },
+      { href: '#enquiry-form', icon: 'form', t: 'Smart enquiry form', d: 'Customers show what they need, when, and how to reach them.' },
+      { href: '#response', icon: 'bell', t: 'Lead response', d: 'Every enquiry acknowledged and your team notified.' },
+      { href: '#quotation', icon: 'quote', t: 'Interactive quotation', d: 'One link in KSh with extras the customer can add or remove.' },
+      { href: '#follow-up', icon: 'loop', t: 'Automatic follow-up', d: 'Polite reminders that stop as soon as the customer accepts.' },
     ] },
     { label: 'Working together', href: '#start', children: [
-      { href: '#start', t: 'Getting started', d: 'From review to launch' },
-      { href: '#monthly', t: 'Each month', d: 'What we do after launch' },
-      { href: '#journey', t: 'The journey', d: 'From enquiry to accepted quotation' },
+      { href: '#included', icon: 'grid', t: 'What is included', d: 'The whole package on one list.' },
+      { href: '#start', icon: 'flag', t: 'Getting started', d: 'From the website review to launch.' },
+      { href: '#monthly', icon: 'cal', t: 'Each month', d: 'What we do for you after launch.' },
+      { href: '#journey', icon: 'path', t: 'The journey', d: 'How an enquiry becomes an accepted quotation.' },
     ] },
     { label: 'Client results', href: '#results' },
     { label: 'FAQs', href: '#faqs' },

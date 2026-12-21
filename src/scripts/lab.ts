@@ -33,7 +33,17 @@ if (root) {
   if (nav) {
     const dds = $('.lb-dd > button', nav), burger = one('.lb-burger', nav)!;
     const shut = (except?: HTMLElement) => dds.forEach((b) => { if (b !== except) b.setAttribute('aria-expanded', 'false'); });
-    dds.forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); const open = b.getAttribute('aria-expanded') === 'true'; shut(b); b.setAttribute('aria-expanded', open ? 'false' : 'true'); }));
+    const fine = matchMedia('(hover: hover) and (min-width: 901px)');
+    // A mouse click on a menu already opened by hover keeps it open; keyboard and touch toggle it.
+    dds.forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); const open = b.getAttribute('aria-expanded') === 'true', byMouse = fine.matches && e.detail > 0; shut(b); b.setAttribute('aria-expanded', open && !byMouse ? 'false' : 'true'); }));
+    // Drop-downs also open on hover with a mouse; the preview beside the list follows the item under the pointer or focus.
+    $('.lb-dd', nav).forEach((dd) => {
+      const btn = one('button', dd)!; let out = 0;
+      dd.addEventListener('pointerenter', (e) => { if (fine.matches && (e as PointerEvent).pointerType === 'mouse') { clearTimeout(out); shut(btn); btn.setAttribute('aria-expanded', 'true'); } });
+      dd.addEventListener('pointerleave', (e) => { if (fine.matches && (e as PointerEvent).pointerType === 'mouse') out = window.setTimeout(() => btn.setAttribute('aria-expanded', 'false'), 260); });
+      const pick = (n: string) => $('[data-dd-item],[data-dd-card],[data-dd-dot]', dd).forEach((el) => el.classList.toggle('on', (el.dataset.ddItem ?? el.dataset.ddCard ?? el.dataset.ddDot) === n));
+      $('[data-dd-item]', dd).forEach((a) => ['pointerenter', 'focus'].forEach((ev) => a.addEventListener(ev, () => pick(a.dataset.ddItem!))));
+    });
     burger.addEventListener('click', () => { const o = nav.classList.toggle('open'); burger.setAttribute('aria-expanded', String(o)); });
     document.addEventListener('click', (e) => { if (!nav.contains(e.target as Node)) shut(); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') shut(); });
