@@ -44,6 +44,17 @@ if (root) {
       const pick = (n: string) => $('[data-dd-item],[data-dd-card],[data-dd-dot]', dd).forEach((el) => el.classList.toggle('on', (el.dataset.ddItem ?? el.dataset.ddCard ?? el.dataset.ddDot) === n));
       $('[data-dd-item]', dd).forEach((a) => ['pointerenter', 'focus'].forEach((ev) => a.addEventListener(ev, () => pick(a.dataset.ddItem!))));
     });
+    // Header state: compact once the page has scrolled, dark glass while it sits over a dark section.
+    const darks = $('.lb-close, [data-dark]');
+    let queued = false;
+    const state = () => {
+      queued = false;
+      const line = nav.getBoundingClientRect().top + nav.offsetHeight / 2;
+      nav.classList.toggle('lb-mini', scrollY > 120);
+      nav.classList.toggle('lb-dark', darks.some((d) => { const r = d.getBoundingClientRect(); return r.top <= line && r.bottom >= line; }));
+    };
+    addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(state); } }, { passive: true });
+    addEventListener('resize', state); state();
     burger.addEventListener('click', () => { const o = nav.classList.toggle('open'); burger.setAttribute('aria-expanded', String(o)); });
     document.addEventListener('click', (e) => { if (!nav.contains(e.target as Node)) shut(); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') shut(); });
