@@ -32,9 +32,20 @@ export const nav = {
 
 export const hero = {
   status: 'draft' as Status,
-  h1: ['A website that turns enquiries into', 'accepted quotations.'],
-  lead: 'For Kenyan service businesses that sell through enquiries and quotations. Golive builds the website, gets it found locally, acknowledges every enquiry and follows up each quotation until the customer decides.',
-  secondary: { label: 'See what we build', href: '#build' },
+  // Two short lines: what you get, then what it leads to. No outcome timeframe: none is approved.
+  h1: ['A website that wins the enquiry.', 'Quotations that get accepted.'],
+  // Lead as parts so two service words can link to their sections.
+  lead: [
+    { t: 'For Kenyan service businesses. We build your ' }, { t: 'website', href: '#website' },
+    { t: ' to turn local searches into enquiries, acknowledge each one, and follow up your ' }, { t: 'quotations', href: '#quotation' },
+    { t: ' until the customer decides.' },
+  ],
+  // Assurance line. NOT a guarantee: Golive has no approved guarantee, fee waiver or results promise.
+  // The wording comes from the approved build-time answer on the live Platforms page.
+  assurance: { strong: 'We agree the dates in writing', rest: ' before we start.' },
+  secondary: { label: 'See what is included', href: '#included' },
+  // From the same approved answer; applying it to this package is an assumption until the directors confirm.
+  note: { strong: 'First live part within 14 days', rest: 'of sign-off' },
 };
 
 /** Fictional business used in every demonstration. "Mfano" is Swahili for "example". Not a client. */

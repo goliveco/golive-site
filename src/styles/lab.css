@@ -81,7 +81,13 @@ html.lenis,html.lenis body{height:auto;scroll-behavior:auto!important}
 .lb-h1-2{display:block}
 .lb-hero .lb-h1{font-size:clamp(32px,3.9vw,56px);line-height:1.06}
 .lb-hero .lb-lead{font-size:clamp(16px,1.25vw,18px);max-width:42ch;margin-top:18px}
-.lb-hero .lb-eye{margin-bottom:14px}
+.lb-hero .lb-lead a{color:var(--night);font-weight:600;text-decoration:underline;text-decoration-color:var(--lilac);text-decoration-thickness:2px;text-underline-offset:4px;transition:text-decoration-color .5s var(--ease),color .5s var(--ease)}
+.lb-hero .lb-lead a:hover{color:var(--violet);text-decoration-color:var(--violet)}
+.lb-sure{display:flex;gap:10px;align-items:flex-start;margin-top:18px;max-width:44ch;font-size:15px;color:var(--muted)}
+.lb-sure svg{flex:none;width:22px;height:22px;margin-top:1px;fill:none;stroke:var(--violet);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.lb-sure b{font-weight:600;color:var(--ink)}
+.lb-hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;margin-top:24px}
+.lb-hero-cta p{display:grid;font-size:14px;line-height:1.35;color:var(--muted)}.lb-hero-cta b{font-weight:600;font-size:15px;color:var(--ink)}
 .lb-hero-in>#review{justify-self:end;width:100%;max-width:430px}
 .lb-form-intro{margin:6px 0 0;font-size:14px;color:var(--muted)}
 .lb-hero .lb-form{padding:22px}

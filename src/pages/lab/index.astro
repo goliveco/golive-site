@@ -18,10 +18,13 @@ const quote = testimonials[0];
   <div class="lb-flow" aria-hidden="true"><canvas data-flow></canvas></div>
   <div class="lb-c lb-hero-in">
     <div>
-      <p class="lb-eye lb-r">{brand.line}</p>
-      <h1 class="lb-h1 lb-r" style="--d:.1s">{hero.h1[0]} <em class="lb-h1-2">{hero.h1[1]}</em><span class="lb-draft">Draft</span></h1>
-      <p class="lb-lead lb-r" style="--d:.2s">{hero.lead}</p>
-      <p class="lb-r" style="--d:.3s"><a class="lb-btn lb-btn-o lb-btn-arrow" href={hero.secondary.href}>{hero.secondary.label} <i aria-hidden="true">↓</i></a></p>
+      <h1 class="lb-h1 lb-r">{hero.h1[0]} <em class="lb-h1-2">{hero.h1[1]}</em><span class="lb-draft">Draft</span></h1>
+      <p class="lb-lead lb-r" style="--d:.1s">{hero.lead.map((x) => x.href ? <a href={x.href}>{x.t}</a> : x.t)}</p>
+      <p class="lb-sure lb-r" style="--d:.2s"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><path d="M8.3 12.3l2.5 2.5 4.9-5.3" /></svg><span><b>{hero.assurance.strong}</b>{hero.assurance.rest}<span class="lb-draft">Draft</span></span></p>
+      <div class="lb-hero-cta lb-r" style="--d:.3s">
+        <a class="lb-btn lb-btn-o" href={hero.secondary.href}>{hero.secondary.label}</a>
+        <p><b>{hero.note.strong}</b><span>{hero.note.rest}<span class="lb-draft">Draft</span></span></p>
+      </div>
     </div>
     <div class="lb-r" style="--d:.3s" id="review"><ReviewForm id="rv-top" /></div>
   </div>
