@@ -7,18 +7,20 @@
  * and redirect to /thank-you only after the backend confirms.
  */
 import { review } from '../../content/data/lab-site';
+import { icons } from './icons';
 interface Props { id: string }
 const { id } = Astro.props;
 const total = review.steps.length;
 ---
 <form class="lb-form" data-review novalidate aria-labelledby={`${id}-t`}>
   <div class="lb-form-head"><b id={`${id}-t`}>{review.title}</b><span data-stepcount aria-live="polite">Step 1 of {total}</span></div>
+  <p class="lb-form-intro">{review.intro}</p>
   <div class="lb-form-bar" aria-hidden="true"><b style={`width:${100 / total}%`}></b></div>
   <div class="lb-form-steps">
     {review.steps.map((s, i) => (
       <fieldset class:list={['lb-step', i === 0 && 'on']} hidden={i !== 0} data-step={s.key} data-type={s.type}>
         <legend>{s.q}<span class="lb-draft">Draft</span></legend>
-        {s.type === 'choice' && s.options!.map((o) => <label class="lb-opt"><input type="radio" name={`${id}-${s.key}`} data-key={s.key} value={o} /><span>{o}</span></label>)}
+        {s.type === 'choice' && s.options!.map((o, k) => <label class="lb-opt"><input type="radio" name={`${id}-${s.key}`} data-key={s.key} value={o} /><svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons[s.icons![k]]} /><span>{o}</span></label>)}
         {s.type === 'contact' && (
           <div class="lb-fields">
             <label class="lb-field"><span>Your name</span><input type="text" data-key="name" name={`${id}-name`} autocomplete="name" required /></label>

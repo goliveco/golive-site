@@ -161,11 +161,13 @@ export const faqs: { q: string; a: string; status: Status }[] = [
 export const review = {
   status: 'draft' as Status,
   title: 'Get a website review',
+  intro: 'Six short questions, then choose a time with a director.',
+  // icons: one per option, names from components/lab/icons.ts
   steps: [
-    { key: 'sells', type: 'choice', q: 'What kind of service do you sell?', options: ['Construction and fit-out', 'Home and property services', 'Professional services', 'Events and hospitality', 'Something else'] },
-    { key: 'channel', type: 'choice', q: 'How do most enquiries reach you today?', options: ['Website form', 'WhatsApp', 'Phone calls', 'Referrals', 'Social media'] },
-    { key: 'followup', type: 'choice', q: 'What happens after you send a quotation?', options: ['We follow up every one', 'We follow up when we remember', 'We wait for the customer to reply'] },
-    { key: 'site', type: 'choice', q: 'Do you have a website today?', options: ['Yes, and we want to keep it', 'Yes, and we want to replace it', 'Not yet'] },
+    { key: 'sells', type: 'choice', q: 'What kind of service do you sell?', options: ['Construction and fit-out', 'Home and property services', 'Professional services', 'Events and hospitality', 'Something else'], icons: ['tools', 'home', 'case', 'star', 'dots'] },
+    { key: 'channel', type: 'choice', q: 'How do most enquiries reach you today?', options: ['Website form', 'WhatsApp', 'Phone calls', 'Referrals', 'Social media'], icons: ['form', 'chat', 'phone', 'people', 'share'] },
+    { key: 'followup', type: 'choice', q: 'What happens after you send a quotation?', options: ['We follow up every one', 'We follow up when we remember', 'We wait for the customer to reply'], icons: ['check', 'clock', 'wait'] },
+    { key: 'site', type: 'choice', q: 'Do you have a website today?', options: ['Yes, and we want to keep it', 'Yes, and we want to replace it', 'Not yet'], icons: ['check', 'loop', 'plus'] },
     { key: 'contact', type: 'contact', q: 'Who should a director speak to?' },
     { key: 'time', type: 'schedule', q: 'Choose a time for your review' },
   ],
