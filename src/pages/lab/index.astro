@@ -15,12 +15,13 @@ const quote = testimonials[0];
 
 <!-- 1. Hero and the review form -->
 <section class="lb-hero">
+  <div class="lb-flow" aria-hidden="true"><canvas data-flow></canvas></div>
   <div class="lb-c lb-hero-in">
     <div>
       <p class="lb-eye lb-r">{brand.line}</p>
-      <h1 class="lb-h1 lb-r" style="--d:.1s">{hero.h1[0]} <em>{hero.h1[1]}</em><span class="lb-draft">Draft</span></h1>
+      <h1 class="lb-h1 lb-r" style="--d:.1s">{hero.h1[0]} <em class="lb-h1-2">{hero.h1[1]}</em><span class="lb-draft">Draft</span></h1>
       <p class="lb-lead lb-r" style="--d:.2s">{hero.lead}</p>
-      <p class="lb-r" style="--d:.3s"><a class="lb-link" href={hero.secondary.href}>{hero.secondary.label} <i aria-hidden="true">↓</i></a></p>
+      <p class="lb-r" style="--d:.3s"><a class="lb-btn lb-btn-o lb-btn-arrow" href={hero.secondary.href}>{hero.secondary.label} <i aria-hidden="true">↓</i></a></p>
     </div>
     <div class="lb-r" style="--d:.3s" id="review"><ReviewForm id="rv-top" /></div>
   </div>

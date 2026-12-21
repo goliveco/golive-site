@@ -166,3 +166,50 @@ if (root) {
     else new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { items.forEach((li, i) => setTimeout(() => li.classList.add('on'), i * 900)); o.disconnect(); } }, { threshold: 0.4 }).observe(path);
   }
 }
+
+
+/* Hero background: slow currents in Golive violet tones. Drawn small and blurred by CSS, so it stays cheap.
+   One still frame for reduced motion; pauses when the hero is off screen or the tab is hidden. */
+(() => {
+  const cv = document.querySelector<HTMLCanvasElement>('[data-flow]');
+  const ctx = cv?.getContext('2d');
+  if (!cv || !ctx) return;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const bands = [
+    { y: 0.30, amp: 0.16, len: 1.1, w: 0.30, sp: 0.050, a: '111,42,232', b: '196,181,253', o: 0.55 },
+    { y: 0.52, amp: 0.20, len: 0.8, w: 0.24, sp: -0.038, a: '185,162,255', b: '239,233,253', o: 0.80 },
+    { y: 0.68, amp: 0.14, len: 1.5, w: 0.20, sp: 0.064, a: '20,7,90', b: '111,42,232', o: 0.28 },
+    { y: 0.18, amp: 0.10, len: 1.9, w: 0.14, sp: -0.056, a: '196,181,253', b: '255,255,255', o: 0.70 },
+  ];
+  let W = 0, H = 0, raf = 0, seen = true, last = 0, t = 0;
+  const size = () => { const r = cv.getBoundingClientRect(); W = cv.width = Math.max(160, Math.round(r.width / 4)); H = cv.height = Math.max(90, Math.round(r.height / 4)); };
+  const draw = () => {
+    ctx.clearRect(0, 0, W, H);
+    for (const [i, k] of bands.entries()) {
+      const g = ctx.createLinearGradient(0, 0, W, 0);
+      g.addColorStop(0, `rgba(${k.b},0)`); g.addColorStop(0.35, `rgba(${k.b},${k.o * 0.7})`); g.addColorStop(0.75, `rgba(${k.a},${k.o})`); g.addColorStop(1, `rgba(${k.a},${k.o * 0.5})`);
+      ctx.fillStyle = g; ctx.beginPath();
+      const edge = (x: number, side: number) => {
+        const u = x / W, ph = t * k.sp * 6.283 + i * 1.7;
+        const mid = k.y + k.amp * Math.sin(u * k.len * 6.283 + ph) + 0.05 * Math.sin(u * 2.3 * 6.283 - ph * 0.6) - u * 0.12;
+        const wide = k.w * (0.55 + 0.45 * Math.sin(u * 3.1 + ph * 0.8 + i));
+        return (mid + side * wide * 0.5) * H;
+      };
+      for (let x = 0; x <= W; x += 4) ctx.lineTo(x, edge(x, -1));
+      for (let x = W; x >= 0; x -= 4) ctx.lineTo(x, edge(x, 1));
+      ctx.closePath(); ctx.fill();
+    }
+  };
+  const loop = (now: number) => {
+    raf = 0;
+    if (!seen || document.hidden) return;
+    if (now - last > 32) { t += Math.min(0.1, (now - last) / 1000); last = now; draw(); }
+    raf = requestAnimationFrame(loop);
+  };
+  const go = () => { if (!still && !raf) { last = performance.now(); raf = requestAnimationFrame(loop); } };
+  size(); t = 7; draw(); cv.classList.add('on');
+  addEventListener('resize', () => { size(); draw(); });
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) go(); }).observe(cv);
+  document.addEventListener('visibilitychange', go);
+  go();
+})();

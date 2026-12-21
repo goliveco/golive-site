@@ -52,7 +52,16 @@
 .lb-burger[aria-expanded=true] i{transform:translateY(3px) rotate(45deg)}.lb-burger[aria-expanded=true] i::before{transform:translateY(-6px) rotate(-90deg)}
 
 /* Hero */
-.lb-hero{padding:72px 0 88px}
+.lb-hero{position:relative;isolation:isolate;margin-top:-76px;padding:148px 0 96px}
+/* Moving background: slow violet currents drawn on a canvas. The static wash below shows without JavaScript or motion. */
+.lb-flow{position:absolute;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(60% 70% at 78% 30%,rgba(196,181,253,.55),transparent 70%),radial-gradient(50% 60% at 18% 85%,rgba(239,233,253,.9),transparent 70%);-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
+.lb-flow canvas{position:absolute;inset:-8%;width:116%;height:116%;filter:blur(26px) saturate(1.1);opacity:0;transition:opacity 2.4s var(--ease)}
+.lb-flow canvas.on{opacity:.9}
+.lb-h1-2{display:block}
+.lb-btn-arrow{gap:10px;margin-top:10px}.lb-btn-arrow i{font-style:normal;transition:transform .6s var(--ease)}.lb-btn-arrow:hover i{transform:translateY(3px)}
+.lb-hero .lb-btn-o{background:rgba(255,255,255,.7);box-shadow:inset 0 0 0 1px rgba(20,7,90,.18);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.lb-hero .lb-form{background:rgba(255,255,255,.74);backdrop-filter:blur(22px) saturate(1.3);-webkit-backdrop-filter:blur(22px) saturate(1.3);box-shadow:inset 0 0 0 1px rgba(255,255,255,.8),0 0 0 1px rgba(20,7,90,.08),0 50px 80px -50px rgba(20,7,90,.55)}
+.lb-hero .lb-opt{background:rgba(255,255,255,.7)}
 .lb-hero-in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:64px;align-items:center}
 
 /* Forms (review form and demos share these) */
@@ -243,7 +252,7 @@
   .lb-dd-panel{position:static;padding:0;display:none;visibility:visible;opacity:1;transform:none}
   .lb-dd>button[aria-expanded=true]+.lb-dd-panel{display:block}
   .lb-dd-panel>div{width:auto;grid-template-columns:1fr;box-shadow:none;background:var(--paper);margin:4px 0 8px}
-  .lb-hero{padding:48px 0 64px}
+  .lb-hero{margin-top:-64px;padding:112px 0 64px}
   .lb-hero-in,.lb-two,.lb-part{grid-template-columns:minmax(0,1fr);gap:32px}
   .lb-flip .lb-part-txt{order:0}
   .lb-part{padding:64px 0}
