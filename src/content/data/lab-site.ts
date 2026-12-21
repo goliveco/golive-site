@@ -12,23 +12,26 @@ export const brand = { name: 'Golive Interactive', line: 'Turn interest into act
 export const nav = {
   cta: { label: 'Get a website review', short: 'Get a review', href: '#review' },
   // Each drop-down item: icon (drawn in LabShell), title, and the line shown in the preview beside the list.
+  // Names as the director asked for on 22 Dec 2026, in this order. `draftOnly` items and their sections are hidden in production.
   items: [
     { label: 'What we build', href: '#build', children: [
-      { href: '#website', icon: 'site', t: 'Your website', d: 'Service pages that show finished work and ask for the enquiry.' },
+      { href: '#website', icon: 'site', t: 'Your new website', d: 'Service pages that show finished work and ask for the enquiry.' },
       { href: '#search', icon: 'pin', t: 'Local search', d: 'Found on Google and in AI answers for the work you want.' },
-      { href: '#enquiry-form', icon: 'form', t: 'Smart enquiry form', d: 'Customers show what they need, when, and how to reach them.' },
+      { href: '#enquiry-form', icon: 'form', t: 'Website enquiry form', d: 'Customers show what they need, when, and how to reach them.' },
       { href: '#response', icon: 'bell', t: 'Lead response', d: 'Every enquiry acknowledged and your team notified.' },
-      { href: '#quotation', icon: 'quote', t: 'Interactive quotation', d: 'One link in KSh with extras the customer can add or remove.' },
-      { href: '#follow-up', icon: 'loop', t: 'Automatic follow-up', d: 'Polite reminders that stop as soon as the customer accepts.' },
+      { href: '#quotation', icon: 'quote', t: 'Interactive quotes', d: 'One link in KSh with extras the customer can add or remove.' },
+      { href: '#follow-up', icon: 'loop', t: 'Automatic follow-ups', d: 'Polite reminders that stop as soon as the customer accepts.' },
     ] },
-    { label: 'Working together', href: '#start', children: [
-      { href: '#included', icon: 'grid', t: 'What is included', d: 'The whole package on one list.' },
+    { label: 'Working together', href: '#included', children: [
+      { href: '#included', icon: 'grid', t: 'What’s included', d: 'The whole package on one list.' },
+      { href: '#monthly', icon: 'cal', t: 'Monthly work', d: 'What we do for you after launch.' },
+      { href: '#journey', icon: 'chart', t: 'The Outcome', d: 'How an enquiry becomes an accepted quotation.' },
+      { href: '#reviews', icon: 'talk', t: 'Client reviews', d: 'What clients say about working with Golive.' },
       { href: '#start', icon: 'flag', t: 'Getting started', d: 'From the website review to launch.' },
-      { href: '#monthly', icon: 'cal', t: 'Each month', d: 'What we do for you after launch.' },
-      { href: '#journey', icon: 'path', t: 'The journey', d: 'How an enquiry becomes an accepted quotation.' },
+      { href: '#guarantees', icon: 'check', t: 'Our guarantees', d: 'To be confirmed by the directors.', draftOnly: true },
     ] },
-    { label: 'Client results', href: '#results', icon: 'chart' },
-    { label: 'FAQs', href: '#faqs', icon: 'chat' },
+    { label: 'Client results', href: '#results', icon: 'find' },
+    { label: 'FAQ', href: '#faqs', icon: 'chat' },
   ],
 };
 
@@ -54,22 +57,22 @@ export const hero = {
 export const demoBiz = { name: 'Mfano Interiors', place: 'Nairobi', customer: 'Wanjiru K.', note: 'Fictional business and customer, for demonstration only.' };
 
 export const parts = [
-  { id: 'website', short: 'Service pages that show finished work and ask for the enquiry.', k: 'Your website', demo: 'website', status: 'draft' as Status,
+  { id: 'website', short: 'Service pages that show finished work and ask for the enquiry.', k: 'Your new website', demo: 'website', status: 'draft' as Status,
     h: ['Show the work.', 'Then ask for the enquiry.'],
     d: 'Each service page puts a finished project, what the customer said and a clear enquiry action side by side. A visitor who likes what they see can ask straight away.' },
   { id: 'search', short: 'Google Business Profile, service and area pages, and answers for AI search.', k: 'Local search', demo: 'search', status: 'draft' as Status,
     h: ['Be found for the work', 'you want more of.'],
     d: 'We set up your Google Business Profile and build pages for the services and areas you cover. We also answer the questions buyers ask before they enquire, so AI search tools can find and quote you.' },
-  { id: 'enquiry-form', short: 'A visual form for the service, requirements, timing and contact details.', k: 'Smart enquiry form', demo: 'enquiry', status: 'draft' as Status,
+  { id: 'enquiry-form', short: 'A visual form for the service, requirements, timing and contact details.', k: 'Website enquiry form', demo: 'enquiry', status: 'draft' as Status,
     h: ['Let customers show you', 'what they need.'],
     d: 'A visual form asks for the service, the requirements, the timing and how to reach them. You start the conversation already knowing what the job is.' },
   { id: 'response', short: 'An acknowledgement to the customer and a notification to your team.', k: 'Lead response', demo: 'response', status: 'draft' as Status,
     h: ['Acknowledge every enquiry,', 'even when you are on site.'],
     d: 'Each enquiry is captured, the customer gets an acknowledgement and your team gets a notification with the details. Nothing waits unseen in an inbox.' },
-  { id: 'quotation', short: 'One link in KSh with extras the customer can add or remove.', k: 'Interactive quotation', demo: 'quote', status: 'draft' as Status,
+  { id: 'quotation', short: 'One link in KSh with extras the customer can add or remove.', k: 'Interactive quotes', demo: 'quote', status: 'draft' as Status,
     h: ['Quote once.', 'Let the customer choose the extras.'],
     d: 'You send one link. The customer sees the scope in KSh, adds or removes extras, watches the total update and accepts on their phone. You set the prices.' },
-  { id: 'follow-up', short: 'Polite reminders that stop as soon as the customer accepts.', k: 'Automatic follow-up', demo: 'followup', status: 'draft' as Status,
+  { id: 'follow-up', short: 'Polite reminders that stop as soon as the customer accepts.', k: 'Automatic follow-ups', demo: 'followup', status: 'draft' as Status,
     h: ['Follow up every', 'open quotation.'],
     d: 'If a customer has not answered, a polite reminder goes out on the schedule you set. As soon as they accept, the remaining reminders are cancelled.' },
 ];
@@ -188,3 +191,11 @@ export const review = {
 };
 
 export const closing = { h: ['Turn interest', 'into action.'], d: 'Answer six short questions, then choose a time for a website review with a director. Times are in East Africa Time.' };
+
+// Placeholder only. Golive has no approved guarantee: nothing here may be published until the directors approve the wording
+// (and it has had legal review). The section and its menu item show in previews only.
+export const guarantees = {
+  status: 'draft' as Status,
+  h: ['Our', 'guarantees.'],
+  needs: ['What Golive guarantees, in one sentence each', 'The conditions a client must meet', 'What Golive does if a guarantee is not met', 'Director approval and legal review of the wording'],
+};

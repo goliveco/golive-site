@@ -12,6 +12,8 @@ const base = home ? '' : '/lab/';
 const link = (h: string) => (h.startsWith('#') ? base + h : h);
 // Draft tags and unfinished proof show in previews only. Production builds (PUBLIC_ALLOW_INDEX=true) hide them.
 const showDrafts = import.meta.env.PUBLIC_ALLOW_INDEX !== 'true';
+// Draft-only menu items (sections that are placeholders) are dropped in production.
+const items = nav.items.map((m) => m.children ? { ...m, children: m.children.filter((c) => showDrafts || !c.draftOnly) } : m);
 ---
 <Base floating={false} icon={brand.icon} iconTouch={brand.iconTouch} title={title} description={description} v3 noindex>
 <script is:inline>document.documentElement.classList.add('lb-js');</script>
@@ -23,7 +25,7 @@ const showDrafts = import.meta.env.PUBLIC_ALLOW_INDEX !== 'true';
     <button class="lb-burger" type="button" aria-expanded="false" aria-controls="lb-menu" aria-label="Menu"><i></i></button>
     <nav id="lb-menu" aria-label="Main">
       <ul class="lb-dlist">
-        {nav.items.map((m) => m.children ? (
+        {items.map((m) => m.children ? (
           <li class="lb-dd">
             <button type="button" aria-expanded="false">{m.label}<i aria-hidden="true"></i></button>
             <div class="lb-dd-panel"><div class="lb-dd-box">
@@ -44,7 +46,7 @@ const showDrafts = import.meta.env.PUBLIC_ALLOW_INDEX !== 'true';
       <a class="lb-btn lb-btn-s lb-nav-cta" href={link(nav.cta.href)}>{nav.cta.label}</a>
       {/* Smaller screens: one flat list of every section, each with its icon. */}
       <ul class="lb-mlist">
-        {nav.items.flatMap((m) => m.children ?? [{ href: m.href, icon: m.icon, t: m.label }]).map((it) => <li><a href={link(it.href)}><svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons[it.icon!]} /><span>{it.t}</span></a></li>)}
+        {items.flatMap((m) => m.children ?? [{ href: m.href, icon: m.icon, t: m.label }]).map((it) => <li><a href={link(it.href)}><svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons[it.icon!]} /><span>{it.t}</span></a></li>)}
       </ul>
     </nav>
   </header>
@@ -55,7 +57,7 @@ const showDrafts = import.meta.env.PUBLIC_ALLOW_INDEX !== 'true';
     <div class="lb-c lb-foot-in">
       <div><img src={brand.logo} alt={brand.name} width={brand.logoW} height={brand.logoH} loading="lazy" /><p>{brand.line}.</p></div>
       <ul aria-label="Footer">
-        {nav.items.map((m) => <li><a href={link(m.href)}>{m.label}</a></li>)}
+        {items.map((m) => <li><a href={link(m.href)}>{m.label}</a></li>)}
         <li><a href={link(nav.cta.href)}>{nav.cta.label}</a></li>
         <li><a href="/lab/privacy-policy">Privacy policy</a></li>
       </ul>

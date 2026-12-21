@@ -7,7 +7,7 @@ import Demo from '../../components/lab/Demo.astro';
 import { getClientLogos } from '../../content';
 import { asset } from '../../lib';
 import testimonials from '../../content/data/testimonials.json';
-import { hero, parts, included, monthly, journey, results, start, faqs, closing, brand } from '../../content/data/lab-site';
+import { hero, parts, included, monthly, journey, results, start, faqs, closing, brand, guarantees } from '../../content/data/lab-site';
 const logos = await getClientLogos();
 const quote = testimonials[0];
 ---
@@ -103,10 +103,18 @@ const quote = testimonials[0];
   <ol class="lb-steps">{start.steps.map((s, i) => <li class:list={['lb-r', i === 0 && 'on']} style={`--d:${i * 0.1}s`}><span>0{i + 1}</span><div><b>{s.k}</b><p>{s.d}</p></div></li>)}</ol>
 </section>
 
+<!-- 9b. Our guarantees: placeholder, previews only. No guarantee is approved, so none is written here. -->
+{import.meta.env.PUBLIC_ALLOW_INDEX !== 'true' && (
+<section class="lb-c lb-sec lb-two" id="guarantees">
+  <div><p class="lb-eye lb-r">Working together</p><h2 class="lb-h2 lb-r" style="--d:.08s">{guarantees.h[0]} <em>{guarantees.h[1]}</em><span class="lb-draft">Draft</span></h2><p class="lb-p lb-r" style="--d:.16s"><span class="lb-todo">To confirm</span> Golive has not approved any guarantee yet, so this section is a placeholder and stays hidden on the live site until it is filled in.</p></div>
+  <ul class="lb-ticks">{guarantees.needs.map((n) => <li class="lb-r"><i aria-hidden="true"></i><b>Needed from the directors</b><p>{n}</p></li>)}</ul>
+</section>
+)}
+
 <!-- 10. FAQs -->
 <section class="lb-band" id="faqs">
   <div class="lb-c lb-two">
-    <div><p class="lb-eye lb-r">FAQs</p><h2 class="lb-h2 lb-r" style="--d:.08s">Before you <em>book.</em></h2><p class="lb-r" style="--d:.16s"><a class="lb-link" href="#review-bottom">Get a website review <i aria-hidden="true">↓</i></a></p></div>
+    <div><p class="lb-eye lb-r">FAQ</p><h2 class="lb-h2 lb-r" style="--d:.08s">Before you <em>book.</em></h2><p class="lb-r" style="--d:.16s"><a class="lb-link" href="#review-bottom">Get a website review <i aria-hidden="true">↓</i></a></p></div>
     <div class="lb-faq">
       {faqs.map((f, i) => (
         <div class="lb-q lb-r" style={`--d:${i * 0.05}s`}>
