@@ -172,8 +172,9 @@ if (root) {
   const path = one('[data-journey] .lb-path');
   if (path) {
     const items = $('li', path);
-    if (calm) items.forEach((li) => li.classList.add('on'));
-    else new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { items.forEach((li, i) => setTimeout(() => li.classList.add('on'), i * 900)); o.disconnect(); } }, { threshold: 0.4 }).observe(path);
+    // With motion allowed, lab-motion.ts drives the stages from the scroll position; this is the fallback.
+    const lightAll = () => items.forEach((li) => li.classList.add('on'));
+    if (calm) lightAll(); else import('./lab-motion').catch(lightAll);
   }
 }
 
