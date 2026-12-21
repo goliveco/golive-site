@@ -63,6 +63,7 @@ const icons: Record<string, string> = {
         {nav.items.map((m) => <li><a href={link(m.href)}>{m.label}</a></li>)}
         <li><a href={link(nav.cta.href)}>{nav.cta.label}</a></li>
         <li><a href="/lab/privacy-policy">Privacy policy</a></li>
+        <li><button type="button" data-consent-open>Cookie settings</button></li>
       </ul>
     </div>
     <div class="lb-c lb-foot-b"><span>© {new Date().getFullYear()} Golive Interactive Limited, Nairobi</span><a href="#top">Back to top</a></div>
