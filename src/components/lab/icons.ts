@@ -10,6 +10,7 @@ export const icons: Record<string, string> = {
   flag: '<path d="M6 21V4M6 5h11l-2.5 4L17 13H6"/>',
   cal: '<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
   path: '<circle cx="5.5" cy="18" r="2"/><circle cx="18.5" cy="6" r="2"/><path d="M7.5 18H14a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6.5"/>',
+  chart: '<path d="M4 20h16M7 20v-6M12 20V9M17 20V5"/>',
   // Review-form options
   tools: '<path d="M14.5 5.5a4 4 0 0 0 5 5L11 19a2.1 2.1 0 0 1-3-3l8.5-8.5"/><path d="M5 5l3 3"/>',
   home: '<path d="M4 11l8-6.5 8 6.5V20H4z"/><path d="M10 20v-5h4v5"/>',

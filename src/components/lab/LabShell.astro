@@ -19,9 +19,10 @@ const showDrafts = import.meta.env.PUBLIC_ALLOW_INDEX !== 'true';
   {showDrafts && <p class="lb-flag" role="note">Preview of the new site · demonstrations send nothing · not live</p>}
   <header class="lb-nav" data-nav>
     <a class="lb-nav-logo" href={home ? '#top' : '/lab/'} aria-label={`${brand.name} home`}><img src={brand.logo} alt={brand.name} width="135" height="32" /></a>
+    <a class="lb-btn lb-btn-s lb-nav-cta-m" href={link(nav.cta.href)}>{nav.cta.short}</a>
     <button class="lb-burger" type="button" aria-expanded="false" aria-controls="lb-menu" aria-label="Menu"><i></i></button>
     <nav id="lb-menu" aria-label="Main">
-      <ul>
+      <ul class="lb-dlist">
         {nav.items.map((m) => m.children ? (
           <li class="lb-dd">
             <button type="button" aria-expanded="false">{m.label}<i aria-hidden="true"></i></button>
@@ -40,7 +41,11 @@ const showDrafts = import.meta.env.PUBLIC_ALLOW_INDEX !== 'true';
           </li>
         ) : <li><a href={link(m.href)}>{m.label}</a></li>)}
       </ul>
-      <a class="lb-btn lb-btn-s" href={link(nav.cta.href)}>{nav.cta.label}</a>
+      <a class="lb-btn lb-btn-s lb-nav-cta" href={link(nav.cta.href)}>{nav.cta.label}</a>
+      {/* Smaller screens: one flat list of every section, each with its icon. */}
+      <ul class="lb-mlist">
+        {nav.items.flatMap((m) => m.children ?? [{ href: m.href, icon: m.icon, t: m.label }]).map((it) => <li><a href={link(it.href)}><svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons[it.icon!]} /><span>{it.t}</span></a></li>)}
+      </ul>
     </nav>
   </header>
 

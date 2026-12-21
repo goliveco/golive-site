@@ -8,7 +8,7 @@ export type Status = 'approved' | 'draft';
 export const brand = { name: 'Golive Interactive', line: 'Turn interest into action', logo: '/brand/golive-logo.svg', logoWhite: '/brand/golive-logo-white.svg' };
 
 export const nav = {
-  cta: { label: 'Get a website review', href: '#review' },
+  cta: { label: 'Get a website review', short: 'Get a review', href: '#review' },
   // Each drop-down item: icon (drawn in LabShell), title, and the line shown in the preview beside the list.
   items: [
     { label: 'What we build', href: '#build', children: [
@@ -25,8 +25,8 @@ export const nav = {
       { href: '#monthly', icon: 'cal', t: 'Each month', d: 'What we do for you after launch.' },
       { href: '#journey', icon: 'path', t: 'The journey', d: 'How an enquiry becomes an accepted quotation.' },
     ] },
-    { label: 'Client results', href: '#results' },
-    { label: 'FAQs', href: '#faqs' },
+    { label: 'Client results', href: '#results', icon: 'chart' },
+    { label: 'FAQs', href: '#faqs', icon: 'chat' },
   ],
 };
 

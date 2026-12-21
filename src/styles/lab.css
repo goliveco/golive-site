@@ -58,6 +58,7 @@
 .lb-dd-t{margin:0 0 6px;font-size:21px;font-weight:600;letter-spacing:-.01em;line-height:1.15;color:var(--night)}
 .lb-dd-d{margin:0;font-size:14px;line-height:1.45;color:var(--muted)}
 .lb-dd-dots{position:absolute;left:18px;bottom:16px;display:flex;gap:6px;margin:0}.lb-dd-dots i{width:6px;height:6px;border-radius:6px;background:var(--lilac);transition:width .7s var(--ease),background .7s var(--ease)}.lb-dd-dots i.on{width:22px;background:var(--violet)}
+.lb-nav .lb-mlist,.lb-nav-cta-m{display:none}
 .lb-burger{display:none;margin-left:auto;width:42px;height:42px;border:0;border-radius:50%;background:var(--mist);cursor:pointer;position:relative}
 .lb-burger i,.lb-burger i::before{position:absolute;left:13px;width:16px;height:2px;background:var(--night);content:"";transition:transform .5s var(--ease)}
 .lb-burger i{top:17px}.lb-burger i::before{left:0;top:6px}
@@ -277,10 +278,16 @@ html.lenis,html.lenis body{height:auto;scroll-behavior:auto!important}
 
 @media(max-width:900px){
   .lb{font-size:16px}.lb-c{padding:0 20px}
-  .lb-nav{margin:8px 8px 0;top:8px;border-radius:24px;flex-wrap:wrap;gap:0;padding:8px 8px 8px 18px}
-  .lb-burger{display:block}
-  .lb-nav nav{display:none;flex-basis:100%;flex-direction:column;align-items:stretch;padding:12px 4px 8px;max-height:70vh;overflow:auto}
-  .lb-nav.open nav{display:flex}
+  /* Smaller screens: a pill with the logo, the review button and the menu button; the menu opens as its own card below. */
+  .lb-nav{margin:8px 10px 0;top:8px;gap:8px;padding:7px 7px 7px 18px}
+  .lb-nav-cta-m{display:inline-flex;margin-left:auto;min-height:42px;padding:0 18px;background:var(--ink)}.lb-nav-cta-m:hover{background:var(--night)}
+  .lb-burger{display:block;margin-left:0;flex:none;background:none}
+  .lb-nav nav{position:absolute;left:0;right:0;top:calc(100% + 10px);display:block;max-height:calc(100svh - 110px);overflow:auto;overscroll-behavior:contain;padding:12px;border-radius:26px;background:#fff;box-shadow:0 0 0 1px var(--line),0 40px 70px -36px rgba(20,7,90,.5);visibility:hidden;opacity:0;transform:translateY(-10px);transition:opacity .5s var(--ease),transform .5s var(--ease),visibility 0s .5s}
+  .lb-nav.open nav{visibility:visible;opacity:1;transform:none;transition-delay:0s}
+  .lb-nav .lb-dlist,.lb-nav-cta{display:none}
+  .lb-nav .lb-mlist{display:grid;gap:2px;margin:0;align-items:stretch}
+  .lb-nav .lb-mlist a{display:flex;justify-content:flex-start;align-items:center;gap:16px;width:100%;min-height:50px;padding:0 14px;border-radius:14px;font-size:17px;font-weight:500}
+  .lb-mlist svg{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
   .lb-nav ul{flex-direction:column;align-items:stretch;margin:0}
   .lb-nav li>a,.lb-dd>button{width:100%;justify-content:space-between}
   .lb-dd-panel{position:static;padding:0;display:none;visibility:visible;opacity:1;transform:none}
@@ -312,6 +319,7 @@ html.lenis,html.lenis body{height:auto;scroll-behavior:auto!important}
   .lb-hero .lb-lead{margin-top:12px}
 }
 @media(max-width:520px){
+  .lb-nav{padding-left:14px}.lb-nav-logo img{height:24px}.lb-nav-cta-m{padding:0 14px;font-size:14px}
   .lb-fields,.lb-site-body,.lb-results,.lb-sched dl{grid-template-columns:1fr}
   .lb-tiles{grid-template-columns:1fr}.lb-ph-xs{display:none}
   .lb-form{padding:18px}.lb-demo{padding:14px}
