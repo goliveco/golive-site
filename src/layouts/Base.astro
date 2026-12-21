@@ -11,9 +11,11 @@ import SiteHeader from '../components/SiteHeader.astro';
 import { LANGS, LIVE_LANGS, homePath, type Lang } from '../i18n/home';
 import { ui } from '../i18n/ui';
 const site = await getSite();
-interface Props { title: string; description: string; v3?: boolean; header?: boolean; minimal?: boolean; ctaHref?: string; ctaLabel?: string; lang?: Lang; alternates?: boolean; noindex?: boolean }
+interface Props { title: string; description: string; v3?: boolean; header?: boolean; minimal?: boolean; ctaHref?: string; ctaLabel?: string; lang?: Lang; alternates?: boolean; noindex?: boolean; floating?: boolean }
 // minimal: ad landing pages. Same header and footer as the rest of the site; only the booking links stay on the page (#book).
-const { title, description, v3 = false, header = true, minimal = false, ctaHref = '/#book', ctaLabel = 'Get your free check', lang = 'en', alternates = false, noindex = false } = Astro.props;
+const { title, description, v3 = false, header = true, minimal = false, ctaHref = '/#book', ctaLabel = 'Get your free check', lang = 'en', alternates = false, noindex = false, floating = true } = Astro.props;
+// floating=false (new-site preview pages): no chat, booking or cookie controls, and so no Google tag or Meta Pixel either,
+// because those are loaded by FloatingUI. Do not launch a page this way if it should carry analytics: consent is needed first.
 // Previews stay out of search until the production cutover sets PUBLIC_ALLOW_INDEX=true.
 const allowIndex = import.meta.env.PUBLIC_ALLOW_INDEX === 'true';
 // One URL per page: internal links and the sitemap use no trailing slash (language homes keep theirs, e.g. /sw/).
@@ -114,6 +116,6 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
   <main id="main"><slot /></main>
 
   {!v3 && <SiteFooter bookHref={minimal ? ctaHref : undefined} lang={lang} />}
-  <FloatingUI lang={lang} />
+  {floating && <FloatingUI lang={lang} />}
 </body>
 </html>

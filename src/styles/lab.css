@@ -63,11 +63,6 @@
 .lb-burger i{top:17px}.lb-burger i::before{left:0;top:6px}
 .lb-burger[aria-expanded=true] i{transform:translateY(3px) rotate(45deg)}.lb-burger[aria-expanded=true] i::before{transform:translateY(-6px) rotate(-90deg)}
 
-/* The shared floating corner buttons (chat, cookie settings, quick booking, back to top) are off on the new-site pages.
-   Cookie settings stay reachable from the footer link; the first-visit cookie notice is unchanged. */
-body:has(.lb)>.pointer-events-none.fixed.z-40{display:none}
-.lb-foot button{padding:0;border:0;background:none;font:inherit;color:inherit;cursor:pointer}.lb-foot button:hover{color:var(--violet)}
-
 /* Motion helpers (lab-motion.ts) */
 html.lenis,html.lenis body{height:auto;scroll-behavior:auto!important}
 .lenis.lenis-stopped{overflow:hidden}
