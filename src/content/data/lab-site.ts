@@ -5,7 +5,9 @@
  */
 export type Status = 'approved' | 'draft';
 
-export const brand = { name: 'Golive Interactive', line: 'Turn interest into action', logo: '/brand/golive-logo.svg', logoWhite: '/brand/golive-logo-white.svg' };
+export const brand = { name: 'Golive Interactive', line: 'Turn interest into action', logo: '/brand/lab/golive-logo-black.png', logoW: 877, logoH: 230, icon: '/brand/lab/golive-icon-32.png', iconTouch: '/brand/lab/golive-icon-180.png' };
+// Logo supplied by the director on 22 Dec 2026 (black spark and wordmark, no "interactive" line), used as supplied and only cropped.
+// A vector (SVG) master of this version is still needed; the PNG is 877 px wide.
 
 export const nav = {
   cta: { label: 'Get a website review', short: 'Get a review', href: '#review' },
