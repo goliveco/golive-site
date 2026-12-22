@@ -183,7 +183,7 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
 
 <!-- 16. FAQs -->
 <section class="lb-c lb-sec lb-two" id="faqs">
-  <div><p class="lb-eye lb-r">FAQs</p><h2 class="lb-h2 lb-r" style="--d:.08s">Questions, <em>answered plainly.</em></h2><p class="lb-r" style="--d:.16s"><a class="lb-link" href="#review-bottom">See if you fit <i aria-hidden="true">↓</i></a></p></div>
+  <div><p class="lb-eye lb-r">FAQs</p><h2 class="lb-h2 lb-r" style="--d:.08s">Questions, <em>answered plainly.</em></h2><div class="lb-ask lb-r" style="--d:.16s"><b>Have a question that is not here?</b><p>Answer six short questions and we will cover it in your free website review.</p><a class="lb-btn lb-btn-s" href="#review-bottom">See if you fit</a></div></div>
   <div class="lb-faq">
     {faqs.map((f, i) => (
       <div class="lb-q lb-r" style={`--d:${Math.min(i, 6) * 0.05}s`}>
