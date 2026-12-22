@@ -71,9 +71,23 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
 <section class="lb-band" id="included">
   <div class="lb-c">
     <div class="lb-split"><h2 class="lb-h2 lb-r">{included.h[0]} <em>{included.h[1]}</em></h2><p class="lb-p lb-r" style="--d:.1s">{included.d}</p></div>
-    <ol class="lb-list">
-      {parts.map((p, i) => <li class="lb-r" style={`--d:${i * 0.06}s`}><a href={`#${p.id}`}><span>0{i + 1}</span><b>{p.k}</b><p>{p.short}<small>{p.feeds}</small></p><i aria-hidden="true">↑</i></a></li>)}
-    </ol>
+    <ul class="lb-kit">
+      {parts.map((p, i) => (
+        <li class:list={['lb-kit-card', `lb-kit-${p.id}`, 'lb-r']} style={`--d:${i * 0.06}s`}>
+          <a href={`#${p.id}`} aria-label={`${p.k}: see how it works`}>
+            <div class="lb-kit-txt"><span>0{i + 1}</span><h3>{p.k}</h3><p>{p.short}</p><small>{p.feeds}</small></div>
+            <div class="lb-kit-art" aria-hidden="true">
+              {p.id === 'website' && <div class="ka-site"><i></i><b>Mfano Dental</b><u></u><u></u><u></u><em>Book a visit</em></div>}
+              {p.id === 'search' && <div class="ka-find"><span>dentist in westlands</span><i></i></div>}
+              {p.id === 'enquiry-form' && <div class="ka-form"><b>Step 2 of 4</b><u class="on"></u><u></u><u></u></div>}
+              {p.id === 'response' && <div class="ka-chat"><span>New enquiry received</span><span class="me">Thank you. We have your details.</span></div>}
+              {p.id === 'tools' && <div class="ka-calc"><u><i></i></u><u><i></i></u><b>KSh 250,000</b><small>Illustrative</small></div>}
+              {p.id === 'follow-up' && <ol class="ka-line"><li>Day 1<b>Enquiry</b></li><li>Day 2<b>Follow-up</b></li><li>Day 4<b>Reminder</b></li><li class="done">Day 5<b>Booked</b></li><li class="off">Day 7<b>Cancelled</b></li></ol>}
+            </div>
+          </a>
+        </li>
+      ))}
+    </ul>
     <div class="lb-support lb-r">
       <p class="lb-eye">{included.supportH}</p>
       <ul class="lb-tags">{included.support.map((s) => <li>{s}</li>)}</ul>
