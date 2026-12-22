@@ -51,11 +51,11 @@ h1 em{display:block}
 .lead a{color:var(--ink);font-weight:550;text-decoration-color:#6f2ae870;text-underline-offset:4px}
 
 .row{display:flex;align-items:center;gap:12px;margin-top:28px;flex-wrap:wrap}
-.hero .row{margin-top:36px}
-/* strip under the hero: three client results with their websites */
-.prf{background:linear-gradient(#f8f1fb,#fdf3ef);padding:56px 0 60px}.prf ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap,28px)}
-.prf a{display:block;text-decoration:none;font-size:20px;line-height:1.35}.prf img{width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;object-position:top;border-radius:24px;margin-bottom:22px;transition:transform .4s var(--ease)}.prf a:hover img{transform:translateY(-4px)}
-.prf b{display:block;font-size:46px;font-weight:550;letter-spacing:-.05em;line-height:1.15}
+.hero .row{margin-top:32px}
+/* three client results with their websites, between the lead and the button */
+.prf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}
+.prf a{display:block;text-decoration:none;font-size:14.5px;line-height:1.35}.prf img{width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;object-position:top;border-radius:14px;margin-bottom:12px;transition:transform .4s var(--ease)}.prf a:hover img{transform:translateY(-4px)}
+.prf b{display:block;font-size:30px;font-weight:550;letter-spacing:-.05em;line-height:1.15}
 .fit{background:#fff;color:var(--body);border-radius:var(--r);padding:30px;box-shadow:inset 0 0 0 1px #fff,0 30px 80px #2d203a2e}
 .fit-h{display:flex;justify-content:space-between;font-size:14px}.fit-h b{font-weight:560}
 .bar{height:3px;border-radius:3px;background:#e9e1ec;margin:14px 0 22px;overflow:hidden}.bar i{display:block;height:100%;width:16.6%;background:var(--violet);border-radius:3px;transition:width .5s var(--ease)}
@@ -217,7 +217,7 @@ footer h2{font-size:46px}.fgd{display:grid;grid-template-columns:calc((100% - va
 
 
 .fgd{grid-template-columns:1fr 1fr;gap:40px 24px}.fgd>div:first-child{grid-column:span 2}}
-@media (max-width:600px){.prf{padding:32px 0 34px}.prf ul{gap:12px}.prf a{font-size:13px}.prf b{font-size:25px}.prf img{border-radius:12px;margin-bottom:10px}&{--gut:18px;--pad:18px;--head:36px}.fgd a:not(.btn){font-size:16px}.stop{--pad:20px}.stop header.s{padding-top:28px}.tl li{row-gap:0}.tot b{font-size:26px}.hd-in{padding-left:16px}.hd img{height:23px}.hd .btn{padding:0 14px;font-size:14px}
+@media (max-width:600px){.prf{gap:10px;margin-top:26px}.prf a{font-size:12.5px}.prf b{font-size:23px}.prf img{border-radius:10px;margin-bottom:8px}&{--gut:18px;--pad:18px;--head:36px}.fgd a:not(.btn){font-size:16px}.stop{--pad:20px}.stop header.s{padding-top:28px}.tl li{row-gap:0}.tot b{font-size:26px}.hd-in{padding-left:16px}.hd img{height:23px}.hd .btn{padding:0 14px;font-size:14px}
 .fit{padding:22px 18px}.op.duo button{font-size:13.5px;padding:8px 10px;gap:9px}.site{padding:18px 14px 0}.stat b{font-size:58px}.map{min-height:460px}.chat{padding:34px 16px}.tl{margin:14px;padding:20px 16px}.tl li{grid-template-columns:54px 1fr}.tl li small{grid-column:2}
 .dia{padding:26px 18px;min-height:0}.fn div{grid-template-columns:98px 1fr 44px;gap:9px;font-size:13px}
 .fq p{padding-right:0}}
@@ -247,4 +247,4 @@ body:has(.nx) [data-prefs]{font-family:'Geist Variable',system-ui,sans-serif}
 body:has(.ckb:not([hidden])) footer{padding-bottom:110px}
 @media(max-width:820px){body:has(.ckb:not([hidden])) footer{padding-bottom:220px}}
 /* Small screens stack the words over the glow, so they need darker text to stay readable. */
-@media(max-width:960px){.nx .hero .lead,.nx .cl .p,.nx.pg .ph .lead,.nx.pg .end .p,.nx.ctl .lead,.nx.ctl .cd,.nx.ctl .cd dt,.nx.ctl .cd dd,.nx.ctl .cd a{color:#2b2036}}
+@media(max-width:960px){.nx .hero .lead,.nx .prf span,.nx .cl .p,.nx.pg .ph .lead,.nx.pg .end .p,.nx.ctl .lead,.nx.ctl .cd,.nx.ctl .cd dt,.nx.ctl .cd dd,.nx.ctl .cd a{color:#2b2036}}
