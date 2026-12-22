@@ -1,10 +1,15 @@
 // Behaviour for /lab/home. Nothing here sends or stores data.
+import { missed } from './lab-calc';
 type Step = { key: string; type: string; q: string; hint?: string; options?: string[]; icons?: string[] };
 const all = <T extends HTMLElement = HTMLElement>(s: string, el: ParentNode = document) => [...el.querySelectorAll<T>(s)];
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
 
 const seen = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
 all('.nx .rv').forEach((x) => seen.observe(x));
+
+// Bars grow from zero the first time they are seen. Without this script they are drawn at full size.
+const bars = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('up'); bars.unobserve(e.target); } }), { threshold: 0.2 });
+all('.nx .grow').forEach((x) => bars.observe(x));
 
 // The route: mark the service whose panel is in the middle of the screen.
 const spy = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) all('[data-rail]').forEach((a) => a.classList.toggle('on', a.dataset.rail === e.target.id)); }), { rootMargin: '-45% 0px -50% 0px' });
@@ -38,6 +43,18 @@ if (calc) {
     put('oa', ksh(a)); put('om', `${m} months`); put('or', `${r}%`); put('ot', ksh((a * q) / (1 - (1 + q) ** -m)));
   });
 }
+
+const miss = document.querySelector<HTMLElement>('[data-missed]');
+if (miss) miss.addEventListener('input', () => {
+  const v = (n: string) => { const i = miss.querySelector<HTMLInputElement>(`[name=${n}]`)!; return Math.min(+i.max, Math.max(+i.min, +i.value || 0)); };
+  const m = missed(v('enquiries'), v('current'), v('target'), v('contribution')), most = Math.max(m.current, m.potential, 0.01);
+  ([['now', m.current], ['goal', m.potential]] as const).forEach(([k, n]) => {
+    const el = miss.querySelector<HTMLElement>(`[data-${k}]`)!;
+    el.style.setProperty('--h', `${(n / most) * 100}%`);
+    el.querySelector('b')!.textContent = n.toLocaleString('en-GB', { maximumFractionDigits: 1 });
+  });
+  miss.querySelector('[data-month]')!.textContent = `KSh ${Math.round(Math.max(0, m.monthly)).toLocaleString('en-GB')}`;
+});
 
 const follow = document.querySelector<HTMLElement>('[data-follow]');
 if (follow) all('[data-s]', follow).forEach((b) => b.addEventListener('click', () => {

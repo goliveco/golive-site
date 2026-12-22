@@ -26,3 +26,4 @@ unapproved. None may go on golive.co.ke without a director decision.
 
 - Built from the approved draft with Golive's own section layouts. `/lab/` stays as the earlier preview.
 - The form sends nothing until a backend is connected. The 90-day fee pause, the 5-day launch note and the commitments show in previews only, until the terms are approved and reviewed.
+- Charts: client columns are drawn from the approved percentages in `stories.ts` with the year before set to 100. Report, outcome and calculator charts use labelled example figures. The 90-day and 5-day number cards follow the same preview-only rule as the commitments.

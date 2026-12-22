@@ -6,14 +6,15 @@ import '@fontsource-variable/geist/wght.css';
 import '../../styles/home.css';
 import Icon from '../../components/home/Icon.astro';
 import Fit from '../../components/home/Fit.astro';
+import Rise from '../../components/home/Rise.astro';
 import Beams from '../../components/home/Beams.astro';
 import { icons } from '../../components/lab/icons';
 import { getClientLogos } from '../../content';
 import { asset } from '../../lib';
 import testimonials from '../../content/data/testimonials.json';
 import { stories } from '../../content/data/stories';
-import { brand, nav, hero, audience, parts, included, monthly, results, start, faqs, closing, guarantees, review } from '../../content/data/lab-site';
-import art from '../../content/data/home-outcome';
+import { brand, nav, hero, audience, parts, included, monthly, results, start, faqs, closing, guarantees, review, missedCalc } from '../../content/data/lab-site';
+import art, { report } from '../../content/data/home-outcome';
 const showDrafts = import.meta.env.PUBLIC_ALLOW_INDEX !== 'true';
 const logos = await getClientLogos();
 const quote = testimonials[0];
@@ -25,6 +26,15 @@ const monthIcon = [...partIcon, 'chart'];
 const menu = nav.items.map((m) => m.children ? { ...m, children: m.children.filter((c) => showDrafts || c.href !== '#guarantees') } : m);
 const fitData = JSON.stringify({ steps: review.steps, icons: Object.fromEntries(review.steps.flatMap((s) => (s as { icons?: string[] }).icons ?? []).map((n) => [n, icons[n]])), times: review.times, privacy: review.privacy, marketing: review.marketing }).replace(/</g, '\\u003c');
 const [before, after] = hero.commitment.text.split('we pause our monthly fee');
+// The ten support items, in their approved wording, grouped by when they happen.
+const groups = [
+  { k: 'Plan', icon: 'path', items: included.support.slice(0, 2).concat(included.support[3]) },
+  { k: 'Build', icon: 'tools', items: [included.support[2], ...included.support.slice(4, 6)] },
+  { k: 'Improve', icon: 'chart', items: included.support.slice(6) },
+];
+const startIcon = ['find', 'path', 'tools', 'chart'];
+const top = Math.max(...shown.map((s) => s.metric!.n));
+const peak = Math.max(...report.weeks);
 const sparkFills = ['#6f2ae8', '#ff9a7a'];
 ---
 <Base floating={false} webFonts={false} icon={brand.icon} iconTouch={brand.iconTouch} shareImage="/brand/lab/share.png" title="Golive Interactive | Websites and customer acquisition" description="Websites that turn searches into enquiries, answer every lead and follow up quotations, so more interest becomes customers." v3 noindex>
@@ -61,16 +71,16 @@ const sparkFills = ['#6f2ae8', '#ff9a7a'];
         <div class="demo">
           {p.id === 'website' && <div class="site" data-tabs>
             <div class="pill" role="tablist" aria-label="Client websites">{work.map((s, k) => <button type="button" role="tab" aria-selected={k === 0 ? 'true' : 'false'}>{s.client}</button>)}</div>
-            {work.map((s, k) => <div class="pan" hidden={k > 0}><div class="stat"><b>+{s.metric!.n}%</b><span>{s.metric!.label.toLowerCase()},<br />year on year</span></div><div class="brow"><i></i><img src={s.img} alt={`${s.client} website`} width="1440" height="630" loading="lazy" decoding="async" /></div></div>)}
+            {work.map((s, k) => <div class="pan" hidden={k > 0}><div class="stat"><b>+{s.metric!.n}%</b><span>{s.metric!.label.toLowerCase()},<br />year on year</span></div><Rise n={s.metric!.n} /><p class="eg">Client-approved result. The year before is set to 100.</p></div>)}
           </div>}
           {p.id === 'search' && <div class="map"><img class="m" src="/brand/lab/art/map.svg" alt="" width="400" height="340" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" />
             <span class="pin" style="left:8%;top:16%"><Icon n="pin" />Karen</span><span class="pin a" style="right:10%;top:9%"><Icon n="pin" />Westlands</span>
-            <div class="srch"><div class="q"><Icon n="find" />Dentist in Westlands</div><small>Mfano Dental · Westlands, Nairobi</small><h3>Dental check-ups and treatment in Westlands</h3><p>See treatments, opening hours and how to book an appointment.</p><p class="eg">Example. Fictional business.</p></div></div>}
+            <div class="srch" data-tabs><div class="pill" role="tablist" aria-label="Where customers look"><button type="button" role="tab" aria-selected="true">Local search</button><button type="button" role="tab" aria-selected="false">AI search</button></div><div class="pan"><div class="q"><Icon n="find" />Dentist in Westlands</div><small>Mfano Dental · Westlands, Nairobi</small><h3>Dental check-ups and treatment in Westlands</h3><p>See treatments, opening hours and how to book an appointment.</p></div><div class="pan" hidden><div class="q"><Icon n="chat" />Who does check-ups near Westlands?</div><p class="ans">Mfano Dental in Westlands offers check-ups and treatment. Its website lists opening hours and how to book.</p><small class="src"><Icon n="site" />Source: Mfano Dental, Check-ups</small></div><p class="eg">Example. Fictional business.</p></div></div>}
           {p.id === 'enquiry-form' && <div class="wide">
             <div class="pc"><header><b>Mfano Safaris</b><span>1 of 4</span></header><b>Where would you like to travel?</b><div class="ch" data-pick>{[['Maasai Mara', 'mara'], ['Diani coast', 'diani']].map(([t, f], k) => <button type="button" aria-pressed={k === 0 ? 'true' : 'false'} data-v={t}><img src={`/brand/lab/art/${f}.svg`} alt="" width="400" height="240" loading="lazy" style="border-radius:10px;margin-bottom:9px" />{t}</button>)}</div></div>
             <div class="arr"></div>
             <div class="pc"><header><b>New enquiry</b><span>Just now</span></header><b>Wanjiru K.</b><p><span data-where>Maasai Mara</span> · 2 people</p><p>July to September</p><hr /><p>KSh 150,000 to 300,000 each</p><p>Prefers WhatsApp</p><hr /><p class="ok"><Icon n="check" />Sent to the travel desk</p><p class="eg">Example. Fictional business and people.</p></div></div>}
-          {p.id === 'response' && <div class="chat"><div class="bub"><b>Wanjiru K.</b>Hello, do you have space for two in August?</div><div class="bub me"><b>Mfano Safaris · Automatic reply</b>Hello Wanjiru, thank you for your message. Achieng on our travel desk has your details and will reply with dates.</div><p class="st"><span class="ok"><Icon n="check" />Team alerted</span><span>Added to your CRM</span></p><p class="eg">Example. Fictional business and people.</p></div>}
+          {p.id === 'response' && <div class="chat" data-tabs><div class="pill" role="tablist" aria-label="Who sees what"><button type="button" role="tab" aria-selected="true">Customer sees</button><button type="button" role="tab" aria-selected="false">Your team sees</button></div><div class="pan"><div class="bub"><b>Wanjiru K.</b>Hello, do you have space for two in August?</div><div class="bub me"><b>Mfano Safaris · Automatic reply</b>Hello Wanjiru, thank you for your message. Achieng on our travel desk has your details and will reply with dates.</div></div><div class="pan" hidden><div class="al"><Icon n="bell" /><div><b>New enquiry: Wanjiru K.</b>Space for two in August. Assigned to Achieng.</div></div><p class="st"><span class="ok"><Icon n="check" />Team alerted</span><span class="ok"><Icon n="check" />Added to your CRM</span></p></div><p class="eg">Example. Fictional business and people.</p></div>}
           {p.id === 'tools' && <div class="calc" data-calc><b>Loan repayment calculator</b>
             <label>Loan amount <span data-oa>KSh 1,000,000</span><input type="range" name="amount" min="100000" max="5000000" step="50000" value="1000000" /></label>
             <label>Repayment period <span data-om>24 months</span><input type="range" name="months" min="6" max="60" step="6" value="24" /></label>
@@ -84,24 +94,38 @@ const sparkFills = ['#6f2ae8', '#ff9a7a'];
   </div>
 </div></section>
 
-<section class="sec" id="included" style="padding-top:0"><div class="c sup rv"><div><h2>Behind every <em>engagement.</em></h2><p class="p">{included.scope}</p></div><ul>{included.support.map((s) => <li>{s}</li>)}</ul></div></section>
+<section class="sec" id="included" style="padding-top:0"><div class="c"><div class="two rv" style="align-items:end"><h2>Behind every <em>engagement.</em></h2><p class="p" style="margin:0">{included.scope}</p></div>
+  <div class="kit rv">{groups.map((g, i) => <article><div class="art" aria-hidden="true">
+      {i === 0 && <div class="a-path"><span>Search</span><span>Website</span><span>Enquiry</span><span>Customer</span></div>}
+      {i === 1 && <div class="a-page"><i></i><b></b><b></b><u></u></div>}
+      {i === 2 && <div class="a-bars grow">{[34, 42, 40, 55, 63, 78].map((h) => <i style={`--h:${h}%`}></i>)}</div>}
+    </div><h3><Icon n={g.icon} />{g.k}</h3><ul>{g.items.map((x) => <li>{x}</li>)}</ul></article>)}</div></div></section>
 
 <section class="sec mo" id="monthly"><div class="c"><div class="two rv" style="align-items:end"><h2>{monthly.h[0]} <em>{monthly.h[1]}</em></h2><p class="p" style="margin:0">{monthly.d}</p></div>
-  <dl class="led rv">{monthly.items.map((m, i) => <div><Icon n={monthIcon[i]} /><dt>{m.k}</dt><dd>{m.d}</dd></div>)}</dl><p class="eg" style="color:#a99bb6;margin-top:28px">{monthly.note}</p></div></section>
+  <div class="mg"><div class="rep rv"><header><b>Monthly report</b><span>Mfano Dental</span></header><p><strong>{report.total}</strong> enquiries this month</p>
+    <div class="wk grow" role="img" aria-label={`Bar chart of enquiries by week: ${report.weeks.join(', ')}.`}>{report.weeks.map((v, i) => <div style={`--h:${(v / peak) * 100}%`}><b>{v}</b><i></i><span>Week {i + 1}</span></div>)}</div>
+    <ul><li><Icon n="check" />Next change: a shorter booking form</li><li><Icon n="cal" />30-minute review meeting</li></ul><p class="eg">Example. Fictional business and figures.</p></div>
+  <dl class="led rv">{monthly.items.map((m, i) => <div><Icon n={monthIcon[i]} /><dt>{m.k}</dt><dd>{m.d}</dd></div>)}</dl></div><p class="eg" style="color:#a99bb6;margin-top:28px">{monthly.note}</p></div></section>
 
 <section class="sec" id="outcome"><div class="c"><h2 class="rv">Know what happens <em>after someone finds you.</em></h2>
   <div class="oq rv" data-tabs><div role="tablist" aria-label="Questions we help you answer">{art.map((o, i) => <button type="button" role="tab" aria-selected={i === 0 ? 'true' : 'false'}>{o.q}</button>)}</div>
-    <div>{art.map((o, i) => { const mx = Math.max(...o.rows.map((r) => r[1])); return <div class="pan dia wash1" hidden={i > 0}><p>{o.d}</p><div class="fn">{o.rows.map(([l, v], k) => <div><span>{l}</span><i style={`--w:${Math.max(5, Math.round(v / mx * 100))}%`}></i><b>{o.rank ? k + 1 : `${v}${o.unit}`}</b></div>)}</div><p class="eg" style="margin:0">Example figures for a fictional business. Not client results.</p></div>; })}</div>
-  </div></div></section>
+    <div>{art.map((o, i) => { const mx = Math.max(...o.rows.map((r) => r[1])); return <div class="pan dia wash1" hidden={i > 0}><p>{o.d}</p>{o.cols ? <div class="wk big grow">{o.rows.map(([l, v]) => <div style={`--h:${Math.max(4, (v / mx) * 100)}%`}><b>{v}{o.unit}</b><i></i><span>{l}</span></div>)}</div> : <div class="fn grow">{o.rows.map(([l, v], k) => <div><span>{l}</span><i style={`--w:${Math.max(5, Math.round(v / mx * 100))}%`}></i><b>{o.rank ? k + 1 : `${v}${o.unit}`}</b></div>)}</div>}<p class="eg" style="margin:0">Example figures for a fictional business. Not client results.</p></div>; })}</div>
+  </div>
+  <div class="mc rv" id="calculator" data-missed><div><h3>{missedCalc.h}</h3><p>{missedCalc.d}</p>
+    <div class="flds">{missedCalc.fields.map((f) => <label>{f.label}{f.unit !== 'enquiries' && ` (${f.unit})`}<input type="number" inputmode="decimal" name={f.f} value={f.value} min={f.min} max={f.max} step="any" /></label>)}</div></div>
+    <div class="mr"><div class="wk big"><div data-now style="--h:70.6%"><b>12</b><i></i><span>Customers now</span></div><div data-goal style="--h:100%"><b>17</b><i></i><span>At your target</span></div></div>
+      <p aria-live="polite">Worth <strong data-month>KSh 250,000</strong> more a month</p><p class="eg">{missedCalc.note}</p><a class="btn" href={missedCalc.cta.href}>{missedCalc.cta.label}</a></div></div>
+  </div></section>
 
 <section class="sec" id="results" style="padding-top:20px"><div class="c oh rv"><div><h2>{results.h[0]} <em>{results.h[1]}</em></h2><p class="p" style="max-width:56ch">{results.d}</p></div><div class="mv"><button type="button" data-reel="-1" aria-label="Previous client"><Icon n="down" /></button><button type="button" data-reel="1" aria-label="Next client"><Icon n="down" /></button></div></div>
-  <ul class="reel" tabindex="0" aria-label="Client results">{shown.map((s) => <li><img src={s.img} alt={`${s.client} website`} width="1440" height="810" loading="lazy" decoding="async" /><div class="f"><strong>+{s.metric!.n}%</strong><span><b>{s.client}</b>{s.metric!.label}</span></div></li>)}</ul></section>
+  <div class="c"><figure class="cmp rv"><figcaption>Growth by client, September 2025 to September 2026</figcaption><div class="fn grow">{[...shown].sort((a, b) => b.metric!.n - a.metric!.n).map((s) => <div><span>{s.client}<small>{s.metric!.label}</small></span><i style={`--w:${(s.metric!.n / top) * 100}%`}></i><b>+{s.metric!.n}%</b></div>)}</div></figure></div>
+  <ul class="reel" tabindex="0" aria-label="Client results">{shown.map((s) => <li><img src={s.img} alt={`${s.client} website`} width="1440" height="810" loading="lazy" decoding="async" /><div class="f"><strong>+{s.metric!.n}%</strong><span><b>{s.client}</b>{s.metric!.label}</span><Rise n={s.metric!.n} small /></div></li>)}</ul><div class="c"><p class="eg">Small charts: the year before is set to 100.</p></div></section>
 
 <section class="sec qt" id="reviews"><div class="c"><figure class="rv"><blockquote>“{quote.quote.split('. He encompasses')[0]}.”</blockquote><figcaption><svg class="sp" viewBox="0 0 200 200" aria-hidden="true">{[...Array(8)].map((_, i) => <path d="M100 84L88 18h24z" fill={sparkFills[i % 2]} transform={`rotate(${i * 45} 100 100)`} />)}</svg><span><b>{quote.name}</b>{quote.role}, {quote.client}. {quote.source}</span></figcaption></figure></div></section>
 
-<section class="sec" id="start"><div class="c"><div class="two rv" style="align-items:end"><h2>{start.h[0]} <em>{start.h[1]}</em></h2><p class="p" style="margin:0">{start.d}</p></div><ol class="way rv">{start.steps.map((s) => <li><h3>{s.k}</h3><p>{s.d}</p></li>)}</ol></div></section>
+<section class="sec" id="start"><div class="c"><div class="two rv" style="align-items:end"><h2>{start.h[0]} <em>{start.h[1]}</em></h2><p class="p" style="margin:0">{start.d}</p></div><ol class="way rv">{start.steps.map((s, i) => <li><span class="ic"><Icon n={startIcon[i]} /></span><h3>{s.k}</h3><p>{s.d}</p></li>)}</ol></div></section>
 
-{showDrafts && <section class="sec" id="guarantees" style="padding-top:20px"><div class="c"><h2 class="rv">{guarantees.h[0]} <em>{guarantees.h[1]}</em></h2><ul class="cm rv">{guarantees.items.map((g) => <li><Icon n="check" /><div><b>{g.k}</b><p>{g.d}</p></div></li>)}</ul><p class="eg" style="margin-top:26px">The 90-day commitment and launch time apply on written terms, agreed with you before work starts. {guarantees.limit}</p></div></section>}
+{showDrafts && <section class="sec" id="guarantees" style="padding-top:20px"><div class="c"><h2 class="rv">{guarantees.h[0]} <em>{guarantees.h[1]}</em></h2><div class="big2 rv"><div><strong>90 <small>days</small></strong><p>If you qualify and your enquiries have not grown by then, we pause our monthly fee until they do.</p></div><div><strong>5 <small>working days</small></strong><p>Launch after we receive your content.</p></div></div><ul class="cm rv">{guarantees.items.map((g) => <li><Icon n="check" /><div><b>{g.k}</b><p>{g.d}</p></div></li>)}</ul><p class="eg" style="margin-top:26px">The 90-day commitment and launch time apply on written terms, agreed with you before work starts. {guarantees.limit}</p></div></section>}
 
 <section class="sec fqs" id="faqs"><div class="c fg"><div class="rv"><h2>Questions, <em>answered plainly.</em></h2><p class="p" style="margin-bottom:26px">Not here? Ask us in your free website review.</p><a class="btn" href="#review-bottom">{nav.cta.label}</a></div><div class="fq">{faqs.filter((f) => showDrafts || f.status === 'approved').map((f, i) => <details open={i === 0}><summary>{f.q}</summary><p>{f.a}</p></details>)}</div></div></section>
 
