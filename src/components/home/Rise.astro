@@ -1,0 +1,10 @@
+---
+// Two columns drawn to scale from an approved percentage rise: the year before is 100, the measured year is 100 + n.
+// Only pass client-approved figures (src/content/data/stories.ts).
+const { n, small = false } = Astro.props as { n: number; small?: boolean };
+const base = Math.round((100 / (100 + n)) * 1000) / 10;
+---
+<div class:list={['rise', small && 'sm', 'grow']} role="img" aria-label={`Bar chart. Year before: 100. September 2025 to September 2026: ${100 + n}.`}>
+  <div style={`--h:${base}%`}><b>100</b><i></i><span>Year before</span></div>
+  <div style="--h:100%"><b>{100 + n}</b><i></i><span>Sep 2025 to Sep 2026</span></div>
+</div>

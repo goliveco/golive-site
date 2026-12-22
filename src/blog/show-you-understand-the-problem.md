@@ -44,6 +44,6 @@ If you do not have numbers yet, start measuring now. That is what the tracking i
 
 Read the first three sentences of your homepage out loud. Count how many times you say "we" and how many times you say "you". If "we" wins, your visitors are reading about you when they came to read about themselves.
 
-Want help rewriting it? [Book a free planning call](/#book) and we will go through your homepage with you.
+Want help rewriting it? [Book a free planning call](/contact#book) and we will go through your homepage with you.
 
 *Source: [2026 Edelman-LinkedIn B2B Thought Leadership Impact Report](https://www.edelman.com/expertise/Business-Marketing/2026-b2b-thought-leadership-report), survey of 1,135 executives in the US, Canada, UK, Germany, India, Australia and Singapore, September 2026. Client results as recorded for Golive case studies.*

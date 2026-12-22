@@ -50,6 +50,6 @@ That is why we set up every Golive website to track where enquiries come from, i
 
 Pick the question your best clients ask most often, and write the most useful one-page answer you can. Then share it with three clients and ask whether they would forward it. If they say yes, you have found your format.
 
-[Book a free planning call](/#book) if you would like help choosing the first piece.
+[Book a free planning call](/contact#book) if you would like help choosing the first piece.
 
 *Source: [2026 Edelman-LinkedIn B2B Thought Leadership Impact Report](https://www.edelman.com/expertise/Business-Marketing/2026-b2b-thought-leadership-report), Edelman and LinkedIn, November 2026.*

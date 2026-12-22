@@ -50,12 +50,12 @@ Among buyers already working with a vendor, **66%** said its ongoing thinking sh
 
 For institutions, the same applies to parents, patients, members and donors after they first sign up. Keeping them informed with genuinely useful updates builds loyalty, renewals and referrals.
 
-This is why every Golive Care plan includes a monthly health report and a quarterly review call, and why Golive Sales Pipeline clients get a monthly results ledger of the meetings held. Showing the result of the work, regularly, is part of the work.
+This is why every client whose website we manage gets a monthly performance report and a review meeting. Showing the result of the work, regularly, is part of the work.
 
 ## A simple next step
 
 List your three best client results from this year. If you cannot share them yet, ask permission this month. If you have none you can measure, that is the first thing to fix.
 
-[Book a free planning call](/#book) and we will help you decide what to measure and how to show it.
+[Book a free planning call](/contact#book) and we will help you decide what to measure and how to show it.
 
 *Source: [2026 Edelman-LinkedIn B2B Thought Leadership Impact Report](https://www.edelman.com/expertise/Business-Marketing/2026-b2b-thought-leadership-report), Edelman and LinkedIn, November 2026. Client results as recorded for Golive case studies.*

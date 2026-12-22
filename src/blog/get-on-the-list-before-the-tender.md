@@ -42,6 +42,6 @@ That is why we build every Golive website around the questions your audience ask
 - Check whether your website answers each one clearly, on its own page.
 - If it doesn't, those five pages are your first content plan.
 
-If you would like a second pair of eyes on it, [book a free 30-minute planning call](/#book). We look at your current website before we speak and come with practical suggestions.
+If you would like a second pair of eyes on it, [book a free 30-minute planning call](/contact#book). We look at your current website before we speak and come with practical suggestions.
 
 *Source: [2026 Edelman-LinkedIn B2B Thought Leadership Impact Report](https://www.edelman.com/expertise/Business-Marketing/2026-b2b-thought-leadership-report), Edelman and LinkedIn, November 2026. The Day One List figure is from 6sense's 2025 B2B Buyer Experience Report, as cited in that report.*

@@ -2,6 +2,21 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/platforms",
+      "destination": "/#build",
+      "permanent": false
+    },
+    {
+      "source": "/sales-pipeline",
+      "destination": "/#response",
+      "permanent": false
+    },
+    {
+      "source": "/care",
+      "destination": "/#monthly",
+      "permanent": false
+    },
+    {
       "source": "/ngo",
       "destination": "/",
       "permanent": false
@@ -83,18 +98,18 @@
     },
     {
       "source": "/be-found",
-      "destination": "/care",
-      "permanent": true
+      "destination": "/#monthly",
+      "permanent": false
     },
     {
       "source": "/be-booked",
-      "destination": "/sales-pipeline",
-      "permanent": true
+      "destination": "/#response",
+      "permanent": false
     },
     {
       "source": "/be-answered",
-      "destination": "/platforms",
-      "permanent": true
+      "destination": "/#build",
+      "permanent": false
     },
     {
       "source": "/schools",
@@ -128,13 +143,13 @@
     },
     {
       "source": "/services",
-      "destination": "/platforms",
-      "permanent": true
+      "destination": "/#build",
+      "permanent": false
     },
     {
       "source": "/services/:path*",
-      "destination": "/platforms",
-      "permanent": true
+      "destination": "/#build",
+      "permanent": false
     },
     {
       "source": "/about-us",
@@ -168,23 +183,23 @@
     },
     {
       "source": "/expertise",
-      "destination": "/platforms",
-      "permanent": true
+      "destination": "/#build",
+      "permanent": false
     },
     {
       "source": "/expertise/:path*",
-      "destination": "/platforms",
-      "permanent": true
+      "destination": "/#build",
+      "permanent": false
     },
     {
       "source": "/expertise-detailed",
-      "destination": "/platforms",
-      "permanent": true
+      "destination": "/#build",
+      "permanent": false
     },
     {
       "source": "/expertise-detailed/:path*",
-      "destination": "/platforms",
-      "permanent": true
+      "destination": "/#build",
+      "permanent": false
     },
     {
       "source": "/modern-approaches-for-business-growth",
@@ -198,8 +213,8 @@
     },
     {
       "source": "/services/",
-      "destination": "/platforms",
-      "permanent": true
+      "destination": "/#build",
+      "permanent": false
     },
     {
       "source": "/work/",
@@ -378,28 +393,28 @@
     },
     {
       "source": "/expertise/",
-      "destination": "/platforms",
-      "permanent": true
+      "destination": "/#build",
+      "permanent": false
     },
     {
       "source": "/expertise/:path*/",
-      "destination": "/platforms",
-      "permanent": true
+      "destination": "/#build",
+      "permanent": false
     },
     {
       "source": "/expertise-detailed/",
-      "destination": "/platforms",
-      "permanent": true
+      "destination": "/#build",
+      "permanent": false
     },
     {
       "source": "/expertise-detailed/:path*/",
-      "destination": "/platforms",
-      "permanent": true
+      "destination": "/#build",
+      "permanent": false
     },
     {
       "source": "/services/:path*/",
-      "destination": "/platforms",
-      "permanent": true
+      "destination": "/#build",
+      "permanent": false
     },
     {
       "source": "/works/",

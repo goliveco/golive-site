@@ -11,9 +11,10 @@ import SiteHeader from '../components/SiteHeader.astro';
 import { LANGS, LIVE_LANGS, homePath, type Lang } from '../i18n/home';
 import { ui } from '../i18n/ui';
 const site = await getSite();
-interface Props { title: string; description: string; v3?: boolean; header?: boolean; minimal?: boolean; ctaHref?: string; ctaLabel?: string; lang?: Lang; alternates?: boolean; noindex?: boolean }
+interface Props { title: string; description: string; v3?: boolean; header?: boolean; minimal?: boolean; ctaHref?: string; ctaLabel?: string; lang?: Lang; alternates?: boolean; noindex?: boolean; quiet?: boolean; shareTitle?: string; icon?: string; iconTouch?: string; shareImage?: string; webFonts?: boolean }
 // minimal: ad landing pages. Same header and footer as the rest of the site; only the booking links stay on the page (#book).
-const { title, description, v3 = false, header = true, minimal = false, ctaHref = '/#book', ctaLabel = 'Get your free check', lang = 'en', alternates = false, noindex = false } = Astro.props;
+const { title, description, v3 = false, header = true, minimal = false, ctaHref = '/#book', ctaLabel = 'Get your free check', lang = 'en', alternates = false, noindex = false, quiet = false, shareTitle, icon, iconTouch, shareImage, webFonts = true } = Astro.props;
+// quiet: no floating buttons and no cookie notice. Google and Meta tags then load only after the visitor opts in from "Cookie settings".
 // Previews stay out of search until the production cutover sets PUBLIC_ALLOW_INDEX=true.
 const allowIndex = import.meta.env.PUBLIC_ALLOW_INDEX === 'true';
 // One URL per page: internal links and the sitemap use no trailing slash (language homes keep theirs, e.g. /sw/).
@@ -30,7 +31,7 @@ const graph = [
     name: 'Golive Interactive', legalName: 'Golive Interactive Limited', alternateName: 'Golive', url: 'https://golive.co.ke/',
     logo: { '@type': 'ImageObject', url: 'https://golive.co.ke/brand/golive-logo.svg' }, image: 'https://golive.co.ke/images/team-measure-1200.webp',
     slogan: site.tagline, foundingDate: '2012', email: site.email, telephone: site.phones[0],
-    description: 'Nairobi growth agency that builds digital platforms (websites, web apps and portals) that answer, capture and book, follows up every enquiry until it becomes a meeting, and keeps it all working with monthly Care. Building for the web since 2012. Owned by you.',
+    description: 'Nairobi agency that builds and manages websites connected to how organisations win customers: local search, smart enquiry forms, lead response, interactive tools and automatic follow-ups. Building for the web since 2012.',
     founder: [
       { '@type': 'Person', name: 'Lincoln Kamwaro Wangai', jobTitle: 'Director, Creative & Technology' },
       { '@type': 'Person', name: 'Patricia Wanjira Warui', jobTitle: 'Director, Marketing, PR & Strategy' },
@@ -42,7 +43,7 @@ const graph = [
       { '@type': 'PostalAddress', streetAddress: 'Lancaster University', addressLocality: 'Lancaster', postalCode: 'LA1 4YW', addressCountry: 'GB' },
     ],
     areaServed: ['Kenya', 'East Africa', 'United Kingdom', 'United States'],
-    knowsAbout: ['Website design', 'Website development', 'CRM setup', 'Lead generation', 'Digital marketing', 'Website maintenance', 'Web app development', 'Portal development', 'AI chatbots', 'WhatsApp follow-up', 'Appointment booking', 'Search engine optimisation', 'Generative engine optimisation'],
+    knowsAbout: ['Website design', 'Website development', 'Local search', 'Enquiry forms', 'Lead response', 'Interactive calculators', 'Automatic follow-ups', 'CRM setup', 'Lead generation', 'Digital marketing', 'Website maintenance', 'Web app development', 'Portal development', 'AI chatbots', 'WhatsApp follow-up', 'Appointment booking', 'Search engine optimisation', 'Generative engine optimisation'],
     knowsLanguage: ['en', 'sw'],
     openingHours: ['Mo-Fr 09:00-17:00'],
     contactPoint: [{ '@type': 'ContactPoint', contactType: 'sales', email: site.email, telephone: site.phones[0], areaServed: 'KE', availableLanguage: ['English', 'Swahili'] }],
@@ -79,17 +80,18 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
   <meta property="og:site_name" content="Golive Interactive" />
   <meta property="og:locale" content={ogLocale[lang]} />
   <meta property="og:url" content={canonical} />
-  <meta property="og:title" content={title} />
+  <meta property="og:title" content={shareTitle ?? title} />
   <meta property="og:description" content={description} />
-  <meta property="og:image" content={new URL(asset('share.png'), Astro.site)} />
+  <meta property="og:image" content={new URL(shareImage ?? asset('share.png'), Astro.site)} />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content={title} />
+  <meta name="twitter:title" content={shareTitle ?? title} />
   <meta name="twitter:description" content={description} />
   <meta name="content-source" content={contentSource()} />
   {(!allowIndex || noindex) && <meta name="robots" content={noindex && allowIndex ? "noindex, follow" : "noindex, nofollow"} />}
-  <link rel="icon" href={asset('logo-icon-color-sm.png')} />
-  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
-  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" />
+  <link rel="icon" href={icon ?? asset('logo-icon-color-sm.png')} />
+  {iconTouch && <link rel="apple-touch-icon" href={iconTouch} />}
+  {webFonts && <link rel="preconnect" href="https://api.fontshare.com" crossorigin />}
+  {webFonts && <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" />}
   <script is:inline>
     // Consent Mode v2: everything denied until the visitor chooses (see FloatingUI.astro).
     window.dataLayer = window.dataLayer || [];
@@ -98,12 +100,14 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
   </script>
   <script is:inline defer src="/analytics.js"></script>
   <script is:inline>
-    // Old single-page links (golive.co.ke/#privacy etc.) open the matching page on the new site.
+    // Old homepage links (golive.co.ke/#book etc.) open the matching page or section. Campaign parameters are kept.
     (function () {
-      var map = { '#privacy': '/privacy', '#contact': '/#book', '#ngo': '/ngo', '#education': '/education', '#book-call': '/#book' };
-      var to = map[location.hash];
-      if (to && location.pathname === '/' && to.charAt(1) !== '#') location.replace(to);
-      else if (to && location.pathname === '/') history.replaceState(null, '', to);
+      if (location.pathname !== '/') return;
+      var pages = { '#privacy': '/privacy', '#contact': '/contact', '#book': '/contact#book', '#book-call': '/contact#book' };
+      var parts = { '#work': '#results', '#services': '#build', '#packages': '#build', '#process': '#start', '#questions': '#faqs' };
+      var page = pages[location.hash], part = parts[location.hash];
+      if (page) { page = page.split('#'); location.replace(page[0] + location.search + (page[1] ? '#' + page[1] : '')); }
+      else if (part) history.replaceState(null, '', location.search + part);
     })();
   </script>
 </head>
@@ -114,6 +118,6 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
   <main id="main"><slot /></main>
 
   {!v3 && <SiteFooter bookHref={minimal ? ctaHref : undefined} lang={lang} />}
-  <FloatingUI lang={lang} />
+  <FloatingUI lang={lang} quiet={quiet} />
 </body>
 </html>

@@ -8,7 +8,7 @@ const posts = Object.entries(import.meta.glob<{ frontmatter: { title: string; de
 
 // Results as shown on the live site (approved by each client, September 2025 to September 2026).
 const results = [
-  'AFEX Hub: 115 leads, up 73% (Platforms and Sales Pipeline). Case study: https://golive.co.ke/work/afex-hub',
+  'AFEX Hub: 115 leads, up 73%. Case study: https://golive.co.ke/work/afex-hub',
   'Ankole Grill: bookings up 74%',
   'Lanterns for Light: donations up 54%',
   'eBee shop: leads up 23%',
@@ -19,27 +19,25 @@ const results = [
 export const GET = () => {
   const body = `# Golive Interactive
 
-> Golive Interactive Limited is a Nairobi growth agency, founded in 2012. Golive builds the digital platform, follows up every enquiry and books the meeting, then keeps it all working. It is an AI-first agency: AI does the repeatable work and people make the calls. Everything is set up in the client's own name and owned by the client.
+> Golive Interactive Limited is a Nairobi agency, founded in 2012, that builds and manages websites connected to how organisations win customers: being found in search, taking better enquiries, responding to them, helping customers decide and following up. The domain, website, content and customer data belong to the client.
 
 - Offices in Nairobi, Kenya: Indigo, Spring Valley, General Mathenge, Westlands; and Nairobi Garage, Waterpark Business Park, Karen. Also Cowork Tahoe, South Lake Tahoe, United States, and Lancaster University, Lancaster, United Kingdom. Clients in Kenya, East Africa, the UK and the US.
 - Founded by Lincoln Kamwaro Wangai (Director, Creative & Technology) and Patricia Wanjira Warui (Director, Marketing, PR & Strategy).
 - Email: info@golive.co.ke
 - Phone and WhatsApp: +254 720 975 909
-- First step: a free planning call with a director, covering the website, enquiries and follow-up. Book at ${SITE}/contact
-- Scope and fees are agreed in writing after the planning call. Golive does not publish prices.
+- First step: answer the six questions in "See if you fit" at ${SITE}/#review. A director reviews the answers and arranges a free website review. Planning calls can also be booked at ${SITE}/contact
+- Scope and fees are agreed in writing after the review. Golive does not publish prices.
 
-## Three products, sold and built in this order
+## Six services, taken separately or as one connected system
 
-- [Platforms](${SITE}/platforms): websites, web apps and portals built so every visitor can enquire, apply or book. Includes audience research, design and build, an AI front desk on web chat and WhatsApp, forms and CRM, tracking of each enquiry to its source, and handover of code, content and accounts.
-- [Sales Pipeline](${SITE}/sales-pipeline): every enquiry followed up until it becomes a meeting. Includes an AI front desk, CRM with lead scoring, human qualifying (people make the calls), follow-up sequences, booking into the calendar and a monthly results ledger of meetings held.
-- [Care](${SITE}/care): website maintenance and growth care. Golive monitors uptime, speed, security and Google and AI search visibility, applies updates and fixes, makes small content changes and sends a plain-words report every month. Care also works with websites Golive did not build.
+- [Your website](${SITE}/#website): strategy, design, development and copy, with service and location pages, WhatsApp and conversion tracking.
+- [Local search](${SITE}/#search): Google Business Profile, local keyword research, service and location pages, structured data and content ready for AI search.
+- [Smart enquiry forms](${SITE}/#enquiry-form): multi-step forms that adapt to the answers and route each enquiry to the right person.
+- [Lead response](${SITE}/#response): acknowledgements by WhatsApp, email and SMS, alerts for the team, CRM records and handover to a person.
+- [Interactive tools](${SITE}/#tools): calculators, estimators, selectors and booking tools.
+- [Automatic follow-ups](${SITE}/#follow-up): reminders for enquiries, quotations, appointments and incomplete applications, which stop when the customer acts or opts out.
 
-## Which product fits
-
-- "Our website looks fine but brings in no enquiries": start with Platforms.
-- "Enquiries come in, then go quiet": start with Sales Pipeline.
-- "We can't tell which marketing brings clients": Sales Pipeline, results ledger.
-- "Our site is slow, out of date or hard to change": Care, or a new platform.
+Golive can work with an existing website. Managed clients receive monthly checks, improvements, a performance report and a 30-minute review meeting.
 
 ## Client results
 

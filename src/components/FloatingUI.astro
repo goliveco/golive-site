@@ -12,9 +12,10 @@ import siteJson from '../content/data/site.json';
 import { asset } from '../lib';
 import { ui, floatWords } from '../i18n/ui';
 import { home, homePath, type Lang } from '../i18n/home';
-interface Props { lang?: Lang }
-const { lang = 'en' } = Astro.props;
-const c = ui[lang].chat, b = ui[lang].booking, k = ui[lang].cookie, cta = home[lang].cta, book = `${homePath(lang)}#book`;
+// quiet: only the cookie settings panel. No floating buttons, no notice, and no third-party tag until the visitor opts in.
+interface Props { lang?: Lang; quiet?: boolean }
+const { lang = 'en', quiet = false } = Astro.props;
+const c = ui[lang].chat, b = ui[lang].booking, k = ui[lang].cookie, cta = home[lang].cta, book = '/contact#book';
 const site = await getSite();
 // The GA4 id lives in site.json; the Sanity site document has no ga4 field, so fall back to the JSON.
 const ga4 = (site as { ga4?: string }).ga4 || siteJson.ga4 || '';
@@ -36,6 +37,7 @@ const spotsEnd = Date.parse(`${SPOTS.until}T23:59:59+03:00`);
 const spotsText = Date.now() <= spotsEnd ? home[lang].pill.spots(SPOTS.n, home[lang].pill.month) : '';
 import { RULES, MIN_ORG, MIN_MESSAGE } from '../validate';
 ---
+{!quiet && <Fragment>
 <!-- Bottom right: quick booking (calendar) above back-to-top. Bottom left: chat above cookie settings. -->
 <div class="pointer-events-none fixed right-4 bottom-4 z-40 flex flex-col items-end gap-3 sm:right-6 sm:bottom-6">
   <div class="pointer-events-auto relative" data-fw="book">
@@ -164,6 +166,7 @@ import { RULES, MIN_ORG, MIN_MESSAGE } from '../validate';
     <img src={asset('logo-icon-color-sm.png')} alt="" width="28" height="28" class="size-6 object-contain sm:size-7" />
   </button>
 </div>
+</Fragment>}
 
 <style is:global>
   /* Floating widgets: panels grow out of their button's corner with a soft spring; contents rise in one after another. */
@@ -433,7 +436,7 @@ import { RULES, MIN_ORG, MIN_MESSAGE } from '../validate';
 })();
 </script>
 
-<script is:inline define:vars={{ ga4, adsId, adsConversion: validAds(adsConversion) ? adsConversion : '', adsEnquiry: validAds(adsEnquiry) ? adsEnquiry : '', metaPixel }}>
+<script is:inline define:vars={{ quiet, ga4, adsId, adsConversion: validAds(adsConversion) ? adsConversion : '', adsEnquiry: validAds(adsEnquiry) ? adsEnquiry : '', metaPixel }}>
 (function () {
   var KEY = 'golive-consent';
   var banner = document.querySelector('[data-consent]');
@@ -462,6 +465,8 @@ import { RULES, MIN_ORG, MIN_MESSAGE } from '../validate';
   // conversions they cannot observe. No cookies are set and no ad personalisation happens without consent.
   function loadTag() {
     if (loaded || !ga4) return;
+    var chosen = read();
+    if (quiet && !(chosen && (chosen.analytics || chosen.marketing))) return;
     loaded = true;
     window.gtag('set', 'ads_data_redaction', true);
     window.gtag('set', 'url_passthrough', true);
@@ -498,7 +503,7 @@ import { RULES, MIN_ORG, MIN_MESSAGE } from '../validate';
     document.querySelectorAll('[data-consent-status]').forEach(function (el) { el.textContent = label(c); });
     document.dispatchEvent(new CustomEvent('golive:consent', { detail: c }));
   }
-  function save(c) { c = Object.assign({ ts: Date.now() }, c); write(c); apply(c); banner.hidden = true; closePrefs(); }
+  function save(c) { c = Object.assign({ ts: Date.now() }, c); write(c); apply(c); loadTag(); banner.hidden = true; closePrefs(); }
 
   function openPrefs() {
     var c = read() || { analytics: false, marketing: false };
@@ -545,10 +550,11 @@ import { RULES, MIN_ORG, MIN_MESSAGE } from '../validate';
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closePrefs(); });
 
   var saved = read();
-  if (saved) apply(saved); else { banner.hidden = false; document.querySelectorAll('[data-consent-status]').forEach(function (el) { el.textContent = label(null); }); }
+  if (saved) apply(saved); else { banner.hidden = quiet; document.querySelectorAll('[data-consent-status]').forEach(function (el) { el.textContent = label(null); }); }
   loadTag();
 
   var top = document.querySelector('[data-top]');
+  if (!top) return;
   var ring = top.querySelector('[data-top-ring]');
   var onScroll = function () {
     if (window.scrollY > window.innerHeight * 0.5) top.setAttribute('data-show', ''); else top.removeAttribute('data-show');

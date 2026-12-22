@@ -45,6 +45,6 @@ In practice that means writing what only you can write: how your admissions proc
 
 Every website we build is planned around the questions your audience asks before they act, written in plain language, fast on the phones people actually use, and set up with search and structured data from launch day.
 
-If you want to know how your organisation shows up when someone asks an AI assistant about your sector, [book a free planning call](/#book). We will check before we speak.
+If you want to know how your organisation shows up when someone asks an AI assistant about your sector, [book a free planning call](/contact#book). We will check before we speak.
 
 *Sources: [2026 Edelman-LinkedIn B2B Thought Leadership Impact Report](https://www.edelman.com/expertise/Business-Marketing/2026-b2b-thought-leadership-report), Edelman and LinkedIn, November 2026; [The need for mobile speed](https://blog.google/products/admanager/the-need-for-mobile-speed/), Google.*
