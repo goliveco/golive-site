@@ -1013,3 +1013,5 @@ html:has(.lb),body:has(.lb),body:has(.lb) *{font-family:'Geist Variable','Geist'
 .lb-more summary:focus-visible{outline:2px solid var(--violet);outline-offset:3px}
 .lb-more .lb-pts{margin-top:18px}.lb-more .lb-outcome{margin-top:16px}
 .lb-part .lb-p{font-size:clamp(16px,1.25vw,19px);line-height:1.5;max-width:30em}
+/* Shorter cards in "What's included": one line each. */
+.lb-kit-txt small{display:none}

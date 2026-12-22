@@ -187,17 +187,17 @@ export const followup = {
 export const included = {
   status: 'approved' as Status,
   h: ['Six services.', 'One connected system.'],
-  d: 'Each service does its own job and hands the customer to the next. Take the ones you need, keep what already works, or let us set up and manage all six.',
+  d: 'Take the services you need, keep what already works, or let us run all six.',
   supportH: 'Behind every engagement',
   support: ['Strategy', 'Design', 'Development', 'Customer journey mapping', 'CRM integration', 'Automation', 'Hosting and maintenance where agreed', 'Performance measurement', 'Monthly improvements', 'Reporting'],
-  scope: 'Your proposal sets out exactly what is included. Custom development, further integrations and ongoing work beyond it are scoped and priced separately.',
+  scope: 'Your proposal sets out what is included. Anything beyond it is scoped and priced separately.',
 };
 
 export const monthly = {
   status: 'approved' as Status,
   h: ['Your website keeps working.', 'So do we.'],
-  d: 'A launch is the start. Each month we check that every part still works, improve what the numbers point to and tell you plainly what it produced.',
-  note: 'This is our standard monthly scope. The final scope depends on the engagement we agree with you.',
+  d: 'Each month we check every part, improve what the numbers point to and report what it produced.',
+  note: 'Standard monthly scope. Your agreement sets the final scope.',
   items: [
     { k: 'Website', d: 'Weekly availability checks, maintenance, security reviews and one targeted website improvement.' },
     { k: 'Local search', d: 'Two Google Business Profile updates, one service or location page improvement and search performance monitoring.' },
@@ -213,7 +213,7 @@ export const monthly = {
 export const outcome = {
   status: 'approved' as Status,
   h: ['Know what happens', 'after someone finds you.'],
-  d: 'We measure the journey from the first visit to a confirmed customer, so you can see where business comes from and where it is lost.',
+  d: 'See where business comes from, and where it is lost.',
   note: 'Illustrative figures for a fictional business over one month. They are not client results and not a forecast.',
   views: [
     { key: 'before', label: 'Before', funnel: [4000, 60, 30, 14, 7], response: 'Next working day', sources: [38, 12, 30, 14, 6] },
@@ -229,7 +229,7 @@ export const outcome = {
 export const missedCalc = {
   status: 'approved' as Status,
   h: 'How much could missed enquiries be costing you?',
-  d: 'Enter your own figures. The result appears straight away, with no email address needed.',
+  d: 'Enter your figures. No email address needed.',
   fields: [
     { f: 'enquiries', label: 'Monthly enquiries', unit: 'enquiries', value: 100, min: 0, max: 100000, step: 1 },
     { f: 'current', label: 'Current enquiry-to-customer rate', unit: '%', value: 12, min: 0, max: 100, step: 0.5 },
@@ -253,12 +253,12 @@ export const results = {
 export const start = {
   status: 'approved' as Status,
   h: ['Start with', 'a conversation.'],
-  d: 'Four steps. You know the scope, the priorities and the price before any work begins.',
+  d: 'You know the scope and the price before any work begins.',
   steps: [
-    { k: 'Review', d: 'We review your website, customer journey, enquiry process and current performance.' },
-    { k: 'Plan', d: 'We identify the biggest opportunities and agree on scope, priorities and success measures.' },
-    { k: 'Build and connect', d: 'We design, develop, integrate, test and launch the agreed solution.' },
-    { k: 'Improve', d: 'We monitor performance, review commercial outcomes and make ongoing improvements.' },
+    { k: 'Review', d: 'We review your website, enquiry process and results.' },
+    { k: 'Plan', d: 'We agree scope, priorities and success measures.' },
+    { k: 'Build and connect', d: 'We design, build, test and launch.' },
+    { k: 'Improve', d: 'We track results and keep improving.' },
   ],
 };
 
