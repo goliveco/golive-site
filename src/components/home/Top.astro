@@ -10,7 +10,7 @@ const to = (h: string) => (home ? h : `/${h}`);
   <nav class="nav" aria-label="Main">
     {nav.items.map((m) => <div><a class="t" href={to(m.href)}>{m.label}{m.children && <Icon n="down" />}</a>{m.children && <div class="dd"><ul>{m.children.map((c) => <li><a href={to(c.href)}><Icon n={c.icon} />{c.t}</a></li>)}</ul></div>}</div>)}
   </nav>
-  <div class="hd-r"><a class="btn" href={to('#review')} data-cta="header_fit">{nav.cta.label}</a>
+  <div class="hd-r"><a class="btn ar" href={to('#review')} data-cta="header_fit">{nav.cta.label}</a>
     <details class="mb"><summary aria-label="Menu"></summary><ul>{nav.items.flatMap((m) => m.children ?? [{ href: m.href, t: m.label }]).map((c) => <li><a href={to(c.href)}>{c.t}</a></li>)}</ul></details>
   </div>
 </div></header>

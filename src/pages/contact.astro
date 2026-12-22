@@ -1,7 +1,6 @@
 ---
 /** Contact: details beside the one booking form (BookingPicker). */
 import Page from '../components/home/Page.astro';
-import Spark from '../components/home/Spark.astro';
 import BookingPicker from '../components/react/BookingPicker';
 import { getSite } from '../content';
 import { WA } from '../lib';
@@ -9,7 +8,7 @@ const site = await getSite();
 const bookingUrl = (import.meta.env.PUBLIC_BOOKING_URL as string | undefined)?.trim() || '';
 ---
 <Page title="Contact Golive Interactive | Book a planning call" description="Book a free 30-minute planning call with a Golive director, or reach us by email, phone or WhatsApp. Offices in Westlands and Karen, Nairobi.">
-<section class="ctp" slot="wide"><Spark /><div class="ctg">
+<section class="ctp" slot="wide"><div class="ctg">
   <div class="nx pg ctl"><h1>Tell us what <em>to fix first.</em></h1><p class="lead">Pick a day and time for a free 30-minute planning call with a director. We look at your website, your enquiries and your follow-up, and tell you what we would fix first.</p>
     <dl class="cd">
       <div><dt>Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>

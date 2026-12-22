@@ -8,7 +8,6 @@ import Fit from '../components/home/Fit.astro';
 import Rise from '../components/home/Rise.astro';
 import Top from '../components/home/Top.astro';
 import Foot from '../components/home/Foot.astro';
-import Spark from '../components/home/Spark.astro';
 import { icons } from '../components/home/icons';
 import { getClientLogos } from '../content';
 import { asset } from '../lib';
@@ -42,15 +41,14 @@ const sparkFills = ['#6f2ae8', '#ff9a7a'];
 <div class="nx" id="top">
 <Top home />
 
-<section class="hero"><Spark />
+<section class="hero">
   <div class="c g">
-    <h1>{hero.h1[0]} <em>{hero.h1[1]}</em></h1>
-    <div class="hl"><p class="lead" set:html={hero.leadHtml} />
-      <div class="row"><a class="btn o" href={hero.secondary.href}>{hero.secondary.label}</a></div>
-      <ul class="prf" aria-label="Client results, September 2025 to September 2026">{work.map((s) => <li><a href={`/work/${s.slug}`}><img src={s.img} alt="" width="1440" height="810" decoding="async" /><b>+{s.metric!.n}%</b><span>{s.metric!.label.toLowerCase()}, {s.client}</span></a></li>)}</ul></div>
+    <div class="hl"><h1>{hero.h1[0]} <em>{hero.h1[1]}</em></h1><p class="lead" set:html={hero.leadHtml} />
+      <div class="row"><a class="btn ar" href={hero.secondary.href}>{hero.secondary.label}</a></div></div>
     <div id="review"><Fit /></div>
   </div>
 </section>
+<section class="prf" aria-labelledby="prf-h"><div class="c"><h2 id="prf-h">Client results</h2><ul aria-label="Client results, September 2025 to September 2026">{work.map((s) => <li><a href={`/work/${s.slug}`}><b>{s.client}</b><span>+{s.metric!.n}% {s.metric!.label.toLowerCase()}</span></a></li>)}</ul></div></section>
 <section class="logos" aria-label={audience.logosNote}><div class="tr">{[0, 1].map((k) => <div aria-hidden={k ? 'true' : undefined}>{logos.map((l) => <img src={asset(l.file)} alt={k ? '' : l.name} width={l.width} height={l.height} decoding="async" />)}</div>)}</div></section>
 
 <section class="sec" id="build"><div class="c route">
@@ -120,7 +118,7 @@ const sparkFills = ['#6f2ae8', '#ff9a7a'];
 
 <section class="sec fqs" id="faqs"><div class="c fg"><div class="rv"><h2>Questions, <em>answered plainly.</em></h2><p class="p" style="margin-bottom:26px">Not here? Ask us in your free website review.</p><a class="btn" href="#review-bottom" data-cta="faq_fit">{nav.cta.label}</a></div><div class="fq">{faqs.map((f, i) => <details open={i === 0}><summary>{f.q}</summary><p>{f.a}</p></details>)}</div></div></section>
 
-<section class="cl" id="review-bottom"><Spark /><div class="c"><h2>{closing.h[0]} <em>{closing.h[1]}</em></h2><p class="p">{closing.d}</p><Fit /></div></section>
+<section class="cl" id="review-bottom"><div class="c"><h2>{closing.h[0]} <em>{closing.h[1]}</em></h2><p class="p">{closing.d}</p><Fit /></div></section>
 <Foot home />
 </div>
 <script type="application/json" id="fit-data" set:html={fitData} />
