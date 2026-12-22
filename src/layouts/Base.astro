@@ -11,9 +11,9 @@ import SiteHeader from '../components/SiteHeader.astro';
 import { LANGS, LIVE_LANGS, homePath, type Lang } from '../i18n/home';
 import { ui } from '../i18n/ui';
 const site = await getSite();
-interface Props { title: string; description: string; v3?: boolean; header?: boolean; minimal?: boolean; ctaHref?: string; ctaLabel?: string; lang?: Lang; alternates?: boolean; noindex?: boolean; floating?: boolean; icon?: string; iconTouch?: string; shareImage?: string }
+interface Props { title: string; description: string; v3?: boolean; header?: boolean; minimal?: boolean; ctaHref?: string; ctaLabel?: string; lang?: Lang; alternates?: boolean; noindex?: boolean; floating?: boolean; icon?: string; iconTouch?: string; shareImage?: string; webFonts?: boolean }
 // minimal: ad landing pages. Same header and footer as the rest of the site; only the booking links stay on the page (#book).
-const { title, description, v3 = false, header = true, minimal = false, ctaHref = '/#book', ctaLabel = 'Get your free check', lang = 'en', alternates = false, noindex = false, floating = true, icon, iconTouch, shareImage } = Astro.props;
+const { title, description, v3 = false, header = true, minimal = false, ctaHref = '/#book', ctaLabel = 'Get your free check', lang = 'en', alternates = false, noindex = false, floating = true, icon, iconTouch, shareImage, webFonts = true } = Astro.props;
 // floating=false (new-site preview pages): no chat, booking or cookie controls, and so no Google tag or Meta Pixel either,
 // because those are loaded by FloatingUI. Do not launch a page this way if it should carry analytics: consent is needed first.
 // Previews stay out of search until the production cutover sets PUBLIC_ALLOW_INDEX=true.
@@ -91,8 +91,8 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
   {(!allowIndex || noindex) && <meta name="robots" content={noindex && allowIndex ? "noindex, follow" : "noindex, nofollow"} />}
   <link rel="icon" href={icon ?? asset('logo-icon-color-sm.png')} />
   {iconTouch && <link rel="apple-touch-icon" href={iconTouch} />}
-  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
-  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" />
+  {webFonts && <link rel="preconnect" href="https://api.fontshare.com" crossorigin />}
+  {webFonts && <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" />}
   <script is:inline>
     // Consent Mode v2: everything denied until the visitor chooses (see FloatingUI.astro).
     window.dataLayer = window.dataLayer || [];
