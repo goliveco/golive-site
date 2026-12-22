@@ -787,3 +787,42 @@ html:has(.lb),body:has(.lb),body:has(.lb) *{font-family:'Geist Variable','Geist'
   .lb-h2+.lb-p,.lb-part-txt .lb-h2+p{margin-top:20px}
   .lb-kit-txt p{color:#584d61;line-height:1.5}
 }
+
+/* 22 Dec 2026 05:20 EAT: polish pass on the lower sections, Golive's own designs. Monthly work on a deep plum band, the client review as a centred card, getting-started steps as four cards in a row, commitments as a two-column card grid. */
+@media(min-width:901px){
+  #monthly{position:relative;color:#fff}
+  #monthly::before{content:"";position:absolute;z-index:-1;inset:0 calc(50% - 50vw);background:radial-gradient(60% 80% at 85% 10%,rgba(111,42,232,.35),transparent 60%),radial-gradient(50% 70% at 5% 100%,rgba(255,154,122,.16),transparent 60%),var(--night)}
+  #monthly .lb-h2{color:#fff}#monthly .lb-h2 em{color:var(--peach)}#monthly .lb-eye{color:#d9c8ff}
+  #monthly .lb-p{color:#ddd3ea}#monthly .lb-small{color:#b9adc8}
+  #monthly .lb-faq{padding:10px 28px;border-radius:24px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);backdrop-filter:blur(10px)}
+  #monthly .lb-q{border-color:rgba(255,255,255,.12)}#monthly .lb-q:first-child{border-top:0}#monthly .lb-q:last-child{border-bottom:0}
+  #monthly .lb-q button{color:#fff}#monthly .lb-q button[aria-expanded=true]{color:var(--peach)}
+  #monthly .lb-q button span small{color:#d9c8ff}#monthly .lb-q button i::before,#monthly .lb-q button i::after{background:#d9c8ff}
+  #monthly .lb-a p{color:#ddd3ea}
+
+  #reviews{display:grid;justify-items:center;text-align:center}
+  #reviews .lb-quote-fig{position:relative;max-width:1040px;padding:clamp(48px,5vw,80px) clamp(40px,6vw,96px);border-radius:32px;background:linear-gradient(160deg,#f1eaff,#fff3ec);box-shadow:inset 0 0 0 1px rgba(45,32,58,.06)}
+  #reviews .lb-quote-fig::before{content:"\201C";position:absolute;left:50%;top:-34px;transform:translateX(-50%);display:grid;place-items:center;width:68px;height:68px;padding-top:22px;box-sizing:border-box;border-radius:50%;background:var(--night);color:#fff;font:600 54px/1 'Geist Variable','Geist',system-ui,sans-serif}
+  #reviews blockquote{font-size:clamp(24px,2.2vw,38px);line-height:1.25;letter-spacing:-.03em;color:#271f30}
+  #reviews figcaption{justify-items:center;margin-top:32px}
+  #reviews .lb-eye{margin-bottom:56px}
+
+  #start .lb-two{grid-template-columns:minmax(0,1fr);gap:56px}
+  #start .lb-two>div:first-child{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;column-gap:40px}
+  #start .lb-two>div:first-child>*{grid-column:1}#start .lb-two>div:first-child>p:last-child{grid-column:2;grid-row:1/span 3;align-self:end;margin:0!important}
+  #start .lb-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:s}
+  #start .lb-steps li{padding:28px 26px 30px;border:0;border-radius:22px;background:#fff;box-shadow:inset 0 0 0 1px rgba(45,32,58,.06),0 18px 40px -30px rgba(45,32,58,.4);overflow:hidden}
+  #start .lb-steps li:last-child{border-bottom:0}
+  #start .lb-steps li>span{position:static;display:grid;place-items:center;width:40px;height:40px;margin-bottom:44px;border-radius:50%;background:var(--mist);font-size:14px}
+  #start .lb-steps li.on>span{background:var(--violet);color:#fff}
+  #start .lb-steps li::before{top:0;height:3px}
+  #start .lb-steps b{font-size:22px;font-weight:560;letter-spacing:-.025em}#start .lb-steps p{margin-top:8px;font-size:15.5px;line-height:1.5}
+
+  #guarantees .lb-ticks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  #guarantees .lb-ticks li{padding:22px 22px 24px;border:0;border-radius:18px;background:#fff;box-shadow:inset 0 0 0 1px rgba(45,32,58,.07)}
+  #guarantees .lb-ticks li:last-child{border-bottom:0;grid-column:1/-1}
+  #guarantees .lb-ticks i{position:relative;left:auto;top:auto;display:block;width:28px;height:28px;margin-bottom:16px}
+  #guarantees .lb-ticks i::after{left:10px;top:10px}
+  #guarantees .lb-ticks b{font-size:18px;font-weight:560;letter-spacing:-.02em}#guarantees .lb-ticks p{font-size:15px;line-height:1.5}
+  #guarantees.lb-two{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+}
