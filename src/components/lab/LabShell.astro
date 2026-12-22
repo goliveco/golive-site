@@ -18,7 +18,7 @@ const items = nav.items.map((m) => m.children ? { ...m, children: m.children.fil
 <Base floating={false} icon={brand.icon} iconTouch={brand.iconTouch} shareImage="/brand/lab/share.png" title={title} description={description} v3 noindex>
 <script is:inline>document.documentElement.classList.add('lb-js');</script>
 <div class:list={['lb', showDrafts && 'lb-drafts']} id="top">
-  {showDrafts && <p class="lb-flag" role="note">Preview of the new site · demonstrations send nothing · not live</p>}
+  {/* Preview banner removed at the director's request, 22 Dec 2026. The pages stay noindex. */}
   <header class="lb-nav" data-nav>
     <a class="lb-nav-logo" href={home ? '#top' : '/lab/'} aria-label={`${brand.name} home`}><img src={brand.logo} alt={brand.name} width={brand.logoW} height={brand.logoH} /></a>
     <span class="lb-count" data-sec hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M9.5 9.5v10"/></svg><span class="lb-sr" data-sec-label></span><b data-sec-now aria-hidden="true">01</b><i aria-hidden="true">/ <span data-sec-all>01</span></i></span>

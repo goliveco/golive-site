@@ -29,16 +29,11 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
       <p class="lb-lead lb-r" style="--d:.15s" set:html={hero.leadHtml} />
       {showDrafts && <p class="lb-sure lb-pledge lb-r" style="--d:.2s"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><path d="M8.3 12.3l2.5 2.5 4.9-5.3" /></svg><span>{hero.commitment.text} <a href={hero.commitment.link.href}>{hero.commitment.link.label}</a><span class="lb-draft">Draft</span></span></p>}
       <div class="lb-hero-cta lb-r" style="--d:.25s">
-        <a class="lb-btn" href={hero.primary.href}>{hero.primary.label}</a>
-        <a class="lb-btn lb-btn-o" href={hero.secondary.href}>{hero.secondary.label}</a>
+        <a class="lb-btn lb-btn-o lb-btn-sq" href={hero.secondary.href}>{hero.secondary.label}</a>
         {showDrafts && <p><b>{hero.note.b}</b><span>{hero.note.small}<span class="lb-draft">Draft</span></span></p>}
       </div>
     </div>
     <div class="lb-r" style="--d:.3s" id="review"><ReviewForm id="rv-top" /></div>
-  </div>
-  <div class="lb-c lb-trail-wrap lb-r" style="--d:.4s">
-    <p class="lb-trail-k">One enquiry, start to finish</p>
-    <ol class="lb-trail" data-trail>{hero.journey.map((s, i) => <li class={i === 0 ? 'on' : undefined}><i aria-hidden="true"></i><span>{s}</span></li>)}</ol>
   </div>
 </section>
 
@@ -46,6 +41,10 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
 <section class="lb-logos" aria-label={audience.logosNote}>
   <div class="lb-logos-track">{[0, 1].map((copy) => <div class="lb-logos-set" aria-hidden={copy === 1 ? 'true' : undefined}>{logos.map((l) => <img src={asset(l.file)} alt={copy === 1 ? '' : l.name} width={l.width} height={l.height} loading="lazy" decoding="async" />)}</div>)}</div>
 </section>
+<div class="lb-c lb-trail-wrap lb-trail-out lb-r">
+    <p class="lb-trail-k">One enquiry, start to finish</p>
+    <ol class="lb-trail" data-trail>{hero.journey.map((s, i) => <li class={i === 0 ? 'on' : undefined}><i aria-hidden="true"></i><span>{s}</span></li>)}</ol>
+</div>
 <section class="lb-c lb-for">
   <h2 class="lb-h2 lb-r">{audience.h[0]} <em>{audience.h[1]}</em></h2>
   <p class="lb-p lb-r" style="--d:.1s">{audience.d}</p>
