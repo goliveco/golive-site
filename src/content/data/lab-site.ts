@@ -44,10 +44,10 @@ export const hero = {
   // Body from the director's 22 Dec 2026 brief, in Golive's own words. The two linked words point to their sections.
   leadHtml: 'We build and manage <a href="#website">websites</a> that help customers find your business, make enquiries and take the next step. From the first search to the final <a href="#follow-up">follow-up</a>, we help you turn more opportunities into business.',
   primary: { label: 'See if you fit', href: '#review' },
-  secondary: { label: 'See what’s included', href: '#included' },
+  secondary: { label: 'See what’s included', href: '#build' },
   // DRAFT, preview only (director's request, 22 Dec 2026). Not rendered in production builds until the written terms
   // are approved by the directors and reviewed by a lawyer. See `commitmentTerms` below.
-  commitment: { text: 'Our 90-day commitment: if you qualify and your enquiries have not grown by then, we pause our monthly fee until they do.', link: { label: 'See terms', href: '#commitment-terms' } },
+  commitment: { text: 'Our 90-day commitment: if you qualify and your enquiries have not grown by then, we pause our monthly fee until they do.', link: { label: 'See our commitments', href: '#guarantees' } },
   note: { b: 'Launch in 5 working days', small: 'after we receive your content' },
   // The enquiry journey shown under the hero. One stage lights up at a time.
   journey: ['Finds your business', 'Explores a service', 'Gets an estimate', 'Sends an enquiry', 'Gets an acknowledgement', 'Your team is alerted', 'Consultation booked'],

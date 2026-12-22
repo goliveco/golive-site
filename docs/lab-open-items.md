@@ -13,3 +13,11 @@ unapproved. None may go on golive.co.ke without a director decision.
 | FAQ answers: monthly fee, CRM, WhatsApp and SMS, M-PESA, stopping work, multiple branches | `faqs` with `status: 'draft'` | Director confirmation of each answer |
 | "See if you fit" form | `ReviewForm.astro` | A real enquiry or booking connection; until then it must say nothing was sent |
 | Privacy policy | `src/pages/lab/privacy-policy.astro` | Contact, providers, retention; legal review |
+
+## 22 Dec 2026, design round (07:30 EAT)
+
+- The six service sections and "What's included" are now one showcase (`#build`). Each service keeps its own link (`#website`, `#search`, and so on); a link opens that service in the showcase.
+- The list of unwritten 90-day terms no longer shows on the page. It is still tracked here: qualifying criteria, the starting point, how growth is measured, both directors' agreement and legal review are all still needed before the commitment line or the "Launch in 5 working days" note can go public.
+- The hero link beside the commitment now reads "See our commitments" and goes to Our guarantees. Restore a "See terms" link once written terms exist.
+- The website demonstration shows a sample rating for the fictional clinic, marked "Sample", in place of a placeholder quotation.
+- Waiting on the directors: real client screenshots and photographs (AFEX Hub, Ankole Grill, eBee) for the page.

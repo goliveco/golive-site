@@ -41,62 +41,46 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
 <section class="lb-logos" aria-label={audience.logosNote}>
   <div class="lb-logos-track">{[0, 1].map((copy) => <div class="lb-logos-set" aria-hidden={copy === 1 ? 'true' : undefined}>{logos.map((l) => <img src={asset(l.file)} alt={copy === 1 ? '' : l.name} width={l.width} height={l.height} loading="lazy" decoding="async" />)}</div>)}</div>
 </section>
-<div class="lb-c lb-trail-wrap lb-trail-out lb-r">
-    <p class="lb-trail-k">One enquiry, start to finish</p>
-    <ol class="lb-trail" data-trail>{hero.journey.map((s, i) => <li class={i === 0 ? 'on' : undefined}><i aria-hidden="true"></i><span>{s}</span></li>)}</ol>
-</div>
 <section class="lb-c lb-for">
   <h2 class="lb-h2 lb-r">{audience.h[0]} <em>{audience.h[1]}</em></h2>
   <p class="lb-p lb-r" style="--d:.1s">{audience.d}</p>
 </section>
 
-<!-- 03 to 08. The six services: explanation beside demonstration -->
-<section class="lb-c lb-sec" id="build">
-  <div class="lb-sec-head"><p class="lb-eye lb-r">What we build</p><a class="lb-link lb-r" href="#included">How they fit together <i aria-hidden="true">↓</i></a></div>
-  {parts.map((p, i) => (
-    <article class:list={['lb-part', i % 2 === 1 && 'lb-flip']} id={p.id}>
-      <div class="lb-part-txt">
-        <p class="lb-num lb-r"><span>0{i + 1}</span>{p.k}</p>
-        <h2 class="lb-h2 lb-r" style="--d:.08s">{p.h[0]} <em>{p.h[1]}</em></h2>
-        <p class="lb-p lb-r" style="--d:.16s">{p.d}</p>
-        <details class="lb-more lb-r" style="--d:.22s"><summary>What this covers</summary><ul class="lb-pts">{p.points.map((x) => <li>{x}</li>)}</ul><p class="lb-outcome"><span>Commercial outcome</span>{p.outcome}</p></details>
-      </div>
-      <div class="lb-r" style="--d:.2s"><Demo kind={p.demo} /></div>
-    </article>
-  ))}
-</section>
-
-<!-- 09. What's included -->
-<section class="lb-band" id="included">
+<!-- 03 to 09. One showcase: pick a service, the demonstration changes. Without scripts every service shows in turn. -->
+<section class="lb-show" id="build" data-dark data-show>
   <div class="lb-c">
-    <div class="lb-split"><h2 class="lb-h2 lb-r">{included.h[0]} <em>{included.h[1]}</em></h2><p class="lb-p lb-r" style="--d:.1s">{included.d}</p></div>
-    <ul class="lb-kit">
-      {parts.map((p, i) => (
-        <li class:list={['lb-kit-card', `lb-kit-${p.id}`, 'lb-r']} style={`--d:${i * 0.06}s`}>
-          <a href={`#${p.id}`} aria-label={`${p.k}: see how it works`}>
-            <div class="lb-kit-txt"><span>0{i + 1}</span><h3>{p.k}</h3><p>{p.short}</p><small>{p.feeds}</small></div>
-            <div class="lb-kit-art" aria-hidden="true">
-              {p.id === 'website' && <div class="ka-site"><i></i><b>Mfano Dental</b><u></u><u></u><u></u><em>Book a visit</em></div>}
-              {p.id === 'search' && <div class="ka-find"><span>dentist in westlands</span><i></i></div>}
-              {p.id === 'enquiry-form' && <div class="ka-form"><b>Step 2 of 4</b><u class="on"></u><u></u><u></u></div>}
-              {p.id === 'response' && <div class="ka-chat"><span>New enquiry received</span><span class="me">Thank you. We have your details.</span></div>}
-              {p.id === 'tools' && <div class="ka-calc"><u><i></i></u><u><i></i></u><b>KSh 250,000</b><small>Illustrative</small></div>}
-              {p.id === 'follow-up' && <ol class="ka-line"><li>Day 1<b>Enquiry</b></li><li>Day 2<b>Follow-up</b></li><li>Day 4<b>Reminder</b></li><li class="done">Day 5<b>Booked</b></li><li class="off">Day 7<b>Cancelled</b></li></ol>}
-            </div>
-          </a>
-        </li>
-      ))}
-    </ul>
-    <div class="lb-support lb-r">
+    <div class="lb-show-head">
+      <div><p class="lb-eye lb-r">What we build</p><h2 class="lb-h2 lb-r" style="--d:.08s">{included.h[0]} <em>{included.h[1]}</em></h2></div>
+      <p class="lb-p lb-r" style="--d:.14s">{included.d}</p>
+    </div>
+    <div class="lb-show-tabs lb-r" role="tablist" aria-label="The six services" style="--d:.18s">
+      {parts.map((p, i) => <a href={`#${p.id}`} role="tab" id={`tab-${p.id}`} aria-controls={p.id} aria-selected={i === 0 ? 'true' : 'false'} data-show-tab={p.id}><span>0{i + 1}</span>{p.k}</a>)}
+    </div>
+    {parts.map((p, i) => (
+      <article class="lb-show-panel" id={p.id} role="tabpanel" aria-labelledby={`tab-${p.id}`} data-show-panel>
+        <div class="lb-show-txt">
+          <p class="lb-num"><span>0{i + 1}</span>{p.k}</p>
+          <h3 class="lb-show-h">{p.h[0]} <em>{p.h[1]}</em></h3>
+          <p class="lb-p">{p.d}</p>
+          <ul class="lb-pts">{p.points.map((x) => <li>{x}</li>)}</ul>
+          <p class="lb-outcome"><span>Commercial outcome</span>{p.outcome}</p>
+          {parts[i + 1]
+            ? <a class="lb-show-next" href={`#${parts[i + 1].id}`} data-show-go={parts[i + 1].id}><small>{p.feeds}</small><b>Next: {parts[i + 1].k} <i aria-hidden="true">→</i></b></a>
+            : <a class="lb-show-next" href="#review" ><small>{p.feeds}</small><b>See if you fit <i aria-hidden="true">→</i></b></a>}
+        </div>
+        <div class="lb-show-demo"><Demo kind={p.demo} /></div>
+      </article>
+    ))}
+    <div class="lb-also" id="included">
       <p class="lb-eye">{included.supportH}</p>
-      <ul class="lb-tags">{included.support.map((s) => <li>{s}</li>)}</ul>
+      <ul>{included.support.map((s) => <li>{s}</li>)}</ul>
       <p class="lb-scope">{included.scope}</p>
     </div>
   </div>
 </section>
 
 <!-- 10. Monthly work -->
-<section class="lb-c lb-sec lb-two" id="monthly" data-dark>
+<section class="lb-c lb-sec lb-two" id="monthly">
   <div><p class="lb-eye lb-r">Monthly work</p><h2 class="lb-h2 lb-r" style="--d:.08s">{monthly.h[0]} <em>{monthly.h[1]}</em></h2><p class="lb-p lb-r" style="--d:.16s">{monthly.d}</p><p class="lb-small lb-r" style="--d:.22s;margin-top:18px;max-width:44ch">{monthly.note}</p></div>
   <div class="lb-faq">
     {monthly.items.map((m, i) => (
@@ -142,7 +126,7 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
 
 <!-- 14. Our guarantees: draft commitments, not binding until approved in writing -->
 <section class="lb-c lb-sec lb-two" id="guarantees">
-  <div><p class="lb-eye lb-r">Our guarantees</p><h2 class="lb-h2 lb-r" style="--d:.08s">{guarantees.h[0]} <em>{guarantees.h[1]}</em><span class="lb-draft">Draft</span></h2><p class="lb-p lb-r" style="--d:.16s">{guarantees.d}</p><p class="lb-limit lb-r" style="--d:.22s">{guarantees.limit}</p>{showDrafts && <div class="lb-terms lb-r" id="commitment-terms" style="--d:.26s"><h3>{commitmentTerms.h}<span class="lb-draft">Draft</span></h3><p>{commitmentTerms.d}</p><ul>{commitmentTerms.needs.map((n) => <li>{n}</li>)}</ul></div>}</div>
+  <div><p class="lb-eye lb-r">Our guarantees</p><h2 class="lb-h2 lb-r" style="--d:.08s">{guarantees.h[0]} <em>{guarantees.h[1]}</em><span class="lb-draft">Draft</span></h2><p class="lb-p lb-r" style="--d:.16s">{guarantees.d}</p><p class="lb-limit lb-r" style="--d:.22s">{guarantees.limit}</p></div>
   <div>
     {showDrafts && <ol class="lb-road lb-r" aria-label="Commitment dates, still to be confirmed in writing">
       <li><b>Day 0</b><span>Content received</span></li>

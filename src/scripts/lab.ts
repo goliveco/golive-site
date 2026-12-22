@@ -53,8 +53,11 @@ if (root) {
     const label = nav.querySelector<HTMLElement>('[data-sec-label]')!;
     const two = (n: number) => String(n).padStart(2, '0');
     const ids = [...new Set($('.lb-mlist a', nav).map((a) => (a.getAttribute('href') || '').split('#')[1]).filter(Boolean))];
+    // Services inside the showcase share its position: only one of them is on screen at a time.
+    const stage = document.querySelector<HTMLElement>('[data-show]');
+    const box = (el: HTMLElement) => (el.matches('[data-show-panel]') && stage ? stage : el).getBoundingClientRect();
     const secs = ids.map((id) => document.getElementById(id)).filter((el): el is HTMLElement => !!el)
-      .sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top);
+      .sort((a, b) => box(a).top - box(b).top);
     let shown = -1;
     if (count && secs.length > 1) { count.hidden = false; nav.querySelector('[data-sec-all]')!.textContent = two(secs.length); }
     // Width of the compact pill = its own content, so the spacing inside stays even.
@@ -78,7 +81,8 @@ if (root) {
       if (count && secs.length) {
         const mark = nav.getBoundingClientRect().bottom + 48;
         let at = 0;
-        secs.forEach((el, i) => { if (el.getBoundingClientRect().top <= mark) at = i; });
+        secs.forEach((el, i) => { if (box(el).top <= mark) at = i; });
+        if (secs[at].matches('[data-show-panel]') && stage?.dataset.at) at = Math.max(0, secs.findIndex((el) => el.id === stage.dataset.at));
         if (at !== shown) { shown = at; now.textContent = two(at + 1); label.textContent = `Section ${at + 1} of ${secs.length}`; }
       }
       nav.classList.toggle('lb-dark', darks.some((d) => { const r = d.getBoundingClientRect(); return r.top <= line && r.bottom >= line; }));
@@ -456,4 +460,50 @@ if (root) {
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) go(); }).observe(cv);
   document.addEventListener('visibilitychange', go);
   go();
+})();
+
+// Showcase: one service at a time. Any link to a service, from the menu or elsewhere, opens it here.
+(() => {
+  const show = document.querySelector<HTMLElement>('[data-show]');
+  if (!show) return;
+  const rail = show.querySelector<HTMLElement>('[role=tablist]')!;
+  const tabs = $<HTMLAnchorElement>('[data-show-tab]', show);
+  const panels = $('[data-show-panel]', show);
+  const open = (id: string, focus = false) => {
+    if (!panels.some((p) => p.id === id)) return false;
+    panels.forEach((p) => { p.hidden = p.id !== id; });
+    tabs.forEach((t) => {
+      const on = t.dataset.showTab === id;
+      t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1;
+      if (!on) return;
+      if (focus) t.focus({ preventScroll: true });
+      rail.scrollTo({ left: t.offsetLeft - (rail.clientWidth - t.offsetWidth) / 2, behavior: 'smooth' });
+    });
+    const moved = show.dataset.at !== undefined && show.dataset.at !== id;
+    show.dataset.at = id;
+    if (moved) dispatchEvent(new Event('resize')); // the page below has moved: header counter and scroll effects re-measure
+    return true;
+  };
+  open(panels.some((p) => `#${p.id}` === location.hash) ? location.hash.slice(1) : panels[0].id);
+  show.dataset.ready = '';
+  if (panels.some((p) => `#${p.id}` === location.hash)) requestAnimationFrame(() => document.getElementById(location.hash.slice(1))?.scrollIntoView());
+  // Capture phase, so the service is on the page before anything scrolls to it.
+  document.addEventListener('click', (e) => {
+    const a = (e.target as Element).closest?.('a[href^="#"]') as HTMLAnchorElement | null;
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    const id = a.getAttribute('href')!.slice(1);
+    const inside = a.matches('[data-show-tab],[data-show-go]');
+    if (!open(id, a.matches('[data-show-tab]'))) return;
+    if (!inside) return; // menu and other links carry on and scroll to the service
+    e.preventDefault(); e.stopPropagation();
+    history.replaceState(null, '', `#${id}`);
+    if (rail.getBoundingClientRect().top < 96) rail.scrollIntoView({ block: 'start' });
+  }, true);
+  addEventListener('hashchange', () => { open(location.hash.slice(1)); });
+  rail.addEventListener('keydown', (e) => {
+    const i = tabs.indexOf(document.activeElement as HTMLAnchorElement); if (i < 0) return;
+    const to = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : -1;
+    if (to < 0 || to === i && e.key !== 'Home') return;
+    e.preventDefault(); open(tabs[(to + tabs.length) % tabs.length].dataset.showTab!, true);
+  });
 })();

@@ -790,15 +790,6 @@ html:has(.lb),body:has(.lb),body:has(.lb) *{font-family:'Geist Variable','Geist'
 
 /* 22 Dec 2026 05:20 EAT: polish pass on the lower sections, Golive's own designs. Monthly work on a deep plum band, the client review as a centred card, getting-started steps as four cards in a row, commitments as a two-column card grid. */
 @media(min-width:901px){
-  #monthly{position:relative;color:#fff}
-  #monthly::before{content:"";position:absolute;z-index:-1;inset:0 calc(50% - 50vw);background:radial-gradient(60% 80% at 85% 10%,rgba(111,42,232,.35),transparent 60%),radial-gradient(50% 70% at 5% 100%,rgba(255,154,122,.16),transparent 60%),var(--night)}
-  #monthly .lb-h2{color:#fff}#monthly .lb-h2 em{color:var(--peach)}#monthly .lb-eye{color:#d9c8ff}
-  #monthly .lb-p{color:#ddd3ea}#monthly .lb-small{color:#b9adc8}
-  #monthly .lb-faq{padding:10px 28px;border-radius:24px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);backdrop-filter:blur(10px)}
-  #monthly .lb-q{border-color:rgba(255,255,255,.12)}#monthly .lb-q:first-child{border-top:0}#monthly .lb-q:last-child{border-bottom:0}
-  #monthly .lb-q button{color:#fff}#monthly .lb-q button[aria-expanded=true]{color:var(--peach)}
-  #monthly .lb-q button span small{color:#d9c8ff}#monthly .lb-q button i::before,#monthly .lb-q button i::after{background:#d9c8ff}
-  #monthly .lb-a p{color:#ddd3ea}
 
   #reviews{display:grid;justify-items:center;text-align:center}
   #reviews .lb-quote-fig{position:relative;max-width:1040px;padding:clamp(48px,5vw,80px) clamp(40px,6vw,96px);border-radius:32px;background:linear-gradient(160deg,#f1eaff,#fff3ec);box-shadow:inset 0 0 0 1px rgba(45,32,58,.06)}
@@ -832,7 +823,7 @@ html:has(.lb),body:has(.lb),body:has(.lb) *{font-family:'Geist Variable','Geist'
 .lb-ask b{display:block;font-size:18px;font-weight:560;letter-spacing:-.02em;color:#271f30}.lb-ask p{margin:8px 0 16px;font-size:15px;line-height:1.5;color:#584d61}
 .lb-q button{font-size:18px}
 @media(min-width:901px){
-  #faqs>div:first-child,#monthly>div:first-child,#guarantees>div:first-child{position:sticky;top:120px}
+  #faqs>div:first-child,#guarantees>div:first-child{position:sticky;top:120px}
   #faqs .lb-faq{padding:6px 28px;border-radius:24px;background:#fff;box-shadow:inset 0 0 0 1px rgba(45,32,58,.07)}
   #faqs .lb-q:first-child{border-top:0}#faqs .lb-q:last-child{border-bottom:0}
 }
@@ -1015,3 +1006,63 @@ html:has(.lb),body:has(.lb),body:has(.lb) *{font-family:'Geist Variable','Geist'
 .lb-part .lb-p{font-size:clamp(16px,1.25vw,19px);line-height:1.5;max-width:30em}
 /* Shorter cards in "What's included": one line each. */
 .lb-kit-txt small{display:none}
+
+/* 22 Dec 2026 07:20 EAT: design round. One showcase for the six services on deep plum; plain white sections elsewhere;
+   larger demonstrations; nothing unfinished showing. */
+.lb-sec::before,.lb-band::before{display:none}
+.lb-band{background:#fff;border-color:var(--line)}
+.lb-show{position:relative;isolation:isolate;padding:clamp(80px,6.4vw,120px) 0;color:#fff;
+  background:radial-gradient(46% 58% at 90% 0%,rgba(111,42,232,.42),transparent 62%),radial-gradient(40% 50% at 0% 100%,rgba(255,154,122,.13),transparent 60%),var(--plum)}
+.lb-show-head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:end}
+.lb-show .lb-eye{color:#d9c8ff}.lb-show .lb-h2{color:#fff}.lb-show .lb-h2 em{color:var(--peach)}
+.lb-show-head .lb-p{margin:0;max-width:46ch;color:#ddd3ea}
+.lb-show-tabs{display:flex;gap:4px;margin-top:44px;padding:6px;border-radius:999px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.11);overflow-x:auto;scrollbar-width:none;scroll-margin-top:104px}
+.lb-show-tabs::-webkit-scrollbar{display:none}
+.lb-show-tabs a{flex:1 0 auto;display:flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 18px;border-radius:999px;color:#ddd3ea;font-size:15.5px;font-weight:500;white-space:nowrap;text-decoration:none;transition:background .32s var(--ease),color .32s var(--ease)}
+.lb-show-tabs a span{font-size:12.5px;color:#b9a6d6;font-variant-numeric:tabular-nums}
+.lb-show-tabs a:hover{color:#fff;background:rgba(255,255,255,.06)}
+.lb-show-tabs a[aria-selected=true]{background:#fff;color:var(--plum)}.lb-show-tabs a[aria-selected=true] span{color:var(--violet)}
+.lb-show-tabs a:focus-visible{outline:2px solid var(--peach);outline-offset:2px}
+.lb-show-panel{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:clamp(40px,4.6vw,84px);align-items:center;margin-top:52px}
+.lb-show-panel[hidden]{display:none}
+.lb-show:not([data-ready]) .lb-show-panel+.lb-show-panel{margin-top:88px;padding-top:88px;border-top:1px solid rgba(255,255,255,.12)}
+.lb-show[data-ready] .lb-show-panel{animation:lb-show-in .5s var(--ease) both;min-height:min(600px,62svh)}
+@keyframes lb-show-in{from{opacity:0;transform:translateY(14px)}}
+.lb-show .lb-num{color:#d9c8ff;margin-bottom:14px}.lb-show .lb-num span{color:var(--peach)}
+.lb-show-h{margin:0;font-size:clamp(30px,3.1vw,46px);font-weight:520;letter-spacing:-.038em;line-height:1.06;text-wrap:balance}
+.lb-show-h em{font-style:normal;color:var(--peach)}
+.lb-show-txt .lb-p{margin-top:18px;max-width:34em;font-size:clamp(16px,1.2vw,18px);line-height:1.55;color:#ddd3ea}
+.lb-show-txt .lb-pts{margin-top:22px;gap:9px;font-size:15.5px;line-height:1.45;color:#f1ebf8}
+.lb-show-txt .lb-pts li{padding-left:26px}
+.lb-show-txt .lb-pts li::before{top:.28em;width:14px;height:14px;border-radius:50%;background:rgba(255,209,183,.18)}
+.lb-show-txt .lb-pts li::after{content:"";position:absolute;left:4px;top:.62em;width:6px;height:3.5px;border-left:1.6px solid var(--peach);border-bottom:1.6px solid var(--peach);transform:rotate(-45deg)}
+.lb-show-txt .lb-outcome{margin-top:24px;padding:14px 16px;border:0;border-radius:14px;background:rgba(255,255,255,.07);color:#fff;font-weight:550;max-width:none}
+.lb-show-txt .lb-outcome::before{display:none}.lb-show-txt .lb-outcome span{color:var(--peach)}
+.lb-show-next{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 20px;margin-top:22px;color:#fff;text-decoration:none}
+.lb-show-next small{font-size:14.5px;color:#b9adc8}
+.lb-show-next b{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28);font-size:15px;font-weight:550;white-space:nowrap;transition:background .3s var(--ease),color .3s var(--ease)}
+.lb-show-next:hover b{background:#fff;color:var(--plum)}.lb-show-next i{font-style:normal}
+.lb-show-next:focus-visible{outline:2px solid var(--peach);outline-offset:4px;border-radius:12px}
+.lb-show-demo{min-width:0;color:var(--ink)}
+.lb-show-demo .lb-demo{box-shadow:0 0 0 1px rgba(255,255,255,.14),0 60px 100px -50px rgba(0,0,0,.7)}
+.lb-also{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:14px clamp(40px,4.6vw,84px);align-items:start;margin-top:72px;padding-top:36px;border-top:1px solid rgba(255,255,255,.14);scroll-margin-top:120px}
+.lb-also .lb-eye{margin:0}
+.lb-also ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px 24px;margin:0;padding:0;list-style:none;font-size:16px;color:#fff}
+.lb-also li{position:relative;padding-left:18px}.lb-also li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--peach)}
+.lb-also .lb-scope{grid-column:2;margin:6px 0 0;max-width:64ch;font-size:14.5px;color:#b9adc8}
+@media(min-width:1100px){.lb-show-demo .lb-demo,#outcome .lb-demo{zoom:1.1}}
+@media(max-width:900px){
+  .lb-show-head,.lb-show-panel,.lb-also{grid-template-columns:minmax(0,1fr)}
+  .lb-show-head{gap:16px}.lb-show-panel{gap:32px;margin-top:36px}
+  .lb-show[data-ready] .lb-show-panel{min-height:0}
+  .lb-show-tabs{margin-top:32px;margin-inline:-6px}.lb-show-tabs a{flex:none;font-size:15px;padding:0 15px}
+  .lb-also{margin-top:52px}.lb-also .lb-scope{grid-column:1}
+}
+@media(prefers-reduced-motion:reduce){.lb-show[data-ready] .lb-show-panel{animation:none}}
+/* Website demonstration: a sample rating in place of a placeholder quotation. */
+.lb-site-stars{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:14px!important;color:var(--ink)!important}
+.lb-site-stars i{font-style:normal;letter-spacing:1px;color:#e2a01b}
+.lb-site-stars em{font-style:normal;font-size:11.5px;padding:2px 8px;border-radius:999px;background:var(--mist);color:var(--plum)}
+.lb-for{padding-bottom:clamp(72px,6vw,104px)}
+.lb .lb-show-panel[id]{scroll-margin-top:220px}
+@media(max-width:900px){.lb .lb-show-panel[id]{scroll-margin-top:176px}}

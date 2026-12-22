@@ -43,14 +43,6 @@ mm.add('(min-width: 901px)', () => {
     gsap.to('.lb-flow canvas', { yPercent: 14, ease: 'none', scrollTrigger: st });
     gsap.to('.lb-hero .lb-hero-in > div:first-child', { y: 36, opacity: 0.35, ease: 'none', scrollTrigger: st });
   }
-  all('.lb-part').forEach((part) => {
-    const demo = part.querySelector('.lb-demo'), txt = part.querySelector('.lb-part-txt');
-    const st = { trigger: part, start: 'top bottom', end: 'bottom top', scrub: 0.8 };
-    if (demo) gsap.fromTo(demo, { y: 64 }, { y: -64, ease: 'none', scrollTrigger: st });
-    if (txt) gsap.fromTo(txt, { y: -18 }, { y: 18, ease: 'none', scrollTrigger: st });
-    const ph = part.querySelector('.lb-ph');
-    if (ph) gsap.fromTo(ph, { backgroundPositionY: '0%' }, { backgroundPositionY: '100%', ease: 'none', scrollTrigger: st });
-  });
   all('.lb-results > *').forEach((card, i) => gsap.fromTo(card, { y: 30 + (i % 3) * 22 }, { y: 0, ease: 'none', scrollTrigger: { trigger: card, start: 'top bottom', end: 'top 55%', scrub: 0.8 } }));
 });
 
