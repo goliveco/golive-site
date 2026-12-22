@@ -1,201 +1,305 @@
 /**
- * Editable content for the new-site preview under /lab.
- * status 'approved' = taken from the live, approved Golive pages. status 'draft' = written for this preview and
- * awaiting director approval. Draft tags show in previews only (see LabShell: showDrafts).
+ * Editable content for the new-site preview under /lab (director's brief of 22 Dec 2026).
+ * status 'approved' = supplied in the brief or taken from the live, approved Golive pages.
+ * status 'draft'    = written for this preview and still needing director approval. Draft tags show in previews only.
+ * Every demonstration uses fictional businesses and illustrative figures, and sends, stores and charges nothing.
  */
 export type Status = 'approved' | 'draft';
 
 export const brand = { name: 'Golive Interactive', line: 'Turn interest into action', logo: '/brand/lab/golive-logo-black.png', logoW: 877, logoH: 230, icon: '/brand/lab/golive-icon-32.png', iconTouch: '/brand/lab/golive-icon-180.png' };
 // Logo supplied by the director on 22 Dec 2026 (black spark and wordmark, no "interactive" line), used as supplied and only cropped.
-// A vector (SVG) master of this version is still needed; the PNG is 877 px wide.
+// Vector (SVG) and white masters of this version are still needed.
 
+/** The six approved service names. Do not add a seventh: measurement and reporting run through all six. */
 export const nav = {
-  cta: { label: 'Get a website review', short: 'Get a review', href: '#review' },
-  // Each drop-down item: icon (drawn in LabShell), title, and the line shown in the preview beside the list.
-  // Names as the director asked for on 22 Dec 2026, in this order. `draftOnly` items and their sections are hidden in production.
+  cta: { label: 'See if you fit', short: 'See if you fit', href: '#review' },
   items: [
     { label: 'What we build', href: '#build', children: [
-      { href: '#website', icon: 'site', t: 'Your new website', d: 'Service pages that show finished work and ask for the enquiry.' },
-      { href: '#search', icon: 'pin', t: 'Local search', d: 'Found on Google and in AI answers for the work you want.' },
-      { href: '#enquiry-form', icon: 'form', t: 'Website enquiry form', d: 'Customers show what they need, when, and how to reach them.' },
-      { href: '#response', icon: 'bell', t: 'Lead response', d: 'Every enquiry acknowledged and your team notified.' },
-      { href: '#quotation', icon: 'quote', t: 'Interactive quotes', d: 'One link in KSh with extras the customer can add or remove.' },
-      { href: '#follow-up', icon: 'loop', t: 'Automatic follow-ups', d: 'Polite reminders that stop as soon as the customer accepts.' },
+      { href: '#website', icon: 'site', t: 'Your website', d: 'Pages that help visitors understand, trust and enquire.' },
+      { href: '#search', icon: 'pin', t: 'Local search', d: 'Be there when customers are looking.' },
+      { href: '#enquiry-form', icon: 'form', t: 'Smart enquiry forms', d: 'Better questions, so you get better enquiries.' },
+      { href: '#response', icon: 'bell', t: 'Lead response', d: 'An acknowledgement for the customer and an alert for your team.' },
+      { href: '#tools', icon: 'quote', t: 'Interactive tools', d: 'Calculators and estimators that help customers decide.' },
+      { href: '#follow-up', icon: 'loop', t: 'Automatic follow-ups', d: 'Stay in touch until the next step, then stop.' },
     ] },
     { label: 'Working together', href: '#included', children: [
-      { href: '#included', icon: 'grid', t: 'What’s included', d: 'The whole package on one list.' },
+      { href: '#included', icon: 'grid', t: 'What’s included', d: 'Six services that work as one system.' },
       { href: '#monthly', icon: 'cal', t: 'Monthly work', d: 'What we do for you after launch.' },
-      { href: '#journey', icon: 'chart', t: 'The Outcome', d: 'How an enquiry becomes an accepted quotation.' },
+      { href: '#outcome', icon: 'chart', t: 'The outcome', d: 'Know what happens after someone finds you.' },
       { href: '#reviews', icon: 'talk', t: 'Client reviews', d: 'What clients say about working with Golive.' },
-      { href: '#start', icon: 'flag', t: 'Getting started', d: 'From the website review to launch.' },
-      { href: '#guarantees', icon: 'check', t: 'Our guarantees', d: 'To be confirmed by the directors.', draftOnly: true },
+      { href: '#start', icon: 'flag', t: 'Getting started', d: 'Four steps, starting with a conversation.' },
+      { href: '#guarantees', icon: 'check', t: 'Our guarantees', d: 'What we commit to in writing.' },
     ] },
     { label: 'Client results', href: '#results', icon: 'find' },
-    { label: 'FAQ', href: '#faqs', icon: 'chat' },
+    { label: 'FAQs', href: '#faqs', icon: 'chat' },
   ],
 };
 
 export const hero = {
-  status: 'draft' as Status,
-  // Two short lines: what you get, then what it leads to. No outcome timeframe: none is approved.
-  h1: ['A website that wins the enquiry.', 'Quotations that get accepted.'],
-  // Lead as parts so two service words can link to their sections.
-  lead: [
-    { t: 'For Kenyan service businesses. We build your ' }, { t: 'website', href: '#website' },
-    { t: ' to turn local searches into enquiries, acknowledge each one, and follow up your ' }, { t: 'quotations', href: '#quotation' },
-    { t: ' until the customer decides.' },
-  ],
-  // Assurance line. NOT a guarantee: Golive has no approved guarantee, fee waiver or results promise.
-  // The wording comes from the approved build-time answer on the live Platforms page.
-  assurance: { strong: 'We agree the dates in writing', rest: ' before we start.' },
-  secondary: { label: 'See what is included', href: '#included' },
-  // From the same approved answer; applying it to this package is an assumption until the directors confirm.
-  note: { strong: 'First live part within 14 days', rest: 'of sign-off' },
+  status: 'approved' as Status,
+  eyebrow: 'Websites and customer acquisition',
+  h1: ['Turn interest', 'into action.'],
+  sub: 'Get found. Respond faster. Win more customers.',
+  lead: 'We build and manage websites that help customers find you, enquire and take the next step. From the first search to the final follow-up, more of your opportunities become business.',
+  primary: { label: 'See if you fit', href: '#review' },
+  secondary: { label: 'See how it works', href: '#website' },
+  reassurance: 'Free website review.',
+  // The enquiry journey shown under the hero. One stage lights up at a time.
+  journey: ['Finds your business', 'Explores a service', 'Gets an estimate', 'Sends an enquiry', 'Gets an acknowledgement', 'Your team is alerted', 'Consultation booked'],
 };
 
-/** Fictional business used in every demonstration. "Mfano" is Swahili for "example". Not a client. */
-export const demoBiz = { name: 'Mfano Interiors', place: 'Nairobi', customer: 'Wanjiru K.', note: 'Fictional business and customer, for demonstration only.' };
+/** Who it is for, said through the commercial problem. No industry directory on the main site (director's decision). */
+export const audience = {
+  status: 'approved' as Status,
+  h: ['Built for businesses', 'that grow through enquiries.'],
+  d: 'We work with established businesses and organisations that rely on enquiries, appointments, applications, quotations and bookings. Whether your customer is choosing a service, asking for a price or booking a consultation, we make the next step easier to take.',
+  logosNote: 'Organisations Golive has worked with.',
+};
+
+/** Fictional businesses used in the demonstrations. "Mfano" is Swahili for "example". None is a client. */
+export const demoBiz = { safari: 'Mfano Safaris', dental: 'Mfano Dental', customer: 'Wanjiru K.', staff: 'Achieng', note: 'Fictional business, people and figures.' };
 
 export const parts = [
-  { id: 'website', short: 'Service pages that show finished work and ask for the enquiry.', k: 'Your new website', demo: 'website', status: 'draft' as Status,
-    h: ['Show the work.', 'Then ask for the enquiry.'],
-    d: 'Each service page puts a finished project, what the customer said and a clear enquiry action side by side. A visitor who likes what they see can ask straight away.' },
-  { id: 'search', short: 'Google Business Profile, service and area pages, and answers for AI search.', k: 'Local search', demo: 'search', status: 'draft' as Status,
-    h: ['Be found for the work', 'you want more of.'],
-    d: 'We set up your Google Business Profile and build pages for the services and areas you cover. We also answer the questions buyers ask before they enquire, so AI search tools can find and quote you.' },
-  { id: 'enquiry-form', short: 'A visual form for the service, requirements, timing and contact details.', k: 'Website enquiry form', demo: 'enquiry', status: 'draft' as Status,
-    h: ['Let customers show you', 'what they need.'],
-    d: 'A visual form asks for the service, the requirements, the timing and how to reach them. You start the conversation already knowing what the job is.' },
-  { id: 'response', short: 'An acknowledgement to the customer and a notification to your team.', k: 'Lead response', demo: 'response', status: 'draft' as Status,
-    h: ['Acknowledge every enquiry,', 'even when you are on site.'],
-    d: 'Each enquiry is captured, the customer gets an acknowledgement and your team gets a notification with the details. Nothing waits unseen in an inbox.' },
-  { id: 'quotation', short: 'One link in KSh with extras the customer can add or remove.', k: 'Interactive quotes', demo: 'quote', status: 'draft' as Status,
-    h: ['Quote once.', 'Let the customer choose the extras.'],
-    d: 'You send one link. The customer sees the scope in KSh, adds or removes extras, watches the total update and accepts on their phone. You set the prices.' },
-  { id: 'follow-up', short: 'Polite reminders that stop as soon as the customer accepts.', k: 'Automatic follow-ups', demo: 'followup', status: 'draft' as Status,
-    h: ['Follow up every', 'open quotation.'],
-    d: 'If a customer has not answered, a polite reminder goes out on the schedule you set. As soon as they accept, the remaining reminders are cancelled.' },
+  { id: 'website', k: 'Your website', demo: 'website', status: 'approved' as Status, outcome: 'More qualified website enquiries.',
+    h: ['Give visitors', 'a reason to enquire.'],
+    d: 'Most visitors arrive with a question: can you help me, and can I trust you? We plan the journey, write the pages and build the site so the answer is clear and the next step is one tap away.',
+    points: ['Strategy and customer journey planning', 'Design, development and conversion-focused copy', 'Service and location pages, built for mobile first', 'Customer reviews, clear calls to action and WhatsApp', 'Analytics and conversion tracking from day one'],
+    short: 'Pages that help visitors understand you, trust you and enquire.', feeds: 'Gives every visitor a clear next step.' },
+  { id: 'search', k: 'Local search', demo: 'search', status: 'approved' as Status, outcome: 'More relevant enquiries from organic search.',
+    h: ['Be there when', 'customers are looking.'],
+    d: 'Customers search for what they need and where they need it. We make sure your business shows up with the right page, the right details and answers to the questions they ask, including in AI search tools.',
+    points: ['Google Business Profile optimisation and review management', 'Local keyword research and search engine optimisation', 'Service and location pages with structured data', 'Technical search improvements', 'Content that answers customer questions, ready for AI search'],
+    short: 'Shows up when customers search for what you offer, where you offer it.', feeds: 'Brings the right visitors to your website.' },
+  { id: 'enquiry-form', k: 'Smart enquiry forms', demo: 'enquiry', status: 'approved' as Status, outcome: 'Better-qualified enquiries and less administrative work.',
+    h: ['Ask better questions.', 'Get better enquiries.'],
+    d: 'A “contact us” box tells you almost nothing. A smart form asks one clear question at a time, adapts to the answers and hands your team an enquiry they can act on straight away.',
+    points: ['Multi-step forms with conditional logic', 'Service, location and preferred dates', 'Budget where it helps the conversation', 'Contact preferences', 'CRM integration and routing to the right person'],
+    short: 'Collects what your team needs to help, one clear question at a time.', feeds: 'Hands your team an enquiry they can act on.' },
+  { id: 'response', k: 'Lead response', demo: 'response', status: 'approved' as Status, outcome: 'Fewer missed opportunities.',
+    h: ['Respond while they', 'are still interested.'],
+    d: 'Interest fades while an enquiry waits in an inbox. We acknowledge each one, alert the right person and record it in your CRM, so a member of your team can pick up the conversation.',
+    points: ['WhatsApp, email and SMS acknowledgements', 'Internal alerts and lead assignment', 'CRM contact creation', 'Missed-call responses where supported', 'Response time tracking and handover to a person'],
+    short: 'Acknowledges each enquiry and alerts the right person.', feeds: 'Keeps the customer warm until a person replies.' },
+  { id: 'tools', k: 'Interactive tools', demo: 'tools', status: 'approved' as Status, outcome: 'Useful customer engagement and better-qualified sales opportunities.',
+    h: ['Help customers', 'make a decision.'],
+    d: 'Give customers a useful way to explore their options before they speak to your team. We build calculators, estimators, product selectors and booking tools that show them where they stand, then invite a better-informed enquiry.',
+    points: ['Calculators and cost estimators', 'Product and service selectors', 'Booking tools', 'A useful result first, contact details second', 'Tested formulas, with assumptions shown'],
+    short: 'Calculators and estimators that show customers where they stand.', feeds: 'Turns curiosity into an informed enquiry.' },
+  { id: 'follow-up', k: 'Automatic follow-ups', demo: 'followup', status: 'approved' as Status, outcome: 'More opportunities progressing towards a decision.',
+    h: ['Stay in touch', 'until the next step.'],
+    d: 'Many customers mean to reply and never do. Planned follow-ups keep enquiries, quotations, appointments and applications moving, and stop the moment the customer acts or asks to opt out.',
+    points: ['Enquiry, quotation and appointment reminders', 'Reminders for incomplete applications', 'Email, WhatsApp and SMS sequences', 'Feedback requests and staff reminders', 'Automatic stopping rules and opt-out handling'],
+    short: 'Planned reminders that stop when the customer acts.', feeds: 'Moves open enquiries towards a decision.' },
 ];
 
-export const quote = {
-  ref: 'Q-0001', title: 'Office fit-out, 50 to 150 m²', base: { label: 'Fit-out as scoped', price: 480000 },
-  extras: [
-    { id: 'desk', label: 'Reception desk', price: 65000, on: false },
-    { id: 'glass', label: 'Glass partition', price: 120000, on: true },
-    { id: 'cable', label: 'Cable management', price: 28000, on: false },
-  ],
-  note: 'Illustrative prices in KSh for a fictional business. No payment is taken.',
-};
+/** Service 02 demonstration: four illustrative searches. Not real Google results. */
+export const searches = [
+  { q: 'Dentist in Westlands', biz: 'Mfano Dental', line: 'Dental clinic · Westlands, Nairobi', page: 'Dental check-ups and treatment in Westlands', snippet: 'See treatments, opening hours and how to book an appointment.', pin: [62, 38] },
+  { q: 'International school in Karen', biz: 'Mfano International School', line: 'School · Karen, Nairobi', page: 'Admissions for the coming school year', snippet: 'Curriculum, fees guidance and how to book a school visit.', pin: [30, 62] },
+  { q: 'Insurance broker in Nairobi', biz: 'Mfano Insurance Brokers', line: 'Insurance broker · Upper Hill, Nairobi', page: 'Compare cover for your business', snippet: 'Tell us what you need to insure and request a quotation.', pin: [50, 50] },
+  { q: 'Safari company in Kenya', biz: 'Mfano Safaris', line: 'Tour operator · Nairobi', page: 'Plan a Kenya safari', snippet: 'Choose where and when you would like to travel, and get a plan.', pin: [70, 64] },
+];
 
-export const enquiry = {
-  stages: [
-    { key: 'service', q: 'Which service do you need?', options: ['Office fit-out', 'Fitted kitchen', 'Wardrobes'] },
-    { key: 'size', q: 'How large is the space?', options: ['Up to 50 m²', '50 to 150 m²', 'Over 150 m²'] },
-    { key: 'timing', q: 'When do you need it?', options: ['This month', 'In 1 to 3 months', 'Just planning'] },
-  ],
-};
-
-export const followup = {
+/** Service 03 demonstration: safari planning form. Runs in the browser only. */
+export const safariForm = {
   steps: [
-    { day: 0, label: 'Quotation sent', kind: 'sent' },
-    { day: 0, label: 'Awaiting response', kind: 'waiting' },
-    { day: 2, label: 'Reminder 1', kind: 'reminder' },
-    { day: 5, label: 'Reminder 2', kind: 'reminder' },
+    { key: 'where', q: 'Where would you like to travel?', options: ['Maasai Mara', 'Amboseli', 'Samburu', 'Diani coast'] },
+    { key: 'people', q: 'How many people are travelling?' },
+    { key: 'when', q: 'When would you like to travel?', options: ['Jan to Mar', 'Apr to Jun', 'Jul to Sep', 'Oct to Dec', 'Not sure yet'] },
+    { key: 'budget', q: 'What is your estimated budget per person?', options: ['Under KSh 150,000', 'KSh 150,000 to 300,000', 'KSh 300,000 to 600,000', 'Over KSh 600,000'] },
   ],
-  lastDay: 6,
+  defaults: { where: 'Maasai Mara', people: '2', when: 'Jul to Sep', budget: 'KSh 150,000 to 300,000' },
+};
+
+/** Service 05 demonstration: four calculators. Every starting figure is illustrative and can be changed. */
+export const tools = [
+  { id: 'loan', tab: 'Loan repayment', title: 'Loan repayment calculator', note: 'Illustrative estimate using equal monthly repayments on a reducing balance. Not a loan offer, approval or financial advice.',
+    fields: [
+      { f: 'amount', label: 'Loan amount', unit: 'KSh', value: 1000000, min: 10000, max: 50000000, step: 10000 },
+      { f: 'rate', label: 'Interest rate a year', unit: '%', value: 14, min: 0, max: 40, step: 0.5 },
+      { f: 'months', label: 'Repayment period', unit: 'months', value: 24, min: 1, max: 360, step: 1 },
+    ],
+    outs: [{ o: 'monthly', label: 'Estimated monthly repayment', main: true }, { o: 'interest', label: 'Estimated total interest' }, { o: 'total', label: 'Estimated total repayment' }] },
+  { id: 'education', tab: 'Education cost', title: 'Education cost calculator', note: 'Illustrative starting figures in KSh, not fees quoted by any institution. Change them to match the course you are considering.',
+    presets: { label: 'Destination', options: [
+      { name: 'Kenya', tuition: 350000, accommodation: 180000, living: 35000 },
+      { name: 'United Kingdom', tuition: 2800000, accommodation: 1200000, living: 160000 },
+      { name: 'Canada', tuition: 2400000, accommodation: 1000000, living: 150000 },
+      { name: 'Australia', tuition: 2900000, accommodation: 1300000, living: 170000 },
+    ] },
+    fields: [
+      { f: 'tuition', label: 'Tuition a year', unit: 'KSh', value: 350000, min: 0, max: 20000000, step: 10000 },
+      { f: 'accommodation', label: 'Accommodation a year', unit: 'KSh', value: 180000, min: 0, max: 10000000, step: 10000 },
+      { f: 'living', label: 'Living expenses a month', unit: 'KSh', value: 35000, min: 0, max: 1000000, step: 1000 },
+      { f: 'years', label: 'Study duration', unit: 'years', value: 3, min: 1, max: 8, step: 1 },
+    ],
+    outs: [{ o: 'annual', label: 'Estimated annual study budget', main: true }, { o: 'programme', label: 'Estimated full programme budget' }] },
+  { id: 'safari', tab: 'Safari cost', title: 'Safari cost estimator', note: 'Illustrative rates per person per night for a fictional operator. Real prices depend on season, lodge and park fees.',
+    selects: [
+      { f: 'destination', label: 'Destination', options: [{ name: 'Maasai Mara', v: 12000 }, { name: 'Amboseli', v: 8000 }, { name: 'Samburu', v: 7000 }, { name: 'Tsavo', v: 5000 }] },
+      { f: 'category', label: 'Accommodation', options: [{ name: 'Mid-range lodge', v: 18000 }, { name: 'Comfort lodge', v: 32000 }, { name: 'Luxury camp', v: 65000 }] },
+    ],
+    fields: [
+      { f: 'guests', label: 'Number of guests', unit: 'guests', value: 2, min: 1, max: 20, step: 1 },
+      { f: 'nights', label: 'Number of nights', unit: 'nights', value: 4, min: 1, max: 21, step: 1 },
+    ],
+    outs: [{ o: 'trip', label: 'Estimated trip cost', main: true }, { o: 'perPerson', label: 'Estimated cost per person' }] },
+  { id: 'yield', tab: 'Rental yield', title: 'Property rental yield calculator', note: 'Illustrative calculation. Gross yield ignores costs; net yield takes off yearly operating expenses. Not investment advice.',
+    fields: [
+      { f: 'price', label: 'Property purchase price', unit: 'KSh', value: 12000000, min: 100000, max: 1000000000, step: 100000 },
+      { f: 'rent', label: 'Monthly rental income', unit: 'KSh', value: 85000, min: 0, max: 10000000, step: 1000 },
+      { f: 'expenses', label: 'Operating expenses a year', unit: 'KSh', value: 150000, min: 0, max: 50000000, step: 10000 },
+    ],
+    outs: [{ o: 'gross', label: 'Gross rental yield', main: true, pct: true }, { o: 'net', label: 'Net rental yield', pct: true }, { o: 'annual', label: 'Annual rental income' }] },
+];
+
+/** Service 06 demonstration. Booking at any point cancels every reminder not yet sent. In the scripted story the customer books on day 5. */
+export const followup = {
+  bookDay: 5, lastDay: 10,
+  steps: [
+    { day: 1, label: 'Customer requests information', kind: 'start' },
+    { day: 2, label: 'Follow-up with the details they asked for', kind: 'reminder' },
+    { day: 4, label: 'Helpful reminder', kind: 'reminder' },
+    { day: 7, label: 'Second reminder', kind: 'reminder' },
+    { day: 10, label: 'Final check-in', kind: 'reminder' },
+  ],
 };
 
 export const included = {
-  status: 'draft' as Status,
-  h: ['One package.', 'Six parts that work together.'],
-  d: 'Website development, local search, a smart enquiry form, lead response, interactive quotations and automatic follow-up, set up and run as one system.',
+  status: 'approved' as Status,
+  h: ['Six services.', 'One connected system.'],
+  d: 'Each service does its own job and hands the customer to the next. Take the ones you need, keep what already works, or let us set up and manage all six.',
+  supportH: 'Behind every engagement',
+  support: ['Strategy', 'Design', 'Development', 'Customer journey mapping', 'CRM integration', 'Automation', 'Hosting and maintenance where agreed', 'Performance measurement', 'Monthly improvements', 'Reporting'],
+  scope: 'Your proposal sets out exactly what is included. Custom development, further integrations and ongoing work beyond it are scoped and priced separately.',
 };
 
 export const monthly = {
-  status: 'draft' as Status,
-  h: ['After launch,', 'the work carries on.'],
-  d: 'Each month we keep the system working and tell you plainly what it produced.',
+  status: 'approved' as Status,
+  h: ['Your website keeps working.', 'So do we.'],
+  d: 'A launch is the start. Each month we check that every part still works, improve what the numbers point to and tell you plainly what it produced.',
+  note: 'This is our standard monthly scope. The final scope depends on the engagement we agree with you.',
   items: [
-    { t: 'New projects published', d: 'Send us photos of finished work. We add them to your website and your Google profile.' },
-    { t: 'Search checked', d: 'We check how visible you are on Google and AI search, and fix what has slipped.' },
-    { t: 'Kept working and secure', d: 'Updates, backups, forms, quotations and reminders are checked and maintained.' },
-    { t: 'A report in plain words', d: 'Where enquiries came from, which became quotations, and what we suggest next.' },
+    { k: 'Website', d: 'Weekly availability checks, maintenance, security reviews and one targeted website improvement.' },
+    { k: 'Local search', d: 'Two Google Business Profile updates, one service or location page improvement and search performance monitoring.' },
+    { k: 'Smart enquiry forms', d: 'Weekly submission tests and analysis of where visitors abandon the enquiry journey.' },
+    { k: 'Lead response', d: 'Weekly testing of acknowledgements, notifications and customer handover.' },
+    { k: 'Interactive tools', d: 'Calculation and functionality checks, with performance reviews.' },
+    { k: 'Automatic follow-ups', d: 'Workflow monitoring, stopping-rule checks and one refinement to messaging or timing.' },
+    { k: 'Reporting', d: 'One monthly commercial performance report and a 30-minute review meeting.' },
   ],
 };
 
-export const journey = {
-  status: 'draft' as Status,
-  h: ['From first search', 'to accepted quotation.'],
-  d: 'Every stage hands the customer to the next one, so nobody is left waiting.',
-  stages: [
-    { t: 'Found', d: 'A buyer searches and finds your service page.' },
-    { t: 'Enquiry', d: 'They tell you what they need on the enquiry form.' },
-    { t: 'Acknowledged', d: 'They get a reply. Your team gets the details.' },
-    { t: 'Quoted', d: 'You send one quotation link with extras.' },
-    { t: 'Followed up', d: 'Reminders go out while the quotation is open.' },
-    { t: 'Accepted', d: 'They accept. The reminders stop.' },
+/** The outcome: an ILLUSTRATIVE dashboard. Fictional numbers, used only to show what is measured. */
+export const outcome = {
+  status: 'approved' as Status,
+  h: ['Know what happens', 'after someone finds you.'],
+  d: 'We measure the journey from the first visit to a confirmed customer, so you can see where business comes from and where it is lost.',
+  note: 'Illustrative figures for a fictional business over one month. They are not client results and not a forecast.',
+  views: [
+    { key: 'before', label: 'Before', funnel: [4000, 60, 30, 14, 7], response: 'Next working day', sources: [38, 12, 30, 14, 6] },
+    { key: 'after', label: 'After', funnel: [4600, 115, 72, 38, 17], response: 'Within the hour', sources: [34, 24, 22, 12, 8] },
   ],
+  stages: ['Website visitors', 'Enquiries', 'Qualified enquiries', 'Consultations', 'Confirmed customers'],
+  sourceNames: ['Organic search', 'Google Business Profile', 'Referrals', 'Direct', 'Paid advertising'],
+  contribution: 'Commercial contribution is reported when you share customer values with us.',
+  questions: ['Where are our customers coming from?', 'Which services generate the most interest?', 'How quickly are we responding?', 'Where are we losing enquiries?', 'How many enquiries become customers?', 'What should we improve next?'],
 };
 
-/** Approved client results (confirmed by the director, 18 Dec 2026). Measured Sep 2025 to Sep 2026. */
+/** Golive's own calculator (section 21 of the brief). Defaults give KSh 250,000 a month and KSh 3,000,000 a year. */
+export const missedCalc = {
+  status: 'approved' as Status,
+  h: 'How much could missed enquiries be costing you?',
+  d: 'Enter your own figures. The result appears straight away, with no email address needed.',
+  fields: [
+    { f: 'enquiries', label: 'Monthly enquiries', unit: 'enquiries', value: 100, min: 0, max: 100000, step: 1 },
+    { f: 'current', label: 'Current enquiry-to-customer rate', unit: '%', value: 12, min: 0, max: 100, step: 0.5 },
+    { f: 'target', label: 'Target rate', unit: '%', value: 17, min: 0, max: 100, step: 0.5 },
+    { f: 'contribution', label: 'Average contribution per customer', unit: 'KSh', value: 50000, min: 0, max: 100000000, step: 1000 },
+  ],
+  note: 'An illustrative scenario based on the figures you enter. It is not a forecast or a promise of results.',
+  cta: { label: 'Let’s review your enquiry journey', href: '#review-bottom' },
+};
+
+/** Approved client results (confirmed by the director, 18 Dec 2026). Client-approved, measured Sep 2025 to Sep 2026. */
 export const results = {
   status: 'approved' as Status,
   h: ['Results clients', 'can point to.'],
-  d: 'Every number is approved by the client and measured from September 2025 to September 2026.',
-  note: 'These come from Golive’s existing client work, before this package was offered.',
-  items: [
-    { n: 73, tag: 'Leads', who: 'AFEX Hub · 115 leads' },
-    { n: 74, tag: 'Bookings', who: 'Ankole Grill' },
-    { n: 54, tag: 'Donations', who: 'Lanterns for Light' },
-    { n: 23, tag: 'Leads', who: 'eBee shop' },
-    { n: 23, tag: 'Lead submissions', who: 'Dynamic' },
-    { n: 17, tag: 'Bookings', who: 'Crestview Daycare' },
-  ],
+  d: 'Every figure is approved by the client and compares September 2025 to September 2026 with the year before.',
+  note: 'These results come from Golive’s existing client work. They are not claims about the six-service offer.',
+  // slugs of the approved customer stories shown as case studies (src/content/data/stories.ts)
+  cases: ['afex-hub', 'ankole-grill', 'lanterns-for-light', 'ebee'],
 };
 
 export const start = {
-  status: 'draft' as Status,
-  h: ['Getting started', 'is three steps.'],
-  d: 'We agree the scope and dates in writing before any work begins.',
+  status: 'approved' as Status,
+  h: ['Start with', 'a conversation.'],
+  d: 'Four steps. You know the scope, the priorities and the price before any work begins.',
   steps: [
-    { k: 'Website review', d: 'A director looks at your website, your Google profile and how enquiries reach you today, then tells you what to fix first.' },
-    { k: 'Set-up', d: 'You share your services, the areas you cover, your prices and photos of finished work. We build the website, forms, quotations and follow-ups.' },
-    { k: 'Launch and handover', d: 'We test every form, quotation and reminder, then walk your team through a first enquiry from notification to quotation.' },
+    { k: 'Review', d: 'We review your website, customer journey, enquiry process and current performance.' },
+    { k: 'Plan', d: 'We identify the biggest opportunities and agree on scope, priorities and success measures.' },
+    { k: 'Build and connect', d: 'We design, develop, integrate, test and launch the agreed solution.' },
+    { k: 'Improve', d: 'We monitor performance, review commercial outcomes and make ongoing improvements.' },
   ],
+};
+
+/** DRAFT commitments. None is binding until the directors approve the wording and written conditions (and it has had legal review). */
+export const guarantees = {
+  status: 'draft' as Status,
+  h: ['What we', 'commit to.'],
+  d: 'Plain commitments about how we work, set out in your agreement.',
+  items: [
+    { k: 'Clear scope before work begins', d: 'You receive a written scope before any work starts, so both sides know what is and is not included.' },
+    { k: 'Transparent pricing', d: 'Our fees, third-party costs and advertising spend are listed separately, with no surprises later.' },
+    { k: 'Agreed delivery milestones', d: 'We agree milestones with you in writing and report progress against them.' },
+    { k: 'Functional testing', d: 'Every form, tool, message and follow-up is tested before it goes live.' },
+    { k: 'Monthly reporting', d: 'On managed engagements you receive a commercial performance report every month.' },
+    { k: 'Your data and assets', d: 'You have access to your customer data and the assets agreed in your proposal.' },
+    { k: 'Clear accountability', d: 'You know who is responsible for your work and who to speak to.' },
+  ],
+  limit: 'We do not guarantee search positions, lead volumes, sales or financial returns. What we can commit to is the quality and transparency of the work.',
 };
 
 export const faqs: { q: string; a: string; status: Status }[] = [
-  { status: 'draft', q: 'Who is this for?', a: 'Kenyan service businesses that win work through enquiries and quotations, and that have room to take on more.' },
-  { status: 'approved', q: 'Do we own the website?', a: 'Yes. The domain, code, content, CRM and accounts are set up in your organisation’s name and handed over at launch.' },
-  { status: 'draft', q: 'Who sets the prices on our quotations?', a: 'You do. We build your quotation template with your services, extras and prices, and update it when they change.' },
-  { status: 'draft', q: 'Does the quotation take payment?', a: 'Not by default. The customer accepts the quotation online, and you invoice and collect payment in your usual way.' },
-  { status: 'draft', q: 'What happens when a customer accepts?', a: 'You are notified, the quotation is marked accepted and any reminders still pending are cancelled.' },
-  { status: 'approved', q: 'What is in the monthly report?', a: 'A short health report you can read in five minutes: what we checked and fixed, how visible you are on Google and AI search, and what we suggest next. Every quarter we review it with you.' },
+  { status: 'approved', q: 'What does Golive do?', a: 'We build and manage websites that are connected to how you win customers: being found in search, taking better enquiries, responding to them, helping customers decide and following up. We measure each stage, so you can see what is producing business.' },
+  { status: 'approved', q: 'Who do you work with?', a: 'Established businesses and organisations that grow through enquiries, appointments, applications, quotations and bookings. Most of our clients are in Kenya and East Africa.' },
+  { status: 'approved', q: 'Can I choose individual services?', a: 'Yes. If one part of your enquiry journey is the weak point, we can start there. We can also set up and manage all six services together.' },
+  { status: 'approved', q: 'Can you work with my existing website?', a: 'Yes. If your website already works well, you keep it. We review what you have, identify what is missing and connect the rest to it.' },
+  { status: 'approved', q: 'Do I need a completely new website?', a: 'Not always. A new website makes sense when the current one cannot be found, is hard to update or does not lead visitors to enquire. The review tells you which applies to you.' },
+  { status: 'approved', q: 'How much does it cost?', a: 'It depends on the scope: the services you need, your integrations and whether we manage the system each month. There are no fixed packages. After the review you receive a written proposal with the price before any work begins.' },
+  { status: 'approved', q: 'What do I pay for separately?', a: 'Advertising spend and third-party software, such as a CRM subscription or messaging charges, are separate from our fees. We scope them with you and list them in the proposal.' },
+  { status: 'draft', q: 'Is there a monthly management fee?', a: 'Only if you choose ongoing management. It covers the monthly work agreed in your proposal: checks, improvements and a performance report.' },
+  { status: 'approved', q: 'How long does implementation take?', a: 'It depends on what is being built and what you already have. We agree delivery milestones with you in writing before work begins, and you can follow progress against them.' },
+  { status: 'draft', q: 'Can you integrate with our CRM?', a: 'In most cases, yes. During the review we check how your CRM accepts new contacts and confirm what is possible before we quote. If you do not have a CRM, we can recommend one.' },
+  { status: 'draft', q: 'Do you support WhatsApp and SMS?', a: 'Yes, where your accounts and the messaging providers allow it. Automatic messages are sent through business messaging channels, and customers can opt out at any time.' },
+  { status: 'draft', q: 'Can you integrate M-PESA?', a: 'M-PESA payments can usually be added through Safaricom’s Daraja API or a payment provider. We confirm what is possible for your account during the review, and scope it separately.' },
+  { status: 'approved', q: 'Can you build a custom calculator?', a: 'Yes. Loan repayments, study budgets, trip costs and rental yields are common examples. You supply the rates and rules. We build, test and maintain the tool.' },
+  { status: 'approved', q: 'How do automatic follow-ups work?', a: 'When an enquiry, quotation, appointment or application is waiting, a planned message goes out on a schedule you approve. It stops as soon as the customer replies, books or opts out, and a member of your team can take over at any point.' },
+  { status: 'approved', q: 'How do you measure results?', a: 'We track the journey from visit to enquiry, qualified enquiry, consultation and customer, along with where enquiries came from and how quickly they were answered. Managed clients receive a monthly report and a 30-minute review meeting.' },
+  { status: 'approved', q: 'Do you run paid advertising?', a: 'Yes, as a separately scoped service. Advertising spend is paid to the platform and is not part of our fee.' },
+  { status: 'approved', q: 'Who owns the website and customer data?', a: 'You do. The domain, website, content and customer data are yours, held in accounts in your organisation’s name.' },
+  { status: 'draft', q: 'What happens if we stop working together?', a: 'You keep your website, domain, content and customer data. The handover steps are set out in your agreement.' },
+  { status: 'draft', q: 'Can you support multiple branches?', a: 'Yes. Each branch can have its own location page and Google Business Profile, and enquiries can be routed to the right team.' },
+  { status: 'approved', q: 'How do we get started?', a: 'Answer the six questions in “See if you fit”. A director reviews your answers and arranges a free website review.' },
 ];
 
-/** DRAFT six-step qualification form. Replace with the directors' approved steps when supplied. */
+/** The six-step qualification form (director's brief, 22 Dec 2026). */
 export const review = {
-  status: 'draft' as Status,
-  title: 'Get a website review',
-  intro: 'Six short questions, then choose a time with a director.',
-  // icons: one per option, names from components/lab/icons.ts
+  status: 'approved' as Status,
+  title: 'See if you fit',
+  intro: 'Six short questions. It takes about two minutes.',
   steps: [
-    { key: 'sells', type: 'choice', q: 'What kind of service do you sell?', options: ['Construction and fit-out', 'Home and property services', 'Professional services', 'Events and hospitality', 'Something else'], icons: ['tools', 'home', 'case', 'star', 'dots'] },
-    { key: 'channel', type: 'choice', q: 'How do most enquiries reach you today?', options: ['Website form', 'WhatsApp', 'Phone calls', 'Referrals', 'Social media'], icons: ['form', 'chat', 'phone', 'people', 'share'] },
-    { key: 'followup', type: 'choice', q: 'What happens after you send a quotation?', options: ['We follow up every one', 'We follow up when we remember', 'We wait for the customer to reply'], icons: ['check', 'clock', 'wait'] },
-    { key: 'site', type: 'choice', q: 'Do you have a website today?', options: ['Yes, and we want to keep it', 'Yes, and we want to replace it', 'Not yet'], icons: ['check', 'loop', 'plus'] },
-    { key: 'contact', type: 'contact', q: 'Who should a director speak to?' },
-    { key: 'time', type: 'schedule', q: 'Choose a time for your review' },
+    { key: 'capacity', type: 'choice', q: 'Could your business handle more customers right now?', options: ['Yes, we have capacity', 'Only for selected services', 'We are currently at capacity'], icons: ['check', 'star', 'wait'] },
+    { key: 'industry', type: 'choice', cols: 2, q: 'Which industry are you in?', options: ['Financial services', 'Healthcare', 'Education', 'Hospitality and travel', 'Technology', 'Real estate', 'Nonprofits and development', 'Other'] },
+    { key: 'losing', type: 'multi', q: 'Where are you losing potential customers?', hint: 'Choose all that apply.', options: ['Customers cannot find us', 'Our website generates few enquiries', 'We receive low-quality enquiries', 'We respond too slowly', 'Customers do not complete applications or bookings', 'We struggle to follow up', 'We cannot tell what is working', 'We are unsure'] },
+    { key: 'volume', type: 'choice', cols: 2, q: 'How many customer enquiries do you receive each month?', options: ['Fewer than 25', '25–50', '51–100', '101–250', 'More than 250', 'We do not currently track this'] },
+    { key: 'budget', type: 'choice', cols: 2, q: 'What monthly investment have you considered for improving customer acquisition?', hint: 'Exclude advertising and initial implementation costs.', options: ['Below KSh 50,000', 'KSh 50,000–100,000', 'KSh 100,000–200,000', 'KSh 200,000–500,000', 'Above KSh 500,000', 'We need guidance'] },
+    { key: 'contact', type: 'contact', q: 'Tell us about your business.' },
   ],
-  summaryLabels: { sells: 'Service', channel: 'Enquiries arrive by', followup: 'After a quotation', site: 'Website', name: 'Name', business: 'Business', email: 'Email', phone: 'Phone' },
+  times: ['Weekday mornings', 'Weekday afternoons', 'No preference'],
+  privacy: 'We use these details to prepare and arrange your website review.',
+  marketing: 'Send me occasional updates from Golive. Optional.',
+  summary: [['capacity', 'Capacity'], ['industry', 'Industry'], ['losing', 'Losing customers'], ['volume', 'Monthly enquiries'], ['budget', 'Monthly investment'], ['name', 'Name'], ['organisation', 'Organisation'], ['role', 'Role'], ['website', 'Website'], ['email', 'Work email'], ['phone', 'Telephone'], ['time', 'Preferred time']] as [string, string][],
 };
 
-export const closing = { h: ['Turn interest', 'into action.'], d: 'Answer six short questions, then choose a time for a website review with a director. Times are in East Africa Time.' };
-
-// Placeholder only. Golive has no approved guarantee: nothing here may be published until the directors approve the wording
-// (and it has had legal review). The section and its menu item show in previews only.
-export const guarantees = {
-  status: 'draft' as Status,
-  h: ['Our', 'guarantees.'],
-  needs: ['What Golive guarantees, in one sentence each', 'The conditions a client must meet', 'What Golive does if a guarantee is not met', 'Director approval and legal review of the wording'],
-};
+export const closing = { h: ['See if', 'you fit.'], d: 'Answer six short questions. A director reviews your answers and arranges a free website review. Times are in East Africa Time.' };

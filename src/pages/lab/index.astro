@@ -1,5 +1,5 @@
 ---
-// PREVIEW of the new Golive site (brief of 20 Dec 2026). Lives under /lab so every existing route stays as it is.
+// PREVIEW of the new Golive site (director's brief of 22 Dec 2026). Lives under /lab so every existing route stays as it is.
 // Noindex, not in the sitemap, not linked from the live site. Content: src/content/data/lab-site.ts.
 import LabShell from '../../components/lab/LabShell.astro';
 import ReviewForm from '../../components/lab/ReviewForm.astro';
@@ -7,126 +7,180 @@ import Demo from '../../components/lab/Demo.astro';
 import { getClientLogos } from '../../content';
 import { asset } from '../../lib';
 import testimonials from '../../content/data/testimonials.json';
-import { hero, parts, included, monthly, journey, results, start, faqs, closing, brand, guarantees } from '../../content/data/lab-site';
+import { stories, PERIOD } from '../../content/data/stories';
+import { hero, audience, parts, included, monthly, outcome, missedCalc, results, start, faqs, closing, guarantees } from '../../content/data/lab-site';
 const logos = await getClientLogos();
 const quote = testimonials[0];
+const numbers = stories.filter((s) => s.metric).slice(0, 6);
+const cases = results.cases.map((slug) => stories.find((s) => s.slug === slug)!).filter(Boolean);
+const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 ---
-<LabShell home title="Websites that turn enquiries into accepted quotations | Golive Interactive" description="Golive builds the website, local search, enquiry form, lead response, interactive quotations and follow-up for Kenyan service businesses.">
+<LabShell home title="Websites that turn interest into action | Golive Interactive" description="Golive builds and manages websites connected to local search, smart enquiry forms, lead response, interactive tools and automatic follow-ups, for businesses in Kenya and East Africa that grow through enquiries.">
 
-<!-- 1. Hero and the review form -->
+<!-- 01. Hero, with the qualification form and the enquiry journey -->
 <section class="lb-hero">
   <div class="lb-flow" aria-hidden="true"><canvas data-flow></canvas></div>
   <div class="lb-c lb-hero-in">
     <div>
-      <h1 class="lb-h1 lb-r">{hero.h1[0]} <em class="lb-h1-2">{hero.h1[1]}</em><span class="lb-draft">Draft</span></h1>
-      <p class="lb-lead lb-r" style="--d:.1s">{hero.lead.map((x) => x.href ? <a href={x.href}>{x.t}</a> : x.t)}</p>
-      <p class="lb-sure lb-r" style="--d:.2s"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><path d="M8.3 12.3l2.5 2.5 4.9-5.3" /></svg><span><b>{hero.assurance.strong}</b>{hero.assurance.rest}<span class="lb-draft">Draft</span></span></p>
-      <div class="lb-hero-cta lb-r" style="--d:.3s">
+      <p class="lb-eye lb-r">{hero.eyebrow}</p>
+      <h1 class="lb-h1 lb-r" style="--d:.05s">{hero.h1[0]} <em class="lb-h1-2">{hero.h1[1]}</em></h1>
+      <p class="lb-sub lb-r" style="--d:.1s">{hero.sub}</p>
+      <p class="lb-lead lb-r" style="--d:.15s">{hero.lead}</p>
+      <div class="lb-hero-cta lb-r" style="--d:.25s">
+        <a class="lb-btn" href={hero.primary.href}>{hero.primary.label}</a>
         <a class="lb-btn lb-btn-o" href={hero.secondary.href}>{hero.secondary.label}</a>
-        <p><b>{hero.note.strong}</b><span>{hero.note.rest}<span class="lb-draft">Draft</span></span></p>
+        <p class="lb-sure"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><path d="M8.3 12.3l2.5 2.5 4.9-5.3" /></svg><span><b>{hero.reassurance}</b></span></p>
       </div>
     </div>
     <div class="lb-r" style="--d:.3s" id="review"><ReviewForm id="rv-top" /></div>
   </div>
+  <div class="lb-c lb-trail-wrap lb-r" style="--d:.4s">
+    <p class="lb-trail-k">One enquiry, start to finish</p>
+    <ol class="lb-trail" data-trail>{hero.journey.map((s, i) => <li class={i === 0 ? 'on' : undefined}><i aria-hidden="true"></i><span>{s}</span></li>)}</ol>
+  </div>
 </section>
 
-<!-- 2. Clients -->
-<section class="lb-logos" aria-label="Clients Golive has worked with">
+<!-- 02. Client credibility, and who it is for -->
+<section class="lb-logos" aria-label={audience.logosNote}>
   <div class="lb-logos-track">{[0, 1].map((copy) => <div class="lb-logos-set" aria-hidden={copy === 1 ? 'true' : undefined}>{logos.map((l) => <img src={asset(l.file)} alt={copy === 1 ? '' : l.name} width={l.width} height={l.height} loading="lazy" decoding="async" />)}</div>)}</div>
 </section>
+<section class="lb-c lb-for">
+  <h2 class="lb-h2 lb-r">{audience.h[0]} <em>{audience.h[1]}</em></h2>
+  <p class="lb-p lb-r" style="--d:.1s">{audience.d}</p>
+</section>
 
-<!-- 3. What we build: explanation beside demonstration -->
+<!-- 03 to 08. The six services: explanation beside demonstration -->
 <section class="lb-c lb-sec" id="build">
-  <div class="lb-sec-head"><p class="lb-eye lb-r">What we build</p><a class="lb-link lb-r" href="#included">Everything included <i aria-hidden="true">↓</i></a></div>
+  <div class="lb-sec-head"><p class="lb-eye lb-r">What we build</p><a class="lb-link lb-r" href="#included">How they fit together <i aria-hidden="true">↓</i></a></div>
   {parts.map((p, i) => (
     <article class:list={['lb-part', i % 2 === 1 && 'lb-flip']} id={p.id}>
       <div class="lb-part-txt">
         <p class="lb-num lb-r"><span>0{i + 1}</span>{p.k}</p>
-        <h2 class="lb-h2 lb-r" style="--d:.08s">{p.h[0]} <em>{p.h[1]}</em><span class="lb-draft">Draft</span></h2>
+        <h2 class="lb-h2 lb-r" style="--d:.08s">{p.h[0]} <em>{p.h[1]}</em></h2>
         <p class="lb-p lb-r" style="--d:.16s">{p.d}</p>
+        <ul class="lb-pts lb-r" style="--d:.22s">{p.points.map((x) => <li>{x}</li>)}</ul>
+        <p class="lb-outcome lb-r" style="--d:.28s"><span>Commercial outcome</span>{p.outcome}</p>
       </div>
       <div class="lb-r" style="--d:.2s"><Demo kind={p.demo} /></div>
     </article>
   ))}
 </section>
 
-<!-- 4. What is included -->
+<!-- 09. What's included -->
 <section class="lb-band" id="included">
   <div class="lb-c">
-    <div class="lb-split"><h2 class="lb-h2 lb-r">{included.h[0]} <em>{included.h[1]}</em><span class="lb-draft">Draft</span></h2><p class="lb-p lb-r" style="--d:.1s">{included.d}</p></div>
+    <div class="lb-split"><h2 class="lb-h2 lb-r">{included.h[0]} <em>{included.h[1]}</em></h2><p class="lb-p lb-r" style="--d:.1s">{included.d}</p></div>
     <ol class="lb-list">
-      {parts.map((p, i) => <li class="lb-r" style={`--d:${i * 0.06}s`}><a href={`#${p.id}`}><span>0{i + 1}</span><b>{p.k}</b><p>{p.short}</p><i aria-hidden="true">↑</i></a></li>)}
+      {parts.map((p, i) => <li class="lb-r" style={`--d:${i * 0.06}s`}><a href={`#${p.id}`}><span>0{i + 1}</span><b>{p.k}</b><p>{p.short}<small>{p.feeds}</small></p><i aria-hidden="true">↑</i></a></li>)}
     </ol>
+    <div class="lb-support lb-r">
+      <p class="lb-eye">{included.supportH}</p>
+      <ul class="lb-tags">{included.support.map((s) => <li>{s}</li>)}</ul>
+      <p class="lb-scope">{included.scope}</p>
+    </div>
   </div>
 </section>
 
-<!-- 5. Each month -->
+<!-- 10. Monthly work -->
 <section class="lb-c lb-sec lb-two" id="monthly">
-  <div><p class="lb-eye lb-r">Each month</p><h2 class="lb-h2 lb-r" style="--d:.08s">{monthly.h[0]} <em>{monthly.h[1]}</em><span class="lb-draft">Draft</span></h2><p class="lb-p lb-r" style="--d:.16s">{monthly.d}</p></div>
-  <ul class="lb-ticks">{monthly.items.map((m, i) => <li class="lb-r" style={`--d:${i * 0.1}s`}><i aria-hidden="true"></i><b>{m.t}</b><p>{m.d}</p></li>)}</ul>
-</section>
-
-<!-- 6. The journey -->
-<section class="lb-band" id="journey" data-journey>
-  <div class="lb-c">
-    <div class="lb-split"><h2 class="lb-h2 lb-r">{journey.h[0]} <em>{journey.h[1]}</em><span class="lb-draft">Draft</span></h2><p class="lb-p lb-r" style="--d:.1s">{journey.d}</p></div>
-    <ol class="lb-path">{journey.stages.map((s, i) => <li class={i === 0 ? 'on' : undefined}><span>0{i + 1}</span><b>{s.t}</b><p>{s.d}</p></li>)}</ol>
+  <div><p class="lb-eye lb-r">Monthly work</p><h2 class="lb-h2 lb-r" style="--d:.08s">{monthly.h[0]} <em>{monthly.h[1]}</em></h2><p class="lb-p lb-r" style="--d:.16s">{monthly.d}</p><p class="lb-small lb-r" style="--d:.22s;margin-top:18px;max-width:44ch">{monthly.note}</p></div>
+  <div class="lb-faq">
+    {monthly.items.map((m, i) => (
+      <div class="lb-q lb-r" style={`--d:${i * 0.05}s`}>
+        <h3><button type="button" aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`lbm${i}`}><span><small>0{i + 1}</small>{m.k}</span><i aria-hidden="true"></i></button></h3>
+        <div class="lb-a" id={`lbm${i}`}><div><p>{m.d}</p></div></div>
+      </div>
+    ))}
   </div>
 </section>
 
-<!-- 7. Client results (approved) -->
-<section class="lb-c lb-sec" id="results">
-  <div class="lb-split"><h2 class="lb-h2 lb-r">{results.h[0]} <em>{results.h[1]}</em></h2><p class="lb-p lb-r" style="--d:.1s">{results.d} {results.note}</p></div>
-  <ul class="lb-results">
-    {results.items.map((r, i) => (
-      <li class="lb-r" style={`--d:${i * 0.07}s`}>
-        <small>{r.tag}</small>
-        <div class="lb-big"><span class="sr-only">+{r.n}%</span><span aria-hidden="true">+<span data-count={r.n}>{r.n}</span>%</span></div>
-        <b>{r.who}</b>
-        <div class="lb-meter" data-grow aria-hidden="true"><b style={`--w:${Math.min(100, r.n + 20)}%`}></b></div>
-      </li>
-    ))}
-  </ul>
+<!-- 11. The outcome: illustrative dashboard, then Golive's own calculator -->
+<section class="lb-band" id="outcome">
+  <div class="lb-c">
+    <div class="lb-split"><h2 class="lb-h2 lb-r">{outcome.h[0]} <em>{outcome.h[1]}</em></h2><p class="lb-p lb-r" style="--d:.1s">{outcome.d}</p></div>
+    <div class="lb-two lb-two-wide">
+      <div><p class="lb-eye lb-r">Questions we help you answer</p><ul class="lb-qs">{outcome.questions.map((q, i) => <li class="lb-r" style={`--d:${i * 0.06}s`}>{q}</li>)}</ul></div>
+      <div class="lb-r" style="--d:.15s"><Demo kind="dashboard" /></div>
+    </div>
+    <div class="lb-two lb-two-wide lb-missed-row" id="calculator">
+      <div><p class="lb-eye lb-r">Try it with your numbers</p><h3 class="lb-h3 lb-r" style="--d:.08s">{missedCalc.h}</h3><p class="lb-p lb-r" style="--d:.16s">{missedCalc.d}</p></div>
+      <div class="lb-r" style="--d:.15s"><Demo kind="missed" /></div>
+    </div>
+  </div>
 </section>
 
-<!-- 8. What clients say (approved, from the About page) -->
-<section class="lb-band" id="reviews">
-  <figure class="lb-c lb-quote-fig lb-r">
+<!-- 12. Client reviews (approved quotation from the live site) -->
+<section class="lb-c lb-sec" id="reviews">
+  <p class="lb-eye lb-r">Client reviews</p>
+  <figure class="lb-quote-fig lb-r">
     <blockquote>“{quote.quote}”</blockquote>
     <figcaption><b>{quote.name}</b><span>{quote.role}, {quote.client} · {quote.source}</span></figcaption>
   </figure>
 </section>
 
-<!-- 9. Getting started -->
-<section class="lb-c lb-sec lb-two" id="start" data-steps>
-  <div><p class="lb-eye lb-r">Working together</p><h2 class="lb-h2 lb-r" style="--d:.08s">{start.h[0]} <em>{start.h[1]}</em><span class="lb-draft">Draft</span></h2><p class="lb-p lb-r" style="--d:.16s">{start.d}</p><p class="lb-r" style="--d:.24s;margin-top:28px"><a class="lb-btn" href="#review">Get a website review</a></p></div>
-  <ol class="lb-steps">{start.steps.map((s, i) => <li class:list={['lb-r', i === 0 && 'on']} style={`--d:${i * 0.1}s`}><span>0{i + 1}</span><div><b>{s.k}</b><p>{s.d}</p></div></li>)}</ol>
-</section>
-
-<!-- 9b. Our guarantees: placeholder, previews only. No guarantee is approved, so none is written here. -->
-{import.meta.env.PUBLIC_ALLOW_INDEX !== 'true' && (
-<section class="lb-c lb-sec lb-two" id="guarantees">
-  <div><p class="lb-eye lb-r">Working together</p><h2 class="lb-h2 lb-r" style="--d:.08s">{guarantees.h[0]} <em>{guarantees.h[1]}</em><span class="lb-draft">Draft</span></h2><p class="lb-p lb-r" style="--d:.16s"><span class="lb-todo">To confirm</span> Golive has not approved any guarantee yet, so this section is a placeholder and stays hidden on the live site until it is filled in.</p></div>
-  <ul class="lb-ticks">{guarantees.needs.map((n) => <li class="lb-r"><i aria-hidden="true"></i><b>Needed from the directors</b><p>{n}</p></li>)}</ul>
-</section>
-)}
-
-<!-- 10. FAQs -->
-<section class="lb-band" id="faqs">
+<!-- 13. Getting started -->
+<section class="lb-band" id="start" data-steps>
   <div class="lb-c lb-two">
-    <div><p class="lb-eye lb-r">FAQ</p><h2 class="lb-h2 lb-r" style="--d:.08s">Before you <em>book.</em></h2><p class="lb-r" style="--d:.16s"><a class="lb-link" href="#review-bottom">Get a website review <i aria-hidden="true">↓</i></a></p></div>
-    <div class="lb-faq">
-      {faqs.map((f, i) => (
-        <div class="lb-q lb-r" style={`--d:${i * 0.05}s`}>
-          <h3><button type="button" aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`lbq${i}`}><span>{f.q}{f.status === 'draft' && <span class="lb-draft">Draft</span>}</span><i aria-hidden="true"></i></button></h3>
-          <div class="lb-a" id={`lbq${i}`}><div><p>{f.a}</p></div></div>
+    <div><p class="lb-eye lb-r">Getting started</p><h2 class="lb-h2 lb-r" style="--d:.08s">{start.h[0]} <em>{start.h[1]}</em></h2><p class="lb-p lb-r" style="--d:.16s">{start.d}</p><p class="lb-r" style="--d:.24s;margin-top:28px"><a class="lb-btn" href="#review-bottom">See if you fit</a></p></div>
+    <ol class="lb-steps">{start.steps.map((s, i) => <li class:list={['lb-r', i === 0 && 'on']} style={`--d:${i * 0.1}s`}><span>0{i + 1}</span><div><b>{s.k}</b><p>{s.d}</p></div></li>)}</ol>
+  </div>
+</section>
+
+<!-- 14. Our guarantees: draft commitments, not binding until approved in writing -->
+<section class="lb-c lb-sec lb-two" id="guarantees">
+  <div><p class="lb-eye lb-r">Our guarantees</p><h2 class="lb-h2 lb-r" style="--d:.08s">{guarantees.h[0]} <em>{guarantees.h[1]}</em><span class="lb-draft">Draft</span></h2><p class="lb-p lb-r" style="--d:.16s">{guarantees.d}</p><p class="lb-limit lb-r" style="--d:.22s">{guarantees.limit}</p></div>
+  <ul class="lb-ticks">{guarantees.items.map((g, i) => <li class="lb-r" style={`--d:${i * 0.06}s`}><i aria-hidden="true"></i><b>{g.k}</b><p>{g.d}</p></li>)}</ul>
+</section>
+
+<!-- 15. Client results (client-approved figures and stories from the live site) -->
+<section class="lb-band" id="results">
+  <div class="lb-c">
+    <div class="lb-split"><h2 class="lb-h2 lb-r">{results.h[0]} <em>{results.h[1]}</em></h2><p class="lb-p lb-r" style="--d:.1s">{results.d} {results.note}</p></div>
+    <ul class="lb-results">
+      {numbers.map((s, i) => (
+        <li class="lb-r" style={`--d:${i * 0.07}s`}>
+          <small>{s.metric!.label}</small>
+          <div class="lb-big"><span class="sr-only">+{s.metric!.n}%</span><span aria-hidden="true">+<span data-count={s.metric!.n}>{s.metric!.n}</span>%</span></div>
+          <b>{s.client}</b>
+          <div class="lb-meter" data-grow aria-hidden="true"><b style={`--w:${Math.min(100, s.metric!.n + 20)}%`}></b></div>
+        </li>
+      ))}
+    </ul>
+    <div class="lb-cases">
+      {cases.map((c, i) => (
+        <div class="lb-q lb-case lb-r" style={`--d:${i * 0.05}s`}>
+          <h3><button type="button" aria-expanded="false" aria-controls={`lbc${i}`}><span><small>{c.client}</small>{c.headline}</span><i aria-hidden="true"></i></button></h3>
+          <div class="lb-a" id={`lbc${i}`}><div>
+            <dl class="lb-case-dl">
+              <div><dt>The client</dt><dd>{c.client}</dd></div>
+              {c.before.p && <div><dt>The commercial challenge</dt><dd>{c.before.p}</dd></div>}
+              <div><dt>What Golive delivered</dt><dd>{c.built.length ? c.built.map((b) => b.d).join(' ') : c.summary}</dd></div>
+              {c.after && <div><dt>What changed</dt><dd>{c.after}</dd></div>}
+              {c.metric && <div><dt>Verified result</dt><dd>{c.metric.label} {c.metric.pre}{c.metric.n}{c.metric.suf}, {PERIOD}, approved by the client.</dd></div>}
+            </dl>
+            <p><a class="lb-link" href={`/work/${c.slug}`}>Read the full story <i aria-hidden="true">→</i></a></p>
+          </div></div>
         </div>
       ))}
     </div>
   </div>
 </section>
 
-<!-- 11. Close, with the same form -->
+<!-- 16. FAQs -->
+<section class="lb-c lb-sec lb-two" id="faqs">
+  <div><p class="lb-eye lb-r">FAQs</p><h2 class="lb-h2 lb-r" style="--d:.08s">Questions, <em>answered plainly.</em></h2><p class="lb-r" style="--d:.16s"><a class="lb-link" href="#review-bottom">See if you fit <i aria-hidden="true">↓</i></a></p></div>
+  <div class="lb-faq">
+    {faqs.map((f, i) => (
+      <div class="lb-q lb-r" style={`--d:${Math.min(i, 6) * 0.05}s`}>
+        <h3><button type="button" aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`lbq${i}`}><span>{f.q}{f.status === 'draft' && <span class="lb-draft">Draft</span>}</span><i aria-hidden="true"></i></button></h3>
+        <div class="lb-a" id={`lbq${i}`}><div><p>{f.a}</p></div></div>
+      </div>
+    ))}
+  </div>
+</section>
+<script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+
+<!-- 17. See if you fit: the same form, sharing its answers with the one at the top -->
 <section class="lb-close" id="review-bottom">
   <div class="lb-c lb-hero-in">
     <div><h2 class="lb-h1 lb-r">{closing.h[0]} <em>{closing.h[1]}</em></h2><p class="lb-lead lb-r" style="--d:.1s">{closing.d}</p></div>

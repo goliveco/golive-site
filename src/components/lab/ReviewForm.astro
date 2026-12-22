@@ -1,10 +1,9 @@
 ---
 /**
- * Six-step website-review form (DRAFT steps, see content/data/lab-site.ts).
- * Both copies on the page share one state (scripts/lab.ts). No backend is connected in this preview:
- * nothing is sent, and the last step says so instead of confirming a booking.
- * To go live: set PUBLIC_BOOKING_URL (Google Calendar appointment schedule) or post to the enquiry endpoint,
- * and redirect to /thank-you only after the backend confirms.
+ * "See if you fit": the six-step qualification form (content/data/lab-site.ts), then a review panel.
+ * Both copies on the page share one state (scripts/lab.ts), kept in memory only.
+ * NO BACKEND IS CONNECTED in this preview: nothing is sent, and the review panel says so instead of confirming.
+ * To go live: post the answers to the enquiry endpoint, show success only after it confirms, and redirect to /thank-you.
  */
 import { review } from '../../content/data/lab-site';
 import { icons } from './icons';
@@ -19,26 +18,35 @@ const total = review.steps.length;
   <div class="lb-form-steps">
     {review.steps.map((s, i) => (
       <fieldset class:list={['lb-step', i === 0 && 'on']} hidden={i !== 0} data-step={s.key} data-type={s.type}>
-        <legend>{s.q}<span class="lb-draft">Draft</span></legend>
-        {s.type === 'choice' && s.options!.map((o, k) => <label class="lb-opt"><input type="radio" name={`${id}-${s.key}`} data-key={s.key} value={o} /><svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons[s.icons![k]]} /><span>{o}</span></label>)}
-        {s.type === 'contact' && (
-          <div class="lb-fields">
-            <label class="lb-field"><span>Your name</span><input type="text" data-key="name" name={`${id}-name`} autocomplete="name" required /></label>
-            <label class="lb-field"><span>Business name</span><input type="text" data-key="business" name={`${id}-business`} autocomplete="organization" required /></label>
-            <label class="lb-field"><span>Work email</span><input type="email" data-key="email" name={`${id}-email`} autocomplete="email" required /></label>
-            <label class="lb-field"><span>Phone or WhatsApp</span><input type="tel" data-key="phone" name={`${id}-phone`} autocomplete="tel" inputmode="tel" placeholder="07XX XXX XXX" required /></label>
+        <legend>{s.q}{(s as any).hint && <small>{(s as any).hint}</small>}</legend>
+        {(s.type === 'choice' || s.type === 'multi') && (
+          <div class:list={['lb-opts', (s as any).cols === 2 && 'lb-opts-2', s.options!.length > 6 && 'lb-opts-tight']}>
+            {s.options!.map((o, k) => <label class:list={['lb-opt', s.type === 'multi' && 'lb-opt-multi']}><input type={s.type === 'multi' ? 'checkbox' : 'radio'} name={`${id}-${s.key}`} data-key={s.key} value={o} />{(s as any).icons && <svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons[(s as any).icons[k]]} />}<span>{o}</span></label>)}
           </div>
         )}
-        {s.type === 'schedule' && (
-          <div class="lb-sched">
-            <p class="lb-notice" role="status"><b>Demonstration.</b> Scheduling is not connected in this preview, so no booking has been made and nothing has been sent.</p>
-            <dl data-summary></dl>
-            <p class="lb-small">On the finished site this step shows free times in East Africa Time and confirms only after the calendar accepts the booking.</p>
-            <a class="lb-link" href="/contact#book">Book on the current live site <i aria-hidden="true">→</i></a>
+        {s.type === 'contact' && (
+          <div class="lb-fields">
+            <label class="lb-field"><span>Full name</span><input type="text" data-key="name" name={`${id}-name`} autocomplete="name" required /></label>
+            <label class="lb-field"><span>Organisation</span><input type="text" data-key="organisation" name={`${id}-organisation`} autocomplete="organization" required /></label>
+            <label class="lb-field"><span>Role</span><input type="text" data-key="role" name={`${id}-role`} autocomplete="organization-title" required /></label>
+            <label class="lb-field"><span>Website <i>optional</i></span><input type="text" data-key="website" name={`${id}-website`} autocomplete="url" inputmode="url" placeholder="yourbusiness.co.ke" /></label>
+            <label class="lb-field"><span>Work email</span><input type="email" data-key="email" name={`${id}-email`} autocomplete="email" required /></label>
+            <label class="lb-field"><span>Telephone number</span><input type="tel" data-key="phone" name={`${id}-phone`} autocomplete="tel" inputmode="tel" placeholder="07XX XXX XXX" required /></label>
+            <label class="lb-field lb-field-wide"><span>Preferred consultation time <i>East Africa Time</i></span><select data-key="time" name={`${id}-time`}><option value="">Choose a time</option>{review.times.map((t) => <option>{t}</option>)}</select></label>
+            <p class="lb-privacy lb-field-wide">{review.privacy} Read our <a href="/lab/privacy-policy">privacy policy</a>.</p>
+            <label class="lb-check lb-field-wide"><input type="checkbox" data-key="marketing" name={`${id}-marketing`} value="Yes" /><span>{review.marketing}</span></label>
           </div>
         )}
       </fieldset>
     ))}
+    <fieldset class="lb-step" hidden data-step="review" data-type="review">
+      <legend>Check your answers</legend>
+      <div class="lb-sched">
+        <dl data-summary={JSON.stringify(review.summary)}></dl>
+        <p class="lb-notice" role="status"><b>Demonstration.</b> This preview is not connected to Golive’s systems, so nothing has been sent and no review has been booked.</p>
+        <a class="lb-link" href="/contact#book">Book on the current live site <i aria-hidden="true">→</i></a>
+      </div>
+    </fieldset>
   </div>
   <p class="lb-err" data-err role="alert"></p>
   <div class="lb-form-nav"><button type="button" class="lb-back" data-back hidden>Back</button><button type="button" class="lb-btn lb-btn-s" data-next>Continue</button></div>

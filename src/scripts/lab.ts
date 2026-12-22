@@ -1,4 +1,5 @@
 // Behaviour for the new-site preview (/lab). Nothing here sends, stores or charges anything.
+import { loan, education, safari, rentalYield, missed, rate } from './lab-calc';
 const root = document.querySelector<HTMLElement>('.lb');
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = <T extends HTMLElement = HTMLElement>(s: string, el: ParentNode | null = root) => Array.from(el?.querySelectorAll<T>(s) ?? []);
@@ -93,113 +94,224 @@ if (root) {
   // FAQs.
   $('.lb-q button').forEach((b) => b.addEventListener('click', () => b.setAttribute('aria-expanded', String(b.getAttribute('aria-expanded') !== 'true'))));
 
-  // ---- Website review form: one state shared by every copy on the page. Kept in memory only. ----
+  // ---- "See if you fit": one state shared by every copy on the page. Kept in memory only; nothing is sent. ----
   const forms = $('[data-review]');
   if (forms.length) {
     const state: Record<string, string> = {};
     let at = 0;
-    const total = $('[data-step]', forms[0]).length;
+    const total = $('[data-step]', forms[0]).length, counted = total - 1; // the last panel is the review, not a step
     const emailOk = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
     const phoneOk = (v: string) => v.replace(/\D/g, '').length >= 9;
+    const SEP = '; ';
 
     /** Returns an error message for the current step, or '' when it is complete. */
     const check = (f: HTMLElement): string => {
       const step = $('[data-step]', f)[at], type = step.dataset.type;
       $('input', step).forEach((i) => i.removeAttribute('aria-invalid'));
       if (type === 'choice') return state[step.dataset.step!] ? '' : 'Choose one option to continue.';
+      if (type === 'multi') return state[step.dataset.step!] ? '' : 'Choose at least one option to continue.';
       if (type === 'contact') {
         const bad = (key: string) => one<HTMLInputElement>(`[data-key="${key}"]`, step)?.setAttribute('aria-invalid', 'true');
         const msgs: string[] = [];
-        if (!(state.name || '').trim()) { bad('name'); msgs.push('your name'); }
-        if (!(state.business || '').trim()) { bad('business'); msgs.push('your business name'); }
-        if (!emailOk((state.email || '').trim())) { bad('email'); msgs.push('a valid email address'); }
-        if (!phoneOk(state.phone || '')) { bad('phone'); msgs.push('a phone number with at least 9 digits'); }
+        if (!(state.name || '').trim()) { bad('name'); msgs.push('your full name'); }
+        if (!(state.organisation || '').trim()) { bad('organisation'); msgs.push('your organisation'); }
+        if (!(state.role || '').trim()) { bad('role'); msgs.push('your role'); }
+        if (!emailOk((state.email || '').trim())) { bad('email'); msgs.push('a valid work email'); }
+        if (!phoneOk(state.phone || '')) { bad('phone'); msgs.push('a telephone number with at least 9 digits'); }
         return msgs.length ? 'Please enter ' + msgs.join(', ') + '.' : '';
       }
       return '';
     };
+    const sync = (i: HTMLInputElement | HTMLSelectElement) => {
+      const v = state[i.dataset.key!] ?? '';
+      if (i instanceof HTMLInputElement && i.type === 'radio') i.checked = i.value === v;
+      else if (i instanceof HTMLInputElement && i.type === 'checkbox') i.checked = v.split(SEP).includes(i.value);
+      else if (i.value !== v) i.value = v;
+    };
 
     const paint = () => forms.forEach((f) => {
       swap($('[data-step]', f), at);
-      one('.lb-form-bar b', f)!.style.width = ((at + 1) / total) * 100 + '%';
-      one('[data-stepcount]', f)!.textContent = `Step ${at + 1} of ${total}`;
+      one('.lb-form-bar b', f)!.style.width = Math.min(1, (at + 1) / counted) * 100 + '%';
+      one('[data-stepcount]', f)!.textContent = at < counted ? `Step ${at + 1} of ${counted}` : 'Review';
       one('[data-back]', f)!.hidden = at === 0;
-      one('[data-next]', f)!.hidden = at === total - 1;
-      $<HTMLInputElement>('input[data-key]', f).forEach((i) => { const v = state[i.dataset.key!] ?? ''; if (i.type === 'radio') i.checked = i.value === v; else if (i.value !== v) i.value = v; });
+      const next = one('[data-next]', f)!; next.hidden = at === total - 1; next.textContent = at === counted - 1 ? 'Review answers' : 'Continue';
+      $<HTMLInputElement | HTMLSelectElement>('[data-key]', f).forEach(sync);
       const dl = one('[data-summary]', f);
-      if (dl) { dl.textContent = ''; [['sells', 'Service'], ['channel', 'Enquiries arrive by'], ['followup', 'After a quotation'], ['site', 'Website'], ['name', 'Name'], ['business', 'Business'], ['email', 'Email'], ['phone', 'Phone']].forEach(([k, label]) => { const d = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = label; dd.textContent = state[k] || 'Not given'; d.append(dt, dd); dl.append(d); }); }
+      if (dl) {
+        const rows = JSON.parse(dl.dataset.summary || '[]') as [string, string][];
+        dl.textContent = '';
+        rows.forEach(([k, label]) => { const d = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = label; dd.textContent = state[k] || 'Not given'; d.append(dt, dd); dl.append(d); });
+      }
     });
 
     forms.forEach((f) => {
       const err = one('[data-err]', f)!;
       f.addEventListener('submit', (e) => e.preventDefault());
-      f.addEventListener('input', (e) => { const i = e.target as HTMLInputElement; if (!i.dataset?.key) return; state[i.dataset.key] = i.value; err.textContent = ''; i.removeAttribute('aria-invalid'); forms.forEach((o) => { if (o !== f) $<HTMLInputElement>(`input[data-key="${i.dataset.key}"]`, o).forEach((x) => { if (x.type === 'radio') x.checked = x.value === i.value; else x.value = i.value; }); }); });
+      const take = (e: Event) => {
+        const i = e.target as HTMLInputElement; const key = i.dataset?.key; if (!key) return;
+        if (i.type === 'checkbox') state[key] = $<HTMLInputElement>(`input[data-key="${key}"]:checked`, f).map((x) => x.value).join(SEP);
+        else state[key] = i.value;
+        err.textContent = ''; i.removeAttribute('aria-invalid');
+        forms.forEach((o) => { if (o !== f) $<HTMLInputElement | HTMLSelectElement>(`[data-key="${key}"]`, o).forEach(sync); });
+      };
+      f.addEventListener('input', take); f.addEventListener('change', take);
       one('[data-next]', f)!.addEventListener('click', () => { const m = check(f); err.textContent = m; if (m) { one<HTMLInputElement>('[aria-invalid=true]', f)?.focus(); return; } forms.forEach((o) => (one('[data-err]', o)!.textContent = '')); at = Math.min(total - 1, at + 1); paint(); });
       one('[data-back]', f)!.addEventListener('click', () => { err.textContent = ''; at = Math.max(0, at - 1); paint(); });
-      f.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.target as HTMLElement).tagName === 'INPUT') { e.preventDefault(); one('[data-next]', f)!.click(); } });
+      f.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.target as HTMLElement).tagName === 'INPUT' && (e.target as HTMLInputElement).type !== 'checkbox') { e.preventDefault(); one('[data-next]', f)!.click(); } });
     });
   }
 
-  // ---- Demonstration: visual enquiry form, which feeds the lead-response demo ----
-  const demo = { service: 'Office fit-out', size: '50 to 150 m²', timing: 'This month' } as Record<string, string>;
+  // ---- Hero: one enquiry moving through the system, a stage at a time ----
+  const trail = one('[data-trail]');
+  if (trail) {
+    const items = $('li', trail);
+    if (calm) items.forEach((li) => li.classList.add('on'));
+    else {
+      let n = 0, seen = true;
+      new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(trail);
+      const paintTrail = () => items.forEach((li, i) => { li.classList.toggle('on', i <= n); li.classList.toggle('now', i === n); });
+      setInterval(() => { if (!seen || document.hidden) return; n = n >= items.length - 1 ? 0 : n + 1; paintTrail(); }, 1900);
+      paintTrail();
+    }
+  }
+
+  // ---- Demonstration 01: a visitor goes from a service page to an enquiry ----
+  const site = one('[data-site]');
+  if (site) {
+    const panes = $('[data-site-pane]', site);
+    $('[data-site-go]', site).forEach((b) => b.addEventListener('click', () => swap(panes, panes.findIndex((x) => x.dataset.sitePane === b.dataset.siteGo))));
+    const views = $('[data-site-view]', site);
+    views.forEach((b) => b.addEventListener('click', () => { views.forEach((x) => x.setAttribute('aria-pressed', String(x === b))); site.classList.toggle('lb-mobile', b.dataset.siteView === 'mobile'); }));
+  }
+
+  // ---- Demonstration 02: illustrative searches ----
+  const serp = one('[data-serp]');
+  if (serp) {
+    const chips = $('[data-serp-q]', serp), panes = $('[data-serp-pane]', serp), text = one('[data-serp-text]', serp)!;
+    chips.forEach((b, i) => b.addEventListener('click', () => { chips.forEach((x) => x.setAttribute('aria-pressed', String(x === b))); text.textContent = (b.textContent || '').toLowerCase(); $('[data-serp-done]', serp).forEach((d) => (d.hidden = true)); swap(panes, i); }));
+    panes.forEach((p) => one('[data-serp-go]', p)!.addEventListener('click', () => (one('[data-serp-done]', p)!.hidden = false)));
+  }
+
+  // ---- Demonstration 03: safari enquiry form, which feeds the lead-response demonstration ----
+  const demo: Record<string, string> = { where: 'Maasai Mara', people: '2', when: 'Jul to Sep', budget: 'KSh 150,000 to 300,000' };
+  const sumText = () => `${demo.where} · ${demo.people} ${demo.people === '1' ? 'person' : 'people'} · ${demo.when} · ${demo.budget}`;
   const resp = one('[data-resp]');
   const playResp = () => {
     if (!resp) return;
-    $('[data-resp-sum]', resp).forEach((el) => (el.textContent = `${demo.service} · ${demo.size} · ${demo.timing}`));
-    const phrase: Record<string, string> = { 'Office fit-out': 'an office fit-out', 'Fitted kitchen': 'a fitted kitchen', Wardrobes: 'fitted wardrobes' };
-    one('[data-resp-svc]', resp)!.textContent = phrase[demo.service] ?? demo.service.toLowerCase();
+    $('[data-resp-sum]', resp).forEach((el) => (el.textContent = sumText()));
+    one('[data-resp-where]', resp)!.textContent = demo.where;
     const items = $('li', resp); items.forEach((li) => li.classList.remove('on'));
-    items.forEach((li, i) => setTimeout(() => li.classList.add('on'), calm ? 0 : 400 + i * 1300));
+    items.forEach((li, i) => setTimeout(() => li.classList.add('on'), calm ? 0 : 500 + i * 1500));
   };
   if (resp) {
+    if (calm) $('li', resp).forEach((li) => li.classList.add('on'));
     let played = false;
     new IntersectionObserver((es, o) => { if (es[0].isIntersecting && !played) { played = true; playResp(); o.disconnect(); } }, { threshold: 0.4 }).observe(resp);
     one('[data-resp-replay]', resp)!.addEventListener('click', playResp);
   }
   const enq = one('[data-enq]');
   if (enq) {
-    const stages = $('.lb-step', enq), back = one('[data-enq-back]', enq)!, next = one('[data-enq-next]', enq)!, count = one('[data-enq-count]', enq)!, done = one('[data-enq-done]', enq)!;
+    const stages = $('.lb-step', enq), asks = stages.length - 1; // the last one is the completion state
+    const back = one('[data-enq-back]', enq)!, next = one('[data-enq-next]', enq)!, count = one('[data-enq-count]', enq)!, bar = one('[data-enq-bar]', enq)!, people = one('[data-enq-people]', enq)!;
     let n = 0;
-    const show = () => { swap(stages, n); count.textContent = `Question ${n + 1} of ${stages.length}`; back.hidden = n === 0; next.textContent = n === stages.length - 1 ? 'Send demonstration enquiry' : 'Continue'; };
+    const outs = () => $('[data-enq-out]', enq).forEach((el) => (el.textContent = demo[el.dataset.enqOut!]));
+    const show = () => {
+      swap(stages, n); outs();
+      count.textContent = n < asks ? `Step ${n + 1} of ${asks}` : 'Complete'; bar.style.width = Math.min(1, (n + 1) / asks) * 100 + '%';
+      back.hidden = n === 0; back.textContent = n === asks ? 'Start again' : 'Back';
+      next.hidden = n === asks; next.textContent = n === asks - 1 ? 'Send demonstration enquiry' : 'Continue';
+    };
     enq.addEventListener('change', (e) => { const i = e.target as HTMLInputElement; if (i.dataset.enqKey) demo[i.dataset.enqKey] = i.value; });
-    next.addEventListener('click', () => { if (n < stages.length - 1) { n++; done.hidden = true; show(); } else { done.hidden = false; playResp(); } });
-    back.addEventListener('click', () => { n = Math.max(0, n - 1); done.hidden = true; show(); });
+    const bump = (d: number) => { demo.people = String(Math.min(12, Math.max(1, Number(demo.people) + d))); people.textContent = demo.people; };
+    one('[data-enq-inc]', enq)!.addEventListener('click', () => bump(1));
+    one('[data-enq-dec]', enq)!.addEventListener('click', () => bump(-1));
+    next.addEventListener('click', () => { n = Math.min(asks, n + 1); show(); if (n === asks) playResp(); });
+    back.addEventListener('click', () => { n = n === asks ? 0 : Math.max(0, n - 1); show(); });
   }
 
-  // ---- Demonstration: follow-up timeline. Accepting cancels every reminder not yet sent. ----
-  const fu = one('[data-fu]');
-  let acceptFollowUp = () => {};
-  if (fu) {
-    const rows = $('li[data-day]', fu), accRow = one('li[data-kind=accepted]', fu)!, dayEl = one('[data-fu-day]', fu)!, nextB = one<HTMLButtonElement>('[data-fu-next]', fu)!, accB = one<HTMLButtonElement>('[data-fu-accept]', fu)!, last = Number(fu.dataset.last);
-    let day = 0, accepted = false;
-    const draw = () => {
-      dayEl.textContent = accepted ? `Accepted on day ${day}` : `Day ${day}`;
-      rows.forEach((li) => {
-        const d = Number(li.dataset.day), kind = li.dataset.kind, st = one('[data-state]', li)!;
-        li.classList.remove('done', 'now', 'off');
-        if (kind === 'sent') { li.classList.add('done'); st.textContent = 'Sent'; }
-        else if (kind === 'waiting') { if (accepted) { li.classList.add('done'); st.textContent = 'Answered'; } else { li.classList.add('now'); st.textContent = 'Open'; } }
-        else if (day >= d) { li.classList.add('done'); st.textContent = `Sent on day ${d}`; }
-        else if (accepted) { li.classList.add('off'); st.textContent = 'Cancelled'; }
-        else { st.textContent = `Scheduled for day ${d}`; }
-      });
-      accRow.hidden = !accepted;
-      nextB.disabled = accepted || day >= last; accB.disabled = accepted;
+  // ---- Calculators (demonstration 05 and Golive's own). Formulas live in lab-calc.ts and are tested separately. ----
+  const fmt: Record<string, (n: number) => string> = {
+    ksh: (n) => ksh(Math.round(n)), pct: (n) => (Math.round(n * 10 + 1e-6) / 10).toLocaleString('en-KE') + '%', num: (n) => (Math.round(n * 10 + 1e-6) / 10).toLocaleString('en-KE'),
+  };
+  const run: Record<string, (g: (f: string) => number) => Record<string, number>> = {
+    loan: (g) => loan(g('amount'), g('rate'), g('months')),
+    education: (g) => education(g('tuition'), g('accommodation'), g('living'), g('years')),
+    safari: (g) => safari(g('guests'), g('nights'), g('category'), g('destination')),
+    yield: (g) => rentalYield(g('price'), g('rent'), g('expenses')),
+    missed: (g) => missed(g('enquiries'), g('current'), g('target'), g('contribution')),
+  };
+  $('[data-calc]').forEach((box) => {
+    /** A field's value as a number, kept inside the limits set on the input. Empty or invalid counts as the minimum. */
+    const get = (f: string) => {
+      const el = one<HTMLInputElement | HTMLSelectElement>(`[data-f="${f}"]`, box)!; let n = Number(el.value);
+      if (!Number.isFinite(n)) n = 0;
+      if (el instanceof HTMLInputElement) { if (el.min !== '') n = Math.max(Number(el.min), n); if (el.max !== '') n = Math.min(Number(el.max), n); }
+      return n;
     };
-    nextB.addEventListener('click', () => { if (!accepted && day < last) { day++; draw(); } });
-    acceptFollowUp = () => { if (!accepted) { accepted = true; draw(); } };
-    accB.addEventListener('click', acceptFollowUp);
-    one('[data-fu-reset]', fu)!.addEventListener('click', () => { day = 0; accepted = false; draw(); const q = one('[data-quote]'); if (q) { one('[data-accepted]', q)!.hidden = true; one<HTMLButtonElement>('[data-accept]', q)!.disabled = false; } });
+    const calc = () => { const r = run[box.dataset.calc!](get); $('[data-o]', box).forEach((o) => (o.textContent = fmt[o.dataset.fmt || 'ksh'](r[o.dataset.o!]))); };
+    box.addEventListener('input', calc); box.addEventListener('change', calc);
+    const preset = one<HTMLSelectElement>('[data-preset]', box);
+    preset?.addEventListener('change', () => { const o = JSON.parse(preset.value) as Record<string, number>; Object.entries(o).forEach(([k, val]) => { const el = one<HTMLInputElement>(`[data-f="${k}"]`, box); if (el) el.value = String(val); }); calc(); });
+    calc();
+  });
+  const toolbox = one('[data-tools]');
+  if (toolbox) {
+    const tabs = $('[data-tool]', toolbox), panes = $('[data-calc]', toolbox);
+    const pick = (i: number, focus = false) => { tabs.forEach((t, k) => { t.setAttribute('aria-selected', String(k === i)); t.tabIndex = k === i ? 0 : -1; }); swap(panes, i); if (focus) tabs[i].focus(); };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => pick(i));
+      t.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') pick((i + 1) % tabs.length, true); if (e.key === 'ArrowLeft') pick((i - 1 + tabs.length) % tabs.length, true); });
+    });
+  }
+
+  // ---- Demonstration 06: follow-up timeline. A booking cancels every reminder not yet sent, and a person takes over. ----
+  const fu = one('[data-fu]');
+  if (fu) {
+    const rows = $('li[data-day]', fu), bookRow = one('li[data-kind=booked]', fu)!, humanRow = one('li[data-kind=human]', fu)!, dayEl = one('[data-fu-day]', fu)!, note = one('[data-fu-note]', fu)!;
+    const nextB = one<HTMLButtonElement>('[data-fu-next]', fu)!, accB = one<HTMLButtonElement>('[data-fu-accept]', fu)!, bookDay = Number(fu.dataset.book), last = Number(fu.dataset.last);
+    let day = 1, booked = 0; // booked = the day the customer booked, 0 while still open
+    const draw = () => {
+      dayEl.textContent = booked ? `Booked on day ${booked}` : `Day ${day}`;
+      let cancelled = 0;
+      rows.forEach((li) => {
+        const d = Number(li.dataset.day), st = one('[data-state]', li)!;
+        li.classList.remove('done', 'now', 'off');
+        if (li.dataset.kind === 'start') { li.classList.add('done'); st.textContent = 'Received'; }
+        else if (booked ? d < booked : d <= day) { li.classList.add('done'); st.textContent = 'Sent'; }
+        else if (booked) { li.classList.add('off'); st.textContent = 'Cancelled'; cancelled++; }
+        else { st.textContent = 'Scheduled'; }
+      });
+      bookRow.hidden = humanRow.hidden = !booked; if (booked) one('[data-fu-bookday]', bookRow)!.textContent = `Day ${booked}`;
+      note.hidden = !booked; note.textContent = booked ? `${cancelled} ${cancelled === 1 ? 'reminder' : 'reminders'} cancelled. No more automatic messages go to this customer.` : '';
+      fu.dataset.cancelled = String(cancelled);
+      nextB.disabled = !!booked || day >= last; accB.disabled = !!booked;
+    };
+    nextB.addEventListener('click', () => { if (booked || day >= last) return; day++; if (day === bookDay) booked = day; draw(); });
+    accB.addEventListener('click', () => { if (!booked) { booked = day; draw(); } });
+    one('[data-fu-reset]', fu)!.addEventListener('click', () => { day = 1; booked = 0; draw(); });
     draw();
   }
 
-  // ---- Demonstration: interactive quotation. Total = base + every ticked extra. No payment. ----
-  const q = one('[data-quote]');
-  if (q) {
-    const base = Number(q.dataset.base), out = one('[data-total]', q)!, boxes = $<HTMLInputElement>('input[data-price]', q), acc = one<HTMLButtonElement>('[data-accept]', q)!;
-    const sum = () => { out.textContent = ksh(boxes.reduce((a, b) => a + (b.checked ? Number(b.dataset.price) : 0), base)); };
-    boxes.forEach((b) => b.addEventListener('change', sum)); sum();
-    acc.addEventListener('click', () => { one('[data-accepted]', q)!.hidden = false; acc.disabled = true; acceptFollowUp(); });
+  // ---- The outcome: illustrative dashboard with a before and after view ----
+  const dash = one('[data-dash]');
+  if (dash) {
+    type View = { funnel: number[]; response: string; sources: number[] };
+    const views = JSON.parse(dash.dataset.views || '[]') as View[], btns = $('[data-dash-view]', dash);
+    const top = Math.max(...views.map((w) => w.funnel[1]));
+    const stages = $('.lb-funnel li > span', dash).map((el) => (el.textContent || '').toLowerCase());
+    const show = (i: number) => {
+      const w = views[i]; btns.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
+      w.funnel.forEach((n, k) => {
+        one(`[data-dash-n="${k}"]`, dash)!.textContent = n.toLocaleString('en-KE');
+        one(`[data-dash-bar="${k}"]`, dash)!.style.width = (k === 0 ? 100 : Math.max(3, (n / top) * 100)) + '%';
+        if (k > 0) one(`[data-dash-rate="${k}"]`, dash)!.textContent = `${fmt.pct(rate(n, w.funnel[k - 1]))} of ${stages[k - 1]}`;
+      });
+      one('[data-dash-resp]', dash)!.textContent = w.response;
+      one('[data-dash-conv]', dash)!.textContent = fmt.pct(rate(w.funnel[4], w.funnel[1]));
+      w.sources.forEach((n, k) => { one(`[data-dash-src="${k}"]`, dash)!.style.width = n + '%'; one(`[data-dash-srcn="${k}"]`, dash)!.textContent = n + '%'; });
+    };
+    btns.forEach((b, i) => b.addEventListener('click', () => show(i)));
+    show(0);
   }
 
   // Getting started: steps highlight in turn while in view; journey stages light up as they arrive.
@@ -209,13 +321,8 @@ if (root) {
     steps.classList.add('run');
     new IntersectionObserver((es) => { clearInterval(timer); if (es[0].isIntersecting) timer = window.setInterval(() => { if (document.hidden) return; items[cur].classList.remove('on'); cur = (cur + 1) % items.length; items[cur].classList.add('on'); }, 7000); }, { threshold: 0.3 }).observe(steps);
   }
-  const path = one('[data-journey] .lb-path');
-  if (path) {
-    const items = $('li', path);
-    // With motion allowed, lab-motion.ts drives the stages from the scroll position; this is the fallback.
-    const lightAll = () => items.forEach((li) => li.classList.add('on'));
-    if (calm) lightAll(); else import('./lab-motion').catch(lightAll);
-  }
+  // Richer motion (smooth scroll, line-by-line headings, parallax) loads only when motion is allowed.
+  if (!calm) import('./lab-motion').catch(() => {});
 }
 
 

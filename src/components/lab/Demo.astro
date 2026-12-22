@@ -1,100 +1,203 @@
 ---
 /**
- * Service demonstrations for the new-site preview. Every demo uses a fictional business (demoBiz), is labelled as a
- * demonstration and sends, stores and charges nothing. Behaviour lives in scripts/lab.ts.
+ * Demonstrations for the new-site preview. Every one uses fictional businesses and illustrative figures, is labelled
+ * as a demonstration, and sends, stores and charges nothing. Behaviour: scripts/lab.ts. Formulas: scripts/lab-calc.ts.
  */
-import { demoBiz, quote, enquiry, followup } from '../../content/data/lab-site';
+import { demoBiz, searches, safariForm, tools, followup, outcome, missedCalc } from '../../content/data/lab-site';
+import { loan, education, safari, rentalYield, missed, rate } from '../../scripts/lab-calc';
 interface Props { kind: string }
 const { kind } = Astro.props;
-const ksh = (n: number) => 'KSh ' + n.toLocaleString('en-KE');
-const startTotal = quote.base.price + quote.extras.filter((e) => e.on).reduce((a, e) => a + e.price, 0);
+const ksh = (n: number) => 'KSh ' + Math.round(n).toLocaleString('en-KE');
+const pct = (n: number) => (Math.round(n * 10 + 1e-6) / 10).toLocaleString('en-KE') + '%';
+const num = (n: number) => (Math.round(n * 10 + 1e-6) / 10).toLocaleString('en-KE');
+const labels: Record<string, string> = { website: demoBiz.dental, search: 'Illustrative search', enquiry: demoBiz.safari, response: demoBiz.safari, tools: 'Illustrative estimates', followup: demoBiz.safari, dashboard: 'Illustrative figures', missed: 'Your own figures' };
+const d = safariForm.defaults;
+const sum = `${d.where} · ${d.people} people · ${d.when} · ${d.budget}`;
+// Starting values for every calculator output, worked out at build time with the same formulas the page uses.
+const v = (t: (typeof tools)[number], f: string) => t.fields.find((x) => x.f === f)!.value;
+const first: Record<string, Record<string, number>> = {
+  loan: loan(v(tools[0], 'amount'), v(tools[0], 'rate'), v(tools[0], 'months')),
+  education: education(v(tools[1], 'tuition'), v(tools[1], 'accommodation'), v(tools[1], 'living'), v(tools[1], 'years')),
+  safari: safari(v(tools[2], 'guests'), v(tools[2], 'nights'), tools[2].selects![1].options[0].v, tools[2].selects![0].options[0].v),
+  yield: rentalYield(v(tools[3], 'price'), v(tools[3], 'rent'), v(tools[3], 'expenses')),
+};
+const mf = (f: string) => missedCalc.fields.find((x) => x.f === f)!.value;
+const m0 = missed(mf('enquiries'), mf('current'), mf('target'), mf('contribution'));
+const before = outcome.views[0];
 ---
 <div class="lb-demo" data-demo={kind}>
-  <div class="lb-demo-top"><span class="lb-demo-tag">Demonstration</span><span>{demoBiz.name} · fictional</span></div>
+  <div class="lb-demo-top"><span class="lb-demo-tag">{kind === 'missed' ? 'Calculator' : 'Demonstration'}</span><span>{labels[kind]}{['website', 'enquiry', 'response', 'followup'].includes(kind) && ' · fictional'}</span></div>
 
   {kind === 'website' && (
-    <div class="lb-site">
-      <div class="lb-site-bar" aria-hidden="true"><i></i><i></i><i></i><span>mfano-interiors.example/office-fit-out</span></div>
-      <div class="lb-site-body">
-        <div class="lb-ph" role="img" aria-label="Placeholder for a project photograph"><span>Project photo placeholder</span></div>
-        <div class="lb-site-txt">
-          <small>Finished project · Westlands, {demoBiz.place}</small>
-          <b>Office fit-out for a 40-person team</b>
-          <blockquote>“Illustrative review. A real customer’s words would appear here.”<cite>Placeholder, not a real review</cite></blockquote>
-          <a class="lb-btn lb-btn-s" href="#enquiry-form">Request a quotation</a>
+    <div class="lb-site" data-site>
+      <div class="lb-site-bar"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><span>mfano-dental.example/teeth-whitening</span>
+        <span class="lb-seg" role="group" aria-label="Preview size"><button type="button" data-site-view="desktop" aria-pressed="true">Desktop</button><button type="button" data-site-view="mobile" aria-pressed="false">Mobile</button></span></div>
+      <div class="lb-site-stage">
+        <div class="lb-site-frame">
+          <div class="lb-site-body lb-pane on" data-site-pane="page">
+            <div class="lb-ph" role="img" aria-label="Placeholder for a clinic photograph"><span>Photo placeholder</span></div>
+            <div class="lb-site-txt">
+              <small>Service · Westlands, Nairobi</small>
+              <b>Teeth whitening</b>
+              <p>What it involves, how long it takes and who it suits, in plain words.</p>
+              <blockquote>“Illustrative review. A real patient’s words would appear here.”<cite>Placeholder, not a real review</cite></blockquote>
+              <button type="button" class="lb-btn lb-btn-s" data-site-go="form">Book a visit</button>
+            </div>
+          </div>
+          <div class="lb-site-ask lb-pane" data-site-pane="form" hidden>
+            <b>Book an appointment</b>
+            <dl class="lb-kv"><div><dt>Service</dt><dd>Teeth whitening</dd></div><div><dt>Preferred day</dt><dd>Saturday morning</dd></div><div><dt>Name</dt><dd>{demoBiz.customer}</dd></div><div><dt>Phone</dt><dd>07•• ••• 214</dd></div></dl>
+            <p class="lb-small">Sample details are filled in for you. Nothing is submitted.</p>
+            <div class="lb-form-nav"><button type="button" class="lb-back" data-site-go="page">Back</button><button type="button" class="lb-btn lb-btn-s" data-site-go="done">Send demonstration enquiry</button></div>
+          </div>
+          <div class="lb-done lb-pane" data-site-pane="done" hidden role="status">
+            <i aria-hidden="true"></i><b>Enquiry received</b><p>The visitor went from a service page to an enquiry in two taps. In this demonstration nothing was sent.</p>
+            <button type="button" class="lb-back" data-site-go="page">Start again</button>
+          </div>
         </div>
       </div>
     </div>
   )}
 
   {kind === 'search' && (
-    <div class="lb-serp">
-      <div class="lb-serp-bar"><i aria-hidden="true"></i>office fit-out westlands</div>
-      <div class="lb-serp-res">
-        <small>{demoBiz.name} · Local projects</small>
-        <b>Office fit-out in Westlands | {demoBiz.name}</b>
-        <p>See a recent Westlands fit-out. Choose what you need and request a quotation.</p>
+    <div class="lb-serp" data-serp>
+      <div class="lb-chips" role="group" aria-label="Example searches">{searches.map((s, i) => <button type="button" data-serp-q={i} aria-pressed={i === 0 ? 'true' : 'false'}>{s.q}</button>)}</div>
+      <div class="lb-serp-bar"><i aria-hidden="true"></i><span data-serp-text aria-live="polite">{searches[0].q.toLowerCase()}</span></div>
+      <div class="lb-serp-grid">
+        {searches.map((s, i) => (
+          <div class:list={['lb-serp-pane lb-pane', i === 0 && 'on']} data-serp-pane hidden={i !== 0}>
+            <div class="lb-map" role="img" aria-label={`Illustrative map with a pin for ${s.biz}`} style={`--x:${s.pin[0]}%;--y:${s.pin[1]}%`}><i></i></div>
+            <div class="lb-serp-res">
+              <small>{s.line}</small>
+              <b>{s.page} | {s.biz}</b>
+              <p>{s.snippet}</p>
+              <div class="lb-serp-act"><span>Call</span><span>Directions</span><button type="button" class="lb-btn lb-btn-s" data-serp-go>Enquire</button></div>
+              <p class="lb-ok" data-serp-done hidden role="status">The searcher is now on the enquiry form. See <a href="#enquiry-form">Smart enquiry forms</a>.</p>
+            </div>
+          </div>
+        ))}
       </div>
-      <div class="lb-serp-res lb-serp-q">
-        <small>Question a buyer might ask an AI search tool</small>
-        <b>“Who does office fit-outs near Westlands?”</b>
-        <p>Your service page answers it in plain words, so it can be found and quoted.</p>
-      </div>
-      <p class="lb-small">Illustrative search result. Rankings are not guaranteed.</p>
+      <p class="lb-small">Illustrative listings for fictional businesses. These are not real Google results, and search positions cannot be guaranteed.</p>
     </div>
   )}
 
   {kind === 'enquiry' && (
     <div class="lb-enq" data-enq>
-      <div class="lb-enq-head"><span data-enq-count aria-live="polite">Question 1 of 4</span></div>
-      {enquiry.stages.map((s, i) => (
-        <fieldset class:list={['lb-step', i === 0 && 'on']} hidden={i !== 0}>
-          <legend>{s.q}</legend>
-          <div class="lb-tiles">{s.options.map((o, k) => <label class="lb-tile"><input type="radio" name={`enq-${s.key}`} data-enq-key={s.key} value={o} checked={k === (i === 1 ? 1 : 0)} /><span>{i === 0 && <i class="lb-ph lb-ph-xs" aria-hidden="true"></i>}{o}</span></label>)}</div>
+      <div class="lb-enq-head"><b>Plan your safari</b><span data-enq-count aria-live="polite">Step 1 of 5</span></div>
+      <div class="lb-form-bar" aria-hidden="true"><b data-enq-bar style="width:20%"></b></div>
+      <div class="lb-form-steps">
+        <fieldset class="lb-step on">
+          <legend>{safariForm.steps[0].q}</legend>
+          <div class="lb-tiles lb-tiles-2">{safariForm.steps[0].options!.map((o) => <label class="lb-tile"><input type="radio" name="sf-where" data-enq-key="where" value={o} checked={o === d.where} /><span><i class="lb-ph lb-ph-xs" aria-hidden="true"></i>{o}</span></label>)}</div>
         </fieldset>
-      ))}
-      <fieldset class="lb-step" hidden>
-        <legend>How should we reach you?</legend>
-        <dl class="lb-kv"><div><dt>Name</dt><dd>{demoBiz.customer}</dd></div><div><dt>Phone</dt><dd>07•• ••• 214</dd></div></dl>
-        <p class="lb-small">Sample details are filled in for you. Nothing is submitted.</p>
-        <p class="lb-ok" data-enq-done hidden role="status">Demonstration enquiry captured. See what happens next in <a href="#response">Lead response</a>.</p>
-      </fieldset>
+        <fieldset class="lb-step" hidden>
+          <legend>{safariForm.steps[1].q}</legend>
+          <div class="lb-stepper"><button type="button" data-enq-dec aria-label="One fewer person">−</button><output data-enq-people aria-live="polite">{d.people}</output><button type="button" data-enq-inc aria-label="One more person">+</button><span>people</span></div>
+        </fieldset>
+        <fieldset class="lb-step" hidden>
+          <legend>{safariForm.steps[2].q}</legend>
+          <div class="lb-tiles">{safariForm.steps[2].options!.map((o) => <label class="lb-tile"><input type="radio" name="sf-when" data-enq-key="when" value={o} checked={o === d.when} /><span>{o}</span></label>)}</div>
+        </fieldset>
+        <fieldset class="lb-step" hidden>
+          <legend>{safariForm.steps[3].q}</legend>
+          <div class="lb-tiles lb-tiles-2">{safariForm.steps[3].options!.map((o) => <label class="lb-tile"><input type="radio" name="sf-budget" data-enq-key="budget" value={o} checked={o === d.budget} /><span>{o}</span></label>)}</div>
+        </fieldset>
+        <fieldset class="lb-step" hidden>
+          <legend>Your enquiry summary</legend>
+          <dl class="lb-kv"><div><dt>Destination</dt><dd data-enq-out="where">{d.where}</dd></div><div><dt>Travellers</dt><dd data-enq-out="people">{d.people}</dd></div><div><dt>When</dt><dd data-enq-out="when">{d.when}</dd></div><div><dt>Budget per person</dt><dd data-enq-out="budget">{d.budget}</dd></div></dl>
+          <p class="lb-small">Contact details would be asked for here. Nothing is submitted in this demonstration.</p>
+        </fieldset>
+        <div class="lb-done lb-step" data-enq-done hidden role="status">
+          <i aria-hidden="true"></i><b>Enquiry ready for the team</b><p>Four answers, and the team knows what to prepare. See what happens next in <a href="#response">Lead response</a>.</p>
+        </div>
+      </div>
       <div class="lb-form-nav"><button type="button" class="lb-back" data-enq-back hidden>Back</button><button type="button" class="lb-btn lb-btn-s" data-enq-next>Continue</button></div>
     </div>
   )}
 
   {kind === 'response' && (
-    <div class="lb-resp" data-resp>
+    <div class="lb-chat" data-resp>
+      <div class="lb-chat-top"><i aria-hidden="true"></i><span><b>{demoBiz.safari}</b><small>Business account</small></span></div>
       <ol>
-        <li><small>1 · Enquiry captured</small><b>{demoBiz.customer}</b><span data-resp-sum>Office fit-out · 50 to 150 m² · This month</span></li>
-        <li class="lb-resp-msg"><small>2 · Acknowledgement to the customer</small><span>Thank you, Wanjiru. We have your request for <span data-resp-svc>an office fit-out</span>. One of our team will call you to go over the details.</span></li>
-        <li><small>3 · Notification to your team</small><b>New enquiry to call back</b><span data-resp-sum>Office fit-out · 50 to 150 m² · This month</span></li>
+        <li class="lb-b-me"><small>{demoBiz.customer} · enquiry form</small><span data-resp-sum>{sum}</span></li>
+        <li class="lb-b-auto"><small>Automatic acknowledgement</small><span>Thank you, Wanjiru. We have your safari request for <span data-resp-where>{d.where}</span>. A travel consultant will contact you with options.</span></li>
+        <li class="lb-b-sys"><small>Team alert</small><span>New enquiry assigned to {demoBiz.staff}</span></li>
+        <li class="lb-b-sys"><small>CRM</small><span>Contact created · <span data-resp-sum>{sum}</span></span></li>
+        <li class="lb-b-human"><small>{demoBiz.staff} · travel consultant · a person</small><span>Hello Wanjiru, this is {demoBiz.staff}. I have your dates and budget. May I call you this afternoon to go through lodge options?</span></li>
       </ol>
-      <button type="button" class="lb-back" data-resp-replay>Replay</button>
+      <div class="lb-form-nav"><p class="lb-small">The second message is automatic. The last one is written by a person.</p><button type="button" class="lb-back" data-resp-replay>Replay</button></div>
     </div>
   )}
 
-  {kind === 'quote' && (
-    <div class="lb-quote" data-quote data-base={quote.base.price}>
-      <div class="lb-quote-head"><b>{quote.title}</b><small>Quotation {quote.ref} · for {demoBiz.customer}</small></div>
-      <div class="lb-quote-row"><span>{quote.base.label}</span><span>{ksh(quote.base.price)}</span></div>
-      <fieldset><legend>Extras</legend>
-        {quote.extras.map((e) => <label class="lb-quote-row lb-quote-x"><input type="checkbox" data-price={e.price} checked={e.on} /><span>{e.label}</span><span>{ksh(e.price)}</span></label>)}
-      </fieldset>
-      <div class="lb-quote-row lb-quote-total"><span>Total</span><output data-total aria-live="polite">{ksh(startTotal)}</output></div>
-      <div class="lb-form-nav"><p class="lb-small">{quote.note}</p><button type="button" class="lb-btn lb-btn-s" data-accept>Accept quotation</button></div>
-      <p class="lb-ok" data-accepted hidden role="status">Accepted in this demonstration. See the reminders stop in <a href="#follow-up">Automatic follow-up</a>.</p>
+  {kind === 'tools' && (
+    <div class="lb-tools" data-tools>
+      <div class="lb-chips" role="tablist" aria-label="Example tools">{tools.map((t, i) => <button type="button" role="tab" id={`lbt-${t.id}`} aria-controls={`lbp-${t.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-tool={i}>{t.tab}</button>)}</div>
+      {tools.map((t, i) => (
+        <div class:list={['lb-calc lb-pane', i === 0 && 'on']} role="tabpanel" id={`lbp-${t.id}`} aria-labelledby={`lbt-${t.id}`} data-calc={t.id} hidden={i !== 0}>
+          <b class="lb-calc-t">{t.title}</b>
+          <div class="lb-calc-in">
+            {t.presets && <label class="lb-cf"><span>{t.presets.label}</span><span class="lb-cf-in"><select data-preset>{t.presets.options.map((o) => <option value={JSON.stringify(o)}>{o.name}</option>)}</select></span></label>}
+            {t.selects?.map((s) => <label class="lb-cf"><span>{s.label}</span><span class="lb-cf-in"><select data-f={s.f}>{s.options.map((o) => <option value={o.v}>{o.name}</option>)}</select></span></label>)}
+            {t.fields.map((f) => <label class="lb-cf"><span>{f.label}</span><span class="lb-cf-in">{f.unit === 'KSh' && <i>KSh</i>}<input type="number" inputmode="decimal" data-f={f.f} value={f.value} min={f.min} max={f.max} step={f.step} />{f.unit !== 'KSh' && <i>{f.unit}</i>}</span></label>)}
+          </div>
+          <div class="lb-calc-out" aria-live="polite">
+            {t.outs.map((o) => <div class:list={['lb-co', o.main && 'lb-co-main']}><span>{o.label}</span><output data-o={o.o} data-fmt={(o as any).pct ? 'pct' : 'ksh'}>{(o as any).pct ? pct(first[t.id][o.o]) : ksh(first[t.id][o.o])}</output></div>)}
+          </div>
+          <p class="lb-small">{t.note}</p>
+        </div>
+      ))}
+      <p class="lb-calc-cta"><span>The result comes first. Contact details are only asked for if the customer wants to go further.</span><a class="lb-link" href="#review">See if you fit <i aria-hidden="true">→</i></a></p>
     </div>
   )}
 
   {kind === 'followup' && (
-    <div class="lb-fu" data-fu data-last={followup.lastDay}>
-      <div class="lb-fu-head"><b>Quotation {quote.ref}</b><span data-fu-day aria-live="polite">Day 0</span></div>
+    <div class="lb-fu" data-fu data-book={followup.bookDay} data-last={followup.lastDay}>
+      <div class="lb-fu-head"><b>Safari enquiry · {demoBiz.customer}</b><span data-fu-day aria-live="polite">Day 1</span></div>
       <ol>
-        {followup.steps.map((s) => <li data-kind={s.kind} data-day={s.day}><i aria-hidden="true"></i><span>{s.label}</span><small data-state></small></li>)}
-        <li data-kind="accepted" hidden><i aria-hidden="true"></i><span>Accepted by the customer</span><small data-state>Done</small></li>
+        {followup.steps.map((s) => <li data-kind={s.kind} data-day={s.day}><i aria-hidden="true"></i><span><em>Day {s.day}</em>{s.label}</span><small data-state></small></li>)}
+        <li data-kind="booked" hidden><i aria-hidden="true"></i><span><em data-fu-bookday>Day 5</em>Customer books a consultation</span><small>Booked</small></li>
+        <li data-kind="human" hidden><i aria-hidden="true"></i><span><em>Next</em>{demoBiz.staff} takes over the conversation</span><small>A person</small></li>
       </ol>
-      <div class="lb-form-nav"><button type="button" class="lb-back" data-fu-reset>Reset</button><span class="lb-fu-btns"><button type="button" class="lb-btn lb-btn-s lb-btn-o" data-fu-next>Next day</button><button type="button" class="lb-btn lb-btn-s" data-fu-accept>Customer accepts</button></span></div>
+      <p class="lb-ok" data-fu-note hidden role="status"></p>
+      <div class="lb-form-nav"><button type="button" class="lb-back" data-fu-reset>Reset</button><span class="lb-fu-btns"><button type="button" class="lb-btn lb-btn-s lb-btn-o" data-fu-next>Next day</button><button type="button" class="lb-btn lb-btn-s" data-fu-accept>Customer books now</button></span></div>
+    </div>
+  )}
+
+  {kind === 'dashboard' && (
+    <div class="lb-dash" data-dash data-views={JSON.stringify(outcome.views)}>
+      <div class="lb-dash-top"><b>Customer journey · one month</b><span class="lb-seg" role="group" aria-label="Scenario">{outcome.views.map((w, i) => <button type="button" data-dash-view={i} aria-pressed={i === 0 ? 'true' : 'false'}>{w.label}</button>)}</span></div>
+      <ol class="lb-funnel">
+        {outcome.stages.map((s, i) => (
+          <li><span>{s}</span><b data-dash-n={i}>{before.funnel[i].toLocaleString('en-KE')}</b><i aria-hidden="true"><i data-dash-bar={i} style={`width:${i === 0 ? 100 : Math.max(3, (before.funnel[i] / before.funnel[1]) * 100)}%`}></i></i>
+            <small data-dash-rate={i}>{i === 0 ? 'All visits' : `${pct(rate(before.funnel[i], before.funnel[i - 1]))} of ${outcome.stages[i - 1].toLowerCase()}`}</small></li>
+        ))}
+      </ol>
+      <div class="lb-dash-row">
+        <div class="lb-dash-card"><span>First response</span><b data-dash-resp>{before.response}</b></div>
+        <div class="lb-dash-card"><span>Enquiry to customer</span><b data-dash-conv>{pct(rate(before.funnel[4], before.funnel[1]))}</b></div>
+        <div class="lb-dash-card lb-dash-wide"><span>Commercial contribution</span><small>{outcome.contribution}</small></div>
+      </div>
+      <div class="lb-src"><span>Where enquiries came from</span>
+        <ul>{outcome.sourceNames.map((n, i) => <li><span>{n}</span><i aria-hidden="true"><i data-dash-src={i} style={`width:${before.sources[i]}%`}></i></i><b data-dash-srcn={i}>{before.sources[i]}%</b></li>)}</ul>
+      </div>
+      <p class="lb-small">{outcome.note}</p>
+    </div>
+  )}
+
+  {kind === 'missed' && (
+    <div class="lb-calc lb-missed" data-calc="missed">
+      <div class="lb-calc-in">
+        {missedCalc.fields.map((f) => <label class="lb-cf"><span>{f.label}</span><span class="lb-cf-in">{f.unit === 'KSh' && <i>KSh</i>}<input type="number" inputmode="decimal" data-f={f.f} value={f.value} min={f.min} max={f.max} step={f.step} />{f.unit === '%' && <i>%</i>}</span></label>)}
+      </div>
+      <div class="lb-calc-out" aria-live="polite">
+        <div class="lb-co lb-co-main"><span>Potential additional monthly contribution</span><output data-o="monthly" data-fmt="ksh">{ksh(m0.monthly)}</output></div>
+        <div class="lb-co"><span>Potential additional annual contribution</span><output data-o="annual" data-fmt="ksh">{ksh(m0.annual)}</output></div>
+        <div class="lb-co"><span>Current customers a month</span><output data-o="current" data-fmt="num">{num(m0.current)}</output></div>
+        <div class="lb-co"><span>Potential customers a month</span><output data-o="potential" data-fmt="num">{num(m0.potential)}</output></div>
+        <div class="lb-co"><span>Additional customers</span><output data-o="extra" data-fmt="num">{num(m0.extra)}</output></div>
+      </div>
+      <p class="lb-small">{missedCalc.note}</p>
+      <p class="lb-calc-cta"><a class="lb-btn" href={missedCalc.cta.href}>{missedCalc.cta.label}</a></p>
     </div>
   )}
 </div>
