@@ -59,8 +59,7 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
         <p class="lb-num lb-r"><span>0{i + 1}</span>{p.k}</p>
         <h2 class="lb-h2 lb-r" style="--d:.08s">{p.h[0]} <em>{p.h[1]}</em></h2>
         <p class="lb-p lb-r" style="--d:.16s">{p.d}</p>
-        <ul class="lb-pts lb-r" style="--d:.22s">{p.points.map((x) => <li>{x}</li>)}</ul>
-        <p class="lb-outcome lb-r" style="--d:.28s"><span>Commercial outcome</span>{p.outcome}</p>
+        <details class="lb-more lb-r" style="--d:.22s"><summary>What this covers</summary><ul class="lb-pts">{p.points.map((x) => <li>{x}</li>)}</ul><p class="lb-outcome"><span>Commercial outcome</span>{p.outcome}</p></details>
       </div>
       <div class="lb-r" style="--d:.2s"><Demo kind={p.demo} /></div>
     </article>

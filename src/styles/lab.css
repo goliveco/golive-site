@@ -1002,3 +1002,14 @@ html:has(.lb),body:has(.lb),body:has(.lb) *{font-family:'Geist Variable','Geist'
 @media(prefers-reduced-motion:reduce){.lb-foot-run>div{animation:none}}
 .lb-road{grid-template-columns:minmax(120px,1fr) minmax(0,2.6fr) auto}
 @media(max-width:560px){.lb-road{grid-template-columns:minmax(86px,1fr) minmax(0,1.6fr) auto}.lb-road li{min-width:0}}
+
+/* 22 Dec 2026 07:15 EAT: shorter copy. Each service shows a label, a headline and one short paragraph; the detail opens on request. */
+.lb-more{margin-top:22px}
+.lb-more summary{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px;border-radius:999px;background:rgba(255,255,255,.8);box-shadow:inset 0 0 0 1px rgba(45,32,58,.12);font-size:15px;font-weight:550;color:#271f30;cursor:pointer;list-style:none;transition:box-shadow .3s var(--ease)}
+.lb-more summary::-webkit-details-marker{display:none}
+.lb-more summary::after{content:"+";font-size:18px;line-height:1;color:var(--violet);transition:transform .3s var(--ease)}
+.lb-more[open] summary::after{transform:rotate(45deg)}
+.lb-more summary:hover{box-shadow:inset 0 0 0 1px var(--violet)}
+.lb-more summary:focus-visible{outline:2px solid var(--violet);outline-offset:3px}
+.lb-more .lb-pts{margin-top:18px}.lb-more .lb-outcome{margin-top:16px}
+.lb-part .lb-p{font-size:clamp(16px,1.25vw,19px);line-height:1.5;max-width:30em}
