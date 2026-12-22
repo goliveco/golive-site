@@ -23,7 +23,7 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
   <div class="lb-flow" aria-hidden="true"><canvas data-flow></canvas></div>
   <div class="lb-c lb-hero-in">
     <div>
-      <p class="lb-eye lb-r">{hero.eyebrow}</p>
+      {hero.eyebrow && <p class="lb-eye lb-r">{hero.eyebrow}</p>}
       <h1 class="lb-h1 lb-r" style="--d:.05s">{hero.h1[0]} <em class="lb-h1-2">{hero.h1[1]}</em>{hero.status === 'draft' && <span class="lb-draft">Draft</span>}</h1>
       {hero.sub && <p class="lb-sub lb-r" style="--d:.1s">{hero.sub}</p>}
       <p class="lb-lead lb-r" style="--d:.15s" set:html={hero.leadHtml} />

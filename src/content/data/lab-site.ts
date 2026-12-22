@@ -38,7 +38,7 @@ export const nav = {
 export const hero = {
   // Headline chosen 22 Dec 2026 (director: "We can commit to the 90 Days"). Draft until the written terms of the 90-day commitment are approved.
   status: 'draft' as Status,
-  eyebrow: 'Turn interest into action',
+  eyebrow: '', // removed at the director's request, 22 Dec 2026. The brand promise stays in the footer and share card.
   h1: ['A website that wins enquiries.', 'More customers in 90 days.'],
   sub: '',
   // Body approved by the director on 22 Dec 2026. The two linked words point to their sections.
