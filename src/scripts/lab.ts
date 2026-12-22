@@ -46,11 +46,40 @@ if (root) {
     });
     // Header state: compact once the page has scrolled, dark glass while it sits over a dark section.
     const darks = $('.lb-close, [data-dark]');
+    // Section counter: the menu's sections in page order.
+    const count = nav.querySelector<HTMLElement>('[data-sec]');
+    const now = nav.querySelector<HTMLElement>('[data-sec-now]')!;
+    const label = nav.querySelector<HTMLElement>('[data-sec-label]')!;
+    const two = (n: number) => String(n).padStart(2, '0');
+    const ids = [...new Set($('.lb-mlist a', nav).map((a) => (a.getAttribute('href') || '').split('#')[1]).filter(Boolean))];
+    const secs = ids.map((id) => document.getElementById(id)).filter((el): el is HTMLElement => !!el)
+      .sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top);
+    let shown = -1;
+    if (count && secs.length > 1) { count.hidden = false; nav.querySelector('[data-sec-all]')!.textContent = two(secs.length); }
+    // Width of the compact pill = its own content, so the spacing inside stays even.
+    const fit = () => {
+      if (!matchMedia('(max-width: 900px)').matches) return;
+      const cs = getComputedStyle(nav); const was = nav.className;
+      const img = nav.querySelector<HTMLElement>('.lb-nav-logo img'); if (img) img.style.transition = 'none';
+      nav.style.transition = 'none'; nav.classList.add('lb-mini'); nav.classList.remove('open');
+      const kids = [...nav.children].filter((k) => k.tagName !== 'NAV' && (k as HTMLElement).offsetWidth) as HTMLElement[];
+      const g = parseFloat(getComputedStyle(nav).columnGap) || 0;
+      const w = kids.reduce((t, k) => t + k.offsetWidth, 0) + g * (kids.length - 1) + parseFloat(getComputedStyle(nav).paddingLeft) + parseFloat(getComputedStyle(nav).paddingRight);
+      nav.className = was; void cs.width; nav.style.transition = ''; if (img) { void img.offsetWidth; img.style.transition = ''; }
+      nav.style.setProperty('--mini-w', `${Math.ceil(w) + 1}px`);
+    };
+    fit(); addEventListener('resize', fit); document.fonts?.ready.then(fit);
     let queued = false;
     const state = () => {
       queued = false;
       const line = nav.getBoundingClientRect().top + nav.offsetHeight / 2;
       nav.classList.toggle('lb-mini', scrollY > 120);
+      if (count && secs.length) {
+        const mark = nav.getBoundingClientRect().bottom + 48;
+        let at = 0;
+        secs.forEach((el, i) => { if (el.getBoundingClientRect().top <= mark) at = i; });
+        if (at !== shown) { shown = at; now.textContent = two(at + 1); label.textContent = `Section ${at + 1} of ${secs.length}`; }
+      }
       nav.classList.toggle('lb-dark', darks.some((d) => { const r = d.getBoundingClientRect(); return r.top <= line && r.bottom >= line; }));
     };
     addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(state); } }, { passive: true });
