@@ -965,3 +965,40 @@ html:has(.lb),body:has(.lb),body:has(.lb) *{font-family:'Geist Variable','Geist'
 .lb-calc-out>:first-child::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.7) 50%,transparent 60%);transform:translateX(-100%);animation:lb-sheen 5s var(--ease) infinite;pointer-events:none}
 @keyframes lb-sheen{0%,70%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
 @media(prefers-reduced-motion:reduce){.lb-calc-out>:first-child::after{animation:none;display:none}}
+
+/* 22 Dec 2026 06:50 EAT: second pass on five sections, Golive's own. */
+/* Our guarantees: a dated road from content received to the 90-day review (preview only until terms are written). */
+.lb-road{display:grid;grid-template-columns:5fr 85fr auto;gap:0;margin:0 0 22px;padding:26px 26px 22px;border-radius:22px;background:linear-gradient(140deg,#2d203a,#4a2a86);color:#fff;position:relative;overflow:hidden}
+.lb-road::before{content:"";position:absolute;left:26px;right:26px;top:37px;height:3px;border-radius:3px;background:linear-gradient(90deg,#ffd1b7,#ff9a7a 12%,#b9a2ff 60%,#fff)}
+.lb-road li{position:relative;display:grid;gap:4px;padding-top:30px;min-width:92px}
+.lb-road li::before{content:"";position:absolute;left:0;top:4px;width:17px;height:17px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px rgba(255,255,255,.18)}
+.lb-road li:last-child{text-align:right;justify-items:end}.lb-road li:last-child::before{left:auto;right:0}
+.lb-road b{font-size:clamp(22px,2vw,32px);font-weight:560;letter-spacing:-.03em;line-height:1}
+.lb-road span{font-size:13px;line-height:1.35;color:#ddd3ea;max-width:20ch}
+@media(max-width:560px){.lb-road{grid-template-columns:1fr 2fr auto;padding:20px}.lb-road::before{left:20px;right:20px;top:31px}.lb-road span{font-size:12px}}
+/* Getting started: a route that links the four steps. */
+@media(min-width:901px){
+  #start .lb-steps{position:relative;padding-top:34px}
+  #start .lb-steps::before{content:"";position:absolute;left:4%;right:4%;top:10px;height:2px;background:repeating-linear-gradient(90deg,var(--violet) 0 10px,transparent 10px 20px);opacity:.45}
+  #start .lb-steps li{position:relative}
+  #start .lb-steps li::before{content:"";position:absolute;left:28px;top:-31px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 3px var(--violet),0 0 0 6px rgba(111,42,232,.12)}
+  #start .lb-steps li:last-child::before{background:var(--violet);box-shadow:0 0 0 6px rgba(255,154,122,.35)}
+}
+/* Client reviews: a larger quotation with a soft violet glow behind the card. */
+#reviews{position:relative}
+#reviews blockquote,#reviews .lb-quote-text{font-size:clamp(22px,2.2vw,36px);line-height:1.25;letter-spacing:-.025em}
+/* Closing form: more presence. */
+.lb-close{padding:clamp(88px,8vw,150px) 0}
+.lb-close::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-radial-gradient(120% 90% at 100% 50%,transparent 0 22px,rgba(255,255,255,.035) 22px 23px);-webkit-mask-image:linear-gradient(90deg,transparent 10%,#000 70%);mask-image:linear-gradient(90deg,transparent 10%,#000 70%)}
+.lb-close .lb-h1{font-size:clamp(40px,5.4vw,96px);letter-spacing:-.05em;line-height:1}
+.lb-close .lb-form{box-shadow:0 0 0 6px rgba(255,255,255,.12),0 50px 90px -40px rgba(0,0,0,.6)}
+/* Footer: the director's three-part line runs slowly across, large. */
+.lb-foot-run{overflow:hidden;padding:clamp(10px,2vw,28px) 0 clamp(18px,2.4vw,36px);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.lb-foot-run>div{display:flex;align-items:center;gap:clamp(24px,3vw,56px);width:max-content;animation:lb-run 38s linear infinite}
+.lb-foot-run span{font-size:clamp(48px,9vw,150px);font-weight:540;letter-spacing:-.05em;line-height:1;white-space:nowrap;color:transparent;-webkit-text-stroke:1.5px rgba(111,42,232,.5)}
+.lb-foot-run span:nth-of-type(3n){color:#271f30;-webkit-text-stroke:0}
+.lb-foot-run i{flex:none;width:clamp(12px,1.2vw,20px);height:clamp(12px,1.2vw,20px);border-radius:50%;background:var(--coral)}
+@keyframes lb-run{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.lb-foot-run>div{animation:none}}
+.lb-road{grid-template-columns:minmax(120px,1fr) minmax(0,2.6fr) auto}
+@media(max-width:560px){.lb-road{grid-template-columns:minmax(86px,1fr) minmax(0,1.6fr) auto}.lb-road li{min-width:0}}

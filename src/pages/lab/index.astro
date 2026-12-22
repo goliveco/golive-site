@@ -144,7 +144,14 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
 <!-- 14. Our guarantees: draft commitments, not binding until approved in writing -->
 <section class="lb-c lb-sec lb-two" id="guarantees">
   <div><p class="lb-eye lb-r">Our guarantees</p><h2 class="lb-h2 lb-r" style="--d:.08s">{guarantees.h[0]} <em>{guarantees.h[1]}</em><span class="lb-draft">Draft</span></h2><p class="lb-p lb-r" style="--d:.16s">{guarantees.d}</p><p class="lb-limit lb-r" style="--d:.22s">{guarantees.limit}</p>{showDrafts && <div class="lb-terms lb-r" id="commitment-terms" style="--d:.26s"><h3>{commitmentTerms.h}<span class="lb-draft">Draft</span></h3><p>{commitmentTerms.d}</p><ul>{commitmentTerms.needs.map((n) => <li>{n}</li>)}</ul></div>}</div>
+  <div>
+    {showDrafts && <ol class="lb-road lb-r" aria-label="Commitment dates, still to be confirmed in writing">
+      <li><b>Day 0</b><span>Content received</span></li>
+      <li><b>Day 5</b><span>Launch, in working days</span></li>
+      <li><b>Day 90</b><span>Enquiries reviewed against the starting point</span></li>
+    </ol>}
   <ul class="lb-ticks">{guarantees.items.map((g, i) => <li class="lb-r" style={`--d:${i * 0.06}s`}><i aria-hidden="true"></i><b>{g.k}</b><p>{g.d}</p></li>)}</ul>
+  </div>
 </section>
 
 <!-- 15. Client results (client-approved figures and stories from the live site) -->
