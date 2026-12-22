@@ -1,58 +1,11 @@
 ---
-/** Customers (rebuild v3, 18 Dec 2026, after ploy.ai/customers). Each card opens a story in the AFEX Hub layout. */
-import Base from '../layouts/Base.astro';
-import NavV3 from '../components/v3/NavV3.astro';
-import FootV3 from '../components/v3/FootV3.astro';
-import BookV3 from '../components/v3/BookV3.astro';
-import { stories, PERIOD } from '../content/data/stories';
-const [lead, ...rest] = stories;
-const big = (s: typeof lead) => (s.metric ? `${s.metric.pre ?? ''}${s.metric.n}${s.metric.suf ?? ''}` : '');
+/** Customers. Each card opens a story (src/pages/work/[slug].astro). */
+import Page from '../components/home/Page.astro';
+import StoryCard from '../components/home/StoryCard.astro';
+import { stories } from '../content/data/stories';
 ---
-<Base title="Customer stories: results from Golive platforms | Golive" description="How Golive clients turned interest into leads, bookings and donations, with client-approved numbers from September 2025 to September 2026." v3>
-<div class="v3"><div class="v-w">
-<NavV3 />
-<div class="v-blk v-lilac" style="padding:96px 0 104px">
-<img class="v-s3 v-float2" src="/brand/v3/sp-violet.webp" alt="" aria-hidden="true" style="right:-110px;top:-50px;width:380px"><img class="v-s3 v-float" src="/brand/v3/sp-lime.webp" alt="" aria-hidden="true" style="left:-60px;bottom:-90px;width:220px">
-<div class="v-c" style="position:relative">
-<span class="v-pill" style="background:#fff;height:30px;padding:0 14px;font-size:14px">Customer stories</span>
-<h1 class="v-d" style="font-size:112px;margin-top:24px;max-width:900px">Meet the teams growing with Golive.</h1>
-<p style="font-size:19px;color:#4A4566;max-width:560px;margin-top:24px">Real platforms, real follow-up and numbers each client has approved, measured from September 2025 to September 2026.</p>
-<div style="margin-top:32px"><a class="v-btn" href="#stories">Explore stories</a></div>
-</div></div>
-
-<div id="stories" class="v-c" style="padding-top:110px;padding-bottom:120px;scroll-margin-top:90px">
-<h2 class="v-d" style="font-size:88px;margin-bottom:44px">Customer stories</h2>
-<a href={`/work/${lead.slug}`} class="v-card v3-story v3-story-lead">
-<div class="v3-story-img"><img src={lead.img} alt={`${lead.client} website`} loading="lazy" decoding="async"></div>
-<div class="v3-story-body"><span class="v3-story-c">{lead.client}</span>{lead.metric && <span class="v-d" style="font-size:72px;color:#6F2AE8">{big(lead)}</span>}
-<h3>{lead.headline}</h3><p>{lead.summary}</p><span class="v3-story-go">Read story →</span></div></a>
-<div class="v-g3" style="margin-top:16px">
-{rest.map((s) => (
-<a href={`/work/${s.slug}`} class="v-card v3-story">
-<div class="v3-story-img"><img src={s.img} alt={`${s.client} website`} loading="lazy" decoding="async"></div>
-<div class="v3-story-body"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><span class="v3-story-c">{s.client}</span>{s.metric && <span class="v-d" style="font-size:40px;color:#6F2AE8">{big(s)}</span>}</div>
-<h3>{s.headline}</h3><p>{s.summary}</p><span class="v3-story-go">Read story →</span></div></a>
-))}
-</div>
-<p style="margin-top:24px;font-size:13px">Results: {PERIOD}, approved by each client.</p>
-</div>
-<BookV3 title="Your story could be next." intro="Book a planning call and a director will show you where your platform and pipeline would start." subject="Website planning call request (golive.co.ke/customers)" />
-<FootV3 />
-</div></div>
-</Base>
-<style is:global>
-.v3 .v3-story{display:flex;flex-direction:column;padding:0;overflow:hidden;text-decoration:none;color:#141414;transition:transform .2s,box-shadow .2s}
-.v3 .v3-story:hover{transform:translateY(-3px);box-shadow:0 0 0 1.5px #6F2AE8,0 14px 32px rgba(20,20,20,.08)}
-.v3 .v3-story-img{aspect-ratio:16/10;overflow:hidden;background:#E8E0FF}
-.v3 .v3-story-img img{width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block;transition:transform .4s}
-.v3 .v3-story:hover .v3-story-img img{transform:scale(1.03)}
-.v3 .v3-story-body{padding:24px 26px 28px;display:flex;flex-direction:column;gap:10px;flex:1}
-.v3 .v3-story-c{font-size:13px;font-weight:600;color:#6F2AE8;text-transform:uppercase;letter-spacing:.06em}
-.v3 .v3-story h3{font-size:20px;line-height:1.3;margin:0;font-weight:600;letter-spacing:-.01em}
-.v3 .v3-story-go{margin-top:auto;padding-top:8px;font-weight:600;font-size:14px}
-.v3 .v3-story-lead{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
-.v3 .v3-story-lead .v3-story-img{aspect-ratio:auto;min-height:360px}
-.v3 .v3-story-lead .v3-story-body{padding:40px;justify-content:center}
-.v3 .v3-story-lead h3{font-size:28px}
-@media(max-width:760px){.v3 .v3-story-lead{grid-template-columns:1fr}.v3 .v3-story-lead .v3-story-img{min-height:220px}}
-</style>
+<Page title="Customer stories: client results | Golive" description="How Golive clients turned interest into leads, bookings and donations, with client-approved numbers from September 2025 to September 2026."
+  h1={['Meet the teams', 'growing with Golive.']} lead="Real websites, real follow-up and numbers each client has approved, measured from September 2025 to September 2026."
+  end={{ h: ['Your story', 'could be next.'], d: 'Answer six short questions, or book a planning call and a director will show you where to start.' }}>
+<section class="sec" id="stories"><div class="c"><ul class="cs">{stories.map((s, i) => <StoryCard s={s} lead={i === 0} />)}</ul><p class="eg" style="margin-top:44px">Results: September 2025 to September 2026, approved by each client.</p></div></section>
+</Page>

@@ -1,20 +1,24 @@
 /** Customer stories (rebuild v3, 18 Dec 2026). Numbers are client-approved and cover Sep 2025 – Sep 2026.
- *  AFEX Hub has its own page (src/pages/work/afex-hub.astro); the rest use src/pages/work/[slug].astro.
+ *  Each story is a page: src/pages/work/[slug].astro.
  *  Copy rule: no audience or sector named; speak to the problem solved. */
 export type Story = {
   slug: string; client: string; url: string; img: string; tags: string[];
   metric?: { n: number; pre?: string; suf?: string; label: string };
   headline: string; summary: string; before: { h: string; p: string }; after: string;
-  built: { t: string; d: string }[]; tone: string;
+  built: { t: string; d?: string }[]; tone: string;
   /** For stories without a number: second line of the hero and the large text on the After card. */
   tagline?: string; afterBig?: string;
+  seo?: { title: string; description: string };
 };
 export const PERIOD = 'Sep 2025 – Sep 2026';
 export const stories: Story[] = [
   { slug: 'afex-hub', client: 'AFEX Hub', url: 'https://www.afexhub.co.ke/', img: '/images/v3/afex.webp', tags: ['Website', 'Lead follow-up'],
     metric: { n: 73, pre: '+', suf: '%', label: 'Leads' }, headline: '115 leads, up 73%, from a platform where every enquiry reaches a person.',
     summary: 'Audience research, a platform with web and WhatsApp enquiry routes, a lead tracker and monthly reporting turned interest into consultations.',
-    before: { h: '', p: '' }, after: '', built: [], tone: '#1B0B4D' },
+    before: { h: 'Interest, but no system.', p: 'Families were interested, but the services were hard to follow and the route to a consultation was not clear.' },
+    after: '115 leads from September 2025 to September 2026.',
+    built: [ { t: 'Audience research' }, { t: 'Website with web and WhatsApp enquiry routes' }, { t: 'Lead tracker and follow-up' }, { t: 'Monthly reporting' } ], tone: '#1B0B4D',
+    seo: { title: 'AFEX Hub case study: 115 leads, up 73% | Golive', description: 'How Golive built the AFEX Hub website and lead follow-up: audience research, web and WhatsApp enquiry routes, lead tracker and monthly reporting.' } },
   { slug: 'ankole-grill', client: 'Ankole Grill', url: 'https://www.ankole.co.ke/', img: '/images/v3/ankole.webp', tags: ['Website'],
     metric: { n: 74, pre: '+', suf: '%', label: 'Bookings' }, headline: 'Bookings up 74% from a site that feels like the place itself.',
     summary: 'A site that shows the atmosphere and food before a guest arrives, and moves them to a reserved table in a few steps.',

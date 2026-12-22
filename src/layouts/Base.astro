@@ -2,8 +2,6 @@
 import { getSite, contentSource } from '../content';
 import siteJson from '../content/data/site.json';
 import '../styles/global.css';
-import '../styles/v3.css';
-import '../styles/v3-chrome.css';
 import { asset } from '../lib';
 import SiteFooter from '../components/SiteFooter.astro';
 import FloatingUI from '../components/FloatingUI.astro';
@@ -11,10 +9,10 @@ import SiteHeader from '../components/SiteHeader.astro';
 import { LANGS, LIVE_LANGS, homePath, type Lang } from '../i18n/home';
 import { ui } from '../i18n/ui';
 const site = await getSite();
-interface Props { title: string; description: string; v3?: boolean; header?: boolean; minimal?: boolean; ctaHref?: string; ctaLabel?: string; lang?: Lang; alternates?: boolean; noindex?: boolean; quiet?: boolean; shareTitle?: string; icon?: string; iconTouch?: string; shareImage?: string; webFonts?: boolean }
+interface Props { title: string; description: string; header?: boolean; minimal?: boolean; ctaHref?: string; ctaLabel?: string; lang?: Lang; alternates?: boolean; noindex?: boolean; quiet?: boolean; shareTitle?: string; icon?: string; iconTouch?: string; shareImage?: string; webFonts?: boolean }
 // minimal: ad landing pages. Same header and footer as the rest of the site; only the booking links stay on the page (#book).
-const { title, description, v3 = false, header = true, minimal = false, ctaHref = '/#book', ctaLabel = 'Get your free check', lang = 'en', alternates = false, noindex = false, quiet = false, shareTitle, icon, iconTouch, shareImage, webFonts = true } = Astro.props;
-// quiet: no floating buttons and no cookie notice. Google and Meta tags then load only after the visitor opts in from "Cookie settings".
+const { title, description, header = true, minimal = false, ctaHref = '/#book', ctaLabel = 'Get your free check', lang = 'en', alternates = false, noindex = false, quiet = false, shareTitle, icon, iconTouch, shareImage, webFonts = true } = Astro.props;
+// quiet: no floating buttons and one slim cookie bar. Google and Meta tags load only after the visitor agrees.
 // Previews stay out of search until the production cutover sets PUBLIC_ALLOW_INDEX=true.
 const allowIndex = import.meta.env.PUBLIC_ALLOW_INDEX === 'true';
 // One URL per page: internal links and the sitemap use no trailing slash (language homes keep theirs, e.g. /sw/).
@@ -111,13 +109,13 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
     })();
   </script>
 </head>
-<body class={v3 ? "v3-body" : undefined}>
+<body>
   <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded focus:bg-white focus:px-4 focus:py-2">{ui[lang].footer.skip}</a>
-{header && !v3 && <SiteHeader lang={lang} bookHref={minimal ? ctaHref : undefined} />}
+{header && !quiet && <SiteHeader lang={lang} bookHref={minimal ? ctaHref : undefined} />}
 
   <main id="main"><slot /></main>
 
-  {!v3 && <SiteFooter bookHref={minimal ? ctaHref : undefined} lang={lang} />}
+  {!quiet && <SiteFooter bookHref={minimal ? ctaHref : undefined} lang={lang} />}
   <FloatingUI lang={lang} quiet={quiet} />
 </body>
 </html>

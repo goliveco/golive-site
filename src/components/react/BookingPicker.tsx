@@ -311,8 +311,8 @@ export default function BookingPicker({ email, cc, subject, sector = '', host = 
 
               <div>
                 <label htmlFor="bp-time" className={lab}>{w.available} <span className="font-normal text-muted">· EAT{tz !== 'Africa/Nairobi' ? ` (${w.yourTz}: ${tz.replace(/_/g, ' ')})` : ''}</span></label>
-                <div className="grid overflow-hidden rounded-xl border border-line md:grid-cols-[1.2fr_1fr]">
-                  <p className="hidden h-11 items-center md:flex truncate border-r border-line px-3.5 text-[15px]">{day ? dayName(day.y, day.m, day.d) : w.chooseDay}</p>
+                <div className="grid overflow-hidden rounded-xl border border-line md:grid-cols-[1fr_1.7fr]">
+                  <p className="hidden h-11 items-center md:flex truncate border-r border-line px-3.5 text-[15px]">{day ? short(day) : w.chooseDay}</p>
                   <select id="bp-time" value={slot ?? ''} onChange={(e) => setSlot(Number(e.target.value))} disabled={!slots.length}
                     className="h-11 w-full cursor-pointer bg-white px-3 text-[15px] text-ink">
                     {slots.map((t) => <option key={t} value={t}>{time(t)}{abroad ? ` (${time(t, tz)})` : ''}</option>)}
@@ -375,7 +375,7 @@ export default function BookingPicker({ email, cc, subject, sector = '', host = 
               <p className="hidden text-xs text-muted sm:block">{w.privacy} <a href="/privacy">{w.privacyLink}</a></p>
             </div>
             <button type="submit" disabled={sending || slot === null} data-cta="booking_submit"
-              className="btn-dark min-h-11 w-full flex-none cursor-pointer px-7 sm:w-auto disabled:cursor-not-allowed disabled:opacity-50">{sending ? w.sending : w.request}</button>
+              className="btn-dark min-h-11 w-full justify-center flex-none cursor-pointer px-7 sm:w-auto disabled:cursor-not-allowed disabled:opacity-50">{sending ? w.sending : w.request}</button>
           </div>
         </form>
       )}

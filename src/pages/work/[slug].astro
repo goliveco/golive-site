@@ -1,51 +1,32 @@
 ---
-/** Customer story template (rebuild v3), same layout as /work/afex-hub. Data: src/content/data/stories.ts */
-import Base from '../../layouts/Base.astro';
-import NavV3 from '../../components/v3/NavV3.astro';
-import FootV3 from '../../components/v3/FootV3.astro';
-import BookV3 from '../../components/v3/BookV3.astro';
+/** Client story. Data: src/content/data/stories.ts */
+import Page from '../../components/home/Page.astro';
+import StoryCard from '../../components/home/StoryCard.astro';
+import Rise from '../../components/home/Rise.astro';
 import { caseStudySchema } from '../../lib/schema';
-import { stories, PERIOD, type Story } from '../../content/data/stories';
+import { stories, type Story } from '../../content/data/stories';
 export function getStaticPaths() {
-  return stories.filter((s) => s.slug !== 'afex-hub').map((s) => ({ params: { slug: s.slug }, props: { s } }));
+  return stories.map((s) => ({ params: { slug: s.slug }, props: { s } }));
 }
 const { s } = Astro.props as { s: Story };
-const path = `/work/${s.slug}`;
 const m = s.metric;
 const big = m ? `${m.pre ?? ''}${m.n}${m.suf ?? ''}` : '';
-const title = m ? `${s.client} case study: ${m.label.toLowerCase()} ${big} | Golive` : `${s.client} case study | Golive`;
-const ld = caseStudySchema({ path, headline: s.headline, description: s.summary, client: s.client });
+const title = s.seo?.title ?? (m ? `${s.client} case study: ${m.label.toLowerCase()} ${big} | Golive` : `${s.client} case study | Golive`);
+const description = s.seo?.description ?? s.summary;
+const ld = caseStudySchema({ path: `/work/${s.slug}`, headline: s.seo ? s.seo.title.split(' | ')[0] : s.headline, description, client: s.client });
 const more = stories.filter((x) => x.slug !== s.slug && x.metric).slice(0, 3);
-const cols = Math.min(s.built.length, 4);
+const site = s.url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
 ---
-<Base title={title} description={s.summary} v3>
+<Page title={title} description={description} h1={[`${s.client}.`, m ? `${m.label} ${big}.` : s.tagline]} lead={s.summary}
+  end={{ h: ['Want results', 'like these?'], d: 'Answer six short questions, or book a planning call and a director will show you where to start.' }}>
 <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
-<div class="v3"><div class="v-w">
-<NavV3 />
-<div class="v-blk" style={`background:${s.tone};padding:96px 0 0`}>
-<img class="v-s3 v-float2" src="/brand/v3/sp-violet.webp" alt="" aria-hidden="true" style="right:-90px;top:-40px;width:400px">
-<div class="v-c" style="position:relative"><div style="display:flex;gap:8px;flex-wrap:wrap"><span class="v-pill" style="background:#C4B5FD">Customer story</span>{s.tags.map((t) => <span class="v-pill" style="background:#E4DBFF">{t}</span>)}{m && <span class="v-pill" style="background:#E4DBFF">{PERIOD}</span>}</div>
-<h1 class="v-d" style="font-size:132px;color:#fff;margin-top:28px">{s.client}.<br><span style="color:#C4B5FD">{m ? `${m.label} ${big}.` : s.tagline}</span></h1>
-<div style="margin-top:56px;border-radius:18px 18px 0 0;overflow:hidden"><img src={s.img} alt={`${s.client} website built by Golive`} loading="lazy" decoding="async" style="display:block;width:100%;aspect-ratio:16/7;object-fit:cover;object-position:50% 0"></div></div></div>
-<div class="v-c" style="padding-top:130px;padding-bottom:110px"><div class="v-g2" style="gap:24px">
-<div class="v-card" style="padding:44px"><span class="v-pill" style="background:#FFF1DC">Before</span><div class="v-d" style="font-size:64px;margin-top:20px">{s.before.h}</div><p style="margin-top:16px">{s.before.p}</p></div>
-<div class="v-card v-pink" style="padding:44px"><span class="v-pill" style="background:#D7F5E3">After</span>
-{m ? <div class="v-d" style="font-size:120px;margin-top:20px"><span class="sr-only">{big}</span><span aria-hidden="true">{m.pre}<span class="v-num" style={`--n:${m.n}`}></span>{m.suf}</span></div>
-   : <div class="v-d" style="font-size:84px;margin-top:20px">{s.afterBig}</div>}
-<p style="color:#2E1D5C;margin-top:8px">{s.after}</p>
-<p style="margin-top:18px"><a href={s.url} rel="noopener" target="_blank" style="color:#2E1D5C;font-weight:600">Visit {s.url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')} ↗</a></p></div></div></div>
-<div class="v-c" style="padding-bottom:130px"><h2 class="v-d" style="font-size:104px;text-align:center;margin-bottom:44px">What we <span class="v-grey">built.</span></h2>
-<div class="v3-built" style={`display:grid;grid-template-columns:repeat(${cols},minmax(0,1fr));gap:16px`}>
-{s.built.map((b, i) => <div class="v-card"><span class="v-d" style="font-size:48px;color:#6F2AE8">{String(i + 1).padStart(2, '0')}</span><h3 style="font-size:19px;margin-top:14px">{b.t}</h3><p style="margin-top:6px">{b.d}</p></div>)}
-</div></div>
-<div class="v-c" style="padding-bottom:130px"><div style="display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;margin-bottom:44px"><h2 class="v-d" style="font-size:96px">More results</h2><p style="max-width:360px">Every number is approved by the client and measured from September 2025 to September 2026.</p></div>
-<div class="v-g3">{more.map((x) => (
-<a href={`/work/${x.slug}`} class="v-card" style="display:flex;flex-direction:column;gap:6px;text-decoration:none;color:#141414"><span class="v-pill" style="align-self:flex-start;background:#E4DBFF">{x.metric!.label}</span>
-<div class="v-d v3-stat">{x.metric!.pre}{x.metric!.n}{x.metric!.suf}</div><p style="font-size:14px;color:#141414;font-weight:600">{x.client}</p><span class="v-per" style="align-self:flex-start">{PERIOD}</span></a>
-))}</div>
-<p style="margin-top:28px;text-align:center"><a class="v-btn v-l" href="/customers">All customer stories</a></p></div>
-<BookV3 title="Want results like these?" intro="Book a planning call and a director will show you where your platform and pipeline would start." subject={`Website planning call request (golive.co.ke${path})`} />
-<FootV3 />
-</div></div>
-</Base>
-<style is:global>@media(max-width:760px){.v3 .v3-built{grid-template-columns:1fr !important}}</style>
+<Fragment slot="above"><a class="up" href="/customers">All customer stories</a></Fragment>
+<div class="shot"><div class="c"><img src={s.img} alt={`${s.client} website built by Golive`} width="1440" height="810" decoding="async" /></div></div>
+<section class="sec"><div class="c"><div class="res rv">
+  <div><p class="k">Before</p><h3>{s.before.h}</h3><p>{s.before.p}</p></div>
+  <div><p class="k">After</p>{m ? <Fragment><div class="stat"><b>{big}</b><span>{m.label.toLowerCase()},<br />year on year</span></div><Rise n={m.n} /><p style="margin-top:22px">{s.after}</p><p class="eg">Client-approved result. The year before is set to 100.</p></Fragment> : <Fragment><h3>{s.afterBig}</h3><p>{s.after}</p></Fragment>}
+  <a class="go" style="display:inline-block" href={s.url} rel="noopener" target="_blank">Visit {site}</a></div>
+</div></div></section>
+<section class="sec" style="padding-top:0"><div class="c"><h2 class="rv">What we built</h2><ul class="blt rv">{s.built.map((b) => <li><h3>{b.t}</h3>{b.d && <p>{b.d}</p>}</li>)}</ul></div></section>
+<section class="sec" style="padding-top:0"><div class="c"><h2 class="rv">More results</h2><ul class="cs mre rv">{more.map((x) => <StoryCard s={x} />)}</ul><a class="btn o" href="/customers">All customer stories</a></div></section>
+</Page>

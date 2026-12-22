@@ -1,17 +1,6 @@
 ---
-import Base from '../layouts/Base.astro';
-import NavV3 from '../components/v3/NavV3.astro';
-import FootV3 from '../components/v3/FootV3.astro';
+import Page from '../components/home/Page.astro';
 ---
-<Base title="Page not found | Golive Interactive" description="This page could not be found." v3>
-<div class="v3"><div class="v-w">
-<NavV3 />
-<div class="v-blk v-butter" style="padding:120px 0 128px;text-align:center">
-<img class="v-s3 v-float2" src="/brand/v3/sp-violet.webp" alt="" aria-hidden="true" style="right:-80px;top:-40px;width:300px">
-<div class="v-c" style="position:relative"><h1 class="v-d" style="font-size:120px">That page is not here.</h1>
-<p style="font-size:19px;color:#4A4566;margin:24px auto 0;max-width:460px">It may have moved when we rebuilt the site.</p>
-<div style="margin-top:32px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="v-btn" href="/">Go home</a><a class="v-btn v-l" href="/contact">Contact us</a></div></div></div>
-<div style="height:16px"></div>
-<FootV3 />
-</div></div>
-</Base>
+<Page title="Page not found | Golive Interactive" description="This page could not be found." h1={['That page', 'is not here.']} lead="It may have moved when we rebuilt the site.">
+<div class="row" slot="hero"><a class="btn" href="/">Go to the homepage</a><a class="btn o" href="/contact">Contact us</a></div>
+</Page>

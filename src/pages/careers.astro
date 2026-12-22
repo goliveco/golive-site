@@ -1,31 +1,13 @@
 ---
-/** Careers (rebuild v3). Hiring closed 16 Dec 2026: no open roles and no open applications. */
-import Base from '../layouts/Base.astro';
-import NavV3 from '../components/v3/NavV3.astro';
-import FootV3 from '../components/v3/FootV3.astro';
-import BookV3 from '../components/v3/BookV3.astro';
+/** Careers. Hiring closed 16 Dec 2026: no open roles and no open applications. */
+import Page from '../components/home/Page.astro';
 const ways = [
   ['Senior people, real work', 'You work directly with clients and own your part of the project from plan to launch.'],
-  ['Results you can see', 'Every platform is measured by the enquiries and bookings it brings, so you see what your work changed.'],
+  ['Results you can see', 'Every website is measured by the enquiries and bookings it brings, so you see what your work changed.'],
   ['People decide', 'AI speeds up research and first drafts. The judgment, the design and the decisions are yours.'],
   ['Fully remote', 'Work from wherever you do your best work, with the team and clients on calls and shared tools.'],
 ];
 ---
-<Base title="Careers | Golive Interactive" description="Golive Interactive is not hiring at the moment and is not taking applications. New roles will be posted on this page." noindex v3>
-<div class="v3"><div class="v-w">
-<NavV3 />
-<div class="v-blk v-sky" style="padding:96px 0 104px">
-<img class="v-s3 v-float" src="/brand/v3/sp-lime.webp" alt="" aria-hidden="true" style="right:-60px;top:-40px;width:260px">
-<div class="v-c" style="position:relative">
-<span class="v-pill" style="background:#fff;height:30px;padding:0 14px;font-size:14px">Careers</span>
-<h1 class="v-d" style="font-size:96px;margin-top:24px;max-width:860px">Work that changes what happens next.</h1>
-<p style="font-size:19px;color:#4A4566;max-width:540px;margin-top:24px">A small, fully remote team based in Nairobi. Senior people do the work, every result is counted, and everything we build belongs to the client.</p>
-<div style="margin-top:32px"><a class="v-btn" href="#roles">Hiring status</a></div>
-</div></div>
-<div class="v-c" style="padding-top:120px;padding-bottom:40px"><h2 class="v-d" style="font-size:88px">What working here looks like.</h2>
-<div class="v-g2" style="margin-top:48px">{ways.map(([t, d]) => <div class="v-card" style="padding:30px"><h3 style="font-size:20px;margin:0 0 8px">{t}</h3><p>{d}</p></div>)}</div></div>
-<div id="roles" class="v-c" style="padding-top:80px;padding-bottom:120px;scroll-margin-top:96px"><div class="v-card" style="padding:40px"><h2 class="v-d" style="font-size:64px">Open roles</h2><p style="margin-top:16px;font-size:17px;max-width:620px">We are not hiring at the moment and are not taking open applications. When a new role opens, we will post it on this page.</p></div></div>
-<BookV3 title="Looking for a partner instead?" intro="A director looks at your platform and your enquiries, then tells you what to fix first." subject="Website planning call request (golive.co.ke/careers)" />
-<FootV3 />
-</div></div>
-</Base>
+<Page noindex title="Careers | Golive Interactive" description="Golive Interactive is not hiring at the moment and is not taking applications. New roles will be posted on this page." h1={['Work that changes', 'what happens next.']} lead="We are not hiring at the moment and are not taking open applications. When a new role opens, we will post it on this page.">
+<section class="sec duk"><div class="c"><h2 class="rv">What working here looks like</h2><ul class="wy rv">{ways.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ul></div></section>
+</Page>

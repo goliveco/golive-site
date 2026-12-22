@@ -1,36 +1,13 @@
 ---
-/** Blog (rebuild v3). Posts live in src/blog/*.md. */
-import Base from '../../layouts/Base.astro';
-import NavV3 from '../../components/v3/NavV3.astro';
-import FootV3 from '../../components/v3/FootV3.astro';
-import BookV3 from '../../components/v3/BookV3.astro';
+/** Blog. Posts live in src/blog/*.md. */
+import Page from '../../components/home/Page.astro';
 const posts = Object.entries(import.meta.glob('../../blog/*.md', { eager: true }))
   .map(([path, m]: [string, any]) => ({ slug: path.split('/').pop()!.replace(/\.md$/, ''), ...m.frontmatter }))
   .sort((a, b) => String(b.date).localeCompare(String(a.date)) || a.title.localeCompare(b.title));
 const fmt = (d: string) => new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(d));
 ---
-<Base title="Blog: Enquiries, Follow-up and AI Search | Golive Interactive" description="Practical notes on getting more enquiries, following up every lead and being found on Google and AI assistants." v3>
-<div class="v3"><div class="v-w">
-<NavV3 />
-<div class="v-blk v-butter" style="padding:96px 0 104px">
-<img class="v-s3 v-float2" src="/brand/v3/sp-violet.webp" alt="" aria-hidden="true" style="right:-100px;top:-50px;width:340px">
-<div class="v-c" style="position:relative">
-<span class="v-pill" style="background:#fff;height:30px;padding:0 14px;font-size:14px">Golive blog</span>
-<h1 class="v-d" style="font-size:96px;margin-top:24px;max-width:820px">Get found. Get trusted. Get chosen.</h1>
-<p style="font-size:19px;color:#4A4566;max-width:540px;margin-top:24px">Practical notes on enquiries, follow-up and AI search, based on research and on what we see in our clients' results.</p>
-</div></div>
-<div class="v-c" style="padding-top:96px;padding-bottom:120px"><ul class="v-g2" style="list-style:none;margin:0;padding:0">
-{posts.map((p) => (
-<li><a href={`/blog/${p.slug}`} class="v-card v3-post" style="display:flex;flex-direction:column;height:100%;padding:32px;text-decoration:none;color:#141414">
-<span class="v-pill" style="background:#EFEAFF;color:#6F2AE8;align-self:flex-start">{p.tag}</span>
-<span style="margin-top:16px;font-size:24px;line-height:1.25;font-weight:600;letter-spacing:-.02em">{p.title}</span>
-<span style="margin-top:12px;flex:1;font-size:15px;line-height:1.55;color:#5B5B66">{p.description}</span>
-<span style="margin-top:20px;font-size:13px;color:#8A8A94">{fmt(p.date)} · {p.minutes} min read</span>
-</a></li>
-))}
-</ul></div>
-<BookV3 title="Want a second pair of eyes?" intro="A director looks at your platform and what Google and AI assistants say about you, then tells you what to fix first." subject="Website planning call request (golive.co.ke/blog)" />
-<FootV3 />
-</div></div>
-</Base>
-<style is:global>.v3 .v3-post{transition:transform .2s,box-shadow .2s}.v3 .v3-post:hover{transform:translateY(-3px);box-shadow:0 0 0 1.5px #6F2AE8,0 12px 30px rgba(20,20,20,.08)}</style>
+<Page title="Blog: Enquiries, Follow-up and AI Search | Golive Interactive" description="Practical notes on getting more enquiries, following up every lead and being found on Google and AI assistants."
+  h1={['Get found. Get trusted.', 'Get chosen.']} lead="Practical notes on enquiries, follow-up and AI search, based on research and on what we see in our clients’ results."
+  end={{ h: ['Want a second', 'pair of eyes?'], d: 'A director looks at your website and what Google and AI assistants say about you, then tells you what to fix first.' }}>
+<section class="sec"><div class="c"><ul class="pl">{posts.map((p) => <li><a href={`/blog/${p.slug}`}><div><span class="tg">{p.tag}</span><h2>{p.title}</h2></div><div><p style="font-size:17px">{p.description}</p><small>{fmt(p.date)} · {p.minutes} min read</small></div></a></li>)}</ul></div></section>
+</Page>

@@ -1,70 +1,27 @@
 ---
-/** About (rebuild v3, 18 Dec 2026). No audience named on the public site; copy speaks to the buyer's problems. */
-import Base from '../layouts/Base.astro';
-import NavV3 from '../components/v3/NavV3.astro';
-import FootV3 from '../components/v3/FootV3.astro';
-import BookV3 from '../components/v3/BookV3.astro';
-import { getSite } from '../content';
+/** Our Story. No audience is named on the public site; the copy speaks to the buyer's problems. */
+import Page from '../components/home/Page.astro';
 import testimonials from '../content/data/testimonials.json';
 type Quote = { quote: string; name: string; role: string; client?: string; source?: string };
 const quotes = (testimonials as Quote[]).slice(0, 3);
-const site = await getSite();
 const ways = [
-  ['01', 'One partner, start to finish', 'Plan, build, follow-up and care from one senior team, so nothing gets lost between suppliers.'],
-  ['02', 'Owned by you', 'Your domain, platform, CRM, ad accounts and data are set up in your name from day one.'],
-  ['03', 'Counted, not claimed', 'Every platform is measured by the enquiries, bookings and meetings it brings, and reported to you each month.'],
+  ['One partner, start to finish', 'Plan, build, follow-up and care from one senior team, so nothing gets lost between suppliers.'],
+  ['Owned by you', 'Your domain, platform, CRM, ad accounts and data are set up in your name from day one.'],
+  ['Counted, not claimed', 'Every website is measured by the enquiries, bookings and meetings it brings, and reported to you each month.'],
+];
+const nums = [
+  ['2012', 'The year we started building for the web from Nairobi'],
+  ['4', 'Offices: Westlands and Karen in Nairobi, South Lake Tahoe (US) and Lancaster (UK)'],
+  ['+74%', 'Bookings for Ankole Grill, September 2025 to September 2026'],
 ];
 ---
-<Base title="Our Story | Golive Interactive, Nairobi Growth Agency Since 2012" description="Golive Interactive is a Nairobi growth agency, founded in 2012. We build digital platforms, follow up every enquiry and keep it all working." v3>
-<div class="v3"><div class="v-w">
-<NavV3 />
-<div class="v-blk v-lilac" style="padding:96px 0 104px">
-<img class="v-s3 v-float2" src="/brand/v3/sp-violet.webp" alt="" aria-hidden="true" style="right:-110px;top:-50px;width:360px"><img class="v-s3 v-float" src="/brand/v3/sp-glow.webp" alt="" aria-hidden="true" style="left:-70px;bottom:-100px;width:230px">
-<div class="v-c" style="position:relative">
-<span class="v-pill" style="background:#fff;height:30px;padding:0 14px;font-size:14px">Our Story</span>
-<h1 class="v-d" style="font-size:96px;margin-top:24px;max-width:860px">Interest is easy. Action is the work.</h1>
-<p style="font-size:19px;color:#4A4566;max-width:560px;margin-top:24px">We build the whole path from a first visit to a booked meeting: the platform, the front desk that answers, the follow-up and the monthly report that shows what it brought in.</p>
-<div style="display:flex;gap:12px;margin-top:32px;flex-wrap:wrap"><a class="v-btn" href="#book">Book a planning call</a><a class="v-btn v-l" href="/work/afex-hub">See a client story</a></div>
-</div></div>
-
-<div class="v-c" style="padding-top:120px;padding-bottom:40px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px" data-about-story>
-<div><h2 class="v-d" style="font-size:88px">Why we started.</h2></div>
-<div style="display:grid;gap:18px">
-<p style="font-size:18px">Over the years we kept meeting the same problem. Platforms that looked fine but quietly lost the people who visited them: forms that reached nobody, enquiries answered days later, and no way to tell which marketing worked.</p>
-<p style="font-size:18px">So we stopped selling pages and started building the path from interest to action. AI speeds up our research, drafts and monitoring. People make every decision, and a director is on your first call.</p>
-</div></div>
-
-<div class="v-c" style="padding-top:48px;padding-bottom:120px"><div class="v-g3">
-<div class="v-card" style="padding:32px"><span class="v-d" style="font-size:72px;color:#6F2AE8">2012</span><p style="margin-top:12px">Building for the web from Nairobi</p></div>
-<div class="v-card" style="padding:32px"><span class="v-d" style="font-size:72px;color:#6F2AE8">4</span><p style="margin-top:12px">Offices: Westlands and Karen in Nairobi, South Lake Tahoe (US) and Lancaster (UK)</p></div>
-<div class="v-card" style="padding:32px"><span class="v-d" style="font-size:72px;color:#6F2AE8">+74%</span><p style="margin-top:12px">Bookings for Ankole Grill, Sep 2025 – Sep 2026</p></div>
-</div></div>
-
-<div class="v-blk" style="background:#04021A;padding:110px 0">
-<div class="v-c"><h2 class="v-d" style="font-size:96px;color:#fff">How we work</h2>
-<div class="v-g3" style="margin-top:48px">{ways.map(([n, t, d]) => (
-<div class="v-card" style="padding:32px;background:#14102E;box-shadow:none"><span class="v-d" style="font-size:56px;color:#C4B5FD">{n}</span><h3 style="font-size:22px;margin:16px 0 8px;color:#fff">{t}</h3><p style="color:#B9B0DA">{d}</p></div>
-))}</div></div></div>
-
-{/* "The people on your call" section hidden (director, 18 Dec 2026). Restore by removing this wrapper. */}
-{false && (<Fragment><div class="v-c" style="padding-top:120px;padding-bottom:120px">
-<div style="display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap"><h2 class="v-d" style="font-size:88px">The people on your call.</h2><p style="max-width:360px">A director is on your first call, and senior people plan, design and build every platform.</p></div>
-<div class="v3-duo">
-  <div class="v3-duo-name v3-duo-l"><b>Lincoln Kamwaro Wangai</b><span>Co-founder · Creative and technology</span></div>
-  <div class="v3-duo-pics" aria-hidden="true">
-  </div>
-  <div class="v3-duo-name v3-duo-r"><b>Patricia Wanjira Warui</b><span>Co-founder · Marketing, PR and strategy</span></div>
-</div></div></Fragment>)}
-
-{quotes.length > 0 && (
-<div class="v-blk v-sky" style="padding:110px 0"><div class="v-c"><h2 class="v-d" style="font-size:88px">In their words.</h2>
-<div class="v-g3" style="margin-top:48px">{quotes.map((q) => (
-<div class="v-card" style="padding:30px;display:flex;flex-direction:column"><span class="v-d" style="font-size:72px;color:#6F2AE8;line-height:.6">“</span><blockquote style="margin:12px 0 0;flex:1;font-size:16px;line-height:1.6">{q.quote}</blockquote><b style="margin-top:20px">{q.name}</b><p>{q.client ? `${q.role}, ${q.client}` : q.role}</p></div>
-))}</div></div></div>
-)}
-
-<div style="height:16px"></div>
-<BookV3 title="Start with a planning call." intro="A director looks at your platform, your enquiries and what Google and AI assistants say about you, then tells you what to fix first." subject="Website planning call request (golive.co.ke/about)" />
-<FootV3 />
-</div></div>
-</Base>
+<Page title="Our Story | Golive Interactive, Nairobi Growth Agency Since 2012" description="Golive Interactive is a Nairobi growth agency, founded in 2012. We build websites, follow up every enquiry and keep it all working."
+  h1={['Interest is easy.', 'Action is the work.']} lead="We build the whole path from a first visit to a booked meeting: the website, the first reply, the follow-up and the monthly report that shows what it brought in."
+  end={{ h: ['Start with', 'a conversation.'], d: 'A director looks at your website, your enquiries and what Google and AI assistants say about you, then tells you what to fix first.' }}>
+<section class="sec"><div class="c"><div class="duo rv"><h2>Why we started.</h2><div class="tx">
+<p>Over the years we kept meeting the same problem. Websites that looked fine but quietly lost the people who visited them: forms that reached nobody, enquiries answered days later, and no way to tell which marketing worked.</p>
+<p>So we stopped selling pages and started building the path from interest to action. AI speeds up our research, drafts and monitoring. People make every decision, and a director is on your first call.</p></div></div>
+<ul class="nums rv">{nums.map(([n, t]) => <li><b>{n}</b>{t}</li>)}</ul></div></section>
+<section class="sec duk"><div class="c"><h2 class="rv">How we work</h2><ul class="wy rv">{ways.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ul></div></section>
+{quotes.map((q) => <section class="sec"><div class="c"><figure class="rv" style="max-width:980px"><blockquote>“{q.quote}”</blockquote><figcaption style="margin-top:28px"><b style="display:block">{q.name}</b>{[q.role, q.client].filter(Boolean).join(', ')}. {q.source}</figcaption></figure></div></section>)}
+</Page>

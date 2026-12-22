@@ -1,34 +1,11 @@
 ---
-import Base from '../layouts/Base.astro';
-import NavV3 from '../components/v3/NavV3.astro';
-import FootV3 from '../components/v3/FootV3.astro';
+import Page from '../components/home/Page.astro';
 import privacy from '../content/data/privacy.json';
 ---
-<Base title="Privacy and cookies | Golive Interactive" description="How Golive Interactive handles the details you send us and the cookies this site uses." v3>
-<div class="v3"><div class="v-w">
-<NavV3 />
-<div class="v-blk v-lilac" style="padding:88px 0 96px"><div class="v-c" style="max-width:900px">
-<span class="v-pill" style="background:#fff;height:30px;padding:0 14px;font-size:14px">Privacy &amp; cookies</span>
-<h1 class="v-d" style="font-size:96px;margin-top:24px">How we handle your data.</h1>
-<p style="font-size:19px;color:#4A4566;margin-top:20px">What we collect on this site, why, and how you stay in control.</p>
-<div style="margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;gap:16px"><button type="button" data-consent-open class="v-btn" style="border:0;cursor:pointer">Change cookie settings</button><p data-consent-status style="font-size:14px"></p></div>
-<p style="margin-top:12px;font-size:14px">Last updated {privacy.updated}</p>
-</div></div>
-<div class="v-c" style="max-width:900px;padding-top:56px;padding-bottom:120px">
-{privacy.sections.map((s) => (
-<section class="v3-pv" id={s.id}><h2>{s.heading}</h2><p>{s.body}{s.id === 'who' && privacy.odpcRegistration ? ` We are registered with the Office of the Data Protection Commissioner of Kenya, registration number ${privacy.odpcRegistration}.` : ''}</p></section>
-))}
-<section class="v3-pv"><h2>Services that may set cookies</h2>
-<ul class="v-card" style="list-style:none;margin:0;padding:0">{privacy.cookieServices.map((c) => (
-<li style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:16px 20px;border-top:1px solid #ECECEF"><span><b>{c.name}</b><br /><span style="font-size:14px;color:#5B5B66">{c.purpose}</span></span><span style="font-size:14px;color:#5B5B66">{c.cat}</span></li>
-))}</ul></section>
+<Page title="Privacy and cookies | Golive Interactive" description="How Golive Interactive handles the details you send us and the cookies this site uses." h1={['How we handle', 'your data.']} lead="What we collect on this site, why, and how you stay in control." small>
+<Fragment slot="hero"><div class="row"><button type="button" data-consent-open class="btn">Change cookie settings</button><p data-consent-status style="font-size:14.5px"></p></div><p class="meta">Last updated {privacy.updated}</p></Fragment>
+<div class="c pv" style="padding:56px 0 clamp(80px,9vw,120px)">
+{privacy.sections.map((s) => <section id={s.id}><h2>{s.heading}</h2><p>{s.body}{s.id === 'who' && privacy.odpcRegistration ? ` We are registered with the Office of the Data Protection Commissioner of Kenya, registration number ${privacy.odpcRegistration}.` : ''}</p></section>)}
+<section id="services"><h2>Services that may set cookies</h2><ul>{privacy.cookieServices.map((c) => <li><b>{c.name}</b><span>{c.cat}</span><small>{c.purpose}</small></li>)}</ul></section>
 </div>
-<FootV3 />
-</div></div>
-</Base>
-<style is:global>
-.v3 .v3-pv{display:grid;grid-template-columns:220px 1fr;gap:12px 32px;padding:32px 0;border-top:1px solid #DDD8EC}
-.v3 .v3-pv h2{font-size:18px;font-weight:600;margin:0}
-.v3 .v-w .v3-pv p{font-size:16px;line-height:1.65}
-@media(max-width:760px){.v3 .v3-pv{grid-template-columns:1fr}}
-</style>
+</Page>

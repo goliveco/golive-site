@@ -6,7 +6,9 @@ import '../styles/home.css';
 import Icon from '../components/home/Icon.astro';
 import Fit from '../components/home/Fit.astro';
 import Rise from '../components/home/Rise.astro';
-import Beams from '../components/home/Beams.astro';
+import Top from '../components/home/Top.astro';
+import Foot from '../components/home/Foot.astro';
+import Spark from '../components/home/Spark.astro';
 import { icons } from '../components/home/icons';
 import { getClientLogos } from '../content';
 import { asset } from '../lib';
@@ -34,26 +36,20 @@ const peak = Math.max(...report.weeks);
 const faqLd = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }).replace(/</g, '\\u003c');
 const sparkFills = ['#6f2ae8', '#ff9a7a'];
 ---
-<Base quiet webFonts={false} icon={brand.icon} iconTouch={brand.iconTouch} shareImage="/brand/home/share.png" title="Websites and Customer Acquisition in Nairobi | Golive Interactive" shareTitle="Golive Interactive | Websites and customer acquisition" description="Websites that turn searches into enquiries, answer every lead and follow up quotations, so more interest becomes customers." v3 alternates>
+<Base quiet webFonts={false} icon={brand.icon} iconTouch={brand.iconTouch} shareImage="/brand/home/share.png" title="Websites and Customer Acquisition in Nairobi | Golive Interactive" shareTitle="Golive Interactive | Websites and customer acquisition" description="Websites that turn searches into enquiries, answer every lead and follow up quotations, so more interest becomes customers." alternates>
 <script is:inline slot="head" type="application/ld+json" set:html={faqLd} />
 <script is:inline>document.documentElement.classList.add('nx-js');</script>
 <div class="nx" id="top">
-<header class="hd"><div class="hd-in">
-  <a href="#top" aria-label="Golive home"><img src={brand.logo} alt="Golive" width={brand.logoW} height={brand.logoH} /></a>
-  <nav class="nav" aria-label="Main">
-    {nav.items.map((m) => <div><a class="t" href={m.href}>{m.label}{m.children && <Icon n="down" />}</a>{m.children && <div class="dd"><ul>{m.children.map((c) => <li><a href={c.href}><Icon n={c.icon} />{c.t}</a></li>)}</ul></div>}</div>)}
-  </nav>
-  <div class="hd-r"><a class="btn" href="#review" data-cta="header_fit">{nav.cta.label}</a>
-    <details class="mb"><summary aria-label="Menu"></summary><ul>{nav.items.flatMap((m) => m.children ?? [{ href: m.href, t: m.label }]).map((c) => <li><a href={c.href}>{c.t}</a></li>)}</ul></details>
-  </div>
-</div></header>
+<Top home />
 
-<section class="hero"><Beams />
-  <div class="c g"><div>
+<section class="hero"><Spark />
+  <div class="c g">
     <h1>{hero.h1[0]} <em>{hero.h1[1]}</em></h1>
-    <p class="lead" set:html={hero.leadHtml} />
-    <div class="row"><a class="btn o" href={hero.secondary.href}>{hero.secondary.label}</a></div>
-  </div><div id="review"><Fit /></div></div>
+    <div class="hl"><p class="lead" set:html={hero.leadHtml} />
+      <div class="row"><a class="btn o" href={hero.secondary.href}>{hero.secondary.label}</a></div>
+      <ul class="prf" aria-label="Client results, September 2025 to September 2026">{work.map((s) => <li><a href={`/work/${s.slug}`}><img src={s.img} alt="" width="1440" height="810" decoding="async" /><b>+{s.metric!.n}%</b><span>{s.metric!.label.toLowerCase()}, {s.client}</span></a></li>)}</ul></div>
+    <div id="review"><Fit /></div>
+  </div>
 </section>
 <section class="logos" aria-label={audience.logosNote}><div class="tr">{[0, 1].map((k) => <div aria-hidden={k ? 'true' : undefined}>{logos.map((l) => <img src={asset(l.file)} alt={k ? '' : l.name} width={l.width} height={l.height} decoding="async" />)}</div>)}</div></section>
 
@@ -124,10 +120,8 @@ const sparkFills = ['#6f2ae8', '#ff9a7a'];
 
 <section class="sec fqs" id="faqs"><div class="c fg"><div class="rv"><h2>Questions, <em>answered plainly.</em></h2><p class="p" style="margin-bottom:26px">Not here? Ask us in your free website review.</p><a class="btn" href="#review-bottom" data-cta="faq_fit">{nav.cta.label}</a></div><div class="fq">{faqs.map((f, i) => <details open={i === 0}><summary>{f.q}</summary><p>{f.a}</p></details>)}</div></div></section>
 
-<section class="cl" id="review-bottom"><div class="c"><h2>{closing.h[0]} <em>{closing.h[1]}</em></h2><p class="p">{closing.d}</p><Fit /></div></section>
-<footer><div class="c fgd"><div><h2>Turn interest<br />into action.</h2><p style="margin:18px 0 26px;max-width:38ch">Show us how customers reach you today, and we will show you where they drop off.</p><a class="btn w" href="#review" data-cta="footer_fit">{nav.cta.label}</a></div>
-  {nav.items.filter((m) => m.children).map((m) => <div>{m.children!.map((c) => <a href={c.href}>{c.t}</a>)}</div>)}</div>
-  <div class="c fb"><img src={brand.logo} alt="Golive" width={brand.logoW} height={brand.logoH} loading="lazy" /><span>© {new Date().getFullYear()} Golive Interactive Limited, Nairobi</span><nav aria-label="More pages"><a href="/customers">Customers</a><a href="/about">Our Story</a><a href="/blog">Blog</a><a href="/contact">Contact</a><a href="/privacy">Privacy policy</a><button type="button" data-consent-open>Cookie settings</button></nav><a href="#top">Back to top</a></div></footer>
+<section class="cl" id="review-bottom"><Spark /><div class="c"><h2>{closing.h[0]} <em>{closing.h[1]}</em></h2><p class="p">{closing.d}</p><Fit /></div></section>
+<Foot home />
 </div>
 <script type="application/json" id="fit-data" set:html={fitData} />
 <script>import '../scripts/home';</script>

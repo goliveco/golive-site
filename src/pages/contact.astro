@@ -1,38 +1,22 @@
 ---
-/** Contact: one form only (director 18 Dec 2026): the site-wide booking card (BookV3). Contact details above it. */
-import Base from '../layouts/Base.astro';
-import NavV3 from '../components/v3/NavV3.astro';
-import FootV3 from '../components/v3/FootV3.astro';
+/** Contact: details beside the one booking form (BookingPicker). */
+import Page from '../components/home/Page.astro';
+import Spark from '../components/home/Spark.astro';
 import BookingPicker from '../components/react/BookingPicker';
 import { getSite } from '../content';
 import { WA } from '../lib';
 const site = await getSite();
 const bookingUrl = (import.meta.env.PUBLIC_BOOKING_URL as string | undefined)?.trim() || '';
 ---
-<Base title="Contact Golive Interactive | Book a planning call or send a message" description="Book a free 30-minute planning call with a Golive director, or send a short message. Offices in Westlands and Karen, Nairobi." v3>
-<div class="v3"><div class="v-w">
-<NavV3 />
-<div class="v-blk v3-ct" style="background:#1B0B4D">
-  <img class="v-s3 v-float2" src="/brand/v3/sp-accent.webp" alt="" aria-hidden="true" style="left:-90px;bottom:-120px;width:300px" />
-  <img class="v-s3 v-float" src="/brand/v3/sp-violet.webp" alt="" aria-hidden="true" style="right:-80px;top:-60px;width:220px" />
-  <div class="v-c v3-ct-grid">
-    <div class="v3-ct-info">
-      <span class="v-pill" style="background:#C4B5FD;height:30px;padding:0 14px">30 minutes with a director</span>
-      <h1 class="v-d">Tell us what<br>to fix first.</h1>
-      <p class="v3-ct-intro">Pick a day and time for a planning call. We look at your platform, your enquiries and your follow-up, and tell you what we would fix first.</p>
-      <dl class="v3-contact-dl">
-        <div><dt>Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
-        <div><dt>Phone</dt><dd>{site.phones.map((p) => <a href={`tel:${p.replace(/\s/g, '')}`} style="display:block;padding:6px 0">{p}</a>)}</dd></div>
-        <div><dt>WhatsApp</dt><dd><a href={WA} rel="noopener">{site.phones[0]}</a></dd></div>
-        <div><dt>Offices</dt><dd>Indigo, Spring Valley (Westlands)<br>Nairobi Garage, Waterpark (Karen)<br>Cowork Tahoe, South Lake Tahoe (US)<br>Lancaster University, Lancaster (UK)</dd></div>
-      </dl>
-    </div>
-    <div id="book" class="v3-ct-form v3-pick-dark">
-      <h2 class="sr-only">Book a planning call</h2>
-      <BookingPicker client:load email={site.email} cc={site.leadRecipients?.cc ?? []} subject="Website planning call request (golive.co.ke/contact)" bookingUrl={bookingUrl || undefined} lang="en" />
-    </div>
-  </div>
-</div>
-<FootV3 />
-</div></div>
-</Base>
+<Page title="Contact Golive Interactive | Book a planning call" description="Book a free 30-minute planning call with a Golive director, or reach us by email, phone or WhatsApp. Offices in Westlands and Karen, Nairobi.">
+<section class="ctp" slot="wide"><Spark fills={['#d9c8ff', '#ffc3a5', '#d9c8ff', '#c4a5ff']} /><div class="ctg">
+  <div class="nx pg ctl"><h1>Tell us what <em>to fix first.</em></h1><p class="lead">Pick a day and time for a free 30-minute planning call with a director. We look at your website, your enquiries and your follow-up, and tell you what we would fix first.</p>
+    <dl class="cd">
+      <div><dt>Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
+      <div><dt>Phone</dt><dd>{site.phones.map((p) => <a style="display:block" href={`tel:${p.replace(/\s/g, '')}`}>{p}</a>)}</dd></div>
+      <div><dt>WhatsApp</dt><dd><a href={WA} rel="noopener">{site.phones[0]}</a></dd></div>
+      <div><dt>Offices</dt><dd>Indigo, Spring Valley (Westlands)<br />Nairobi Garage, Waterpark (Karen)<br />Cowork Tahoe, South Lake Tahoe (US)<br />Lancaster University, Lancaster (UK)</dd></div>
+    </dl></div>
+  <div id="book" class="bk-card"><h2 class="sr-only">Book a planning call</h2><BookingPicker client:load email={site.email} cc={site.leadRecipients?.cc ?? []} subject="Website planning call request (golive.co.ke/contact)" bookingUrl={bookingUrl || undefined} lang="en" /></div>
+</div></section>
+</Page>

@@ -12,7 +12,7 @@ import siteJson from '../content/data/site.json';
 import { asset } from '../lib';
 import { ui, floatWords } from '../i18n/ui';
 import { home, homePath, type Lang } from '../i18n/home';
-// quiet: only the cookie settings panel. No floating buttons, no notice, and no third-party tag until the visitor opts in.
+// quiet: no floating buttons, one slim cookie bar, and no third-party tag until the visitor opts in.
 interface Props { lang?: Lang; quiet?: boolean }
 const { lang = 'en', quiet = false } = Astro.props;
 const c = ui[lang].chat, b = ui[lang].booking, k = ui[lang].cookie, cta = home[lang].cta, book = '/contact#book';
@@ -209,8 +209,10 @@ import { RULES, MIN_ORG, MIN_MESSAGE } from '../validate';
   }
 </style>
 
-<!-- Cookie notice (first visit) -->
-<div data-consent hidden role="region" aria-label={k.label}
+<!-- Cookie notice (first visit). Quiet pages get one slim bar; both answers look the same. -->
+{quiet ? <div data-consent hidden role="region" aria-label={k.label} class="ckb"><p>May we use cookies to see which ads and pages work? <a href="/privacy#cookies">{k.policy}</a></p>
+  <div><button type="button" data-consent-open class="ckl">Choose</button><button type="button" data-consent-essential>{k.essential}</button><button type="button" data-consent-all>{k.all}</button></div></div>
+: <div data-consent hidden role="region" aria-label={k.label}
   class="fixed inset-x-3 bottom-3 z-50 max-w-[580px] rounded-[22px] bg-white p-5 text-ink shadow-[0_24px_60px_-20px_rgba(4,2,26,.45)] ring-1 ring-line sm:bottom-6 sm:left-6 sm:p-6">
   <p class="text-[16px] leading-relaxed">{k.text} <a href="/privacy">{k.policy}</a></p>
   <div class="mt-4 flex flex-wrap items-center justify-end gap-3">
@@ -218,7 +220,13 @@ import { RULES, MIN_ORG, MIN_MESSAGE } from '../validate';
     <button type="button" data-consent-essential class="btn min-h-11 cursor-pointer border border-line bg-white px-5 text-ink hover:border-ink">{k.essential}</button>
     <button type="button" data-consent-all class="btn-dark min-h-11 cursor-pointer px-5">{k.all}</button>
   </div>
-</div>
+</div>}
+<style is:global>
+  .ckb{position:fixed;z-index:50;left:50%;bottom:14px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 28px);display:flex;align-items:center;gap:10px 26px;padding:9px 9px 9px 20px;border-radius:16px;background:#fff;color:#191320;font:400 14.5px/1.4 'Geist Variable',system-ui,sans-serif;box-shadow:0 0 0 1px #2d203a1f,0 14px 44px #2d203a2e}
+  .ckb[hidden]{display:none}.ckb a{color:inherit;text-underline-offset:3px;white-space:nowrap}.ckb div{display:flex;gap:8px;flex:none}
+  .ckb button{min-height:44px;padding:0 16px;border-radius:11px;background:#f0e9ff;color:#191320;font-weight:550;cursor:pointer;white-space:nowrap}.ckb button:hover{background:#e2d5ff}.ckb .ckl{background:none;padding:0 8px;text-decoration:underline;text-underline-offset:3px}
+  @media (max-width:860px){.ckb{flex-direction:column;align-items:stretch;width:auto;left:14px;right:14px;transform:none;max-width:none;padding:14px}.ckb div>:not(.ckl){flex:1}}
+</style>
 
 <!-- Privacy settings (matches the previous golive.co.ke panel) -->
 <div data-prefs hidden class="fixed inset-0 z-[60] grid place-items-center bg-ink/50 p-3 backdrop-blur-[2px]">
@@ -445,7 +453,14 @@ import { RULES, MIN_ORG, MIN_MESSAGE } from '../validate';
   var dns = prefs.querySelector('[data-dns]');
   var loaded = false, lastFocus = null;
 
-  function read() { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } }
+  // A choice lasts 12 months, as the privacy notice says; after that the visitor is asked again.
+  function read() {
+    try {
+      var c = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (c && c.ts && Date.now() - c.ts > 365 * 864e5) { localStorage.removeItem(KEY); return null; }
+      return c;
+    } catch (e) { return null; }
+  }
   function write(c) { try { localStorage.setItem(KEY, JSON.stringify(c)); } catch (e) {} }
   function label(c) {
     if (!c) return 'Current setting: not chosen yet.';
@@ -550,7 +565,7 @@ import { RULES, MIN_ORG, MIN_MESSAGE } from '../validate';
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closePrefs(); });
 
   var saved = read();
-  if (saved) apply(saved); else { banner.hidden = quiet; document.querySelectorAll('[data-consent-status]').forEach(function (el) { el.textContent = label(null); }); }
+  if (saved) apply(saved); else { banner.hidden = false; document.querySelectorAll('[data-consent-status]').forEach(function (el) { el.textContent = label(null); }); }
   loadTag();
 
   var top = document.querySelector('[data-top]');

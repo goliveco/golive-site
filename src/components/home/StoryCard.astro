@@ -1,0 +1,7 @@
+---
+import type { Story } from '../../content/data/stories';
+const { s, lead = false } = Astro.props as { s: Story; lead?: boolean };
+const big = s.metric ? `${s.metric.pre ?? ''}${s.metric.n}${s.metric.suf ?? ''}` : '';
+---
+<li class:list={[lead && 'ld']}><a href={`/work/${s.slug}`}><div class="im"><img src={s.img} alt={`${s.client} website`} width="1440" height="810" loading={lead ? undefined : 'lazy'} decoding="async" /></div>
+<div><div class="t">{s.client}{big && <strong>{big}</strong>}</div><h3>{s.headline}</h3><p>{s.summary}</p><span class="go" style="display:inline-block">Read the story</span></div></a></li>

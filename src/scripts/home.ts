@@ -1,17 +1,11 @@
 // Behaviour for the homepage. The demonstrations send and store nothing. "See if you fit" goes to the lead endpoint.
+import './reveal';
 import { missed } from './home-calc';
 import { sendLead, WA } from '../lib';
 import { valid, cleanPhone, NO_SITE } from '../validate';
 type Step = { key: string; type: string; q: string; hint?: string; options?: string[]; icons?: string[] };
 const all = <T extends HTMLElement = HTMLElement>(s: string, el: ParentNode = document) => [...el.querySelectorAll<T>(s)];
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
-
-const seen = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
-all('.nx .rv').forEach((x) => seen.observe(x));
-
-// Bars grow from zero the first time they are seen. Without this script they are drawn at full size.
-const bars = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('up'); bars.unobserve(e.target); } }), { threshold: 0.2 });
-all('.nx .grow').forEach((x) => bars.observe(x));
 
 // The route: mark the service whose panel is in the middle of the screen.
 const spy = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) all('[data-rail]').forEach((a) => a.classList.toggle('on', a.dataset.rail === e.target.id)); }), { rootMargin: '-45% 0px -50% 0px' });
@@ -68,7 +62,6 @@ if (follow) all('[data-s]', follow).forEach((b) => b.addEventListener('click', (
 
 const reel = document.querySelector<HTMLElement>('.reel');
 all('[data-reel]').forEach((b) => b.addEventListener('click', () => reel?.scrollBy({ left: +b.dataset.reel! * (reel.querySelector('li')!.offsetWidth + 18), behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' })));
-all('.mb a').forEach((a) => a.addEventListener('click', () => { a.closest('details')!.open = false; }));
 
 // Both copies of the form share one set of answers, kept in memory until the visitor sends them.
 type Golive = { attribution: () => Record<string, string>; track: (e: string, d?: object, once?: string) => void };

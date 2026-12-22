@@ -239,9 +239,9 @@ function confirm_(v) {
     var p = function (t) { return '<p style="margin:0 0 16px">' + t + '</p>'; };
     var btn = function (href, label) { return '<p style="margin:24px 0"><a href="' + href + '" style="background:#6f2ae8;color:#ffffff;text-decoration:none;font-weight:bold;padding:12px 22px;border-radius:999px;display:inline-block">' + label + '</a></p>'; };
     var intro = when
-      ? p('Thank you for requesting a website planning call for <strong>' + esc_(when) + '</strong>. We will confirm the time with a calendar invite within one working day. If that time no longer suits you, simply reply to this email and we will find another.') +
+      ? p('Thank you for requesting a website planning call for <strong>' + esc_(when) + '</strong>. We will confirm the time with a calendar invite. If that time no longer suits you, simply reply to this email and we will find another.') +
         p('To make the 30 minutes count, it helps to have to hand: your current website (if you have one), who you most want to reach, and what you want them to do: enquire, book, apply, register or donate.')
-      : p('Thank you for getting in touch with Golive Interactive. Your message is with our team and you will usually hear from us within the hour (Monday to Saturday, 7am to 7pm East Africa Time).') +
+      : p('Thank you for getting in touch with Golive Interactive. Your message is with our team. We will read it and reply to you by email or phone.') +
         p('If you would like to move faster, book a 30-minute website planning call. We look at how your website turns visitors into enquiries, bookings or donations, and what would make the biggest difference.') +
         btn(book, 'Book a planning call');
     var html = '<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.55;color:#14111f;max-width:560px">' +
