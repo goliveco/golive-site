@@ -169,14 +169,21 @@ if (root) {
         forms.forEach((o) => { if (o !== f) $<HTMLInputElement | HTMLSelectElement>(`[data-key="${key}"]`, o).forEach(sync); });
       };
       f.addEventListener('input', take); f.addEventListener('change', take);
+      // After a step change, bring the whole card back on screen if part of it is cut off (it fits one screen at every size).
+      const fit = (el: HTMLElement) => requestAnimationFrame(() => {
+        const r = el.getBoundingClientRect(); const pad = 88;
+        if (r.top >= pad - 4 && r.bottom <= innerHeight - 8) return;
+        const y = r.height + pad + 12 <= innerHeight ? r.top + scrollY - Math.max(pad, (innerHeight - r.height) / 2) : r.top + scrollY - pad;
+        window.scrollTo({ top: Math.max(0, y), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      });
       // A pointer tap on a one-choice option goes straight to the next step. Keyboard users press Enter or the Continue button.
       f.addEventListener('click', (e) => {
         const i = e.target as HTMLInputElement;
         if (!(i instanceof HTMLInputElement) || i.type !== 'radio' || (e as MouseEvent).detail === 0) return;
         const from = at; take(e);
-        setTimeout(() => { if (at === from && !check(f)) { at = Math.min(total - 1, at + 1); paint(); } }, 260);
+        setTimeout(() => { if (at === from && !check(f)) { at = Math.min(total - 1, at + 1); paint(); fit(f); } }, 260);
       });
-      one('[data-next]', f)!.addEventListener('click', () => { const m = check(f); err.textContent = m; if (m) { one<HTMLInputElement>('[aria-invalid=true]', f)?.focus(); return; } forms.forEach((o) => (one('[data-err]', o)!.textContent = '')); at = Math.min(total - 1, at + 1); paint(); });
+      one('[data-next]', f)!.addEventListener('click', () => { const m = check(f); err.textContent = m; if (m) { one<HTMLInputElement>('[aria-invalid=true]', f)?.focus(); return; } forms.forEach((o) => (one('[data-err]', o)!.textContent = '')); at = Math.min(total - 1, at + 1); paint(); fit(f); });
       one('[data-back]', f)!.addEventListener('click', () => { err.textContent = ''; at = Math.max(0, at - 1); paint(); });
       one('[data-prev-edit]', f)?.addEventListener('click', () => { err.textContent = ''; at = Math.max(0, at - 1); paint(); });
       f.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.target as HTMLElement).tagName === 'INPUT' && (e.target as HTMLInputElement).type !== 'checkbox') { e.preventDefault(); one('[data-next]', f)!.click(); } });
@@ -406,12 +413,46 @@ if (root) {
   const loop = (now: number) => {
     raf = 0;
     if (!seen || document.hidden) return;
-    if (now - last > 32) { t += Math.min(0.1, (now - last) / 1000); last = now; draw(); }
+    if (now - last > 32) { t += Math.min(0.1, (now - last) / 1000); last = now; draw(); drawStrands(); }
     raf = requestAnimationFrame(loop);
   };
   const go = () => { if (!still && !raf) { last = performance.now(); raf = requestAnimationFrame(loop); } };
-  size(); t = 7; draw(); cv.classList.add('on');
-  addEventListener('resize', () => { size(); draw(); });
+  // Fine strands over the soft bands: many lines of interest that gather towards the form, with a few enquiries travelling along them.
+  const sv = document.querySelector<HTMLCanvasElement>('[data-strands]');
+  const sx = sv?.getContext('2d');
+  const N = 34, dots = Array.from({ length: 9 }, (_, i) => ({ j: (i * 7 + 3) % N, o: (i * 0.37) % 1, sp: 0.018 + (i % 4) * 0.006 }));
+  let SW = 0, SH = 0;
+  const strandY = (u: number, v: number) => {
+    const base = 0.1 + 0.8 * v + 0.085 * Math.sin(u * 8.2 + t * 0.22 + v * 3.4) + 0.04 * Math.sin(u * 19 - t * 0.16 + v * 9);
+    const pull = Math.min(1, u * u * 0.78);
+    return (base + (0.46 - base) * pull) * SH;
+  };
+  const drawStrands = () => {
+    if (!sv || !sx) return;
+    sx.clearRect(0, 0, SW, SH);
+    const g = sx.createLinearGradient(0, 0, SW, 0);
+    g.addColorStop(0, 'rgba(111,42,232,0)'); g.addColorStop(0.3, 'rgba(111,42,232,.16)'); g.addColorStop(0.68, 'rgba(134,69,255,.42)'); g.addColorStop(1, 'rgba(255,154,122,.6)');
+    sx.strokeStyle = g; sx.lineWidth = Math.max(1, SW / 1500);
+    for (let j = 0; j < N; j++) {
+      const v = j / (N - 1);
+      sx.globalAlpha = 0.35 + 0.65 * Math.abs(Math.sin(v * 9.4 + 1));
+      sx.beginPath();
+      for (let x = 0; x <= SW; x += 10) sx.lineTo(x, strandY(x / SW, v));
+      sx.stroke();
+    }
+    sx.globalAlpha = 1;
+    for (const d of dots) {
+      const u = (d.o + t * d.sp) % 1, x = u * SW, y = strandY(u, d.j / (N - 1)), r = Math.max(2, SW / 620);
+      const glow = sx.createRadialGradient(x, y, 0, x, y, r * 5);
+      glow.addColorStop(0, `rgba(255,255,255,${0.9 * Math.min(1, u * 4)})`); glow.addColorStop(0.3, `rgba(134,69,255,${0.5 * Math.min(1, u * 4)})`); glow.addColorStop(1, 'rgba(134,69,255,0)');
+      sx.fillStyle = glow; sx.beginPath(); sx.arc(x, y, r * 5, 0, 6.283); sx.fill();
+    }
+  };
+  const sizeStrands = () => { if (!sv) return; const r = sv.getBoundingClientRect(), k = Math.min(1.5, devicePixelRatio || 1); SW = sv.width = Math.round(r.width * k); SH = sv.height = Math.round(r.height * k); };
+  const draw0 = draw;
+  const drawAll = () => { draw0(); drawStrands(); };
+  size(); sizeStrands(); t = 7; drawAll(); cv.classList.add('on'); sv?.classList.add('on');
+  addEventListener('resize', () => { size(); sizeStrands(); drawAll(); });
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) go(); }).observe(cv);
   document.addEventListener('visibilitychange', go);
   go();
