@@ -29,7 +29,7 @@ export const nav = {
 };
 
 export const hero = {
-  h1: ['Get found.', 'Win more customers.'],
+  h1: ['A better website.', 'More enquiries.'],
   leadHtml: 'We build and manage <a href="#website">websites</a> that help customers find your business, make enquiries and take the next step. From the first search to the final <a href="#follow-up">follow-up</a>, we help you turn more opportunities into business.',
   primary: { label: 'See if you fit', href: '#review' },
   secondary: { label: 'See what’s included', href: '#build' },
