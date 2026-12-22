@@ -36,19 +36,38 @@ export const nav = {
 };
 
 export const hero = {
-  status: 'approved' as Status,
-  eyebrow: 'Websites and customer acquisition',
-  h1: ['Turn interest', 'into action.'],
-  sub: 'Get found. Respond faster. Win more customers.',
-  lead: 'We build and manage websites that help customers find you, enquire and take the next step. From the first search to the final follow-up, more of your opportunities become business.',
+  // Headline chosen 22 Dec 2026 (director: "We can commit to the 90 Days"). Draft until the written terms of the 90-day commitment are approved.
+  status: 'draft' as Status,
+  eyebrow: 'Turn interest into action',
+  h1: ['A website that wins enquiries.', 'More customers in 90 days.'],
+  sub: '',
+  // Body approved by the director on 22 Dec 2026. The two linked words point to their sections.
+  leadHtml: 'We build your <a href="#website">website</a> to turn searches into real enquiries. While your team is with customers, our system acknowledges every new enquiry straight away, alerts the right person, and follows up your <a href="#follow-up">quotations</a> until the customer decides.',
   primary: { label: 'See if you fit', href: '#review' },
-  secondary: { label: 'See how it works', href: '#website' },
-  reassurance: 'Free website review.',
+  secondary: { label: 'See what’s included', href: '#included' },
+  // DRAFT, preview only (director's request, 22 Dec 2026). Not rendered in production builds until the written terms
+  // are approved by the directors and reviewed by a lawyer. See `commitmentTerms` below.
+  commitment: { text: 'If you qualify and enquiries aren’t up after 90 days, we waive our monthly fee until they are.', link: { label: 'See terms', href: '#commitment-terms' } },
+  note: { b: 'Live in 5 business days', small: 'once your checklist is in' },
   // The enquiry journey shown under the hero. One stage lights up at a time.
   journey: ['Finds your business', 'Explores a service', 'Gets an estimate', 'Sends an enquiry', 'Gets an acknowledgement', 'Your team is alerted', 'Consultation booked'],
 };
 
 /** Who it is for, said through the commercial problem. No industry directory on the main site (director's decision). */
+// Placeholder for the 90-day commitment's terms. Nothing here is a term yet: it lists what must be decided.
+export const commitmentTerms = {
+  h: 'Terms of the 90-day commitment',
+  d: 'These terms are not written yet. Before this commitment is published, the directors need to decide and sign off:',
+  needs: [
+    'Who qualifies: the criteria a business must meet, and what it must supply and by when.',
+    'The baseline: which enquiries are counted, from which sources, over which period before we start.',
+    'How "up" is measured: the figure compared, the tool it comes from and who confirms it.',
+    'What is waived: which monthly fee, from which date, and what still has to be paid (third-party and advertising costs).',
+    'What "live in 5 business days" covers, and what the checklist contains.',
+    'Sign-off by both directors, and review by a lawyer.',
+  ],
+};
+
 export const audience = {
   status: 'approved' as Status,
   h: ['Built for businesses', 'that grow through enquiries.'],

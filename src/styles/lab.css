@@ -580,3 +580,9 @@ html.lenis,html.lenis body{height:auto;scroll-behavior:auto!important}
   .lb-hero .lb-opt{min-height:54px;font-size:17px}.lb-hero .lb-form{padding:26px}.lb-hero .lb-form-intro{display:block}
 }
 @media(max-width:520px){.lb-hero{padding-top:104px}.lb-hero .lb-form{padding:20px}}
+
+/* Hero commitment line and its placeholder terms (draft, preview only) */
+.lb-pledge{max-width:52ch;margin-top:18px;font-size:15px;line-height:1.45;color:var(--ink)}
+.lb-pledge a{color:var(--night);font-weight:600;text-decoration:underline;text-decoration-color:var(--coral);text-decoration-thickness:2px;text-underline-offset:4px}.lb-pledge a:hover{color:var(--violet)}
+.lb-terms{margin-top:18px;padding:18px 20px;border-radius:16px;border:1px dashed #c9bfd8;background:rgba(255,255,255,.6);font-size:14px;color:var(--muted);scroll-margin-top:110px}
+.lb-terms h3{font-size:15px;font-weight:600;color:var(--ink);margin-bottom:6px}.lb-terms ul{display:grid;gap:6px;margin-top:10px;padding-left:18px;list-style:disc}
