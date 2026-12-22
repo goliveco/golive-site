@@ -20,7 +20,7 @@ export const GET = () => {
 > Golive Interactive Limited is a Nairobi agency, founded in 2012, that builds and manages websites connected to how organisations win customers: being found in search, taking better enquiries, responding to them, helping customers decide and following up. The domain, website, content and customer data belong to the client.
 
 - Offices in Nairobi, Kenya: Indigo, Spring Valley, General Mathenge, Westlands; and Nairobi Garage, Waterpark Business Park, Karen. Also Cowork Tahoe, South Lake Tahoe, United States, and Lancaster University, Lancaster, United Kingdom. Clients in Kenya, East Africa, the UK and the US.
-- Founded by Lincoln Kamwaro Wangai (Director, Creative & Technology) and Patricia Wanjira Warui (Director, Marketing, PR & Strategy).
+- Founded by Patricia Wanjira Warui (CEO and Head of Strategy) and Lincoln Kamwaro Wangai (Head of Technology & Creative).
 - Email: info@golive.co.ke
 - Phone and WhatsApp: +254 720 975 909
 - First step: answer the six questions in "See if you fit" at ${SITE}/#review. A director reviews the answers and arranges a free website review. Planning calls can also be booked at ${SITE}/contact

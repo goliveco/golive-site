@@ -1,5 +1,0 @@
----
-// The Golive spark, drawn large as artwork: eight arrows meeting at one point.
-const { fills = ['#5a1fc9', '#ff9a7a', '#5a1fc9', '#8b52f5'] } = Astro.props as { fills?: string[] };
----
-<svg class="spk" viewBox="0 0 200 200" aria-hidden="true">{[...Array(8)].map((_, i) => <path d="M100 88L86 2h28z" fill={fills[i % fills.length]} transform={`rotate(${i * 45} 100 100)`} />)}</svg>

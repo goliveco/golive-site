@@ -181,7 +181,7 @@ export const floatWords: Record<Lang, FloatWords> = {
   en: {
     chatTitle: 'Chat with our team', chatSub: 'Pick how you’d like to reach us.', wa: 'Chat on WhatsApp', li: 'Message us on LinkedIn', write: 'Send us a message', back: 'Back',
     waText: 'Hi Golive, I’d like to talk about a website.', book: 'Get your free check',
-    role: 'Director, Creative & Technology', online: 'Available now', away: 'Replies immediately',
+    role: 'Head of Technology & Creative', online: 'Available now', away: 'Replies immediately',
     qTitle: 'Free planning call', qDesc: 'A free 30-minute call on Google Meet. Before we speak, we look at your website and what Google and AI assistants say about you, then agree the next steps with you.',
     pick: 'Pick a day', qCta: 'Choose a time', qOpen: 'Get your free check', qClose: 'Close booking', teaser: 'Free check', hours: 'Weekdays, 9am to 5pm East Africa Time.',
   },
