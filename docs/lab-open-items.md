@@ -21,3 +21,8 @@ unapproved. None may go on golive.co.ke without a director decision.
 - The hero link beside the commitment now reads "See our commitments" and goes to Our guarantees. Restore a "See terms" link once written terms exist.
 - The website demonstration shows a sample rating for the fictional clinic, marked "Sample", in place of a placeholder quotation.
 - Waiting on the directors: real client screenshots and photographs (AFEX Hub, Ankole Grill, eBee) for the page.
+
+## /lab/home (chosen by the director, 22 Dec 2026)
+
+- Built from the approved draft with Golive's own section layouts. `/lab/` stays as the earlier preview.
+- The form sends nothing until a backend is connected. The 90-day fee pause, the 5-day launch note and the commitments show in previews only, until the terms are approved and reviewed.
