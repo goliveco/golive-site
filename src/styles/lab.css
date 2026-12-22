@@ -749,3 +749,29 @@ html:has(.lb),body:has(.lb),body:has(.lb) *{font-family:'Geist Variable','Geist'
   .lb-kit-website .lb-kit-art{flex:1;margin-top:8px}
   .ka-site{min-height:0;height:calc(100% + 30px);grid-template-rows:minmax(140px,1fr) auto auto auto auto auto}.ka-site i{height:auto}
 }
+
+/* 22 Dec 2026 04:50 EAT: the answer before this question with an Edit link, full-width action on the last steps, and a preview of the booking step. */
+.lb-prev{display:flex;align-items:center;gap:8px;margin:-4px 0 10px;font-size:14px;color:var(--muted)}
+.lb-prev[hidden]{display:none}
+.lb-prev svg{display:block;width:18px;height:18px;fill:none;stroke:var(--violet);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.lb-prev [data-prev-text]{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb-prev button{flex:none;padding:0;background:none;color:var(--night);font:600 14px 'Geist Variable','Geist',system-ui,sans-serif;text-decoration:underline;text-decoration-color:var(--lilac);text-decoration-thickness:2px;text-underline-offset:3px;cursor:pointer}
+.lb-prev button:hover{color:var(--violet);text-decoration-color:var(--violet)}
+.lb-btn-wide{width:100%;min-height:52px;margin-top:14px;border-radius:14px;background:var(--night);color:#fff;font-size:16px}
+[data-review] .lb-form-nav .lb-btn-s:not(.lb-auto){width:100%;min-height:52px;border-radius:14px;font-size:16px}
+[data-review] .lb-sched .lb-link{display:inline-flex;margin-top:12px;font-size:14px}
+.lb-times{width:min(680px,calc(100vw - 32px));max-height:calc(100svh - 32px);padding:26px;border:0;border-radius:24px;background:#fff;color:var(--ink);box-shadow:0 40px 90px -30px rgba(45,32,58,.55);font-family:'Geist Variable','Geist',system-ui,sans-serif;overflow:auto}
+.lb-times::backdrop{background:rgba(36,26,47,.45);backdrop-filter:blur(6px)}
+.lb-times-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:14px}
+.lb-times-head h2{font-size:22px;font-weight:600;letter-spacing:-.025em}.lb-times-head p{margin-top:4px;font-size:14px;color:var(--muted)}
+.lb-times-x{flex:none;width:36px;height:36px;border-radius:50%;background:var(--paper);font-size:20px;line-height:1;color:var(--ink);cursor:pointer}
+.lb-times-body{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;margin-top:18px}
+.lb-times-k{margin-bottom:8px;font-size:13px;font-weight:600;color:var(--muted)}
+.lb-times-days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.lb-times-slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.lb-times-days button,.lb-times-slots button{display:grid;justify-items:center;gap:1px;padding:9px 4px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);font:500 14px 'Geist Variable','Geist',system-ui,sans-serif;color:var(--ink);cursor:pointer;transition:background .3s var(--ease),box-shadow .3s var(--ease),color .3s var(--ease)}
+.lb-times-days small{font-size:11.5px;color:var(--muted)}.lb-times-days b{font-size:17px;font-weight:600}
+.lb-times-days button:hover,.lb-times-slots button:hover{box-shadow:inset 0 0 0 1.5px var(--violet)}
+.lb-times [aria-pressed=true]{background:var(--night);color:#fff;box-shadow:none}.lb-times [aria-pressed=true] small{color:#d9cfe6}
+.lb-times-pick{margin-top:16px;font-size:14.5px;font-weight:500}
+.lb-times-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px;flex-wrap:wrap}
+@media(max-width:560px){.lb-times{padding:20px}.lb-times-body{grid-template-columns:minmax(0,1fr)}.lb-times-slots{grid-template-columns:repeat(5,minmax(0,1fr))}.lb-times-slots button{font-size:13px;padding:9px 2px}}

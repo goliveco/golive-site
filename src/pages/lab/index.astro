@@ -203,4 +203,17 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
   </div>
 </section>
 
+  <dialog class="lb-times" data-times aria-labelledby="lb-times-h">
+    <div class="lb-times-head">
+      <div><h2 id="lb-times-h">Choose a time for your review</h2><p>Free website review · 30 minutes · East Africa Time</p></div>
+      <button type="button" class="lb-times-x" data-times-close aria-label="Close">×</button>
+    </div>
+    <p class="lb-notice"><b>Preview of the booking step.</b> The calendar is not connected yet, so choosing a time books nothing and sends nothing.</p>
+    <div class="lb-times-body">
+      <div><p class="lb-times-k">Day</p><div class="lb-times-days" data-times-days role="group" aria-label="Day"></div></div>
+      <div><p class="lb-times-k">Time</p><div class="lb-times-slots" data-times-slots role="group" aria-label="Time"></div></div>
+    </div>
+    <p class="lb-times-pick" data-times-pick role="status" aria-live="polite">Choose a day and a time.</p>
+    <div class="lb-times-foot"><a class="lb-link" href="/contact#book">Book on the current live site <i aria-hidden="true">→</i></a><button type="button" class="lb-btn lb-btn-s" data-times-close>Close</button></div>
+  </dialog>
 </LabShell>

@@ -134,7 +134,19 @@ if (root) {
       one('.lb-form-bar b', f)!.style.width = Math.min(1, (at + 1) / counted) * 100 + '%';
       one('[data-stepcount]', f)!.textContent = at < counted ? `Step ${at + 1} of ${counted}` : 'Review';
       one('[data-back]', f)!.hidden = at === 0;
-      const next = one('[data-next]', f)!; next.hidden = at === total - 1; next.textContent = at === counted - 1 ? 'Review answers' : 'Continue';
+      const next = one('[data-next]', f)!; next.hidden = at === total - 1; next.textContent = at === counted - 1 ? 'Check answers and choose a time' : 'Continue';
+      // The answer to the question before this one, with a way back to change it.
+      const prev = one('[data-prev]', f);
+      if (prev) {
+        const before = at > 0 && at < counted ? $('[data-step]', f)[at - 1] : null;
+        const picked = before ? $<HTMLInputElement>('input:checked', before) : [];
+        prev.hidden = !picked.length;
+        if (picked.length) {
+          const first = picked[0].closest('label')!;
+          one('[data-prev-icon]', prev)!.innerHTML = first.querySelector('svg')?.outerHTML || '';
+          one('[data-prev-text]', prev)!.textContent = (first.textContent || '').trim() + (picked.length > 1 ? ` and ${picked.length - 1} more` : '');
+        }
+      }
       // One-choice steps move on when an option is tapped, so their Continue button only shows for keyboard users.
       next.classList.toggle('lb-auto', $('[data-step]', f)[at]?.dataset.type === 'choice');
       $<HTMLInputElement | HTMLSelectElement>('[data-key]', f).forEach(sync);
@@ -166,8 +178,31 @@ if (root) {
       });
       one('[data-next]', f)!.addEventListener('click', () => { const m = check(f); err.textContent = m; if (m) { one<HTMLInputElement>('[aria-invalid=true]', f)?.focus(); return; } forms.forEach((o) => (one('[data-err]', o)!.textContent = '')); at = Math.min(total - 1, at + 1); paint(); });
       one('[data-back]', f)!.addEventListener('click', () => { err.textContent = ''; at = Math.max(0, at - 1); paint(); });
+      one('[data-prev-edit]', f)?.addEventListener('click', () => { err.textContent = ''; at = Math.max(0, at - 1); paint(); });
       f.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.target as HTMLElement).tagName === 'INPUT' && (e.target as HTMLInputElement).type !== 'checkbox') { e.preventDefault(); one('[data-next]', f)!.click(); } });
     });
+  }
+
+  // ---- Booking step preview: a day and a time can be chosen, nothing is booked or sent ----
+  const times = one<HTMLDialogElement>('[data-times]');
+  if (times) {
+    const days = one('[data-times-days]', times)!, slots = one('[data-times-slots]', times)!, pick = one('[data-times-pick]', times)!;
+    let day = '', slot = '';
+    const say = () => { pick.textContent = day && slot ? `You chose ${day} at ${slot} EAT. This is a preview, so nothing was booked or sent.` : 'Choose a day and a time.'; };
+    const fill = () => {
+      if (days.childElementCount) return;
+      const d = new Date(); let n = 0;
+      while (n < 10) { d.setDate(d.getDate() + 1); if (d.getDay() === 0 || d.getDay() === 6) continue; n++;
+        const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-pressed', 'false');
+        const label = d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+        b.innerHTML = `<small>${d.toLocaleDateString('en-GB', { weekday: 'short' })}</small><b>${d.getDate()}</b><small>${d.toLocaleDateString('en-GB', { month: 'short' })}</small>`;
+        b.addEventListener('click', () => { day = label; $('button', days).forEach((x) => x.setAttribute('aria-pressed', String(x === b))); say(); }); days.append(b); }
+      ['09:00', '09:30', '10:00', '10:30', '11:00', '11:30', '14:00', '14:30', '15:00', '15:30'].forEach((t) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.setAttribute('aria-pressed', 'false');
+        b.addEventListener('click', () => { slot = t; $('button', slots).forEach((x) => x.setAttribute('aria-pressed', String(x === b))); say(); }); slots.append(b); });
+    };
+    $('[data-times-open]').forEach((b) => b.addEventListener('click', () => { fill(); times.showModal(); }));
+    $('[data-times-close]', times).forEach((b) => b.addEventListener('click', () => times.close()));
+    times.addEventListener('click', (e) => { if (e.target === times) times.close(); });
   }
 
   // ---- Hero: one enquiry moving through the system, a stage at a time ----

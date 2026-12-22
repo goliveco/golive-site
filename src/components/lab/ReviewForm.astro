@@ -15,6 +15,7 @@ const total = review.steps.length;
   <div class="lb-form-head"><b id={`${id}-t`}>{review.title}</b><span class="lb-form-pos"><button type="button" class="lb-back" data-back hidden aria-label="Back to the previous question"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5L9 12l5.5 5.5" /></svg></button><span data-stepcount aria-live="polite">Step 1 of {total}</span></span></div>
   <p class="lb-form-intro">{review.intro}</p>
   <div class="lb-form-bar" aria-hidden="true"><b style={`width:${100 / total}%`}></b></div>
+  <p class="lb-prev" data-prev hidden><span data-prev-icon aria-hidden="true"></span><span data-prev-text></span><button type="button" data-prev-edit>Edit</button></p>
   <div class="lb-form-steps">
     {review.steps.map((s, i) => (
       <fieldset class:list={['lb-step', i === 0 && 'on']} hidden={i !== 0} data-step={s.key} data-type={s.type}>
@@ -44,6 +45,7 @@ const total = review.steps.length;
       <div class="lb-sched">
         <dl data-summary={JSON.stringify(review.summary)}></dl>
         <p class="lb-notice" role="status"><b>Demonstration.</b> This preview is not connected to Golive’s systems, so nothing has been sent and no review has been booked.</p>
+        <button type="button" class="lb-btn lb-btn-wide" data-times-open>See available times</button>
         <a class="lb-link" href="/contact#book">Book on the current live site <i aria-hidden="true">→</i></a>
       </div>
     </fieldset>
