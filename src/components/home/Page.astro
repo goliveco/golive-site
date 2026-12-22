@@ -18,9 +18,9 @@ const { title, description, noindex = false, h1, lead, small = false, end = null
 </div>
 <slot name="wide" />
 <div class="nx pg">
-{h1 && <section class:list={['ph', small && 'sm']}><Spark fills={['#d9c8ff', '#ffc3a5', '#d9c8ff', '#6f2ae8']} /><div class="c"><slot name="above" /><h1>{h1[0]}{h1[1] && <Fragment> <em>{h1[1]}</em></Fragment>}</h1>{lead && <p class="lead">{lead}</p>}<slot name="hero" /></div></section>}
+{h1 && <section class:list={['ph', small && 'sm']}><Spark /><div class="c"><slot name="above" /><h1>{h1[0]}{h1[1] && <Fragment> <em>{h1[1]}</em></Fragment>}</h1>{lead && <p class="lead">{lead}</p>}<slot name="hero" /></div></section>}
 <slot />
-{end && <section class="end"><Spark /><div class="c"><h2>{end.h[0]} <em>{end.h[1]}</em></h2><p class="p">{end.d}</p><div class="row"><a class="btn w" href="/#review" data-cta="page_fit">See if you fit</a><a class="btn g" href="/contact#book" data-cta="page_book">Book a planning call</a></div></div></section>}
+{end && <section class="end"><Spark /><div class="c"><h2>{end.h[0]} <em>{end.h[1]}</em></h2><p class="p">{end.d}</p><div class="row"><a class="btn" href="/#review" data-cta="page_fit">See if you fit</a><a class="btn o" href="/contact#book" data-cta="page_book">Book a planning call</a></div></div></section>}
 <Foot />
 </div>
 <script>import '../../scripts/reveal';</script>

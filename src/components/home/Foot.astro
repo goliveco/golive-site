@@ -4,6 +4,6 @@ import { brand, nav } from '../../content/data/home-site';
 const { home = false } = Astro.props as { home?: boolean };
 const to = (h: string) => (home ? h : `/${h}`);
 ---
-<footer><div class="c fgd"><div><h2>Turn interest<br />into action.</h2><p style="margin:18px 0 26px;max-width:38ch">Show us how customers reach you today, and we will show you where they drop off.</p><a class="btn w" href={to('#review')} data-cta="footer_fit">{nav.cta.label}</a></div>
+<footer><div class="c fgd"><div><h2>Turn interest<br />into action.</h2><p style="margin:18px 0 26px;max-width:38ch">Show us how customers reach you today, and we will show you where they drop off.</p><a class="btn" href={to('#review')} data-cta="footer_fit">{nav.cta.label}</a></div>
   {nav.items.filter((m) => m.children).map((m) => <div>{m.children!.map((c) => <a href={to(c.href)}>{c.t}</a>)}</div>)}</div>
   <div class="c fb"><img src={brand.logo} alt="Golive" width={brand.logoW} height={brand.logoH} loading="lazy" /><span>© {new Date().getFullYear()} Golive Interactive Limited, Nairobi</span><nav aria-label="More pages"><a href="/customers">Customers</a><a href="/about">Our Story</a><a href="/blog">Blog</a><a href="/contact">Contact</a><a href="/privacy">Privacy policy</a><button type="button" data-consent-open>Cookie settings</button></nav><a href="#top">Back to top</a></div></footer>

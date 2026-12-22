@@ -1,6 +1,6 @@
 /* Our Story, Customers, client stories, Blog, Contact, Privacy and small pages. Tokens and shared parts are in home.css. */
 .nx.pg{
-.ph{position:relative;overflow:hidden;background:var(--lav);padding:176px 0 88px}
+.ph{position:relative;overflow:hidden;background:#f0e8ff;padding:176px 0 88px}
 .ph .c{position:relative}
 .ph .spk{width:620px;max-width:none;right:-150px;top:-130px}
 .ph h1{max-width:12.5em;font-size:clamp(42px,6.6vw,92px)}
@@ -8,9 +8,9 @@
 .ph.sm h1{font-size:clamp(34px,4.6vw,62px);line-height:1.02;letter-spacing:-.05em;max-width:15em}.ph.sm .spk{width:420px;right:-130px;top:-110px}
 .ph .up{display:inline-block;margin-bottom:26px;font-size:15px;font-weight:540;color:var(--ink);text-underline-offset:4px}
 .meta{font-size:14.5px;margin-top:20px}
-.end{position:relative;overflow:hidden;background:var(--violet);color:#efe6ff;padding:clamp(72px,8vw,116px) 0}
-.end .c{position:relative}.end .spk{width:760px;max-width:none;right:-220px;top:-190px}
-.end h2{color:#fff;font-size:clamp(38px,5.4vw,76px);letter-spacing:-.055em;line-height:.98}.end h2 em{display:block;color:var(--peach)}.end .p{font-size:18px}
+.end{position:relative;overflow:hidden;background:linear-gradient(180deg,#f6f0ff,#f0e8ff 60%,var(--mist));padding:clamp(72px,8vw,116px) 0}
+.end:after{content:'';position:absolute;inset:auto 0 0;height:140px;background:linear-gradient(#e7dcfb00,var(--mist));pointer-events:none}.end .c{position:relative;z-index:1}.end .spk{width:760px;max-width:none;right:-220px;top:-190px}
+.end h2{font-size:clamp(38px,5.4vw,76px);letter-spacing:-.055em;line-height:.98}.end h2 em{display:block}.end .p{font-size:18px}
 /* two columns: heading left, text right */
 .duo{display:grid;grid-template-columns:var(--split);gap:var(--gap);align-items:start}.duo .tx{display:grid;gap:20px;font-size:19px;line-height:1.55}
 .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:var(--head)}.nums li{border-top:2px solid var(--violet);padding-top:20px}.nums b{display:block;font-size:clamp(48px,5.4vw,76px);font-weight:540;letter-spacing:-.065em;line-height:1;margin-bottom:12px}
@@ -40,12 +40,10 @@
 @media (max-width:600px){.cs,.blt,.nums{grid-template-columns:minmax(0,1fr)}.ph{padding:122px 0 52px}.ph .spk,.ph.sm .spk{width:280px;right:-120px;top:-60px}.res>div{padding:26px 20px}.cd>div{grid-template-columns:88px 1fr}.shot img{aspect-ratio:16/11}.duo .tx{font-size:17.5px}.prose{font-size:17px}}
 }
 /* The booking card keeps its own styles, so it sits outside .nx. */
-.ctp{background:var(--ct,#f0e9ff);overflow:hidden;position:relative}
+.ctp{background:var(--ct,#f0e8ff);overflow:hidden;position:relative}
 .ctp .ctg{width:min(1200px,100% - 48px);margin:auto;padding:128px 0 88px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,5vw,64px);align-items:center;position:relative}
 .ctp .ctl{background:none}.ctp .ctl h1{font-size:clamp(40px,5vw,72px)}
 .ctp .bk-card{font-family:'Geist Variable',Geist,system-ui,sans-serif;scroll-margin-top:100px;--font-sans:'Geist Variable';--color-ink:#191320;--color-muted:#584d61;--color-line:#e9e1ec;--color-paper:#f9f6fd;--color-mist:#f0e9ff}
 .ctp .spk{position:absolute;width:560px;left:-330px;bottom:-330px}
 @media (max-width:960px){.ctp .ctg{grid-template-columns:minmax(0,1fr);padding:116px 0 60px}}
 @media (max-width:600px){.ctp .ctg{width:calc(100% - 36px)}}
-/* On small screens the lower-left ray sits behind the words, so it takes the quiet tone. */
-@media (max-width:820px){.end .spk path:nth-child(6){fill:#5a1fc9}.ph .spk path:nth-child(6){fill:#e2d5ff}}

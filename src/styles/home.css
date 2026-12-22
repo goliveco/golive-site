@@ -1,5 +1,5 @@
 /* Styles for the homepage. Page rules sit under .nx, so no other page is touched. */
-.nx{--ink:#191320;--body:#584d61;--violet:#6f2ae8;--plum:#2d203a;--lav:#f0e9ff;--peach:#ffd1b7;--coral:#ff9a7a;--page:#fffdfb;--line:#e9e1ec;--ease:cubic-bezier(.2,.82,.22,1);
+.nx{--ink:#191320;--body:#584d61;--violet:#6f2ae8;--plum:#2d203a;--lav:#f0e9ff;--peach:#ffd1b7;--coral:#ff9a7a;--page:#fffdfb;--soft:linear-gradient(180deg,#f0e8ff 0%,#f6f0ff 55%,#fff4ee 100%);--mist:#e7dcfb;--line:#e9e1ec;--ease:cubic-bezier(.2,.82,.22,1);
 /* One grid for the whole page: a 1200px column, one 5:7 split, one gap under headings, one card inset and radius. */
 --gut:24px;--gap:clamp(40px,5vw,64px);--split:minmax(0,5fr) minmax(0,7fr);--head:56px;--pad:44px;--r:26px}
 html:has(.nx){scroll-behavior:smooth;scroll-padding-top:96px}
@@ -25,7 +25,7 @@ em{font-style:normal;color:#6b2fc4}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:12px;background:var(--plum);color:#fff;font-weight:550;font-size:15px;text-decoration:none;transition:background .26s,transform .26s var(--ease)}
 .btn:hover{background:#45305a}.btn:active{transform:scale(.98)}
 .btn.o{background:#ffffffb8;color:var(--ink);box-shadow:inset 0 0 0 1px #2d203a40}.btn.o:hover{background:#fff}
-.btn.w{background:#fff;color:var(--ink)}.btn.w:hover{background:var(--lav)}.btn.g{background:none;box-shadow:inset 0 0 0 1px #ffffff80}.btn.g:hover{background:#ffffff1f}
+.btn.w{background:#fff;color:var(--ink)}.btn.w:hover{background:var(--lav)}
 .sec{padding:clamp(80px,9.5vw,144px) 0}
 .eg{font-size:12.5px;color:#75697e;margin-top:14px}
 /* header */
@@ -41,22 +41,21 @@ em{font-style:normal;color:#6b2fc4}
 .dd a{display:flex;gap:12px;align-items:center;padding:11px 12px;border-radius:11px;text-decoration:none;color:var(--ink);font-size:15px;font-weight:500}.dd a:hover{background:var(--lav)}.dd .i{width:20px;height:20px;color:#6b2fc4}
 .hd .btn{min-height:44px;border-radius:13px}
 .mb{display:none}
-/* hero: one flat brand colour, the spark drawn large, the promise across the full width */
-.hero{position:relative;overflow:hidden;padding:124px 0 56px;background:var(--violet);color:#efe6ff}
-.spk{position:absolute;pointer-events:none}
+/* hero: a pale purple wash warming to peach, the spark drawn large as soft light, the promise across the full width */
+.hero{position:relative;overflow:hidden;padding:124px 0 56px;background:var(--soft)}
+.spk{position:absolute;pointer-events:none;filter:blur(5px);opacity:.78}
 .hero .spk{width:1180px;max-width:none;right:-330px;top:-300px}
 .hero .g{position:relative;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:36px var(--gap);align-items:start}
 h1{font-size:clamp(40px,8.3vw,122px);font-weight:580;letter-spacing:-.06em;line-height:.94}
 h1 em{display:block}
-.hero h1{grid-column:1/-1;color:#fff;white-space:nowrap}.hero h1 em{color:var(--peach)}
+.hero h1{grid-column:1/-1;white-space:nowrap}
 .lead{font-size:clamp(18px,1.5vw,21px);line-height:1.5;max-width:33em;margin-top:26px}
 .lead a{color:var(--ink);font-weight:550;text-decoration-color:#6f2ae870;text-underline-offset:4px}
-.hero .lead{margin-top:0;color:#efe6ff}.hero .lead a{color:#fff;text-decoration-color:#ffffff80}
+.hero .lead{margin-top:0}
 .row{display:flex;align-items:center;gap:12px;margin-top:28px;flex-wrap:wrap}
-.hero .btn.o{background:#fff;box-shadow:none}.hero .btn.o:hover{background:var(--lav)}
 .prf{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
 .prf a{display:block;text-decoration:none;font-size:14px;line-height:1.35}.prf img{width:100%;aspect-ratio:16/8;object-fit:cover;object-position:top;border-radius:14px;margin-bottom:12px;transition:transform .4s var(--ease)}.prf a:hover img{transform:translateY(-4px)}
-.prf b{display:block;color:#fff;font-size:30px;font-weight:550;letter-spacing:-.05em;line-height:1.1}
+.prf b{display:block;font-size:30px;font-weight:550;letter-spacing:-.05em;line-height:1.1}
 .fit{background:#fff;color:var(--body);border-radius:var(--r);padding:30px;box-shadow:inset 0 0 0 1px #fff,0 30px 80px #2d203a2e}
 .fit-h{display:flex;justify-content:space-between;font-size:14px}.fit-h b{font-weight:560}
 .bar{height:3px;border-radius:3px;background:#e9e1ec;margin:14px 0 22px;overflow:hidden}.bar i{display:block;height:100%;width:16.6%;background:linear-gradient(90deg,var(--violet),var(--coral));border-radius:3px;transition:width .5s var(--ease)}
@@ -200,12 +199,12 @@ summary::-webkit-details-marker{display:none}
 .fqs{background:linear-gradient(110deg,#fff3ea,#f6ecfb 45%,#f8f5fe)}.fg{display:grid;grid-template-columns:var(--split);gap:var(--gap);align-items:start}.fg>div:first-child{position:sticky;top:110px}
 .fq details{border-bottom:1px solid #2d203a1f}.fq summary{padding:23px 0;font-size:18px;letter-spacing:-.015em}.fq p{padding:0 50px 24px 0}.fq details:first-child summary{padding-top:10px}
 /* close + footer */
-.cl{padding:clamp(80px,9.5vw,144px) 0;background:var(--violet);color:#efe6ff;position:relative;overflow:hidden;text-align:center}.cl .c{position:relative}.cl h2{color:#fff}.cl h2 em{color:var(--peach)}.cl .spk{width:1100px;max-width:none;left:-380px;top:-120px}
+.cl{padding:clamp(80px,9.5vw,144px) 0;background:linear-gradient(180deg,#f6f0ff,#f0e8ff 60%,var(--mist));position:relative;overflow:hidden;text-align:center}.cl:after{content:'';position:absolute;inset:auto 0 0;height:180px;background:linear-gradient(#e7dcfb00,var(--mist));pointer-events:none}.cl .c{position:relative;z-index:1}.cl .spk{width:1100px;max-width:none;left:-380px;top:-120px}
 .cl .p{margin:20px auto 44px}.cl .fit{max-width:560px;margin:auto;text-align:left}
-footer{background:#17101f;color:#bfb2ca;padding:90px 0 40px;overflow:hidden}
-footer h2{color:#fff;font-size:46px}.fgd{display:grid;grid-template-columns:calc((100% - var(--gap))*5/12) 1fr 1fr;gap:var(--gap)}.fgd a:not(.btn){display:block;padding:6px 0;text-decoration:none;color:#fff;font-size:18px;letter-spacing:-.02em}.fgd a:not(.btn):hover{color:#d3b6ff}
+footer{background:var(--mist);color:var(--body);padding:90px 0 40px;overflow:hidden}
+footer h2{font-size:46px}.fgd{display:grid;grid-template-columns:calc((100% - var(--gap))*5/12) 1fr 1fr;gap:var(--gap)}.fgd a:not(.btn){display:block;padding:6px 0;text-decoration:none;color:var(--ink);font-size:18px;letter-spacing:-.02em}.fgd a:not(.btn):hover{color:#6b2fc4}
 .big-t{display:flex;width:max-content;margin:90px 0 80px;animation:mq 46s linear infinite;color:#fff;font-size:clamp(64px,10vw,150px);font-weight:560;letter-spacing:-.065em;line-height:1.1;white-space:nowrap}.big-t span{padding-right:.45em}.big-t em{color:#c9a4ff}
-.fb{margin-top:80px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;border-top:1px solid #ffffff22;padding-top:28px;font-size:14px}.fb img{height:26px;width:auto;filter:brightness(0) invert(1)}
+.fb{margin-top:80px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;border-top:1px solid #2d203a26;padding-top:28px;font-size:14px}.fb img{height:26px;width:auto}
 .beams g{transform-origin:1010px 420px;animation:sw 26s ease-in-out infinite alternate}
 @media (max-width:960px){h1{font-size:min(9.7vw,72px)}
 .nav{display:none}.mb{display:block;position:relative}.mb summary{width:44px;height:44px;border-radius:13px;background:var(--lav);display:grid;place-items:center;list-style:none}.mb summary:after{content:"";width:18px;height:7px;border:solid var(--ink);border-width:2px 0;transform:none!important}.mb ul{position:absolute;right:0;top:58px;width:min(330px,88vw);background:#fff;border-radius:20px;padding:10px;box-shadow:0 24px 60px #2d203a33}.mb li a{display:block;padding:12px 14px;color:var(--ink);text-decoration:none;font-weight:520}
@@ -243,7 +242,6 @@ html.nx-js .nx .fn.grow:not(.up) i{transform:scaleX(0)}
 .nx .fb nav{display:flex;flex-wrap:wrap;gap:4px 20px}.nx .fb nav a,.nx .fb nav button{padding:8px 0;font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 body:has(.nx) [data-prefs]{font-family:'Geist Variable',system-ui,sans-serif}
 .nx [data-fit]{scroll-margin-top:100px}
-@media (max-width:820px){.hero .spk path:nth-child(6),.cl .spk path:nth-child(6){fill:#5a1fc9}}
 /* While the cookie bar is showing, leave room so it never covers the footer links. */
 body:has(.ckb:not([hidden])) footer{padding-bottom:110px}
 @media(max-width:820px){body:has(.ckb:not([hidden])) footer{padding-bottom:220px}}
