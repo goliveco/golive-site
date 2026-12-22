@@ -1,20 +1,18 @@
 // /llms.txt: a plain-text summary of Golive for AI assistants and answer engines (llmstxt.org format).
 
+import { stories } from '../content/data/stories';
+
 const SITE = 'https://golive.co.ke';
 
 const posts = Object.entries(import.meta.glob<{ frontmatter: { title: string; description: string; date: string } }>('../blog/*.md', { eager: true }))
   .map(([p, m]) => ({ slug: p.split('/').pop()!.replace(/\.md$/, ''), ...m.frontmatter }))
   .sort((a, b) => String(b.date).localeCompare(String(a.date)));
 
-// Results as shown on the live site (approved by each client, September 2025 to September 2026).
-const results = [
-  'AFEX Hub: 115 leads, up 73%. Case study: https://golive.co.ke/work/afex-hub',
-  'Ankole Grill: bookings up 74%',
-  'Lanterns for Light: donations up 54%',
-  'eBee shop: leads up 23%',
-  'Dynamic: lead submissions up 23%',
-  'Crestview Daycare: bookings up 17%',
-];
+// Customer stories, from the same data as /customers and /work/[slug] (client-approved, Sep 2025 to Sep 2026).
+const results = stories.map((st) => {
+  const m = st.metric ? `${st.metric.label}: ${st.metric.pre ?? ''}${st.metric.n}${st.metric.suf ?? ''}. ` : '';
+  return `[${st.client}](${SITE}/work/${st.slug}): ${m}${st.headline}`;
+});
 
 export const GET = () => {
   const body = `# Golive Interactive
@@ -54,6 +52,7 @@ ${posts.map((p) => `- [${p.title}](${SITE}/blog/${p.slug}): ${p.description}`).j
 ## Key pages
 
 - [Home](${SITE}/)
+- [Customer stories](${SITE}/customers)
 - [Our Story](${SITE}/about)
 - [Contact](${SITE}/contact)
 - [Blog](${SITE}/blog)

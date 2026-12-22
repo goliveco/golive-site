@@ -4,17 +4,17 @@
     {
       "source": "/platforms",
       "destination": "/#build",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/sales-pipeline",
       "destination": "/#response",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/care",
       "destination": "/#monthly",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/ngo",
@@ -99,17 +99,17 @@
     {
       "source": "/be-found",
       "destination": "/#monthly",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/be-booked",
       "destination": "/#response",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/be-answered",
       "destination": "/#build",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/schools",
@@ -129,7 +129,7 @@
     {
       "source": "/ngos",
       "destination": "/",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/classic",
@@ -144,12 +144,12 @@
     {
       "source": "/services",
       "destination": "/#build",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/services/:path*",
       "destination": "/#build",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/about-us",
@@ -184,22 +184,22 @@
     {
       "source": "/expertise",
       "destination": "/#build",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/expertise/:path*",
       "destination": "/#build",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/expertise-detailed",
       "destination": "/#build",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/expertise-detailed/:path*",
       "destination": "/#build",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/modern-approaches-for-business-growth",
@@ -214,7 +214,7 @@
     {
       "source": "/services/",
       "destination": "/#build",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/work/",
@@ -394,27 +394,27 @@
     {
       "source": "/expertise/",
       "destination": "/#build",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/expertise/:path*/",
       "destination": "/#build",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/expertise-detailed/",
       "destination": "/#build",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/expertise-detailed/:path*/",
       "destination": "/#build",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/services/:path*/",
       "destination": "/#build",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/works/",
