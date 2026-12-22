@@ -27,4 +27,13 @@ export const icons: Record<string, string> = {
   clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
   wait: '<path d="M7 4h10M7 20h10M8 4c0 4 4 5 4 8s-4 4-4 8M16 4c0 4-4 5-4 8s4 4 4 8"/>',
   plus: '<circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/>',
+  bank: '<path d="M4 9.5l8-5 8 5M4 19.5h16M6 9.5v8M10 9.5v8M14 9.5v8M18 9.5v8"/>',
+  heart: '<path d="M12 19.5s-7-4.3-7-9.4a4 4 0 0 1 7-2.6 4 4 0 0 1 7 2.6c0 5.1-7 9.4-7 9.4z"/>',
+  book: '<path d="M12 7.5v12M4.5 5.5H10a2 2 0 0 1 2 2 2 2 0 0 1 2-2h5.5v12H14a2 2 0 0 0-2 2 2 2 0 0 0-2-2H4.5z"/>',
+  bed: '<path d="M3.5 18.5v-11M3.5 14.5h17v4M20.5 14.5v-2a3 3 0 0 0-3-3h-6v5"/><circle cx="7.5" cy="11.5" r="1.5"/>',
+  chip: '<rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 4v3M14 4v3M10 17v3M14 17v3M4 10h3M4 14h3M17 10h3M17 14h3"/>',
+  building: '<path d="M5.5 20.5v-15h8v15M13.5 10.5h5v10M4 20.5h16M8.5 9h2M8.5 12.5h2M8.5 16h2"/>',
+  coins: '<ellipse cx="12" cy="7.5" rx="6.5" ry="3"/><path d="M5.5 7.5V12c0 1.7 2.9 3 6.5 3s6.5-1.3 6.5-3V7.5M5.5 12v4.5c0 1.7 2.9 3 6.5 3s6.5-1.3 6.5-3V12"/>',
+  funnel: '<path d="M4.5 5.5h15l-6 7v6l-3-1.5v-4.5z"/>',
+  help: '<circle cx="12" cy="12" r="8.5"/><path d="M9.7 9.7a2.4 2.4 0 1 1 3.4 2.2c-.7.4-1.1.9-1.1 1.7M12 16.6v.1"/>',
 };

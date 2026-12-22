@@ -12,7 +12,7 @@ const { id } = Astro.props;
 const total = review.steps.length;
 ---
 <form class="lb-form" data-review novalidate aria-labelledby={`${id}-t`}>
-  <div class="lb-form-head"><b id={`${id}-t`}>{review.title}</b><span data-stepcount aria-live="polite">Step 1 of {total}</span></div>
+  <div class="lb-form-head"><b id={`${id}-t`}>{review.title}</b><span class="lb-form-pos"><button type="button" class="lb-back" data-back hidden aria-label="Back to the previous question"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5L9 12l5.5 5.5" /></svg></button><span data-stepcount aria-live="polite">Step 1 of {total}</span></span></div>
   <p class="lb-form-intro">{review.intro}</p>
   <div class="lb-form-bar" aria-hidden="true"><b style={`width:${100 / total}%`}></b></div>
   <div class="lb-form-steps">
@@ -49,5 +49,5 @@ const total = review.steps.length;
     </fieldset>
   </div>
   <p class="lb-err" data-err role="alert"></p>
-  <div class="lb-form-nav"><button type="button" class="lb-back" data-back hidden>Back</button><button type="button" class="lb-btn lb-btn-s" data-next>Continue</button></div>
+  <div class="lb-form-nav"><button type="button" class="lb-btn lb-btn-s lb-auto" data-next>Continue</button></div>
 </form>

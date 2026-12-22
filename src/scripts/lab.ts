@@ -135,6 +135,8 @@ if (root) {
       one('[data-stepcount]', f)!.textContent = at < counted ? `Step ${at + 1} of ${counted}` : 'Review';
       one('[data-back]', f)!.hidden = at === 0;
       const next = one('[data-next]', f)!; next.hidden = at === total - 1; next.textContent = at === counted - 1 ? 'Review answers' : 'Continue';
+      // One-choice steps move on when an option is tapped, so their Continue button only shows for keyboard users.
+      next.classList.toggle('lb-auto', $('[data-step]', f)[at]?.dataset.type === 'choice');
       $<HTMLInputElement | HTMLSelectElement>('[data-key]', f).forEach(sync);
       const dl = one('[data-summary]', f);
       if (dl) {
@@ -155,6 +157,13 @@ if (root) {
         forms.forEach((o) => { if (o !== f) $<HTMLInputElement | HTMLSelectElement>(`[data-key="${key}"]`, o).forEach(sync); });
       };
       f.addEventListener('input', take); f.addEventListener('change', take);
+      // A pointer tap on a one-choice option goes straight to the next step. Keyboard users press Enter or the Continue button.
+      f.addEventListener('click', (e) => {
+        const i = e.target as HTMLInputElement;
+        if (!(i instanceof HTMLInputElement) || i.type !== 'radio' || (e as MouseEvent).detail === 0) return;
+        const from = at; take(e);
+        setTimeout(() => { if (at === from && !check(f)) { at = Math.min(total - 1, at + 1); paint(); } }, 260);
+      });
       one('[data-next]', f)!.addEventListener('click', () => { const m = check(f); err.textContent = m; if (m) { one<HTMLInputElement>('[aria-invalid=true]', f)?.focus(); return; } forms.forEach((o) => (one('[data-err]', o)!.textContent = '')); at = Math.min(total - 1, at + 1); paint(); });
       one('[data-back]', f)!.addEventListener('click', () => { err.textContent = ''; at = Math.max(0, at - 1); paint(); });
       f.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.target as HTMLElement).tagName === 'INPUT' && (e.target as HTMLInputElement).type !== 'checkbox') { e.preventDefault(); one('[data-next]', f)!.click(); } });
