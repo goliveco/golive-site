@@ -906,3 +906,11 @@ html:has(.lb),body:has(.lb),body:has(.lb) *{font-family:'Geist Variable','Geist'
   .lb-flow::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(252,250,249,.92) 0,rgba(252,250,249,.75) 38%,rgba(252,250,249,0) 62%);pointer-events:none}
 }
 .lb-pledge b{font-weight:650;color:#271f30}
+/* Shorter headline in Golive's own words, so it can be larger in the same column. */
+.lb-hero .lb-h1{font-size:clamp(20px,8.5cqw,92px)}
+@media(min-width:821px){.lb-hero .lb-h1{font-size:clamp(20px,8.5cqw,92px)}}
+@media(max-width:820px){.lb-hero .lb-h1{font-size:clamp(20px,8.5cqw,80px)}}
+/* Two short sentences from the director's own brief, at about 70px on a wide screen. */
+.lb-hero .lb-h1{font-size:clamp(24px,10.3cqw,72px)}
+@media(min-width:821px){.lb-hero .lb-h1{font-size:clamp(24px,10.3cqw,72px)}}
+@media(max-width:820px){.lb-hero .lb-h1{font-size:clamp(24px,10.3cqw,72px)}}

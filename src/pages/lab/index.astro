@@ -27,7 +27,7 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
       <h1 class="lb-h1 lb-r" style="--d:.05s">{hero.h1[0]} <em class="lb-h1-2">{hero.h1[1]}</em>{hero.status === 'draft' && <span class="lb-draft">Draft</span>}</h1>
       {hero.sub && <p class="lb-sub lb-r" style="--d:.1s">{hero.sub}</p>}
       <p class="lb-lead lb-r" style="--d:.15s" set:html={hero.leadHtml} />
-      {showDrafts && <p class="lb-sure lb-pledge lb-r" style="--d:.2s"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><path d="M8.3 12.3l2.5 2.5 4.9-5.3" /></svg><span>{hero.commitment.text.split('we waive our monthly fee')[0]}<b>we waive our monthly fee</b>{hero.commitment.text.split('we waive our monthly fee')[1]} <a href={hero.commitment.link.href}>{hero.commitment.link.label}</a><span class="lb-draft">Draft</span></span></p>}
+      {showDrafts && <p class="lb-sure lb-pledge lb-r" style="--d:.2s"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><path d="M8.3 12.3l2.5 2.5 4.9-5.3" /></svg><span>{hero.commitment.text.split('we pause our monthly fee')[0]}<b>we pause our monthly fee</b>{hero.commitment.text.split('we pause our monthly fee')[1]} <a href={hero.commitment.link.href}>{hero.commitment.link.label}</a><span class="lb-draft">Draft</span></span></p>}
       <div class="lb-hero-cta lb-r" style="--d:.25s">
         <a class="lb-btn lb-btn-o lb-btn-sq" href={hero.secondary.href}>{hero.secondary.label}</a>
         {showDrafts && <p><b>{hero.note.b}</b><span>{hero.note.small}<span class="lb-draft">Draft</span></span></p>}

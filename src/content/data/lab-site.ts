@@ -39,16 +39,16 @@ export const hero = {
   // Headline chosen 22 Dec 2026 (director: "We can commit to the 90 Days"). Draft until the written terms of the 90-day commitment are approved.
   status: 'draft' as Status,
   eyebrow: '', // removed at the director's request, 22 Dec 2026. The brand promise stays in the footer and share card.
-  h1: ['A website that wins enquiries.', 'More customers in 90 days.'],
+  h1: ['Get found.', 'Win more customers.'], // the director's own supporting line from the 22 Dec brief
   sub: '',
-  // Body approved by the director on 22 Dec 2026. The two linked words point to their sections.
-  leadHtml: 'We build your <a href="#website">website</a> to turn searches into real enquiries. While your team is with customers, our system acknowledges every new enquiry straight away, alerts the right person, and follows up your <a href="#follow-up">quotations</a> until the customer decides.',
+  // Body from the director's 22 Dec 2026 brief, in Golive's own words. The two linked words point to their sections.
+  leadHtml: 'We build and manage <a href="#website">websites</a> that help customers find your business, make enquiries and take the next step. From the first search to the final <a href="#follow-up">follow-up</a>, we help you turn more opportunities into business.',
   primary: { label: 'See if you fit', href: '#review' },
   secondary: { label: 'See what’s included', href: '#included' },
   // DRAFT, preview only (director's request, 22 Dec 2026). Not rendered in production builds until the written terms
   // are approved by the directors and reviewed by a lawyer. See `commitmentTerms` below.
-  commitment: { text: 'If you qualify and enquiries aren’t up after 90 days, we waive our monthly fee until they are.', link: { label: 'See terms', href: '#commitment-terms' } },
-  note: { b: 'Live in 5 business days', small: 'once your checklist is in' },
+  commitment: { text: 'Our 90-day commitment: if you qualify and your enquiries have not grown by then, we pause our monthly fee until they do.', link: { label: 'See terms', href: '#commitment-terms' } },
+  note: { b: 'Launch in 5 working days', small: 'after we receive your content' },
   // The enquiry journey shown under the hero. One stage lights up at a time.
   journey: ['Finds your business', 'Explores a service', 'Gets an estimate', 'Sends an enquiry', 'Gets an acknowledgement', 'Your team is alerted', 'Consultation booked'],
 };
@@ -63,7 +63,7 @@ export const commitmentTerms = {
     'The baseline: which enquiries are counted, from which sources, over which period before we start.',
     'How "up" is measured: the figure compared, the tool it comes from and who confirms it.',
     'What is waived: which monthly fee, from which date, and what still has to be paid (third-party and advertising costs).',
-    'What "live in 5 business days" covers, and what the checklist contains.',
+    'What "launch in 5 working days" covers, and what content we need first.',
     'Sign-off by both directors, and review by a lawyer.',
   ],
 };
