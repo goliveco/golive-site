@@ -565,3 +565,18 @@ html.lenis,html.lenis body{height:auto;scroll-behavior:auto!important}
   .lb *,.lb *::before,.lb *::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}
   .lb-js .lb-r{opacity:1;transform:none}.lb-resp li{opacity:1;transform:none}.lb-meter b{transform:none}
 }
+
+/* 22 Dec 2026: warm complementary colour in the hero, and a stacked, bolder hero below 1100px */
+.lb-flow{background:radial-gradient(46% 56% at 100% 22%,rgba(255,154,122,.42),transparent 70%),radial-gradient(56% 66% at 70% 34%,rgba(196,181,253,.55),transparent 70%),radial-gradient(44% 54% at 92% 84%,rgba(255,209,183,.7),transparent 70%),radial-gradient(50% 60% at 14% 88%,rgba(240,233,255,.9),transparent 70%)}
+.lb-hero .lb-form{box-shadow:0 0 0 1px rgba(255,255,255,.7),0 30px 60px -36px rgba(255,154,122,.55),0 24px 50px -34px rgba(45,32,58,.4)}
+@media(max-width:1100px){
+  .lb-hero{min-height:0;display:block;padding-top:128px}
+  .lb-hero .lb-hero-in{grid-template-columns:minmax(0,1fr);gap:36px}
+  .lb-hero-in>#review{justify-self:stretch;max-width:none}
+  .lb-hero .lb-h1{font-size:clamp(46px,8.2vw,84px);font-weight:600;line-height:.98;letter-spacing:-.05em}
+  .lb-sub{font-size:clamp(20px,2.9vw,28px);font-weight:600}
+  .lb-hero .lb-lead{font-size:clamp(17px,2.1vw,21px);max-width:60ch}
+  .lb-h2{font-weight:600;letter-spacing:-.04em}
+  .lb-hero .lb-opt{min-height:54px;font-size:17px}.lb-hero .lb-form{padding:26px}.lb-hero .lb-form-intro{display:block}
+}
+@media(max-width:520px){.lb-hero{padding-top:104px}.lb-hero .lb-form{padding:20px}}
