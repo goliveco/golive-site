@@ -15,7 +15,7 @@ const showDrafts = import.meta.env.PUBLIC_ALLOW_INDEX !== 'true';
 // Draft-only menu items (sections that are placeholders) are dropped in production.
 const items = nav.items.map((m) => m.children ? { ...m, children: m.children.filter((c) => showDrafts || !c.draftOnly) } : m);
 ---
-<Base floating={false} icon={brand.icon} iconTouch={brand.iconTouch} title={title} description={description} v3 noindex>
+<Base floating={false} icon={brand.icon} iconTouch={brand.iconTouch} shareImage="/brand/lab/share.png" title={title} description={description} v3 noindex>
 <script is:inline>document.documentElement.classList.add('lb-js');</script>
 <div class:list={['lb', showDrafts && 'lb-drafts']} id="top">
   {showDrafts && <p class="lb-flag" role="note">Preview of the new site · demonstrations send nothing · not live</p>}

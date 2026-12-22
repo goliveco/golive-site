@@ -16,7 +16,7 @@ const numbers = stories.filter((s) => s.metric).slice(0, 6);
 const cases = results.cases.map((slug) => stories.find((s) => s.slug === slug)!).filter(Boolean);
 const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 ---
-<LabShell home title="Websites that turn interest into action | Golive Interactive" description="Golive builds and manages websites connected to local search, smart enquiry forms, lead response, interactive tools and automatic follow-ups, for businesses in Kenya and East Africa that grow through enquiries.">
+<LabShell home title="Golive Interactive | Websites and customer acquisition" description="Websites that turn searches into enquiries, answer every lead and follow up quotations, so more interest becomes customers.">
 
 <!-- 01. Hero, with the qualification form and the enquiry journey -->
 <section class="lb-hero">

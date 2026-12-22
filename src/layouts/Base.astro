@@ -11,9 +11,9 @@ import SiteHeader from '../components/SiteHeader.astro';
 import { LANGS, LIVE_LANGS, homePath, type Lang } from '../i18n/home';
 import { ui } from '../i18n/ui';
 const site = await getSite();
-interface Props { title: string; description: string; v3?: boolean; header?: boolean; minimal?: boolean; ctaHref?: string; ctaLabel?: string; lang?: Lang; alternates?: boolean; noindex?: boolean; floating?: boolean; icon?: string; iconTouch?: string }
+interface Props { title: string; description: string; v3?: boolean; header?: boolean; minimal?: boolean; ctaHref?: string; ctaLabel?: string; lang?: Lang; alternates?: boolean; noindex?: boolean; floating?: boolean; icon?: string; iconTouch?: string; shareImage?: string }
 // minimal: ad landing pages. Same header and footer as the rest of the site; only the booking links stay on the page (#book).
-const { title, description, v3 = false, header = true, minimal = false, ctaHref = '/#book', ctaLabel = 'Get your free check', lang = 'en', alternates = false, noindex = false, floating = true, icon, iconTouch } = Astro.props;
+const { title, description, v3 = false, header = true, minimal = false, ctaHref = '/#book', ctaLabel = 'Get your free check', lang = 'en', alternates = false, noindex = false, floating = true, icon, iconTouch, shareImage } = Astro.props;
 // floating=false (new-site preview pages): no chat, booking or cookie controls, and so no Google tag or Meta Pixel either,
 // because those are loaded by FloatingUI. Do not launch a page this way if it should carry analytics: consent is needed first.
 // Previews stay out of search until the production cutover sets PUBLIC_ALLOW_INDEX=true.
@@ -83,7 +83,7 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
   <meta property="og:url" content={canonical} />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
-  <meta property="og:image" content={new URL(asset('share.png'), Astro.site)} />
+  <meta property="og:image" content={new URL(shareImage ?? asset('share.png'), Astro.site)} />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content={title} />
   <meta name="twitter:description" content={description} />
