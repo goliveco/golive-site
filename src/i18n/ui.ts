@@ -42,7 +42,7 @@ const en: UiWords = {
     privacy: 'We use these details only to arrange and prepare for the call.', privacyLink: 'Privacy notice',
     errName: 'Enter your name.', errEmail: 'Enter an email we can send the invite to.', errOrg: 'Enter your organisation.', errPhone: 'Enter a phone or WhatsApp number (add the country code if you are outside Kenya).', errSite: 'Enter your website address, for example yourorganisation.co.ke, or tick "No website yet".', noSite: 'No website yet',
     failed: (e) => `That didn’t send. Please try again, or email ${e}.`,
-    thanks: 'Thanks. Your time is requested.', confirm: ['will confirm', 'with a Google Calendar invite and Meet link immediately.'], ref: 'Your reference:',
+    thanks: 'Thanks. Your time is requested.', confirm: ['will confirm', 'with a Google Calendar invite and Meet link.'], ref: 'Your reference:',
     call: 'Call:', yourTime: 'your time', chooseDayTime: 'Choose a day and time.',
     back: 'Back', cont: 'Continue', sending: 'Sending…', request: 'Request this time',
     google: 'Prefer Google Calendar?', googleLink: 'Book on our Google booking page',
