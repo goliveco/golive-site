@@ -1,6 +1,7 @@
 ---
 title: "When buyers ask AI first: how to make your organisation part of the answer"
 description: "Decision-makers now use AI assistants to research markets, compare options and summarise what organisations publish. Here is what that means for your website."
+seoTitle: "When buyers ask AI first: be in the answer | Golive"
 date: 2026-12-08
 tag: "Search and AI"
 minutes: 6

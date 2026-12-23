@@ -33,10 +33,13 @@ const startIcon = ['find', 'path', 'tools', 'chart'];
 const top = Math.max(...shown.map((s) => s.metric!.n));
 const peak = Math.max(...report.weeks);
 const faqLd = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }).replace(/</g, '\\u003c');
+// The six services as structured data, taken from the same copy as the visible sections.
+const servicesLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': parts.map((p) => ({ '@type': 'Service', '@id': `https://golive.co.ke/#service-${p.id}`, name: p.k, description: p.d, url: `https://golive.co.ke/#${p.id}`, provider: { '@id': 'https://golive.co.ke/#org' }, areaServed: ['Kenya', 'East Africa', 'United Kingdom', 'United States'] })) }).replace(/</g, '\\u003c');
 const sparkFills = ['#6f2ae8', '#ff9a7a'];
 ---
 <Base quiet webFonts={false} icon={brand.icon} iconTouch={brand.iconTouch} shareImage="/brand/home/share.png" title="Websites and Customer Acquisition in Nairobi | Golive Interactive" shareTitle="Golive Interactive | Websites and customer acquisition" description="Websites that turn searches into enquiries, answer every lead and follow up quotations, so more interest becomes customers." alternates>
 <script is:inline slot="head" type="application/ld+json" set:html={faqLd} />
+<script is:inline slot="head" type="application/ld+json" set:html={servicesLd} />
 <script is:inline>document.documentElement.classList.add('nx-js');</script>
 <div class="nx" id="top">
 <Top home />

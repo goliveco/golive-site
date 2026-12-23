@@ -1,6 +1,7 @@
 ---
 title: "Stop leading with your services. Lead with your client's problem."
 description: "Research across seven countries shows buyers trust organisations that understand their challenges far more than those that showcase products. Here is how to write a website that does that."
+seoDescription: "Buyers trust organisations that understand their challenges more than those that showcase products. Here is how to write a website that does that."
 date: 2026-12-08
 tag: "Building trust"
 minutes: 5

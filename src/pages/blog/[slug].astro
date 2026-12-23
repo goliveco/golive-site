@@ -14,9 +14,10 @@ const ld = { '@context': 'https://schema.org', '@graph': [
   { '@type': 'BreadcrumbList', itemListElement: [ { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://golive.co.ke/' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://golive.co.ke/blog' }, { '@type': 'ListItem', position: 3, name: f.title, item: url } ] },
 ] };
 // Long headlines get cut in search results; drop the brand suffix when the headline alone is long.
-const pageTitle = f.title.length > 55 ? f.title : `${f.title} | Golive Interactive`;
+// seoTitle and seoDescription (optional) change only the search snippet, never the visible headline or lead.
+const pageTitle = f.seoTitle ?? (f.title.length > 55 ? f.title : `${f.title} | Golive Interactive`);
 ---
-<Page title={pageTitle} description={f.description} h1={[f.title]} lead={f.description} small
+<Page title={pageTitle} description={f.seoDescription ?? f.description} h1={[f.title]} lead={f.description} small
   end={{ h: ['Want a second', 'pair of eyes?'], d: 'A director looks at your website and what Google and AI assistants say about you, then tells you what to fix first.' }}>
 <script type="application/ld+json" set:html={JSON.stringify(ld)} slot="head" />
 <Fragment slot="above"><a class="up" href="/blog">All articles</a></Fragment>

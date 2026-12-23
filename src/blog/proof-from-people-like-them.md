@@ -1,6 +1,8 @@
 ---
 title: "Proof from people like them: why client voices and results win the decision"
 description: "Buyers trust what your clients say about you more than what you say about yourself, and they value your thinking even more after they sign. Here is how to use both."
+seoTitle: "How client proof wins the decision | Golive Interactive"
+seoDescription: "Buyers trust what your clients say about you more than what you say about yourself. Here is how to use client voices and results on your website."
 date: 2026-12-08
 tag: "Proof and results"
 minutes: 5
