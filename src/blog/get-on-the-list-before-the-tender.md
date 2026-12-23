@@ -1,6 +1,7 @@
 ---
 title: "Most contracts are decided before the tender. Is your organisation on the list?"
 description: "Buyers shortlist the organisations they already know and trust. Here is how to earn a place on that list before anyone writes a brief."
+seoTitle: "Get on the shortlist before the tender | Golive Interactive"
 date: 2026-12-08
 tag: "Getting found"
 minutes: 5

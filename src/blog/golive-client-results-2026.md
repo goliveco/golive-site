@@ -1,6 +1,7 @@
 ---
 title: "Golive client results 2026: what six websites delivered"
 description: "Client-approved results from six Golive websites between September 2025 and September 2026, and what the strongest results have in common."
+seoTitle: "Website results 2026: six client sites | Golive Interactive"
 date: 2026-12-08
 tag: "Golive data"
 minutes: 3

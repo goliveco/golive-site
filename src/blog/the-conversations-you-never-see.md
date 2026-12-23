@@ -1,6 +1,7 @@
 ---
 title: "Your best marketing happens in conversations you will never see"
 description: "Decision-makers share useful material privately, by email, WhatsApp and in meetings, far more than on public social media. Here is how to create content worth forwarding."
+seoDescription: "Decision-makers share useful material privately, by email, WhatsApp and in meetings. Here is how to create content worth forwarding."
 date: 2026-12-08
 tag: "Content that travels"
 minutes: 5
