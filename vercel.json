@@ -440,6 +440,36 @@
       "source": "/project/:path*/",
       "destination": "/work/afex-hub",
       "permanent": true
+    },
+    {
+      "source": "/impactful-content-for-modern-audiences",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/impactful-content-for-modern-audiences/:path*",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/5-essential-tips-to-drive-rapid-growth-this-year-2",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/5-essential-tips-to-drive-rapid-growth-this-year",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/comments/feed",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/feed",
+      "destination": "/blog",
+      "permanent": true
     }
   ],
   "headers": [
