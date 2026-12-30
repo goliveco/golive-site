@@ -223,17 +223,18 @@ export const faqs: { q: string; a: string }[] = [
   { q: 'How do you measure results?', a: 'We track the journey from visit to enquiry, qualified enquiry, consultation and customer, along with where enquiries came from and how quickly they were answered. Managed clients receive a monthly report and a 30-minute review meeting.' },
   { q: 'Do you run paid advertising?', a: 'Yes, as a separately scoped service. Advertising spend is paid to the platform and is not part of our fee.' },
   { q: 'Who owns the website and customer data?', a: 'You do. The domain, website, content and customer data are yours, held in accounts in your organisation’s name.' },
-  { q: 'How do we get started?', a: 'Answer the six questions in “See if you fit”. A director reviews your answers and arranges a free website review.' },
+  { q: 'How do we get started?', a: 'Answer the seven questions in “See if you fit”. A director reviews your answers and arranges a free website review.' },
 ];
 
-/** The six-step qualification form. */
+/** The seven-step qualification form. `alone` lists the options of a multi step that cannot be combined with others. */
 export const review = {
   title: 'See if you fit',
-  intro: 'Six short questions. It takes about two minutes.',
+  intro: 'Seven short questions. It takes about two minutes.',
   steps: [
     { key: 'capacity', type: 'choice', q: 'Could your business handle more customers right now?', options: ['Yes, we have capacity', 'Only for selected services', 'We are currently at capacity'], icons: ['check', 'star', 'wait'] },
     { key: 'industry', type: 'choice', cols: 2, q: 'Which industry are you in?', options: ['Financial services', 'Healthcare', 'Education', 'Hospitality and travel', 'Technology', 'Real estate', 'Nonprofits and development', 'Other'], icons: ['bank', 'heart', 'book', 'bed', 'chip', 'building', 'people', 'dots'] },
     { key: 'losing', type: 'multi', q: 'Where are you losing potential customers?', hint: 'Choose all that apply.', options: ['Customers cannot find us', 'Our website generates few enquiries', 'We receive low-quality enquiries', 'We respond too slowly', 'Customers do not complete applications or bookings', 'We struggle to follow up', 'We cannot tell what is working', 'We are unsure'], icons: ['find', 'site', 'funnel', 'clock', 'cal', 'loop', 'chart', 'help'] },
+    { key: 'services', type: 'multi', q: 'Which services would you like?', hint: 'Choose all that apply.', options: ['All six services together', 'Website', 'Local search', 'Smart enquiry forms', 'Lead response', 'Interactive tools', 'Automatic follow-ups', 'Not sure yet'], icons: ['grid', 'site', 'pin', 'form', 'bell', 'quote', 'loop', 'help'], alone: [0, 7] },
     { key: 'volume', type: 'choice', cols: 2, q: 'How many customer enquiries do you receive each month?', options: ['Fewer than 25', '25–50', '51–100', '101–250', 'More than 250', 'We do not currently track this'], icons: ['chat', 'chat', 'people', 'people', 'chart', 'help'] },
     { key: 'budget', type: 'choice', cols: 2, q: 'What monthly investment have you considered for improving customer acquisition?', hint: 'Exclude advertising and initial implementation costs.', options: ['Below KSh 50,000', 'KSh 50,000–100,000', 'KSh 100,000–200,000', 'KSh 200,000–500,000', 'Above KSh 500,000', 'We need guidance'], icons: ['coins', 'coins', 'coins', 'coins', 'coins', 'talk'] },
     { key: 'contact', type: 'contact', q: 'Tell us about your business.' },
@@ -241,4 +242,4 @@ export const review = {
   privacy: 'We use these details to prepare and arrange your website review.',
 };
 
-export const closing = { h: ['See if', 'you fit.'], d: 'Answer six short questions. A director reviews your answers and arranges a free website review.' };
+export const closing = { h: ['See if', 'you fit.'], d: 'Answer seven short questions. A director reviews your answers and arranges a free website review.' };

@@ -1,9 +1,9 @@
 // Behaviour for the homepage. The demonstrations send and store nothing. "See if you fit" goes to the lead endpoint.
 import './reveal';
 import { missed } from './home-calc';
-import { sendLead, WA } from '../lib';
+import { sendLead, saveContact, WA } from '../lib';
 import { valid, cleanPhone, NO_SITE } from '../validate';
-type Step = { key: string; type: string; q: string; hint?: string; options?: string[]; icons?: string[] };
+type Step = { key: string; type: string; q: string; hint?: string; options?: string[]; icons?: string[]; alone?: number[] };
 const all = <T extends HTMLElement = HTMLElement>(s: string, el: ParentNode = document) => [...el.querySelectorAll<T>(s)];
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
 
@@ -80,7 +80,9 @@ const checks: Record<string, [(v: string) => boolean, string]> = {
   phone: [valid.phone, 'Please enter a telephone number with 9 to 15 digits.'],
 };
 const answer = (key: string) => { const s = data.steps.find((x) => x.key === key)!; return (picked[key] ?? []).slice().sort((a, b) => a - b).map((i) => s.options![i]).join('; '); };
-const summary = () => [['Capacity', 'capacity'], ['Industry', 'industry'], ['Losing customers', 'losing'], ['Monthly enquiries', 'volume'], ['Monthly investment considered', 'budget']].map(([l, k]) => `${l}: ${answer(k)}`).concat(`Role: ${typed.role.trim()}`).join('\n');
+// Services and the message come first: alert emails show only the start of a long enquiry.
+const note = () => (typed.message ?? '').trim();
+const summary = () => [`Services wanted: ${answer('services')}`, ...(note() ? [`Message: ${note()}`] : [])].concat([['Capacity', 'capacity'], ['Industry', 'industry'], ['Losing customers', 'losing'], ['Monthly enquiries', 'volume'], ['Monthly investment considered', 'budget']].map(([l, k]) => `${l}: ${answer(k)}`), `Role: ${typed.role.trim()}`).join('\n');
 
 /** Resolves only when the lead endpoint confirms it has the enquiry. */
 async function send(trap: string) {
@@ -90,6 +92,7 @@ async function send(trap: string) {
     Name: typed.name.trim(), Organisation: typed.organisation.trim(), Email: typed.email.trim(), Phone: cleanPhone(typed.phone), Website: typed.website?.trim() || NO_SITE,
     Sector: answer('industry'), Message: summary(), Language: 'en', Page: location.pathname });
   await sendLead(fd);
+  saveContact({ Name: typed.name.trim(), Organisation: typed.organisation.trim(), Email: typed.email.trim(), Phone: typed.phone.trim(), Website: typed.website?.trim() || NO_SITE });
   golive()?.track('enquiry_submitted', { form: 'website_review', lead_ref: from.lead_ref, utm_source: from.utm_source, utm_medium: from.utm_medium, utm_campaign: from.utm_campaign }, `sent-${from.lead_ref}`);
 }
 
@@ -101,7 +104,7 @@ function draw(active?: HTMLElement) {
     else {
       h += `<h3 tabindex="-1">${esc(s.q)}</h3>${s.hint ? `<p class="hint">${esc(s.hint)}</p>` : ''}`;
       if (s.options) h += `<div class="op${s.options.length > 3 ? ' duo' : ''}">${s.options.map((o, i) => `<button type="button" data-o="${i}" aria-pressed="${(picked[s.key] ?? []).includes(i)}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true">${data.icons[s.icons![i]]}</svg><span>${esc(o)}</span></button>`).join('')}</div><p class="bad" role="alert"></p>`;
-      else h += `<form novalidate><div class="flds">${fields.map(([k, l, t, a]) => `<label>${l}<input name="${k}" type="${t}" autocomplete="${a}" value="${esc(typed[k] ?? '')}"${k === 'website' ? '' : ' required'}></label>`).join('')}</div><input class="trap" name="_honey" type="text" tabindex="-1" autocomplete="off" aria-hidden="true"><p class="eg" style="margin:4px 0 0">${esc(data.privacy)} Read our <a href="/privacy">privacy policy</a>.</p><p class="bad" role="alert"></p></form>`;
+      else h += `<form novalidate><div class="flds">${fields.map(([k, l, t, a]) => `<label>${l}<input name="${k}" type="${t}" autocomplete="${a}" value="${esc(typed[k] ?? '')}"${k === 'website' ? '' : ' required'}></label>`).join('')}<label class="msg-f">Message (optional)<textarea name="message" rows="3" maxlength="2000">${esc(typed.message ?? '')}</textarea></label></div><input class="trap" name="_honey" type="text" tabindex="-1" autocomplete="off" aria-hidden="true"><p class="eg" style="margin:4px 0 0">${esc(data.privacy)} Read our <a href="/privacy">privacy policy</a>.</p><p class="bad" role="alert"></p></form>`;
     }
     const next = s && (s.type === 'multi' || !s.options);
     if (s && at) h += `<div class="ft">${next ? `<button type="button" class="btn" data-next${busy ? ' disabled' : ''}>${s.options ? 'Continue' : busy ? 'Sending…' : 'Send my answers'}</button>` : ''}<button type="button" class="bk" data-back${busy ? ' disabled' : ''}>Back</button></div>`;
@@ -116,18 +119,23 @@ function draw(active?: HTMLElement) {
       const i = +b.dataset.o!;
       if (s.type !== 'multi') { picked[s.key] = [i]; return go(1); }
       const a = (picked[s.key] ??= []), x = a.indexOf(i);
-      if (x < 0) a.push(i); else a.splice(x, 1);
-      b.setAttribute('aria-pressed', String(x < 0));
+      if (x >= 0) a.splice(x, 1);
+      else {
+        const alone = s.alone ?? [];
+        picked[s.key] = alone.includes(i) ? [i] : a.filter((n) => !alone.includes(n)).concat(i);
+      }
+      all('[data-o]', el).forEach((o) => o.setAttribute('aria-pressed', String(picked[s.key].includes(+o.dataset.o!))));
       bad!.textContent = '';
     }));
     const form = el.querySelector('form');
-    form?.addEventListener('input', (e) => { const t = e.target as HTMLInputElement; if (t.name in checks) typed[t.name] = t.value; t.removeAttribute('aria-invalid'); });
+    form?.addEventListener('input', (e) => { const t = e.target as HTMLInputElement; if (t.name in checks || t.name === 'message') typed[t.name] = t.value; t.removeAttribute('aria-invalid'); });
     const submit = async () => {
       if (busy) return;
       if (!form) { if (picked[s.key]?.length) go(1); else bad!.textContent = 'Please choose at least one.'; return; }
       // Read the fields again: some browsers fill them in without an input event.
       const input = (k: string) => form.querySelector<HTMLInputElement>(`[name=${k}]`)!;
       Object.keys(checks).forEach((k) => { typed[k] = input(k).value; input(k).removeAttribute('aria-invalid'); });
+      typed.message = form.querySelector('textarea')!.value;
       const wrong = Object.keys(checks).find((k) => !checks[k][0](typed[k]));
       if (wrong) { bad!.textContent = checks[wrong][1]; input(wrong).setAttribute('aria-invalid', 'true'); input(wrong).focus(); return; }
       const trap = input('_honey').value;

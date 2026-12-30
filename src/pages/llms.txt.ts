@@ -23,7 +23,7 @@ export const GET = () => {
 - Founded by Patricia Wanjira Warui (CEO and Head of Strategy) and Lincoln Kamwaro Wangai (Head of Technology & Creative).
 - Email: info@golive.co.ke
 - Phone and WhatsApp: +254 720 975 909
-- First step: answer the six questions in "See if you fit" at ${SITE}/#review. A director reviews the answers and arranges a free website review. Planning calls can also be booked at ${SITE}/contact
+- First step: answer the seven questions in "See if you fit" at ${SITE}/#review. A director reviews the answers and arranges a free website review. Planning calls can also be booked at ${SITE}/contact
 - Scope and fees are agreed in writing after the review. Golive does not publish prices.
 
 ## Six services, taken separately or as one connected system

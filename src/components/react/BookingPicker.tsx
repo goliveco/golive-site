@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { ui } from '../../i18n/ui';
 import { LANG_NAMES, type Lang } from '../../i18n/home';
-import { sendLead } from '../../lib';
+import { sendLead, readContact, clearContact } from '../../lib';
 import { valid, cleanPhone, NO_SITE } from '../../validate';
 
 /**
@@ -90,10 +90,23 @@ export default function BookingPicker({ email, cc, subject, sector = '', host = 
   const [noSite, setNoSite] = useState(false);
   const started = useRef(false);
   const heading = useRef<HTMLHeadingElement>(null);
+  const formRef = useRef<HTMLFormElement>(null);
+  const [known, setKnown] = useState(false);
 
   useEffect(() => {
     setAttr(window.golive?.attribution() ?? {});
     try { setTz(Intl.DateTimeFormat().resolvedOptions().timeZone || 'Africa/Nairobi'); } catch { /* keep EAT */ }
+  }, []);
+  // Details already given in "See if you fit" are filled in, never over something the visitor has typed here.
+  useEffect(() => {
+    const c = readContact(), f = formRef.current;
+    if (!c || !f) return;
+    (['Name', 'Organisation', 'Email', 'Phone', 'Website'] as const).forEach((k) => {
+      const i = f.elements.namedItem(k) as HTMLInputElement | null, v = c[k];
+      if (!i || i.value || typeof v !== 'string' || !v) return;
+      if (k === 'Website' && v === NO_SITE) setNoSite(true); else i.value = v;
+    });
+    setKnown(true);
   }, []);
   useEffect(() => {
     if (step === 'sent') heading.current?.focus();
@@ -191,6 +204,7 @@ export default function BookingPicker({ email, cc, subject, sector = '', host = 
       await sendLead(fd);
       const { lead_ref, utm_source, utm_medium, utm_campaign } = { ...now, ...attr };
       window.golive?.track('enquiry_submitted', { form: 'planning_call', lead_ref, utm_source, utm_medium, utm_campaign }, `sent-${lead_ref}`);
+      clearContact();
       setStep('sent');
     } catch {
       // Sending service unreachable: hand the visitor a prefilled email so the request still reaches us.
@@ -245,7 +259,7 @@ export default function BookingPicker({ email, cc, subject, sector = '', host = 
           {attr.lead_ref && <p className="mt-3 text-sm text-muted">{w.ref} <strong className="text-ink">{attr.lead_ref}</strong></p>}
         </div>
       ) : (
-        <form id="bp-form" onSubmit={onSubmit} onFocus={onStart} noValidate>
+        <form id="bp-form" ref={formRef} onSubmit={onSubmit} onFocus={onStart} noValidate>
           <input type="hidden" name="_subject" value={`[Golive lead] ${subject ?? 'Website planning call request'}: ${summary}`} />
           <input type="hidden" name="_cc" value={cc.join(',')} />
           <input type="hidden" name="_form" value="booking" />
@@ -320,6 +334,7 @@ export default function BookingPicker({ email, cc, subject, sector = '', host = 
                 </div>
               </div>
 
+              {known && <p className="rounded-xl bg-mist px-3.5 py-2.5 text-[13px] text-ink">We have filled in the details you gave us. Choose a time and send your request.</p>}
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label htmlFor="bp-name" className={lab}>{w.name}</label>

@@ -91,6 +91,6 @@ If your current site is found, loads quickly and brings enquiries, the better sp
 
 You can start checking ours now. The results our clients approved are on the [customers page](/customers). The domain, website, content and customer data belong to the client. Scope and cost are agreed in writing before any work begins.
 
-If you would like a second opinion on the website you have, answer six short questions in [See if you fit](/#review) and a director will review it with you.
+If you would like a second opinion on the website you have, answer seven short questions in [See if you fit](/#review) and a director will review it with you.
 
 *Sources: [How the Core Web Vitals thresholds were defined](https://web.dev/articles/defining-core-web-vitals-thresholds), Google; [Data Protection Act, 2019](https://www.odpc.go.ke/wp-content/uploads/2024/02/TheDataProtectionAct__No24of2019.pdf), sections 29 and 42, Kenya. This article is general information, not legal advice.*

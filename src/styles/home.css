@@ -239,6 +239,7 @@ html.nx-js .nx .fn.grow:not(.up) i{transform:scaleX(0)}
 /* form states, footer links, cookie settings panel */
 .nx .fit .trap{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .nx .fit input[aria-invalid]{border-color:#a3261b}.nx .fit .bad:empty{display:none}.nx .fit .bad{margin-top:12px}.nx .fit .bad a,.nx .fit>p a{text-decoration:underline;text-underline-offset:3px}
+.nx .fit .msg-f{grid-column:1/-1}.nx .fit textarea{display:block;width:100%;min-height:84px;margin-top:5px;border-radius:11px;border:1px solid #d9cdda;background:#fff;padding:11px 13px;font:inherit;color:var(--ink);resize:vertical}
 .nx .fit [disabled]{opacity:.6;cursor:wait}
 .nx .fb nav{display:flex;flex-wrap:wrap;gap:4px 20px}.nx .fb nav a,.nx .fb nav button{padding:8px 0;font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 body:has(.nx) [data-prefs]{font-family:'Geist Variable',system-ui,sans-serif}
