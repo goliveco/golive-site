@@ -442,6 +442,26 @@
       "permanent": true
     },
     {
+      "source": "/boosting-engagement-with-minimalist-design",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/boosting-engagement-with-minimalist-design/",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/boosting-engagement-with-minimalist-design/feed",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/boosting-engagement-with-minimalist-design/feed/",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
       "source": "/impactful-content-for-modern-audiences",
       "destination": "/blog",
       "permanent": true
