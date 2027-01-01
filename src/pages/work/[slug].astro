@@ -18,7 +18,7 @@ const more = stories.filter((x) => x.slug !== s.slug && x.metric).slice(0, 3);
 const site = s.url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
 ---
 <Page title={title} description={description} h1={[`${s.client}.`, m ? `${m.label} ${big}.` : s.tagline]} lead={s.summary}
-  end={{ h: ['Want results', 'like these?'], d: 'Answer six short questions, or book a planning call and a director will show you where to start.' }}>
+  end={{ h: ['Want results', 'like these?'], d: 'Answer seven short questions, or book a planning call and a director will show you where to start.' }}>
 <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
 <Fragment slot="above"><a class="up" href="/customers">All customer stories</a></Fragment>
 <div class="shot"><div class="c"><img src={s.img} alt={`${s.client} website built by Golive`} width="1440" height="810" decoding="async" /></div></div>
