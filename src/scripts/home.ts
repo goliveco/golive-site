@@ -80,9 +80,9 @@ const checks: Record<string, [(v: string) => boolean, string]> = {
   phone: [valid.phone, 'Please enter a telephone number with 9 to 15 digits.'],
 };
 const answer = (key: string) => { const s = data.steps.find((x) => x.key === key)!; return (picked[key] ?? []).slice().sort((a, b) => a - b).map((i) => s.options![i]).join('; '); };
-// Services and the message come first: alert emails show only the start of a long enquiry.
+// Services, set-up budget and the message come first: alert emails show only the start of a long enquiry.
 const note = () => (typed.message ?? '').trim();
-const summary = () => [`Services wanted: ${answer('services')}`, ...(note() ? [`Message: ${note()}`] : [])].concat([['Capacity', 'capacity'], ['Industry', 'industry'], ['Losing customers', 'losing'], ['Monthly enquiries', 'volume'], ['Monthly investment considered', 'budget']].map(([l, k]) => `${l}: ${answer(k)}`), `Role: ${typed.role.trim()}`).join('\n');
+const summary = () => [`Services wanted: ${answer('services')}`, `Set-up budget (one-off): ${answer('budget')}`, ...(note() ? [`Message: ${note()}`] : [])].concat([['Capacity', 'capacity'], ['Industry', 'industry'], ['Losing customers', 'losing'], ['Monthly enquiries', 'volume']].map(([l, k]) => `${l}: ${answer(k)}`), `Role: ${typed.role.trim()}`).join('\n');
 
 /** Resolves only when the lead endpoint confirms it has the enquiry. */
 async function send(trap: string) {
